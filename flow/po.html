@@ -3,141 +3,92 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ขั้นตอนการจัดซื้อ ตั้งแต่ PR ถึงชำระเงิน | BC Ai Account</title>
-  <meta name="description" content="คู่มือจัดซื้อใน BC Ai Account พร้อมรหัสเมนู วิธีดึง PR มาออก PO รับสินค้าพร้อมตั้งหนี้หรือรับก่อนตั้งหนี้ จ่ายเจ้าหนี้ และตรวจยอดค้างรับ">
+  <title>ระบบจัดซื้อ (Purchasing) | BC Ai Account</title>
+  <meta name="description" content="ขั้นตอนการจัดซื้อใน BC Ai Account ตั้งแต่ใบเสนอซื้อ (PR) ใบสั่งซื้อ (PO) รับสินค้าและตั้งหนี้ 1-Step/2-Step รับวางบิล จ่ายเจ้าหนี้ ซื้อสด มัดจำ คืนสินค้า และยกเลิก">
   <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/global.css">
-  <style>
-    body { max-width: 1100px; margin: auto; padding: 22px 24px 40px; font-size: 16px; line-height: 1.7; }
-    a { color: var(--primary); text-underline-offset: .2em; }
-    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
-    header, section { padding: 26px 32px; margin-bottom: 16px; border-radius: 14px; }
-    header { border-top-width: 5px; }
-    .mast, footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-    .brand, .step { color: var(--primary); font-size: .85em; font-weight: 700; letter-spacing: .04em; }
-    #print { color: var(--primary); background: var(--card); padding: 5px 12px; border: 1px solid var(--border);
-      border-radius: var(--radius); cursor: pointer; font: inherit; font-weight: 600; font-size: 14px; }
-    header h1 { font-size: clamp(30px, 4vw, 44px); margin: 12px 0 6px; line-height: 1.35; }
-    .steps { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
-    .steps a { display: flex; align-items: center; gap: 9px; font-weight: 600; text-decoration: none; padding: 4px 0; }
-    .steps a:not(:last-child) { flex-grow: 1; }
-    .steps a:not(:last-child)::after { content: "→"; color: var(--text-muted); margin-left: auto; }
-    .steps a:hover, #print:hover { text-decoration: underline; }
-    .steps span { display: inline-grid; place-items: center; background: var(--primary-soft); width: 30px; height: 30px;
-      font-size: 14px; font-weight: 700; border-radius: 50%; }
-    .chapter { display: grid; grid-template-columns: 22% minmax(0, 1fr); gap: 24px; }
-    h2 { font-size: 1.45em; margin: 3px 0 0; line-height: 1.45; }
-    h3 { margin: 0 0 4px; font-size: 1.09em; line-height: 1.6; }
-    .menu { display: inline-block; font: 700 .88em/1.55 ui-monospace, Consolas, monospace;
-      color: var(--primary); background: var(--primary-soft); padding: 1px 7px; border-radius: 5px; margin-right: 4px; }
-    p { margin: 0; }
-    h3:not(:first-child), p + p, details { margin-top: 14px; }
-    .hint { color: var(--text-muted); font-size: .94em; }
-    .chapter:target, article:target { border-color: var(--primary); }
-    .routes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
-    .route { color: var(--primary); font-weight: 700; padding-bottom: 10px; }
-    article { padding: 16px 18px; overflow: visible; }
-    article h3 { font-size: 1em; }
-    .routes ol { padding-left: 1.3em; margin: 0; }
-    .routes li + li { margin-top: 6px; }
-    .notice { background: var(--warn-bg); border-left: 4px solid var(--warn-border); color: var(--warn-text);
-      border-radius: 5px; padding: 10px 14px; }
-    .reports { margin: 12px 0; padding: 0; list-style: none; }
-    .reports li { padding: 9px 0; border-top: 1px solid var(--border); }
-    .reports li:last-child { padding-bottom: 0; }
-    details { padding: 10px 16px; }
-    details ul { margin-top: 10px; }
-    details li + li { margin-top: 7px; }
-    .sources { font-size: .9em; color: var(--text-muted); overflow-wrap: anywhere; }
-    footer { font-size: .87em; color: var(--text-muted); margin-top: 16px; }
-    @media (max-width: 920px) {
-      .steps { gap: 6px 16px; }
-      .steps a:not(:last-child) { flex-grow: 0; }
-      .steps a:not(:last-child)::after { content: none; }
-      .chapter { grid-template-columns: 1fr; gap: 12px; }
-      .chapter > div:first-child { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
-    }
-    @media (max-width: 640px) {
-      body { padding: 12px 10px 24px; font-size: 15px; }
-      section, header { padding: 18px 16px; }
-      .brand { flex-basis: 100%; }
-      .steps, .routes { display: grid; grid-template-columns: 1fr; }
-      .steps a::after { content: "↓" !important; margin-left: auto; }
-      article { padding: 14px; }
-      h2 { font-size: 1.3em; }
-    }
-    @media print {
-      @page { size: A4; margin: 14mm; }
-      body { padding: 0; font-size: 10pt; line-height: 1.42; }
-      header, section { padding: 6pt 0; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; margin: 0; }
-      header h1 { margin-top: 4pt; font-size: 21pt; }
-      .steps, footer, .sources, #print { display: none; }
-      .chapter { display: block; }
-      .chapter > div:first-child { display: flex; align-items: baseline; gap: 8pt; margin-bottom: 4pt; }
-      h3:not(:first-child), p + p, details { margin-top: 6pt; }
-      .routes { grid-template-columns: 1fr 1fr; margin: 5pt 0; }
-      .route { padding-bottom: 4pt; }
-      .notice { padding: 5pt 8pt; }
-      #pay { break-before: page; }
-      .reports li { padding: 5px 0; }
-      details::details-content { content-visibility: visible; display: block; }
-      details summary { list-style: none; }
-      article, details { padding: 7pt; }
-      h2, h3, summary { break-after: avoid; }
-      article, li, p { break-inside: avoid; }
-      a { text-decoration: none; }
-    }
-  </style>
 </head>
-<body id="top">
+<body class="flow-page" id="top">
   <nav class="docs-path" aria-label="ตำแหน่งในคู่มือ">
-    <a href="../index.html">คู่มือทั้งหมด</a><span aria-hidden="true">/</span><span>ระบบซื้อ</span>
+    <a href="../index.html">คู่มือทั้งหมด</a><span aria-hidden="true">/</span>
+    <a href="index.html">ภาพรวมขั้นตอนระบบ</a><span aria-hidden="true">/</span>
+    <span>ระบบจัดซื้อ</span>
   </nav>
   <header>
     <div class="mast">
-      <span class="brand">BC Ai Account &nbsp; / &nbsp; คู่มือการใช้งาน</span>
+      <span class="brand">BC Ai Account &nbsp; / &nbsp; คู่มือขั้นตอนการทำงาน</span>
       <button id="print" type="button" onclick="window.print()">พิมพ์คู่มือ</button>
     </div>
-    <h1>ขั้นตอนการจัดซื้อ</h1>
-    <p>เริ่มจากใบเสนอซื้อ (PR) ออกใบสั่งซื้อ (PO) แล้วเลือกวิธีรับสินค้าตามเวลาที่ได้รับบิลจากผู้จำหน่าย</p>
-    <nav class="steps" aria-label="ไปยังขั้นตอน">
-      <a href="#pr"><span>1</span>ขอซื้อ</a>
-      <a href="#po"><span>2</span>สั่งซื้อ</a>
-      <a href="#receive"><span>3</span>รับสินค้าและตั้งหนี้</a>
-      <a href="#pay"><span>4</span>ชำระเงิน</a>
-      <a href="#check"><span>5</span>ตรวจสอบ</a>
+    <h1>ขั้นตอนการจัดซื้อ (Purchasing)</h1>
+    <p>เริ่มจากขอซื้อ (PR) → สั่งซื้อ (PO) → รับของและตั้งหนี้ (1 ขั้นตอนหรือ 2 ขั้นตอน) → รับวางบิลและจ่ายเงินเจ้าหนี้ พร้อมกรณีซื้อสด มัดจำ คืน/ปรับหนี้ และยกเลิก</p>
+
+    <nav class="flow-diagram" aria-label="แผนภาพขั้นตอนการจัดซื้อ">
+      <div class="flow-nodes">
+        <a class="flow-node" href="#pr"><span class="flow-node-num">1</span><span>ขอซื้อ &amp; อนุมัติ<small>3001 · 3002</small></span></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-node" href="#po"><span class="flow-node-num">2</span><span>สั่งซื้อ &amp; อนุมัติ<small>3003 · 3004</small></span></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-node" href="#receive"><span class="flow-node-num">3</span><span>รับของ / ตั้งหนี้<small>3011 หรือ 3014→3016</small></span></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-node" href="#pay"><span class="flow-node-num">4</span><span>วางบิล &amp; จ่ายเงิน<small>5014 → 5016</small></span></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-node" href="#special"><span class="flow-node-num">5</span><span>สด / มัดจำ / คืน / ยกเลิก<small>3006–3021</small></span></a>
+      </div>
     </nav>
   </header>
+
   <main>
     <section class="chapter" id="pr" aria-labelledby="pr-heading">
       <div>
         <span class="step">ขั้นที่ 01</span>
-        <h2 id="pr-heading">ขอซื้อสินค้า</h2>
+        <h2 id="pr-heading">ขอซื้อสินค้า (PR)</h2>
       </div>
       <div>
         <h3><span class="menu">3001</span> ใบเสนอซื้อสินค้า (PR)</h3>
-        <p>เปิดเมนู <b>ซื้อ</b> เลือก <b>เพิ่มใหม่</b> ตรวจเลขที่และวันที่เอกสาร ระบุวันที่รับ/ส่งสินค้า แล้วกรอกรหัสสินค้า หน่วยนับ และจำนวนที่ต้องการ ตรวจกลุ่มผู้อนุมัติ กด <b>บันทึก</b> และเก็บเลขที่ PR ไว้ใช้สั่งซื้อ</p>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: PR-…</span>
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-zero">หนี้เจ้าหนี้: ไม่เกิด</span>
+          <span class="fx fx-zero">GL: ยังไม่ลงบัญชี</span>
+        </div>
+        <p>พนักงานเปิดเมนู <b>3001</b> กด <b>เพิ่มใหม่</b> ระบุสินค้า หน่วยนับ จำนวน และราคาที่ต้องการขอซื้อ (สามารถเว้นช่องผู้จำหน่ายไว้ก่อนได้) แล้วกด <b>บันทึก</b> เพื่อออกเลขที่ <code>PR-…</code></p>
+
         <h3><span class="menu">3002</span> อนุมัติใบเสนอซื้อสินค้า</h3>
-        <p>ถ้าบริษัทกำหนดให้อนุมัติ PR ก่อนสั่งซื้อ ให้ผู้มีสิทธิ์กด <b>เลือกเอกสาร</b> เปิด PR ที่ต้องการ ตรวจช่อง <b>จำนวนอนุมัติ</b> และ <b>ราคาอนุมัติ</b> แล้วกด <b>บันทึกอนุมัติ</b></p>
-        <p class="hint">หากมี PO อยู่แล้ว ไปที่ <a href="#receive">วิธีรับสินค้า</a> ได้เลย</p>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: PRA-…</span>
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-zero">หนี้เจ้าหนี้: ไม่เกิด</span>
+          <span class="fx fx-zero">GL: ยังไม่ลงบัญชี</span>
+        </div>
+        <p>ผู้มีสิทธิ์เปิด <b>3002</b> กด <b>เลือกเอกสาร</b> ตรวจจำนวนและราคาขอซื้อ แล้วกด <b>บันทึกอนุมัติ</b></p>
+        <p class="hint"><b>ข้อสังเกตบน BC Ai Account:</b> ในหน้า <b>3003 ใบสั่งซื้อ</b> ปุ่มดึงเอกสารสามารถดึงได้ทั้งใบที่อนุมัติแล้ว (<code>PRA-…</code>) และใบขอซื้อที่ยังไม่อนุมัติ (<code>PR-…</code>) ขึ้นอยู่กับการตั้งค่าบังคับอนุมัติของบริษัท</p>
       </div>
     </section>
 
     <section class="chapter" id="po" aria-labelledby="po-heading">
       <div>
         <span class="step">ขั้นที่ 02</span>
-        <h2 id="po-heading">สั่งซื้อสินค้า</h2>
+        <h2 id="po-heading">สั่งซื้อสินค้า (PO)</h2>
       </div>
       <div>
         <h3><span class="menu">3003</span> ใบสั่งซื้อสินค้า (PO)</h3>
-        <ol>
-          <li>กด <b>เพิ่มใหม่</b> เลือกเจ้าหนี้/ผู้จำหน่าย ตรวจประเภทรายการและประเภทภาษี</li>
-          <li>กด <b>ดึงเอกสาร</b> ค้นหาเลขที่ PR หรือใบอนุมัติ PR แล้วคลิกแถวที่ต้องการ หากสั่งเพียงบางรายการ ให้กด <b>เลือกรายการ</b> ติ๊กสินค้า แล้วกด <b>ดึงรายการที่เลือก</b></li>
-          <li>ตรวจผู้จำหน่ายอีกครั้ง เทียบหน่วยนับ จำนวน ราคา ส่วนลด และวันที่รับ/ส่งสินค้ากับข้อตกลง กด <b>บันทึก</b> แล้วเก็บเลขที่ PO ไว้อ้างอิงตอนรับของ</li>
-        </ol>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: PO-…</span>
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-zero">หนี้เจ้าหนี้: ไม่เกิด</span>
+          <span class="fx fx-zero">GL: ยังไม่ลงบัญชี</span>
+        </div>
+        <p>เปิด <b>3003</b> กด <b>เพิ่มใหม่</b> เลือก <b>เจ้าหนี้/ผู้จำหน่าย</b> (บังคับต้องระบุ) จากนั้นกด <b>ดึงเอกสาร</b> เพื่อดึงรายการจาก PR หรือคีย์รายการสินค้า คลัง ที่เก็บ จำนวน และราคา แล้วกด <b>บันทึก</b></p>
+        <p class="notice"><b>ยืนยันจากการทดสอบจริง:</b> ใบสั่งซื้อ (PO) เป็นเพียงคำสั่งซื้อไปยังผู้ขาย <b>ยังไม่ตั้งหนี้เจ้าหนี้</b> ในหน้า 5014 และยังไม่เพิ่มสต็อก</p>
+
         <h3><span class="menu">3004</span> อนุมัติใบสั่งซื้อสินค้า</h3>
-        <p>ถ้าบริษัทกำหนดให้อนุมัติ PO ก่อนรับของ ให้ผู้มีสิทธิ์กด <b>เลือกเอกสาร</b> ตรวจผู้จำหน่าย รายการ และยอดรวมของ PO แล้วกด <b>บันทึกอนุมัติ</b> เมื่ออนุมัติแล้ว เปิด PO เพื่อ <b>พิมพ์ฟอร์ม / เลือกรูปแบบ</b> ได้</p>
-        <p class="hint">กรณีต้องจ่ายก่อนรับของ เลือก <b>3006 จ่ายเงินล่วงหน้า</b> หรือ <b>3009 จ่ายเงินมัดจำ</b> ตามข้อตกลงกับผู้จำหน่าย</p>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: POA-…</span>
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-zero">หนี้เจ้าหนี้: ไม่เกิด</span>
+          <span class="fx fx-zero">GL: ยังไม่ลงบัญชี</span>
+        </div>
+        <p>ผู้อนุมัติเปิด <b>3004</b> เลือก PO ตรวจผู้จำหน่าย รายการ และยอดรวม แล้วกด <b>บันทึกอนุมัติ</b></p>
       </div>
     </section>
 
@@ -147,103 +98,152 @@
         <h2 id="receive-heading">รับสินค้าและตั้งหนี้</h2>
       </div>
       <div>
-        <p><b>เมื่อตรวจนับของแล้ว ให้ดูว่าพร้อมตั้งหนี้หรือยัง</b> เปิดเมนูตามกรณี กด <b>เพิ่มใหม่</b> เลือกผู้จำหน่ายและประเภทภาษีให้ตรงกับ PO ก่อนกด <b>ดึงเอกสาร</b></p>
+        <p>เลือกทำตามจังหวะที่ได้รับใบกำกับภาษี/บิลซื้อจากผู้จำหน่าย:</p>
         <div class="routes">
           <article id="direct">
-            <h3>ได้ของพร้อมบิล</h3>
+            <h3>แบบ 1 ขั้นตอน: ได้ของพร้อมบิล</h3>
             <p class="route">PO → 3011</p>
+            <div class="fx-row">
+              <span class="fx fx-doc">เอกสาร: PU-…</span>
+              <span class="fx fx-in">สต็อก +</span>
+              <span class="fx fx-warn">หนี้เจ้าหนี้ + (ถ้าซื้อเชื่อ)</span>
+              <span class="fx fx-gl">GL + ภาษีซื้อ</span>
+            </div>
             <ol>
-              <li>เปิด <b>3011 ซื้อสินค้า/ตั้งหนี้ซื้อ</b> แล้วดึง PO</li>
-              <li>ใส่จำนวนรับจริง ตรวจคลัง ที่เก็บ ราคา และส่วนลด</li>
-              <li>เลือกเงินสดหรือเงินเชื่อ ตรวจข้อมูลใบกำกับภาษีตามเอกสารที่ได้รับและยอดสุทธิ แล้วบันทึกการรับของและบิลซื้อในใบเดียว</li>
+              <li>เปิด <span class="menu">3011</span> <b>ซื้อสินค้า/ตั้งหนี้ซื้อ</b> กด <b>เพิ่มใหม่</b> เลือกผู้จำหน่ายให้ตรงกับ PO</li>
+              <li>กด <b>ดึงเอกสาร</b> เลือก PO (หรือคีย์ซื้อตรง) ตรวจจำนวนรับจริง คลัง ที่เก็บ ราคา และ VAT 7%</li>
+              <li>เลือก <b>เงินเชื่อ</b> (ตั้งหนี้เจ้าหนี้) หรือ <b>เงินสด</b> (จ่ายทันที) แล้วกด <b>บันทึก</b></li>
             </ol>
           </article>
+
           <article id="partial">
-            <h3>รับของก่อน ได้บิลภายหลัง</h3>
+            <h3>แบบ 2 ขั้นตอน: รับของก่อน ได้บิลทีหลัง <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></h3>
             <p class="route">PO → 3014 → 3016</p>
+            <div class="fx-row">
+              <span class="fx fx-in">3014: สต็อก +</span>
+              <span class="fx fx-zero">3014: หนี้ยังไม่เกิด</span>
+              <span class="fx fx-warn">3016: หนี้เจ้าหนี้ +</span>
+            </div>
             <ol>
-              <li>เปิด <b>3014 รับสินค้าตามใบสั่งซื้อ (ทะยอยรับ)</b> ดึง PO ระบุจำนวนที่รับจริง คลัง และที่เก็บ แล้วบันทึกใบรับ</li>
-              <li>ถ้าของมาหลายงวด ให้ดึงยอดค้างจาก PO เดิมทุกครั้งที่รับเพิ่ม</li>
-              <li>เมื่อบิลมาถึง เปิด <b>3016 ตั้งหนี้ซื้อจากการรับสินค้า</b> ดึงใบรับจาก 3014 ตรวจจำนวน ราคา และยอดตามบิล เลือกเงินสดหรือเงินเชื่อ แล้วบันทึก</li>
+              <li>เมื่อของมาก่อน เปิด <span class="menu">3014</span> <b>รับสินค้าตามใบสั่งซื้อ (ทะยอยรับ)</b> ดึง PO ระบุจำนวนที่รับจริง คลัง และที่เก็บ (สต็อกเข้าทันที แต่ยังไม่ตั้งหนี้)</li>
+              <li>เมื่อบิลมาถึง เปิด <span class="menu">3016</span> <b>ตั้งหนี้ซื้อจากการรับสินค้า</b> ดึงใบรับจาก 3014 ตรวจราคาและยอดภาษี แล้วบันทึกตั้งหนี้</li>
             </ol>
           </article>
         </div>
-        <p class="notice"><b>ถ้ารับของผ่าน 3014 ไปแล้ว</b> ให้ตั้งหนี้จากใบรับที่ 3016 อย่าลง 3011 ซ้ำสำหรับของงวดเดียวกัน เพราะทั้ง 3011 และ 3014 ใช้ยอดค้างรับจาก PO เดียวกัน</p>
-        <p class="hint">ก่อนบันทึก 3011 หรือ 3016 หากจ่ายมัดจำไว้ ให้ตรวจยอดที่นำมาตัดในแท็บ <b>ใช้เงินมัดจำ</b> กรณีซื้อเงินสด ให้กรอกข้อมูลการจ่ายตาม<a href="#pay">ขั้นที่ 4</a> ด้วย</p>
+        <p class="notice"><b>ข้อควรระวัง:</b> ถ้ารับของผ่าน 3014 ไปแล้ว ให้ตั้งหนี้ต่อที่ 3016 เท่านั้น อย่าไปลง 3011 ซ้ำสำหรับของงวดเดียวกัน</p>
       </div>
     </section>
 
     <section class="chapter" id="pay" aria-labelledby="pay-heading">
       <div>
         <span class="step">ขั้นที่ 04</span>
-        <h2 id="pay-heading">ชำระเงิน</h2>
+        <h2 id="pay-heading">รับวางบิลและจ่ายเงิน</h2>
       </div>
       <div>
-        <h3>ซื้อสินค้าเงินสด</h3>
-        <p>ขณะทำบิลซื้อที่ 3011 หรือ 3016 ให้เลือก <b>ซื้อสินค้าเงินสด</b> บันทึกวิธีจ่ายและยอดในแท็บ <b>การรับ/จ่ายชำระเงิน</b> ตรวจยอดให้ตรงกับบิลก่อนกดบันทึก</p>
-        <h3>ซื้อสินค้าเงินเชื่อ</h3>
-        <p>เลือก <b>ซื้อสินค้าเงินเชื่อ</b> ในบิลซื้อ เมื่อต้องจ่ายให้เปิดเมนู <b>เจ้าหนี้</b> แล้วเลือกวิธีค้นหาบิล</p>
-        <ul>
-          <li><b>จ่ายจากบิลซื้อโดยตรง</b> เปิด <b>5016 จ่ายชำระหนี้ (เจ้าหนี้)</b> เลือกเจ้าหนี้ แล้วกด <b>ดึงเอกสารค้างชำระ</b></li>
-          <li><b>รับวางบิลก่อนจ่าย</b> รวบรวมบิลที่ <b>5014 ใบรับวางบิล (เจ้าหนี้)</b> แล้วเปิด 5016 กด <b>อ้างอิงใบรับวางบิล</b> และเลือกใบที่บันทึกไว้</li>
-        </ul>
-        <p>ตรวจเลขที่บิลและยอดคงเหลือ ระบุ <b>ยอดชำระ</b> ของแต่ละบิล ตรวจวิธีจ่ายและยอดรวม แล้วกด <b>บันทึก</b></p>
+        <h3><span class="menu">5014</span> ใบรับวางบิล (เจ้าหนี้)</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: DD-…</span>
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-zero">หนี้เจ้าหนี้: รวบรวมบิลรอจ่าย</span>
+          <span class="fx fx-zero">GL: ยังไม่ลงบัญชี</span>
+        </div>
+        <p>เปิด <b>5014</b> กด <b>เพิ่มใหม่</b> เลือกเจ้าหนี้ แล้วกด <b>ดึงเอกสารค้างชำระ</b> เลือกบิลซื้อเชื่อ (<code>PU-…</code>) ที่ต้องการนัดจ่าย แล้วกด <b>บันทึก</b></p>
+
+        <h3><span class="menu">5016</span> จ่ายชำระหนี้ (เจ้าหนี้)</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: DE-…</span>
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-in">หนี้เจ้าหนี้ - (ล้างหนี้)</span>
+          <span class="fx fx-gl">GL: ล้างเจ้าหนี้ / ออกเงิน</span>
+        </div>
+        <p>เปิด <b>5016</b> กด <b>เพิ่มใหม่</b> เลือกเจ้าหนี้ แล้วดึงเอกสารจาก <b>ใบรับวางบิล (5014)</b> หรือ <b>ดึงเอกสารค้างชำระ</b> โดยตรง เลือกวิธีจ่ายเงิน (เงินสด/โอน/เช็ค) ในแท็บ <b>การรับ/จ่ายชำระเงิน</b> ให้ยอดตรงกับบิล แล้วกด <b>บันทึก</b></p>
       </div>
     </section>
-    <section class="chapter" id="check" aria-labelledby="check-heading">
+
+    <section class="chapter" id="special" aria-labelledby="special-heading">
       <div>
         <span class="step">ขั้นที่ 05</span>
-        <h2 id="check-heading">ตรวจสอบเอกสารและยอด</h2>
+        <h2 id="special-heading">ซื้อสด มัดจำ ส่งคืน และยกเลิก</h2>
       </div>
       <div>
-        <p>เลือกเอกสารที่บันทึกแล้ว กด <b>Document Flow</b> เพื่อตามเลขที่เอกสารที่เชื่อมกัน จากนั้นเปิดรายงานในเมนู <b>ซื้อ</b> ตามเรื่องที่ต้องการตรวจ</p>
-        <ul class="reports">
-          <li><b>ออก PO แล้วหรือยัง</b><br>3036 รายงานสถานะใบเสนอซื้อ</li>
-          <li><b>รับของครบหรือยัง</b><br>3039 รายงานสถานะใบสั่งซื้อ และ 3040 รายงานค้างรับสินค้าตามใบสั่งซื้อ</li>
-          <li><b>ลงบิลซื้อแล้วหรือยัง</b><br>กรณี 3011 ดู 3049 รายงานการซื้อสินค้า/ตั้งหนี้ กรณีแยกรับและตั้งหนี้ ให้เทียบ 3052 รายงานรับสินค้า กับ 3054 รายงานตั้งหนี้จากการรับสินค้า</li>
-        </ul>
-        <p><b>ตัวอย่างจากโค้ดทดสอบ</b> เมื่อออก PO จำนวน 10 หน่วย แล้วดึงไปรับผ่าน 3011 ครบ 10 หน่วย ยอดค้างรับจะเหลือ 0 หน่วย PO ใบนี้จึงไม่ปรากฏให้ดึงซ้ำใน 3011 แต่ยังติดตามได้จากรายงานสถานะใบสั่งซื้อ</p>
-        <details open>
-          <summary>ค้นหาเอกสารต้นทางไม่เจอ ต้องตรวจอะไรบ้าง</summary>
-          <ul>
-            <li>ตรวจเลขที่เอกสารและสาขาที่มีสิทธิ์ดู หากระบบบังคับอนุมัติ ให้ตรวจผลที่ 3002 สำหรับ PR หรือ 3004 สำหรับ PO</li>
-            <li>ใน 3011 และ 3014 ตรวจผู้จำหน่ายและประเภทภาษีให้ตรงกับ PO ส่วน 3016 ให้เลือกผู้จำหน่ายแล้วค้นหาเลขที่ใบรับสินค้า</li>
-            <li>ตรวจว่ามีการยกเลิกหรือใช้ยอดครบแล้วหรือยัง หากขึ้น <b>จำนวนเกินรายการสั่งซื้อ</b> ให้เทียบจำนวนที่เคยรับผ่านทั้ง 3011 และ 3014 กับยอดใน PO ทีละรายการ</li>
-          </ul>
-        </details>
-        <details>
-          <summary>ต้องส่งคืนสินค้า ปรับยอด หรือยกเลิก PO</summary>
-          <ul>
-            <li>ซื้อผ่าน 3011 ให้ดึงบิลเดิมที่ <b>3012 ส่งคืนสินค้า/ลดหนี้ซื้อ</b> หรือ <b>3013 เพิ่มหนี้ซื้อ/ราคาผิด</b> ตามกรณี</li>
-            <li>รับผ่าน 3014 ให้ดึงใบรับที่ <b>3015 ส่งคืนสินค้าจากการรับ (ทะยอยรับ)</b> หากต้องทำ <b>3018 ลดหนี้ซื้อจากใบตั้งหนี้</b> ให้ดึงใบส่งคืน 3015</li>
-            <li>เมื่อต้องเพิ่มหนี้จากบิลที่ตั้งผ่าน 3016 ให้ใช้ <b>3017 เพิ่มหนี้ซื้อจากใบตั้งหนี้</b> ดึงใบตั้งหนี้ 3016</li>
-            <li>ถ้าจะยกเลิกยอดที่ยังค้างรับ ตรวจเอกสารที่เกี่ยวข้องก่อนเปิด <b>3021 ยกเลิกใบสั่งซื้อสินค้า</b> ระบบจะปฏิเสธ PO ที่ใช้ครบแล้ว</li>
-          </ul>
-        </details>
+        <h3>ซื้อสินค้าเงินสด (<span class="menu">3011</span>)</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: PU-…</span>
+          <span class="fx fx-in">สต็อก +</span>
+          <span class="fx fx-zero">หนี้เจ้าหนี้: ไม่ค้างใน 5014</span>
+          <span class="fx fx-gl">GL + ภาษีซื้อ</span>
+        </div>
+        <p>ในหน้า <b>3011</b> เลือกประเภทการซื้อเป็นเงินสด กรอกยอดจ่ายในแท็บ <b>การรับ/จ่ายชำระเงิน</b> (กดคำนวณยอดเงินสด) แล้วบันทึก ระบบจะไม่ตั้งเป็นหนี้ค้างชำระใน 5014</p>
+
+        <h3>จ่ายเงินล่วงหน้า / มัดจำซื้อ <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></h3>
+        <div class="fx-row">
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-warn">เกิดยอดมัดจำจ่ายล่วงหน้า</span>
+        </div>
+        <p>หากต้องจ่ายมัดจำก่อนรับของ ใช้ <span class="menu">3006</span> <b>จ่ายเงินล่วงหน้า</b> หรือ <span class="menu">3009</span> <b>จ่ายเงินมัดจำ</b> จากนั้นเมื่อบันทึกบิลซื้อที่ 3011 หรือ 3016 ให้ดึงยอดมัดจำมาตัดในแท็บ <b>ใช้เงินมัดจำ</b></p>
+
+        <h3><span class="menu">3012</span> ส่งคืนสินค้า/ลดหนี้ซื้อ</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: PT-…</span>
+          <span class="fx fx-out">สต็อก - (ตัดออก)</span>
+          <span class="fx fx-in">หนี้เจ้าหนี้ -</span>
+          <span class="fx fx-gl">GL + ลดภาษีซื้อ</span>
+        </div>
+        <p>เมื่อส่งของคืนผู้ขาย เปิด <b>3012</b> ดึงบิลซื้อเดิม ระบุจำนวนที่คืน ระบบจะตัดสต็อกออกและลดยอดหนี้เจ้าหนี้ให้ (ส่วนกรณีรับของผ่าน 3014 ให้ใช้ <span class="menu">3015</span> <b>ส่งคืนสินค้าจากการรับ (ทะยอยรับ)</b> <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span>)</p>
+
+        <h3><span class="menu">3013</span> เพิ่มหนี้ซื้อ/ราคาผิด</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: PA-…</span>
+          <span class="fx fx-zero">สต็อก: คงเดิม (กรณีราคาผิด)</span>
+          <span class="fx fx-warn">หนี้เจ้าหนี้ +</span>
+          <span class="fx fx-gl">GL + เพิ่มภาษีซื้อ</span>
+        </div>
+        <p>เมื่อผู้ขายคิดราคาขาดจากบิลเดิม เปิด <b>3013</b> เลือกประเภท <b>1: ราคาผิด</b> ระบุส่วนต่างราคา ระบบจะเพิ่มยอดหนี้เจ้าหนี้โดยไม่เพิ่มจำนวนสต็อก</p>
+
+        <h3><span class="menu">3020</span> ยกเลิกใบเสนอซื้อสินค้า / <span class="menu">3021</span> ยกเลิกใบสั่งซื้อสินค้า</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: PRC-… (3020)</span>
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-zero">ดึงเอกสารต่อไม่ได้</span>
+        </div>
+        <p>เปิด <b>3020</b> (ยกเลิก PR) หรือ <b>3021</b> (ยกเลิก PO) เลือกเอกสารที่ยังไม่ได้นำไปใช้ครบ แล้วกดบันทึกยกเลิก เมื่อยกเลิกแล้วจะไม่สามารถดึงไปออกเอกสารขั้นถัดไปได้</p>
+
+        <div class="flow-example">
+          <h3>ตัวอย่างตัวเลขจริงจากการทดสอบบน BC Ai Account (PUR-H01 .. PUR-H10)</h3>
+          <p>สินค้าทดสอบ <code>I001</code> คลัง <code>WH01</code> ที่เก็บ <code>A-01</code> ภาษีมูลค่าเพิ่ม 7%:</p>
+          <table>
+            <thead>
+              <tr><th>รายการ (เคส)</th><th>เมนู &amp; เลขที่เอกสาร</th><th>จำนวน × ราคา</th><th class="num">ยอดรวม VAT 7%</th><th>ผลต่อสต็อก / หนี้</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ขอซื้อ (<code>PUR-H01</code>)</td><td><span class="menu">3001</span> <code>PR-26110001</code></td><td>2 × 100.00</td><td class="num">214.00</td><td>สต็อกคงเดิม · ไม่เกิดหนี้</td></tr>
+              <tr><td>สั่งซื้อ (<code>PUR-H04</code>)</td><td><span class="menu">3003</span> <code>PO-26110001</code></td><td>5 × 100.00</td><td class="num">535.00</td><td>สต็อกคงเดิม · ไม่พบหนี้ใน 5014</td></tr>
+              <tr><td>ซื้อเชื่อ (<code>PUR-H06</code>)</td><td><span class="menu">3011</span> <code>PU-26110002</code></td><td>5 × 100.00</td><td class="num">535.00</td><td>สต็อก +5 · เจ้าหนี้ +535.00</td></tr>
+              <tr><td>วางบิล &amp; จ่าย (<code>PUR-H07</code>)</td><td><span class="menu">5014</span> <code>DD-26110001</code> → <span class="menu">5016</span> <code>DE-26110001</code></td><td>ตัดจ่ายบิล</td><td class="num">535.00</td><td>สต็อก 0 · ล้างหนี้เจ้าหนี้ · ลง 9004</td></tr>
+              <tr><td>ซื้อสด (<code>PUR-H08</code>)</td><td><span class="menu">3011</span> <code>PU-26110001</code></td><td>1 × 100.00</td><td class="num">107.00</td><td>สต็อก +1 · ไม่ค้างหนี้ใน 5014</td></tr>
+              <tr><td>ส่งคืน/ลดหนี้ (<code>PUR-H09</code>)</td><td><span class="menu">3012</span> <code>PT-26110001</code></td><td>1 × 100.00</td><td class="num">107.00</td><td>สต็อก -1 · ลดหนี้เจ้าหนี้</td></tr>
+              <tr><td>เพิ่มหนี้ราคาผิด (<code>PUR-H10</code>)</td><td><span class="menu">3013</span> <code>PA-26110001</code></td><td>1 × 20.00</td><td class="num">21.40</td><td>สต็อกคงเดิม (0) · เพิ่มหนี้เจ้าหนี้</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
     <details class="sources">
-      <summary>ที่มาของขั้นตอนและเงื่อนไขในซอร์สโค้ด</summary>
-      <p>รหัสเมนูอิงเมนูมาตรฐานจาก <code>frontend/src/config/bcMenu.ts:102–132,327–328</code> และชื่อใน <code>frontend/src/config/bcMenu.json:3931–4175,6335–6371</code> คู่มือนี้ไม่ได้อ่านค่าตั้งหรือยอดจริงของบริษัท</p>
-      <p><b>หน้าจอใน frontend/account/</b></p>
+      <summary>สำหรับทีมพัฒนา: รายละเอียดทางเทคนิค (trans_flag, ตาราง, โค้ดอ้างอิง)</summary>
       <ul>
-        <li><code>tabs/transMenuMap.ts:56–141,159–204,295–435,479–510,1345–1387</code> จับคู่เมนูกับชนิดเอกสารและเอกสารต้นทาง</li>
-        <li><code>transaction/TransTopForm.tsx:495–569,701–713</code> ช่องอนุมัติ ปุ่มดึงเอกสาร และวันรับ/ส่งสินค้า</li>
-        <li><code>transaction/UniversalCancelConfirmScreen.tsx:789–792,867–889</code> ตรวจรายการและอนุมัติ</li>
-        <li><code>transaction/UniversalTransScreen.tsx:4674–4690,5101–5142,6203–6208,6447</code> เส้นทางเอกสาร พิมพ์ฟอร์ม ชำระเงิน มัดจำ และเลือกสินค้า</li>
-        <li><code>transaction/TransBillsGrid.tsx:445–482</code> เลือกใบรับวางบิลหรือบิลค้างชำระ</li>
-      </ul>
-      <p><b>เงื่อนไขใน backend/internal/application/process/</b></p>
-      <ul>
-        <li><code>lookup_trans.go:55–63,146–193,207–219</code> ฟังก์ชัน <code>refDocWhere</code> กรองผู้จำหน่าย ประเภทภาษี สาขา และการอนุมัติตาม <code>erp_option.ref_pr_approve</code> และ <code>erp_option.ref_po_approve</code></li>
-        <li><code>doc_cancel.go:380–406,734–751</code> ตรวจกลุ่มใน <code>erp_user_group_approve</code> และเงื่อนไขยกเลิก PO</li>
-        <li><code>trans_ref_import_lines.go:52–54,151–155</code> และ <code>trans_validate.go:592–597,640–701</code> ตรวจต้นทางและจำนวนรับใน <code>ic_trans</code> และ <code>ic_trans_detail</code></li>
-        <li><code>doc_flow.go:92–98,115–118</code> และ <code>doc_flow_graph.go:849–867,897–912</code> เชื่อมเอกสารและแสดงสถานะชำระเงิน</li>
-        <li><code>report_menu_so_po.go:146–156,172–178</code> รายงานซื้อ และ <code>lookup_trans_test.go:211–235</code> ตัวอย่างรับครบใน <code>TestRefDocLookupRemainingQtyIntegration</code></li>
+        <li><b>ตารางหลัก:</b> <code>ic_trans</code>, <code>ic_trans_detail</code>, <code>ap_ar_trans</code>, <code>ap_ar_trans_detail</code>, <code>gl_journal</code></li>
+        <li><b>trans_flag (อ้างอิง SML / BC):</b> PR = <code>2</code> (ยกเลิก <code>3</code>), PO = <code>6</code> (ยกเลิก <code>7</code>), ซื้อสินค้า/ตั้งหนี้ <code>3011</code> = <code>12</code>, ส่งคืน/ลดหนี้ <code>3012</code> = <code>16</code>, เพิ่มหนี้ <code>3013</code> = <code>14</code> (`inquiry_type = 1` ไม่นับสต็อก)</li>
+        <li><b>การแมป 3014/3016 (ยังไม่ยืนยัน):</b> คาดว่า <code>3014</code> คือ <code>trans_flag = 310</code> (รับสินค้าตาม PO) และ <code>3016</code> คือ <code>trans_flag = 315</code> (ตั้งหนี้จากการรับ) — <i>เป็นข้อสันนิษฐานที่ยังไม่มีเอกสารหรือผลทดสอบบน BC ยืนยันตรงๆ</i></li>
+        <li><b>เงื่อนไขการดึง PR/PO:</b> หน้า <code>3003</code> บนเว็บปัจจุบันดึง PR ที่ยังไม่อนุมัติได้ ขึ้นอยู่กับการตั้งค่า <code>erp_option.ref_pr_approve</code> และ <code>erp_option.ref_po_approve</code></li>
+        <li><b>แหล่งอ้างอิง:</b> <code>/mnt/d/sml-uitest/docs/cases/bc-purchase.md</code>, <code>purchase-uat-report.md</code>, <code>overview/spec.html</code>, และ <code>user-guide/flows/po_flow.md</code></li>
       </ul>
     </details>
   </main>
-  <footer><span>BC Ai Account · ระบบซื้อ</span><a href="#top">กลับด้านบน ↑</a></footer>
+
+  <footer>
+    <span>BC Ai Account · <a href="index.html">ภาพรวมขั้นตอนระบบ</a> · <a href="../index.html">คู่มือทั้งหมด</a></span>
+    <a href="#top">กลับด้านบน ↑</a>
+  </footer>
 </body>
 </html>

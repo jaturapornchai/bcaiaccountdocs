@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ระบบสินค้าและสต็อก (Inventory) | BC Ai Account</title>
+  <meta name="description" content="ขั้นตอนจัดการสต็อกใน BC Ai Account รับสินค้าสำเร็จรูป (2035) ขอเบิกและเบิก (2036/2037) รับคืน (2038) โอนย้าย (2040) ปรับปรุงเพิ่ม-ลด (2041/2042) ตรวจนับ และยกเลิก (2075)">
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/global.css">
+</head>
+<body class="flow-page" id="top">
+  <nav class="docs-path" aria-label="ตำแหน่งในคู่มือ">
+    <a href="../index.html">คู่มือทั้งหมด</a><span aria-hidden="true">/</span>
+    <a href="index.html">ภาพรวมขั้นตอนระบบ</a><span aria-hidden="true">/</span>
+    <span>สินค้าและสต็อก</span>
+  </nav>
+  <header>
+    <div class="mast">
+      <span class="brand">BC Ai Account &nbsp; / &nbsp; คู่มือขั้นตอนการทำงาน</span>
+      <button id="print" type="button" onclick="window.print()">พิมพ์คู่มือ</button>
+    </div>
+    <h1>ขั้นตอนการจัดการสินค้าและสต็อก (Inventory)</h1>
+    <p>ควบคุมยอดคงเหลือในคลังและที่เก็บ ตั้งแต่รับสินค้าสำเร็จรูป ขอเบิก-เบิกจ่าย รับคืน โอนย้าย ปรับปรุงเพิ่ม/ลด ตรวจนับสต็อก และยกเลิกเอกสาร</p>
+
+    <nav class="flow-diagram" aria-label="แผนภาพขั้นตอนสต็อก">
+      <div class="flow-nodes">
+        <a class="flow-node" href="#fg"><span class="flow-node-num">1</span><span>รับสำเร็จรูป<small>2035</small></span></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-node" href="#issue"><span class="flow-node-num">2</span><span>ขอเบิก → เบิก → คืน<small>2036 · 2037 · 2038</small></span></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-node" href="#transfer"><span class="flow-node-num">3</span><span>โอนคลัง/ที่เก็บ<small>2040</small></span></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-node" href="#adjust"><span class="flow-node-num">4</span><span>ปรับปรุง &amp; ตรวจนับ<small>2041–2047</small></span></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-node" href="#cancel"><span class="flow-node-num">5</span><span>ยกเลิก &amp; ตรวจยอด<small>2075 · 2054</small></span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="chapter" id="fg" aria-labelledby="fg-heading">
+      <div>
+        <span class="step">ขั้นที่ 01</span>
+        <h2 id="fg-heading">รับสินค้าสำเร็จรูป</h2>
+      </div>
+      <div>
+        <h3><span class="menu">2035</span> รับสินค้าสำเร็จรูป</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: IF-…</span>
+          <span class="fx fx-in">สต็อก + (เพิ่มยอดคลัง)</span>
+          <span class="fx fx-zero">หนี้ AP/AR: ไม่เกิด</span>
+          <span class="fx fx-gl">GL: บันทึกต้นทุนสินค้าเข้า</span>
+        </div>
+        <p>ใช้รับสินค้าที่ผลิตเสร็จหรือประกอบเสร็จเข้าคลัง เปิด <b>2035</b> กด <b>เพิ่มใหม่</b> เลือกรหัสสินค้า คลัง ที่เก็บ จำนวน และราคาต้นทุน/หน่วย แล้วกด <b>บันทึก</b> ยอดสต็อกจะเพิ่มขึ้นทันที</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="issue" aria-labelledby="issue-heading">
+      <div>
+        <span class="step">ขั้นที่ 02</span>
+        <h2 id="issue-heading">ขอเบิก เบิกจ่าย และรับคืน</h2>
+      </div>
+      <div>
+        <h3><span class="menu">2036</span> ขอเบิกสินค้า/วัตถุดิบ</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: RIO-…</span>
+          <span class="fx fx-zero">สต็อก: ยังไม่ตัด</span>
+          <span class="fx fx-zero">GL: ยังไม่ลงบัญชี</span>
+        </div>
+        <p>แผนกที่ต้องการใช้สินค้าเปิด <b>2036</b> กด <b>เพิ่มใหม่</b> กรอกรหัสสินค้า คลัง ที่เก็บ และจำนวนที่ขอเบิก แล้วกด <b>บันทึก</b> ขั้นนี้เป็นใบขอเบิกจึง <b>ยังไม่ตัดสต็อกจริง</b></p>
+
+        <h3><span class="menu">2037</span> เบิกสินค้า/วัตถุดิบ</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: IO-…</span>
+          <span class="fx fx-out">สต็อก - (ตัดออกทันที)</span>
+          <span class="fx fx-zero">หนี้ AP/AR: ไม่เกิด</span>
+        </div>
+        <p>เจ้าหน้าที่คลังเปิด <b>2037</b> กด <b>เพิ่มใหม่</b> ดึงใบขอเบิก (<code>RIO-…</code>) หรือกรอกรายการเบิกจริง ตรวจคลัง ที่เก็บ และจำนวน (ต้องมากกว่า 0) แล้วกด <b>บันทึก</b> สต็อกจะถูกตัดลดทันที</p>
+
+        <h3><span class="menu">2038</span> รับคืนสินค้า/วัตถุดิบ จากการเบิก</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: IR-…</span>
+          <span class="fx fx-in">สต็อก + (คืนเข้าคลัง)</span>
+          <span class="fx fx-zero">หนี้ AP/AR: ไม่เกิด</span>
+        </div>
+        <p>เมื่อเบิกไปใช้แล้วเหลือส่งคืนคลัง เปิด <b>2038</b> กด <b>เพิ่มใหม่</b> ระบุสินค้า คลัง ที่เก็บ และจำนวนที่รับคืน สต็อกจะกลับเพิ่มขึ้นทันที</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="transfer" aria-labelledby="transfer-heading">
+      <div>
+        <span class="step">ขั้นที่ 03</span>
+        <h2 id="transfer-heading">โอนสินค้าระหว่างคลัง/ที่เก็บ</h2>
+      </div>
+      <div>
+        <h3><span class="menu">2040</span> โอนสินค้า/วัตถุดิบ</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: IM-…</span>
+          <span class="fx fx-zero">สต็อกรวมทั้งบริษัท: คงเดิม</span>
+          <span class="fx fx-warn">สต็อกรายที่เก็บ: ต้นทาง - / ปลายทาง +</span>
+        </div>
+        <p>ใช้ย้ายของระหว่างคลังหรือระหว่างที่เก็บ (เช่น จาก <code>WH01/A-01</code> ไป <code>WH01/A-02</code>) เปิด <b>2040</b> กด <b>เพิ่มใหม่</b> ระบุคลัง/ที่เก็บต้นทาง คลัง/ที่เก็บปลายทาง และจำนวน ยอดรวมทั้งบริษัทใน <b>2054</b> จะคงเดิม แต่ยอดแยกตามที่เก็บใน <b>2056</b> จะเปลี่ยนตามจริง</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="adjust" aria-labelledby="adjust-heading">
+      <div>
+        <span class="step">ขั้นที่ 04</span>
+        <h2 id="adjust-heading">ปรับปรุงสต็อกและตรวจนับ</h2>
+      </div>
+      <div>
+        <h3><span class="menu">2041</span> ปรับปรุงสต็อกสินค้า/วัตถุดิบ (เพิ่ม) และ <span class="menu">2042</span> (ลด)</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: IA-… (เพิ่ม) / IS-… (ลด)</span>
+          <span class="fx fx-in">2041: สต็อก +</span>
+          <span class="fx fx-out">2042: สต็อก -</span>
+        </div>
+        <p>ใช้ปรับยอดสต็อกให้ตรงความจริงเมื่อพบของเกินหรือของขาด/ชำรุด เปิด <b>2041</b> (ปรับเพิ่ม พร้อมระบุต้นทุน/หน่วย) หรือ <b>2042</b> (ปรับลด) เลือกรหัสสินค้า คลัง ที่เก็บ และจำนวน แล้วกด <b>บันทึก</b></p>
+
+        <h3>การตรวจนับสต็อกและปรับปรุงอัตโนมัติ <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></h3>
+        <div class="fx-row">
+          <span class="fx fx-zero">2043/2044: ยังไม่ขยับสต็อก</span>
+          <span class="fx fx-warn">2046/2047: สร้างใบปรับผลต่าง +/-</span>
+        </div>
+        <ol>
+          <li>เปิด <span class="menu">2043</span> <b>ขอตรวจนับสินค้า</b> เพื่อสร้างใบงานตรวจนับ</li>
+          <li>บันทึกผลนับจริงที่ <span class="menu">2044</span> <b>ตรวจนับสินค้า</b> (ขั้นนี้ยังไม่เปลี่ยนยอดคงเหลือจริง)</li>
+          <li>รัน <span class="menu">2046</span> <b>ปรับปรุงสต็อกสินค้า/วัตถุดิบอัตโนมัติ</b> (หรือ <span class="menu">2047</span> สำหรับสินค้า Lot) เพื่อให้ระบบสร้างใบปรับเพิ่ม/ลดตามผลต่างระหว่างยอดนับจริงกับยอดในระบบ</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="chapter" id="cancel" aria-labelledby="cancel-heading">
+      <div>
+        <span class="step">ขั้นที่ 05</span>
+        <h2 id="cancel-heading">ยกเลิกเอกสารและตรวจยอด</h2>
+      </div>
+      <div>
+        <h3><span class="menu">2075</span> ยกเลิกขอเบิกสินค้า/วัตถุดิบ</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: CRO-…</span>
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-zero">ดึงไปเบิกที่ 2037 ไม่ได้</span>
+        </div>
+        <p>หากใบขอเบิก (<code>RIO-…</code>) ไม่ได้ใช้งานแล้ว ให้เปิด <b>2075</b> เลือกใบขอเบิกแล้วกดบันทึกยกเลิก ระบบจะกันไม่ให้นำใบนั้นไปเบิกต่อในหน้า <b>2037</b></p>
+
+        <h3>ตรวจสอบยอดคงเหลือ (<span class="menu">2054</span> / <span class="menu">2055</span> / <span class="menu">2056</span>) และ <span class="menu">2050</span></h3>
+        <p>ตรวจสอบยอดคงเหลือรวมที่ <b>2054 ยอดคงเหลือสินค้า</b>, แยกตามคลังที่ <b>2055</b>, แยกตามที่เก็บที่ <b>2056</b> และหากต้องการประมวลผลเรียงยอดคงเหลือ/ต้นทุนตามเวลา ใช้ <b>2050 คำนวณยอดสต๊อกใหม่</b></p>
+
+        <div class="flow-example">
+          <h3>ตัวอย่างตัวเลขจริงจากการทดสอบบน BC Ai Account (INV-H01 .. INV-H06)</h3>
+          <p>ลำดับการทดสอบต่อเนื่องของสินค้า <code>I001</code> คลัง <code>WH01</code> ที่เก็บ <code>A-01</code> (ยอดตั้งต้นใน <code>2054</code> = <b>4.00</b> หน่วย):</p>
+          <table>
+            <thead>
+              <tr><th>ขั้นตอน (เคส)</th><th>เมนู &amp; เลขที่เอกสาร</th><th>จำนวนที่ทำรายการ</th><th class="num">เปลี่ยนแปลง</th><th class="num">ยอดคงเหลือ (2054)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. รับสินค้าสำเร็จรูป (<code>INV-H01</code>)</td><td><span class="menu">2035</span> <code>IF-26110001</code></td><td>3 × 80.00 = 240.00</td><td class="num">+3.00</td><td class="num">4.00 → 7.00</td></tr>
+              <tr><td>2. ขอเบิกสินค้า (<code>INV-H02</code>)</td><td><span class="menu">2036</span> <code>RIO-26110001</code></td><td>ขอเบิก 2</td><td class="num">0.00</td><td class="num">7.00 → 7.00</td></tr>
+              <tr><td>3. เบิกสินค้าจริง (<code>INV-H02</code>)</td><td><span class="menu">2037</span> <code>IO-26110001</code></td><td>ดึงใบขอเบิก 2</td><td class="num">-2.00</td><td class="num">7.00 → 5.00</td></tr>
+              <tr><td>4. รับคืนจากการเบิก (<code>INV-H03</code>)</td><td><span class="menu">2038</span> <code>IR-26110001</code></td><td>คืน 1</td><td class="num">+1.00</td><td class="num">5.00 → 6.00</td></tr>
+              <tr><td>5. ปรับปรุงเพิ่ม (<code>INV-H05</code>)</td><td><span class="menu">2041</span> <code>IA-26110001</code></td><td>2 × 80.00 = 160.00</td><td class="num">+2.00</td><td class="num">6.00 → 8.00</td></tr>
+              <tr><td>6. ปรับปรุงลด (<code>INV-H06</code>)</td><td><span class="menu">2042</span> <code>IS-26110001</code></td><td>ลด 1</td><td class="num">-1.00</td><td class="num">8.00 → 7.00</td></tr>
+              <tr><td>7. โอนย้ายที่เก็บ (<code>INV-H04</code>)</td><td><span class="menu">2040</span> <code>IM-26110001</code></td><td><code>A-01</code> → <code>A-02</code> (1 ชิ้น)</td><td class="num">0.00 (รวม)</td><td class="num">7.00 → 7.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <details class="sources">
+      <summary>สำหรับทีมพัฒนา: รายละเอียดทางเทคนิค (trans_flag, ตาราง, โค้ดอ้างอิง)</summary>
+      <ul>
+        <li><b>ตารางหลัก:</b> <code>ic_trans</code>, <code>ic_trans_detail</code> (เก็บคลัง <code>wh_code</code>, ที่เก็บ <code>shelf_code</code>, จำนวน, ต้นทุน)</li>
+        <li><b>trans_flag (อ้างอิง SML / BC):</b> รับสินค้าสำเร็จรูป <code>2035</code> = <code>64</code>, ขอเบิก <code>2036</code> = <code>68</code> (ยกเลิก <code>2075</code> = <code>69</code>), เบิกสินค้า <code>2037</code> = <code>70</code>, รับคืนจากการเบิก <code>2038</code> = <code>72</code>, โอนสินค้า <code>2040</code> = <code>76</code>, ปรับปรุงเพิ่ม <code>2041</code> = <code>58</code>, ปรับปรุงลด <code>2042</code> = <code>66</code></li>
+        <li><b>แหล่งอ้างอิง:</b> <code>/mnt/d/sml-uitest/docs/cases/bc-inventory.md</code>, <code>inventory-uat-report.md</code>, <code>overview/spec.html</code>, และ <code>user-guide/flows/ic_flow.md</code></li>
+      </ul>
+    </details>
+  </main>
+
+  <footer>
+    <span>BC Ai Account · <a href="index.html">ภาพรวมขั้นตอนระบบ</a> · <a href="../index.html">คู่มือทั้งหมด</a></span>
+    <a href="#top">กลับด้านบน ↑</a>
+  </footer>
+</body>
+</html>

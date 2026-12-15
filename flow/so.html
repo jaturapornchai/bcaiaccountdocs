@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ระบบขาย (Sales) | BC Ai Account</title>
+  <meta name="description" content="ขั้นตอนงานขายใน BC Ai Account ตั้งแต่ใบเสนอราคา (4001) ใบสั่งขาย (4005) บิลขาย (4013) วางบิลและรับชำระหนี้ลูกหนี้ (6021/6023) ขายสด มัดจำ รับคืน และยกเลิก">
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/global.css">
+</head>
+<body class="flow-page" id="top">
+  <nav class="docs-path" aria-label="ตำแหน่งในคู่มือ">
+    <a href="../index.html">คู่มือทั้งหมด</a><span aria-hidden="true">/</span>
+    <a href="index.html">ภาพรวมขั้นตอนระบบ</a><span aria-hidden="true">/</span>
+    <span>ระบบขาย</span>
+  </nav>
+  <header>
+    <div class="mast">
+      <span class="brand">BC Ai Account &nbsp; / &nbsp; คู่มือขั้นตอนการทำงาน</span>
+      <button id="print" type="button" onclick="window.print()">พิมพ์คู่มือ</button>
+    </div>
+    <h1>ขั้นตอนการขายสินค้าและบริการ (Sales)</h1>
+    <p>เริ่มจากใบเสนอราคา → ใบสั่งขาย (SO) → เปิดบิลขายตัดสต็อกและตั้งลูกหนี้ → วางบิลและรับชำระเงิน พร้อมกรณีขายสด มัดจำ รับคืน/ปรับหนี้ และยกเลิก</p>
+
+    <nav class="flow-diagram" aria-label="แผนภาพขั้นตอนการขาย">
+      <div class="flow-nodes">
+        <a class="flow-node" href="#sq"><span class="flow-node-num">1</span><span>เสนอราคา &amp; อนุมัติ<small>4001 · 4002</small></span></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-node" href="#so"><span class="flow-node-num">2</span><span>สั่งขาย &amp; อนุมัติ<small>4005 · 4006</small></span></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-node" href="#sale"><span class="flow-node-num">3</span><span>ขายสินค้า/บริการ<small>4013</small></span></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-node" href="#collect"><span class="flow-node-num">4</span><span>วางบิล &amp; รับเงิน<small>6021 → 6023</small></span></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-node" href="#special"><span class="flow-node-num">5</span><span>สด / มัดจำ / คืน / ยกเลิก<small>4008–4019</small></span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="chapter" id="sq" aria-labelledby="sq-heading">
+      <div>
+        <span class="step">ขั้นที่ 01</span>
+        <h2 id="sq-heading">ใบเสนอราคาขาย</h2>
+      </div>
+      <div>
+        <h3><span class="menu">4001</span> ใบเสนอราคาขาย</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: SO-… (บน BC)</span>
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-zero">หนี้ลูกหนี้: ไม่เกิด</span>
+          <span class="fx fx-zero">GL: ยังไม่ลงบัญชี</span>
+        </div>
+        <p>พนักงานขายเปิด <b>4001</b> กด <b>เพิ่มใหม่</b> เลือกลูกค้า (บังคับต้องระบุ) กรอกสินค้า จำนวน ราคา และส่วนลด แล้วกด <b>บันทึก</b> (บน BC Ai Account หน้า 4001 ออกเลขที่เอกสารขึ้นต้นด้วย <code>SO-…</code>)</p>
+
+        <h3><span class="menu">4002</span> อนุมัติใบเสนอราคาขาย</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: SOA-…</span>
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-zero">หนี้ลูกหนี้: ไม่เกิด</span>
+          <span class="fx fx-zero">GL: ยังไม่ลงบัญชี</span>
+        </div>
+        <p>ผู้มีสิทธิ์เปิด <b>4002</b> เลือกใบเสนอราคา ตรวจราคาและเงื่อนไข แล้วกด <b>บันทึกอนุมัติ</b></p>
+      </div>
+    </section>
+
+    <section class="chapter" id="so" aria-labelledby="so-heading">
+      <div>
+        <span class="step">ขั้นที่ 02</span>
+        <h2 id="so-heading">ใบสั่งขายสินค้า (SO)</h2>
+      </div>
+      <div>
+        <h3><span class="menu">4005</span> ใบสั่งขายสินค้า</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: SS-…</span>
+          <span class="fx fx-zero">สต็อก: ไม่ตัดสต็อก</span>
+          <span class="fx fx-zero">หนี้ลูกหนี้: ไม่เกิด</span>
+          <span class="fx fx-zero">GL: ยังไม่ลงบัญชี</span>
+        </div>
+        <p>เมื่อลูกค้าตกลงสั่งซื้อ เปิด <b>4005</b> กด <b>เพิ่มใหม่</b> เลือกลูกค้า กด <b>ดึงเอกสาร</b> จากใบเสนอราคา (หรือคีย์รายการตรง) แล้วกด <b>บันทึก</b> ได้เลขที่ <code>SS-…</code></p>
+        <p class="notice"><b>ยืนยันจากการทดสอบจริง:</b> ใบสั่งขาย (4005) ยังไม่ตัดสต็อกและยังไม่ตั้งหนี้ลูกหนี้ในหน้า 6021</p>
+
+        <h3><span class="menu">4006</span> อนุมัติใบสั่งขายสินค้า</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: SSA-…</span>
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-zero">หนี้ลูกหนี้: ไม่เกิด</span>
+          <span class="fx fx-zero">GL: ยังไม่ลงบัญชี</span>
+        </div>
+        <p>ผู้อนุมัติเปิด <b>4006</b> เลือกใบสั่งขาย ตรวจวงเงินและจำนวนสินค้า แล้วกด <b>บันทึกอนุมัติ</b></p>
+      </div>
+    </section>
+
+    <section class="chapter" id="sale" aria-labelledby="sale-heading">
+      <div>
+        <span class="step">ขั้นที่ 03</span>
+        <h2 id="sale-heading">ขายสินค้าและเปิดบิล</h2>
+      </div>
+      <div>
+        <h3><span class="menu">4013</span> ขายสินค้า/บริการ</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: SI-…</span>
+          <span class="fx fx-out">สต็อก - (ตัดออก)</span>
+          <span class="fx fx-warn">หนี้ลูกหนี้ + (ถ้าขายเชื่อ)</span>
+          <span class="fx fx-gl">GL + ภาษีขาย</span>
+        </div>
+        <p>เมื่อส่งของและออกใบกำกับภาษี/บิลขาย เปิด <b>4013</b> กด <b>เพิ่มใหม่</b> เลือกลูกหนี้ กด <b>ดึงเอกสาร</b> จากใบสั่งขาย (หรือคีย์ขายตรง) ระบุคลัง ที่เก็บ จำนวน (ต้องมากกว่า 0) และราคาขาย</p>
+        <ul>
+          <li>เลือก <b>ขายเชื่อ</b> → ระบบตัดสต็อกทันที ตั้งยอดหนี้ลูกหนี้ไปรอวางบิลที่ <b>6021</b> และลงบัญชี + ภาษีขาย (9035)</li>
+          <li>เลือก <b>ขายสด</b> → กรอกยอดรับเงินในแท็บ <b>การรับ/จ่ายชำระเงิน</b> ระบบตัดสต็อกและรับเงินทันที <b>ไม่เกิดหนี้ค้างใน 6021</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="chapter" id="collect" aria-labelledby="collect-heading">
+      <div>
+        <span class="step">ขั้นที่ 04</span>
+        <h2 id="collect-heading">วางบิลและรับชำระหนี้</h2>
+      </div>
+      <div>
+        <h3><span class="menu">6021</span> ใบวางบิล</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: ED-…</span>
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-zero">หนี้ลูกหนี้: รวมบิลรอเก็บเงิน</span>
+          <span class="fx fx-zero">GL: ยังไม่ลงบัญชี</span>
+        </div>
+        <p>เปิด <b>6021</b> กด <b>เพิ่มใหม่</b> เลือกลูกหนี้ กด <b>ดึงเอกสารค้างชำระ</b> เลือกบิลขายเชื่อ (<code>SI-…</code>) ที่ถึงกำหนดวางบิล แล้วกด <b>บันทึก</b></p>
+
+        <h3><span class="menu">6023</span> รับชำระหนี้ / ใบเสร็จรับเงิน</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: EE-…</span>
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-in">หนี้ลูกหนี้ - (ล้างหนี้)</span>
+          <span class="fx fx-gl">GL: รับเงิน / ล้างลูกหนี้</span>
+        </div>
+        <p>เปิด <b>6023</b> กด <b>เพิ่มใหม่</b> เลือกลูกหนี้ ดึงเอกสารจาก <b>ใบวางบิล (6021)</b> หรือ <b>ดึงเอกสารค้างชำระ</b> ระบุช่องทางรับเงิน (เงินสด/โอน/เช็ค) ให้ครบตามยอด แล้วกด <b>บันทึก</b> หนี้ค้างใน 6021 จะถูกตัดออกทันที</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="special" aria-labelledby="special-heading">
+      <div>
+        <span class="step">ขั้นที่ 05</span>
+        <h2 id="special-heading">มัดจำ รับคืน เพิ่มหนี้ และยกเลิก</h2>
+      </div>
+      <div>
+        <h3>รับเงินล่วงหน้า / รับเงินมัดจำ <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></h3>
+        <div class="fx-row">
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-warn">เกิดยอดมัดจำรับล่วงหน้า</span>
+        </div>
+        <p>กรณีเก็บเงินมัดจำจากลูกค้าก่อนส่งของ ใช้ <span class="menu">4008</span> <b>รับเงินล่วงหน้า</b> หรือ <span class="menu">4011</span> <b>รับเงินมัดจำ</b> และนำมาตัดยอดตอนออกบิลขายที่ <b>4013</b> ในแท็บ <b>ใช้เงินมัดจำ</b></p>
+
+        <h3><span class="menu">4014</span> รับคืนสินค้า/ลดหนี้ขาย</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: ST-…</span>
+          <span class="fx fx-in">สต็อก + (รับคืนเข้าคลัง)</span>
+          <span class="fx fx-in">หนี้ลูกหนี้ -</span>
+          <span class="fx fx-gl">GL + ลดภาษีขาย</span>
+        </div>
+        <p>เมื่อลูกค้าคืนสินค้า เปิด <b>4014</b> ดึงบิลขายเดิม ระบุจำนวนที่รับคืน ระบบจะเพิ่มสต็อกกลับเข้าคลังและลดยอดหนี้ลูกหนี้ให้</p>
+
+        <h3><span class="menu">4015</span> เพิ่มหนี้ขาย/ราคาผิด</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: SA-…</span>
+          <span class="fx fx-zero">สต็อก: คงเดิม (กรณีราคาผิด)</span>
+          <span class="fx fx-warn">หนี้ลูกหนี้ +</span>
+          <span class="fx fx-gl">GL + เพิ่มภาษีขาย</span>
+        </div>
+        <p>เมื่อเปิดบิลขายราคาต่ำกว่าที่ตกลงไว้ เปิด <b>4015</b> เลือก <b>1: ราคาผิด</b> ระบุส่วนต่างราคา ระบบจะเพิ่มยอดหนี้ลูกหนี้โดยไม่ลดสต็อกเพิ่ม</p>
+
+        <h3><span class="menu">4019</span> ยกเลิกใบเสนอราคาขาย</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: SOC-…</span>
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-zero">ดึงไปออก SO (4005) ไม่ได้</span>
+        </div>
+        <p>เปิด <b>4019</b> เลือกใบเสนอราคาที่ต้องการยกเลิก แล้วกดบันทึกยกเลิก จากนั้นจะไม่สามารถดึงใบเสนอราคานี้ไปเปิดใบสั่งขายใน 4005 ได้อีก</p>
+
+        <div class="flow-example">
+          <h3>ตัวอย่างตัวเลขจริงจากการทดสอบบน BC Ai Account (SAL-H01 .. SAL-H10)</h3>
+          <p>สินค้าทดสอบ <code>I001</code> คลัง <code>WH01</code> ที่เก็บ <code>A-01</code> ภาษีมูลค่าเพิ่ม 7%:</p>
+          <table>
+            <thead>
+              <tr><th>รายการ (เคส)</th><th>เมนู &amp; เลขที่เอกสาร</th><th>รายละเอียด</th><th class="num">ยอดรวม VAT 7%</th><th>ผลต่อสต็อก / หนี้</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ใบเสนอราคา (<code>SAL-H01</code>)</td><td><span class="menu">4001</span> <code>SO-26110002</code></td><td>เสนอราคา <code>AR001</code></td><td class="num">304.95</td><td>สต็อกคงเดิม · ไม่เกิดหนี้</td></tr>
+              <tr><td>ใบสั่งขาย (<code>SAL-H04</code>)</td><td><span class="menu">4005</span> <code>SS-26110001</code></td><td>ดึงจากใบเสนอราคา</td><td class="num">304.95</td><td>สต็อกคงเดิม · ไม่พบหนี้ใน 6021</td></tr>
+              <tr><td>ขายเชื่อ (<code>SAL-H06</code>)</td><td><span class="menu">4013</span> <code>SI-26110002</code></td><td>2 × 150.00</td><td class="num">321.00</td><td>สต็อก -2 · ลูกหนี้ +321.00</td></tr>
+              <tr><td>วางบิล &amp; รับเงิน (<code>SAL-H07</code>)</td><td><span class="menu">6021</span> <code>ED-26110001</code> → <span class="menu">6023</span> <code>EE-26110001</code></td><td>ตัดรับชำระบิล</td><td class="num">321.00</td><td>สต็อก 0 · ล้างหนี้ลูกหนี้ · ลง 9004</td></tr>
+              <tr><td>ขายสด (<code>SAL-H08</code>)</td><td><span class="menu">4013</span> <code>SI-26110001</code></td><td>1 × 150.00 (<code>AR002</code>)</td><td class="num">160.50</td><td>สต็อก -1 · ไม่ค้างหนี้ใน 6021</td></tr>
+              <tr><td>รับคืน/ลดหนี้ (<code>SAL-H09</code>)</td><td><span class="menu">4014</span> <code>ST-26110001</code></td><td>คืน 1 ชิ้น</td><td class="num">152.48</td><td>สต็อก +1 · ลดหนี้ลูกหนี้</td></tr>
+              <tr><td>เพิ่มหนี้ราคาผิด (<code>SAL-H10</code>)</td><td><span class="menu">4015</span> <code>SA-26110001</code></td><td>ส่วนต่าง 1 × 20.00</td><td class="num">20.33</td><td>สต็อกคงเดิม (0) · เพิ่มหนี้ลูกหนี้</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <details class="sources">
+      <summary>สำหรับทีมพัฒนา: รายละเอียดทางเทคนิค (trans_flag, ตาราง, โค้ดอ้างอิง)</summary>
+      <ul>
+        <li><b>ตารางหลัก:</b> <code>ic_trans</code>, <code>ic_trans_detail</code>, <code>ap_ar_trans</code>, <code>gl_journal</code></li>
+        <li><b>ข้อสังเกต Prefix บน BC:</b> หน้าจอ <code>4001</code> ใบเสนอราคาขายออกเลข <code>SO-*</code> และหน้าจอ <code>4005</code> ใบสั่งขายออกเลข <code>SS-*</code> (ต่างจากเอกสาร SML เดิมที่ใช้ QT)</li>
+        <li><b>trans_flag (อ้างอิง SML / BC):</b> ใบเสนอราคา <code>4001</code> = <code>30</code> (ยกเลิก <code>31</code>), ใบสั่งขาย <code>4005</code> = <code>34</code>, ขายสินค้า/บริการ <code>4013</code> = <code>44</code>, รับคืน/ลดหนี้ <code>4014</code> = <code>48</code>, เพิ่มหนี้ <code>4015</code> = <code>46</code> (<code>inquiry_type = 1</code> ไม่นับสต็อก)</li>
+        <li><b>แหล่งอ้างอิง:</b> <code>/mnt/d/sml-uitest/docs/cases/bc-sales.md</code>, <code>sales-uat-report.md</code>, <code>overview/spec.html</code>, และ <code>user-guide/flows/so_flow.md</code></li>
+      </ul>
+    </details>
+  </main>
+
+  <footer>
+    <span>BC Ai Account · <a href="index.html">ภาพรวมขั้นตอนระบบ</a> · <a href="../index.html">คู่มือทั้งหมด</a></span>
+    <a href="#top">กลับด้านบน ↑</a>
+  </footer>
+</body>
+</html>
