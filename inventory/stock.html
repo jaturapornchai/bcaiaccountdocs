@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>การทดสอบระบบสินค้าหลายหน่วยนับ (ซื้อ - ขาย - สต็อก)</title>
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/global.css" />
+</head>
+
+<body>
+  <nav class="docs-path" aria-label="ตำแหน่งในคู่มือ"><a href="../index.html">คู่มือทั้งหมด</a><span aria-hidden="true">/</span><span>สินค้าและสต็อก</span></nav>
+  <header>
+    <h1>ระบบสินค้า (<code>ic_inventory</code>)</h1>
+    <p>
+      สินค้ามีทั้งแบบหน่วยนับเดียว (<code>unit_type = 0</code>), หลายหน่วยนับ (<code>unit_type = 1</code>),
+      หน่วยนับขนาน (<code>unit_type = 2</code>) และหลายหน่วย+ขนาน (<code>unit_type = 3</code>)
+    </p>
+    <ul>
+      <li>เมื่อมีการแก้ไขย้อนหลัง เช่น ป้อนเอกสารซื้อ เอกสารขาย หรือแก้ไข (<code>ic_trans_detail</code>,
+        <code>last_status = 0</code> และ <code>is_doc_copy = 0</code>) ให้ใช้เฉพาะสินค้าสต็อก <code>item_type IN (0, 4, 6)</code> ข้ามใบกำกับฉบับเต็มแทนบิล POS (<code>144</code>) สินค้าชุดตัดเฉพาะส่วนประกอบตามสูตร
+        ต้องคำนวณสินค้าตัวนั้นใหม่ทั้งหมดแบบอัตโนมัติ โดยจะคำนวณสต็อกย้อนหลังเริ่มจากเอกสารแรกสุด
+        เมื่อปิดงวดแล้ว ให้ใช้ยอดยกมาจากงวดที่ล็อกและคำนวณเฉพาะเอกสาร <code>doc_date &gt; lock_date</code> เรียงตามวันที่เอกสาร ในวันเดียวกันใช้เวลา <code>doc_time</code> หรือรับก่อนจ่ายทั้งวันตามตัวเลือก <code>inbound_first</code> ใบโอนเดียวกันคำนวณขาออก <code>72</code> ก่อนขาเข้า <code>70</code> เสมอ
+      </li>
+    </ul>
+  </header>
+
+  <main>
+
+    <!-- ===================================================================== -->
+    <section id="unit-cost">
+      <h2>หน่วยต้นทุน (<code>ic_inventory.unit_cost</code>)</h2>
+      <ul>
+        <li>
+          <strong>หน่วยต้นทุน (<code>unit_cost</code>)</strong> คือหน่วยนับหลักที่ระบบใช้คำนวณต้นทุนสินค้าทุกชิ้น
+          และใช้บันทึกบัญชีเทียบคู่กับหน่วยยอดคงเหลือ (<code>unit_standard</code> → <code>balance_qty</code>)
+          ที่ต้องมีหน่วยต้นทุนเพราะในกรณีหลายหน่วยนับ เมื่อคำนวณจะมีปัญหาทศนิยมหารไม่ลงตัว ทำให้สต็อกเพี้ยน
+        </li>
+      </ul>
+
+      <aside class="ok">
+        <strong>กฎ</strong>
+        หน่วยต้นทุน (<code>unit_cost</code>) ต้องมีอัตราส่วน 1:1 เท่านั้น (<code>stand_value = 1.00</code>,
+        <code>divide_value = 1.00</code>)
+      </aside>
+
+      <aside class="warn">
+        <strong>ข้อห้ามเด็ดขาด</strong>
+        เมื่อกำหนด <code>unit_cost</code> แล้ว และเริ่มมีรายการซื้อ-ขายรายวันใน <code>ic_trans_detail</code> แล้ว
+        ห้ามแก้ไข <code>unit_cost</code>, <code>unit_standard</code>, <code>unit_type</code>, <code>cost_type</code>
+        เด็ดขาด
+        เพราะจะทำให้ยอดสต็อก (<code>balance_qty</code>) และต้นทุนย้อนหลังทั้งหมดเพี้ยน
+      </aside>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <section id="examples">
+      <h2>สินค้าหลายหน่วยนับ (<code>unit_type = 1</code>, ตาราง <code>ic_unit_use</code>)</h2>
+      <div class="grid-1">
+        <article>
+          <h3>เงื่อนไข</h3>
+          ถ้าช่องแสดงคงเหลือไม่เลือก ไม่ต้องเอาไปคำนวณยอดคงเหลือแบบทอนหน่วย เพราะบางครั้งหน่วยนั้นมีไว้สำหรับซื้อ/ขาย
+          ไม่ได้มีไว้สำหรับตรวจนับ<br />
+          รหัสหน่วยนับ (<code>ic_unit_use.code</code>) อาจระบุจำนวนบรรจุ เช่น <code>กล่องx60</code> หมายถึง 60 ซอง
+          และ <code>ลังx15</code> หมายถึง 15 ชิ้น หน่วยที่ไม่มี x ก็มีหน่วยย่อยได้ เช่น 1 โหลมี 12 ซอง
+          ให้แปลงจำนวนตาม <code>stand_value</code> และ <code>divide_value</code> ของหน่วยนั้น
+          <br /><br />
+          <strong>ทำไมต้องเก็บอัตราแปลงหน่วยเป็นเศษส่วน</strong>
+          <div class="grid-2">
+            <aside class="bad">
+              <strong>การปัดอัตราก่อนคูณทำให้จำนวนคลาดเคลื่อน</strong>
+              เช่น 1 โหลมี 12 ซอง อัตราแปลง 1 ซองเป็นโหลเท่ากับ <code>1 ÷ 12 = 0.083333…</code>
+              พอมีจำนวนสินค้าเยอะๆ จะเกิดปัญหาเศษปัดไม่ลงตัวและสต็อกเพี้ยน
+            </aside>
+            <aside class="ok">
+              <strong>วิธีที่ถูก: ตั้งหาร (<code>stand_value ÷ divide_value</code>)</strong>
+              ระบบใช้ <code>qty × (stand_value ÷ divide_value)</code> อัปเดต <code>balance_qty</code>
+              โดยเก็บอัตราแปลงและจำนวนเป็นเศษส่วนตลอดการคำนวณ
+              แล้วปัดมูลค่ารวมเป็น 2 ตำแหน่งหลังคูณจำนวนกับต้นทุนต่อหน่วย<br />
+              <code>stand_value</code> หรือ <code>divide_value</code> มีทศนิยมได้
+            </aside>
+          </div>
+        </article>
+        <br />
+        <article>
+          <h3>ตัวอย่าง : มาม่า (<code>unit_type = 1</code>)</h3>
+          ลักษณะสินค้า
+          <ul>
+            <li>
+              <strong>หน่วยทั้งหมด (<code>ic_unit_use</code>)</strong>&nbsp;:&nbsp;<code>ซอง</code>, <code>โหล</code>,
+              <code>กล่องx60</code> : 60 ซอง = 1 กล่องx60, 12 ซอง = 1 โหล
+            </li>
+            <li>
+              <strong>หน่วยต้นทุน (<code>unit_cost</code> /
+                <code>unit_standard</code>)</strong>&nbsp;:&nbsp;<code>ซอง</code>
+            </li>
+          </ul>
+          <div class="bc-ref-table-wrap"><table>
+            <thead>
+              <tr>
+                <th>รหัสหน่วยนับ<br /><code>code</code></th>
+                <th>ชื่อหน่วยนับ<br /><code>name_1</code></th>
+                <th>หน้าที่</th>
+                <th class="num">อัตราเทียบ</th>
+                <th class="num">ตัวตั้ง<br /><code>stand_value</code></th>
+                <th class="num">ตัวหาร<br /><code>divide_value</code></th>
+                <th class="center">แสดงคงเหลือ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ซอง</strong></td>
+                <td>ซอง</td>
+                <td>หน่วยต้นทุน (หน่วยย่อยสุดคุมสต็อก)</td>
+                <td class="num">1 ซอง</td>
+                <td class="num">1.00</td>
+                <td class="num">1.00</td>
+                <td class="center yes">YES</td>
+              </tr>
+              <tr>
+                <td><strong>โหล</strong></td>
+                <td>โหล</td>
+                <td>หน่วยทั่วไปสำหรับขายส่ง</td>
+                <td class="num">12 ซอง = 1 โหล</td>
+                <td class="num">12.00</td>
+                <td class="num">1.00</td>
+                <td class="center yes">YES</td>
+              </tr>
+              <tr>
+                <td><strong>กล่องx60</strong></td>
+                <td>กล่อง (60 ซอง)</td>
+                <td>หน่วยใหญ่ยกลัง</td>
+                <td class="num">60 ซอง = 1 กล่องx60</td>
+                <td class="num">60.00</td>
+                <td class="num">1.00</td>
+                <td class="center yes">YES</td>
+              </tr>
+            </tbody>
+          </table></div>
+          <p><strong>การแสดงผลแบบ "ทอนหน่วย" (ตัวอย่าง มียอดคงเหลือ 521 ซอง):</strong></p>
+          <p>
+            เวลาตรวจนับสินค้าจริง หรือดูรายงานสต็อกคงเหลือ
+            ระบบต้องทอนเศษหน่วยจากใหญ่ไปเล็กให้เห็นชัดเจน คนนับเข้าใจทันทีโดยไม่ต้องกดเครื่องคิดเลขเอง
+            <br />
+            ตามข้อมูลด้านบน คำนวณทีละขั้นตอนดังนี้
+          </p>
+          <ul>
+            <li>ขั้นที่ 1 (กล่องx60) : <code>521 ÷ 60</code> = <strong>8 กล่องx60</strong> (480 ซอง) เหลือเศษ <strong>41
+                ซอง</strong></li>
+            <li>ขั้นที่ 2 (โหล) : <code>41 ÷ 12</code> = <strong>3 โหล</strong> (36 ซอง) เหลือเศษ <strong>5 ซอง</strong>
+            </li>
+            <li>ขั้นที่ 3 (ซอง) : เหลือ <strong>5 ซอง</strong></li>
+          </ul>
+          <div class="flow">
+            <span>521 ซอง</span> →
+            <span>8 กล่องx60 (480)</span> +
+            <span>3 โหล (36)</span> +
+            <span>5 ซอง</span>
+          </div>
+          <div class="result">แสดงผล หน่วยใหญ่มาก่อน : คงเหลือ = 8 กล่องx60 | 3 โหล | 5 ซอง</div>
+        </article>
+        <br />
+        <article>
+          <h3>ตัวอย่าง : กระเบื้อง COTTO (ขนาด 30 × 60 ซม., <code>unit_type = 1</code>)</h3>
+          ลักษณะสินค้า
+          <ul>
+            <li>
+              <strong>หน่วยทั้งหมด (<code>ic_unit_use</code>)</strong>&nbsp;:&nbsp;<code>แผ่น</code>,
+              <code>กล่องx8</code>, <code>ตารางเมตร</code> : 8 แผ่น = 1 กล่องx8, 1 กล่องx8 = 1.44
+              ตารางเมตร (1 ตร.ม. ≈ 0.6944... กล่องx8)
+            </li>
+            <li>
+              <strong>หน่วยต้นทุน (<code>unit_cost</code> /
+                <code>unit_standard</code>)</strong>&nbsp;:&nbsp;<code>กล่องx8</code> <em>(เพราะขายหลักเป็นกล่อง และ
+                <code>1 ÷ 8 = 0.125</code> หารลงตัว)</em>
+            </li>
+          </ul>
+          <div class="bc-ref-table-wrap"><table>
+            <thead>
+              <tr>
+                <th>รหัสหน่วยนับ<br /><code>code</code></th>
+                <th>ชื่อหน่วยนับ<br /><code>name_1</code></th>
+                <th>หน้าที่</th>
+                <th class="num">อัตราเทียบ</th>
+                <th class="num">ตัวตั้ง<br /><code>stand_value</code></th>
+                <th class="num">ตัวหาร<br /><code>divide_value</code></th>
+                <th class="center">แสดงคงเหลือ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>แผ่น</strong></td>
+                <td>แผ่น</td>
+                <td>หน่วยย่อย (เผื่อแตก เสียหายต้องแกะกล่อง)</td>
+                <td class="num">8 แผ่น = 1 กล่องx8</td>
+                <td class="num">1.00</td>
+                <td class="num">8.00</td>
+                <td class="center yes">YES</td>
+              </tr>
+              <tr>
+                <td><strong>กล่องx8</strong></td>
+                <td>กล่อง (8 แผ่น)</td>
+                <td>หน่วยต้นทุน (1 กล่องx8 = 1.44 ตร.ม.)</td>
+                <td class="num">1 กล่องx8</td>
+                <td class="num">1.00</td>
+                <td class="num">1.00</td>
+                <td class="center yes">YES</td>
+              </tr>
+              <tr>
+                <td><strong>ตารางเมตร</strong></td>
+                <td>ตารางเมตร</td>
+                <td>หน่วยลูกค้าซื้อ (ไม่แสดงทอนหน่วยคงเหลือ)</td>
+                <td class="num">1.44 ตร.ม. = 1 กล่องx8</td>
+                <td class="num">1.00</td>
+                <td class="num">1.44</td>
+                <td class="center no">NO</td>
+              </tr>
+            </tbody>
+          </table></div>
+          <p><strong>การแสดงผลแบบ "ทอนหน่วย" (ตัวอย่าง มียอดคงเหลือ 5.25 กล่องx8):</strong></p>
+          <p>
+            หน่วย <b>ตารางเมตร</b> ไม่เลือกแสดงคงเหลือ จึงไม่นำมาทอนหน่วย — ทอนเฉพาะ <b>กล่องx8</b> และ <b>แผ่น</b>
+            ดังนี้
+          </p>
+          <ul>
+            <li>ขั้นที่ 1 (กล่องx8) : <code>5.25 ÷ (1 ÷ 1)</code> = <strong>5 กล่องx8</strong> เหลือเศษ <strong>0.25
+                กล่องx8</strong></li>
+            <li>ขั้นที่ 2 (แผ่น) : <code>0.25 ÷ (1 ÷ 8)</code> = <strong>2 แผ่น</strong></li>
+          </ul>
+          <div class="flow">
+            <span>5.25 กล่องx8</span> →
+            <span>5 กล่องx8</span> +
+            <span>2 แผ่น</span>
+          </div>
+          <div class="result">แสดงผล หน่วยใหญ่มาก่อน : คงเหลือ = 5 กล่องx8 | 2 แผ่น</div>
+
+          <p><strong>การคำนวณตอนเปิดบิลขาย (ลูกค้าซื้อเป็นตารางเมตร):</strong></p>
+          <p>
+            พนักงานแค่ใส่จำนวน <b>ตารางเมตร</b> ตามที่ลูกค้าต้องการ
+            ระบบคำนวณกลับมาเป็นจำนวน <b>กล่องx8</b> ด้วยสูตร <code>จำนวน × (1.00 ÷ 1.44)</code>
+            โดยคงอัตราเป็นเศษส่วน <code>1 ÷ 1.44 = 25/36 = 0.69444…</code> กล่องต่อตารางเมตร เมื่อนำไปคูณ 14.40 ตารางเมตร จึงได้ 10 กล่องพอดี
+          </p>
+          <div class="flow">
+            <span>ลูกค้าซื้อ 14.40 ตร.ม.</span> →
+            <span>14.40 × (1.00 ÷ 1.44) = ตัดสต็อก 10 กล่องx8</span>
+          </div>
+          <div class="result">ตัวอย่าง: 7.20 ตร.ม. = 5 กล่องx8 / 14.40 ตร.ม. = 10 กล่องx8</div>
+        </article>
+        <br />
+        <article>
+          <h3>ตัวอย่าง : กระเบื้อง COTTO (ขนาด 30 × 30 ซม., <code>unit_type = 1</code>)</h3>
+          ลักษณะสินค้า
+          <ul>
+            <li>
+              <strong>หน่วยทั้งหมด (<code>ic_unit_use</code>)</strong>&nbsp;:&nbsp;<code>แผ่น</code>,
+              <code>กล่องx11</code>, <code>ตารางเมตร</code> กำหนดอัตราขายตามกล่อง 11 แผ่น = 1 กล่องx11 = 1.00 ตร.ม. ตามหน่วยขาย
+              พื้นที่จริงต่อแผ่นคือ 0.30 × 0.30 = 0.09 ตร.ม. ดังนั้น 11 แผ่นมีพื้นที่จริง 0.99 ตร.ม.
+            </li>
+            <li>
+              <strong>หน่วยต้นทุน (<code>unit_cost</code> /
+                <code>unit_standard</code>)</strong>&nbsp;:&nbsp;<code>แผ่น</code> <em>(เพราะ
+                <code>1 ÷ 11 = 0.090909...</code> หารไม่ลงตัว
+                จึงใช้หน่วยย่อยสุดคุมสต็อกเหมือนมาม่า)</em>
+            </li>
+          </ul>
+          <div class="bc-ref-table-wrap"><table>
+            <thead>
+              <tr>
+                <th>รหัสหน่วยนับ<br /><code>code</code></th>
+                <th>ชื่อหน่วยนับ<br /><code>name_1</code></th>
+                <th>หน้าที่</th>
+                <th class="num">อัตราเทียบ</th>
+                <th class="num">ตัวตั้ง<br /><code>stand_value</code></th>
+                <th class="num">ตัวหาร<br /><code>divide_value</code></th>
+                <th class="center">แสดงคงเหลือ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>แผ่น</strong></td>
+                <td>แผ่น</td>
+                <td>หน่วยต้นทุน (หน่วยย่อยสุดคุมสต็อก ป้องกันเศษ <code>1 ÷ 11 = 0.0909...</code>)</td>
+                <td class="num">1 แผ่น</td>
+                <td class="num">1.00</td>
+                <td class="num">1.00</td>
+                <td class="center yes">YES</td>
+              </tr>
+              <tr>
+                <td><strong>กล่องx11</strong></td>
+                <td>กล่อง (11 แผ่น)</td>
+                <td>หน่วยบรรจุหลัก (1 กล่องx11 = 11 แผ่น)</td>
+                <td class="num">11 แผ่น = 1 กล่องx11</td>
+                <td class="num">11.00</td>
+                <td class="num">1.00</td>
+                <td class="center yes">YES</td>
+              </tr>
+              <tr>
+                <td><strong>ตารางเมตร</strong></td>
+                <td>ตารางเมตร</td>
+                <td>หน่วยลูกค้าซื้อ (ไม่แสดงทอนหน่วยคงเหลือ)</td>
+                <td class="num amount-parts"><span>1 ตร.ม. ตามหน่วยขาย</span> = <span>11 แผ่น</span></td>
+                <td class="num">11.00</td>
+                <td class="num">1.00</td>
+                <td class="center no">NO</td>
+              </tr>
+            </tbody>
+          </table></div>
+          <p><strong>การแสดงผลแบบ "ทอนหน่วย" (ตัวอย่าง มียอดคงเหลือ 35 แผ่น):</strong></p>
+          <p>
+            หน่วย <b>ตารางเมตร</b> ไม่เลือกแสดงคงเหลือ จึงไม่นำมาทอนหน่วย — ทอนเฉพาะ <b>กล่องx11</b> และ <b>แผ่น</b>
+            ดังนี้
+          </p>
+          <ul>
+            <li>ขั้นที่ 1 (กล่องx11) : <code>35 ÷ 11</code> = <strong>3 กล่องx11</strong> (33 แผ่น) เหลือเศษ <strong>2
+                แผ่น</strong></li>
+            <li>ขั้นที่ 2 (แผ่น) : เหลือ <strong>2 แผ่น</strong></li>
+          </ul>
+          <div class="flow">
+            <span>35 แผ่น</span> →
+            <span>3 กล่องx11 (33)</span> +
+            <span>2 แผ่น</span>
+          </div>
+          <div class="result">แสดงผล หน่วยใหญ่มาก่อน : คงเหลือ = 3 กล่องx11 | 2 แผ่น</div>
+
+          <p><strong>การคำนวณตอนเปิดบิลขายตามอัตราขายต่อกล่อง</strong></p>
+          <p>
+            พนักงานใส่จำนวน <b>ตารางเมตรตามหน่วยขาย</b> ลงในบิล
+            ระบบคำนวณกลับมาเป็นจำนวน <b>แผ่น</b> ด้วยสูตร <code>จำนวน × (11.00 ÷ 1.00)</code>
+            เพื่อตัดสต็อกและคิดต้นทุนทันที
+          </p>
+          <div class="flow">
+            <span>ลูกค้าซื้อ 5 ตร.ม. ตามหน่วยขาย</span> →
+            <span>5 × (11.00 ÷ 1.00) = ตัดสต็อก 55 แผ่น (5 กล่องx11)</span>
+          </div>
+          <div class="result">5 ตร.ม. ตามหน่วยขาย = 55 แผ่น (5 กล่องx11) พื้นที่จริง 4.95 ตร.ม. ส่วน 10 ตร.ม. ตามหน่วยขาย = 110 แผ่น (10 กล่องx11) พื้นที่จริง 9.90 ตร.ม.</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section id="parallel-unit">
+      <h2>สินค้าหน่วยนับขนาน (นับสต็อก 2 หน่วยคู่กัน)</h2>
+      <div class="grid-1">
+        <article>
+          <h3>ตัวอย่าง : อลูมิเนียมเส้น / เหล็กเส้น (คิดเงินเป็น กิโลกรัม ↔ นับสต็อกคู่เป็น เส้น)</h3>
+          ลักษณะสินค้า
+          <ul>
+            <li>
+              <strong>ประเภทหน่วยนับ</strong>&nbsp;:&nbsp;หน่วยนับขนาน (<code>unit_type = 2</code>) —
+              น้ำหนักแต่ละเส้นไม่เท่ากันเป๊ะ จึงห้ามคูณด้วยอัตราคงที่
+            </li>
+            <li>
+              <strong>หน่วยต้นทุน (หน่วยหลัก)</strong>&nbsp;:&nbsp;กิโลกรัม (ใช้คำนวณต้นทุนและราคาขาย)
+            </li>
+            <li>
+              <strong>หน่วยนับคู่ขนาน</strong>&nbsp;:&nbsp;เส้น (ใช้นับจำนวนชิ้นจริงในคลังคู่กันตลอดเวลา)
+            </li>
+          </ul>
+          <div class="bc-ref-table-wrap"><table>
+            <thead>
+              <tr>
+                <th>หน่วย</th>
+                <th>ประเภท</th>
+                <th>หน้าที่</th>
+                <th>การกรอกในบิลซื้อ/ขาย</th>
+                <th class="center">คุมยอดคงเหลือ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>กิโลกรัม</strong></td>
+                <td>หน่วยต้นทุน (<code>unit_cost</code>)</td>
+                <td>ชั่งน้ำหนักเพื่อคิดราคาและต้นทุนสินค้า</td>
+                <td>กรอกน้ำหนักจริง (<code>qty</code>) เช่น <code>60.00</code></td>
+                <td class="center yes">YES</td>
+              </tr>
+              <tr>
+                <td><strong>เส้น</strong></td>
+                <td>หน่วยนับขนาน (<code>unit_code_2</code>)</td>
+                <td>นับจำนวนเส้นจริงในคลัง (<code>balance_qty_2</code>)</td>
+                <td>กรอกจำนวนเส้นจริง (<code>qty_2</code>) เช่น <code>10</code></td>
+                <td class="center yes">YES</td>
+              </tr>
+            </tbody>
+          </table></div>
+          <aside class="warn">
+            <strong>เงื่อนไขบังคับ</strong>
+            สำหรับ <code>unit_type = 2</code> และ <code>3</code> รายการซื้อ ขาย โอน หรือคืนที่เคลื่อนไหวจำนวน ต้องกรอกทั้ง <code>qty</code> และ <code>qty_2</code> โดยทั้งสองค่าต้องไม่เป็นศูนย์
+            ห้ามเขียนทับจำนวนขนานด้วยอัตราคงที่ ส่วนรายการปรับเฉพาะมูลค่า เช่น <code>14 / 16 / 311</code> เมื่อ <code>inquiry_type IN (1, 3)</code> ให้ <code>qty = 0</code> และไม่เปลี่ยนยอดทั้งสองหน่วย
+          </aside>
+          <div class="flow">
+            <span>รับเข้า 60.00 กก. (10 เส้น)</span> →
+            <span>ขายออก 18.50 กก. (3 เส้น)</span> →
+            <span>คงเหลือ 41.50 กก. (7 เส้น)</span>
+          </div>
+          <div class="result">กรณีมีหลายหน่วยนับ + หน่วยขนาน (unit_type = 3) : ใช้แปลงหน่วยหลัก (เช่น เมตร/มัด)
+            คู่กับการนับขนาน (เส้น/ม้วน) พร้อมกัน</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section id="other-cases">
+      <h2>Case อื่นๆ ในระบบสินค้า (ประเภทสินค้า, ต้นทุนพิเศษ, บาร์โค้ด และธุรกรรม)</h2>
+
+      <h3>1. ประเภทสินค้าและการคุมสต็อก / ต้นทุน</h3>
+      <p>คำนวณสต็อกและต้นทุนสำหรับแถว <code>item_type IN (0, 4, 6)</code> รวมสินค้าทั่วไป (0) และสินค้าฝากขาย (4) คู่มือนี้ยังไม่ได้ระบุชื่อประเภท 6</p>
+      <div class="bc-ref-table-wrap"><table>
+        <thead>
+          <tr>
+            <th>Case</th>
+            <th>การตั้งค่าในทะเบียนสินค้า</th>
+            <th>พฤติกรรมที่ระบบต้องทำ / จุดที่ต้องตรวจ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>สินค้าทั่วไป</strong></td>
+            <td><code>item_type = 0</code> (เฉลี่ย / LOT FIFO / LOT กำหนดเอง / FEFO / ระบุ Serial รายชิ้น / มาตรฐาน)</td>
+            <td>คำนวณตามวิธีที่เลือก โดย FIFO ตัดตามลำดับรับเข้า ส่วน FEFO ตัดตามวันหมดอายุใกล้สุดก่อน ถ้าวันหมดอายุเท่ากันให้ใช้ลำดับรับเข้า</td>
+          </tr>
+          <tr>
+            <td><strong>บริการ</strong></td>
+            <td><code>item_type = 1</code></td>
+            <td>เปิดบิลซื้อ/ขายได้ปกติ แต่ <strong>ไม่ตัดสต็อก</strong> และไม่คำนวณยอดคงเหลือ/ต้นทุน</td>
+          </tr>
+          <tr>
+            <td><strong>สินค้าชุด</strong></td>
+            <td><code>item_type = 3</code></td>
+            <td>ขายเป็นชุด ตัดสต็อกส่วนประกอบลูกให้ครบตามสูตรชุดเพียงครั้งเดียว โดยไม่ตัดตัวแม่ซ้ำ</td>
+          </tr>
+          <tr>
+            <td><strong>คุม Serial Number</strong></td>
+            <td>เปิดคุม <code>ic_serial_no = 1</code> (<code>ic_serial</code>, <code>ic_trans_serial_number</code>)</td>
+            <td>ซื้อเข้ากรอก <code>serial_number</code> ให้ครบ หนึ่งเลขต่อหนึ่งเครื่องที่ยังอยู่ในคลัง ขาย โอนออก หรือส่งคืนผู้ขายให้เลือกเลขที่มีจริงในคลังต้นทาง เมื่อรับคืนจากการขายให้ใช้เลขเดิมที่ขายออกไปโดยอ้างประวัติการขาย เช่น SN-020 และ SN-019 ใน <a href="../costing/itemcalcserial.html#ex-5">ตัวอย่าง 5.1</a>
+            </td>
+          </tr>
+        </tbody>
+      </table></div>
+      <p>เลข <code>serial_number</code> ในทะเบียนและเอกสาร Serial ใช้ตรวจย้อนกับเลขที่ระบุใน <code>ic_trans_detail.lot_number_1</code> และเลขแต่ละชิ้นใน <code>ic_trans_detail_lot.lot_number</code> กรณีแยกหลายชิ้นให้ตรวจทีละแถวลูก</p>
+      <p>ตัวอย่างขายเกินจำนวน ใช้เลขรอรับ หรือจ่ายข้ามคลังใน <a href="../costing/itemcalcserial.html#ex-26">คู่มือต้นทุน Serial</a> เป็นทะเบียนสาธิตการคำนวณ เมื่อเปิดคุมเลขจริงต้องมีเครื่องนั้นในคลังต้นทางก่อนจ่าย การรับคืนใช้เลขเดิมตามประวัติได้ คู่มือนี้ไม่ได้กำหนดขอบเขตเพิ่มเติมของตัวเลือกอนุญาตเลขซ้ำ</p>
+
+      <h3>2. Case ธุรกรรมจริงที่ต้องทดสอบ</h3>
+      <div class="bc-ref-table-wrap"><table>
+        <thead>
+          <tr>
+            <th>Case ทดสอบ</th>
+            <th>สถานการณ์ตัวอย่าง</th>
+            <th>ผลลัพธ์ที่ถูกต้อง</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>หลายบาร์โค้ดตามหน่วย</strong></td>
+            <td>1 สินค้า มี <code>ic_inventory_barcode.barcode</code> แยกตาม <code>unit_code</code> (<code>ซอง</code>,
+              <code>โหล</code>, <code>กล่องx60</code>)
+            </td>
+            <td>ยิงบาร์โค้ดไหนได้หน่วยนั้น (เช่น ได้ <code>1 กล่องx60</code>) พร้อมดึงราคา <code>price</code> ตามหน่วย
+            </td>
+          </tr>
+          <tr>
+            <td><strong>ซื้อใหญ่-ขายย่อย-คืนต่างหน่วย</strong></td>
+            <td>ซื้อ <code>กล่องx60</code> → ขาย <code>โหล</code> → รับคืน <code>ซอง</code> (คำนวณผ่าน
+              <code>stand_value ÷ divide_value</code>)
+            </td>
+            <td>ยอดคงเหลือ <code>balance_qty</code> และทอนหน่วย (<code>กล่องx60 | โหล | ซอง</code>) หัก/คืนตรง 100%</td>
+          </tr>
+          <tr>
+            <td><strong>โอนสินค้าระหว่างคลัง</strong></td>
+            <td>โอนจากคลังใหญ่ → สาขา (<code>trans_flag = 72</code> ออก / <code>70</code> เข้า)</td>
+            <td>หักคลังต้นทาง (<code>calc_flag = -1</code>) และเพิ่มคลังปลายทาง (<code>calc_flag = 1</code>)
+              โอนมูลค่าตามหน่วยต้นทุนเพียงครั้งเดียว สำหรับ <code>unit_type = 2, 3</code> ให้โอนจำนวนคู่ขนาน <code>qty_2</code> ตามจำนวนจริงด้วย</td>
+          </tr>
+          <tr>
+            <td><strong>คีย์ย้อนหลัง / ขายก่อนซื้อ</strong></td>
+            <td>เปิดขายวันที่ 10 (ติดลบชั่วคราว) แล้วมาบันทึกซื้อวันที่ 5 ทีหลัง (<code>ic_trans_detail</code>)</td>
+            <td>คำนวณ <code>balance_qty</code> และต้นทุนใหม่ตั้งแต่เอกสารแรก หรือเริ่มจากยอดปิดงวดแล้วเลือกเฉพาะ <code>doc_date &gt; lock_date</code> เมื่อล็อกงวดแล้ว
+              เรียงตามวันที่ ในวันเดียวกันใช้ <code>doc_time</code> เมื่อปิด <code>inbound_first</code> หรือรับก่อนจ่ายทั้งวันเมื่อเปิด ใบโอนเดียวกันให้ <code>72</code> มาก่อน <code>70</code> เสมอ
+            </td>
+          </tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section id="business-use-cases">
+      <h2>ตัวอย่างการนำไปใช้กับธุรกิจจริง (ตั้งค่าให้ตรงประเภทกิจการ)</h2>
+      <div class="bc-ref-table-wrap"><table>
+        <thead>
+          <tr>
+            <th>ประเภทธุรกิจ</th>
+            <th>การตั้งค่าหลักในระบบ</th>
+            <th>ตัวอย่างการใช้งานจริง (ซื้อ – ขาย – สต็อก)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ร้านค้าปลีก / มินิมาร์ท</strong></td>
+            <td><code>unit_type = 1</code>, <code>cost_type = 0</code> (เฉลี่ย), แยกบาร์โค้ดใน <code>ic_inventory_barcode</code></td>
+            <td>ซื้อเข้าเป็น <code>กล่องx60</code> / <code>แพ็กx6</code>, ยิงบาร์โค้ดขายปลีกเป็น <code>ซอง</code> / <code>ขวด</code>, ตรวจนับทอนหน่วยเป็น <code>กล่องx60 | โหล | ซอง</code></td>
+          </tr>
+          <tr>
+            <td><strong>ค้าส่ง / ยี่ปั๊ว / ร้านยา-อาหาร</strong></td>
+            <td><code>unit_type = 1</code>, <code>cost_type = 3</code> (FEFO หมดอายุ) หรือ <code>1</code> (LOT FIFO), ฝากขาย (<code>item_type = 4</code>)</td>
+            <td>ซื้อยกลัง <code>ลังx24</code> ขายส่งยกแพ็ก <code>แพ็กx4</code> ถ้าใช้ FIFO ให้ตัดตามลำดับรับเข้า ถ้าใช้ FEFO ให้ตัดตาม <code>date_expire</code> ใกล้สุดก่อน วันเท่ากันใช้ลำดับรับ และล็อตที่ไม่ระบุวันอยู่ท้ายคิว</td>
+          </tr>
+          <tr>
+            <td><strong>วัสดุก่อสร้าง / กระเบื้อง / เหล็ก</strong></td>
+            <td>กระเบื้อง: <code>unit_type = 1</code> (<code>กล่องx8</code> ↔ <code>ตร.ม.</code>)<br />เหล็ก/อลูมิเนียม: <code>unit_type = 2</code> (<code>ic_opposite_unit</code>)</td>
+            <td>ขายกระเบื้องเป็น <code>ตารางเมตร</code> แต่คุมต้นทุนเป็น <code>กล่องx8</code> (<code>1.00 ÷ 1.44</code>); ขายเหล็กชั่งน้ำหนัก (<code>qty</code>) คู่นับจำนวนเส้น (<code>qty_2</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>ร้านค้าออนไลน์ / จัดชุดสินค้า (BOM)</strong></td>
+            <td><code>item_type = 3</code> (สินค้าชุด), ร่วมกับ <code>unit_type = 1</code></td>
+            <td>ขายเซ็ตโปรโมชันหรือกระเช้า 1 ชุด ระบบตัดสต็อกสินค้าส่วนประกอบลูกหลายรายการ (เช่น สินค้าย่อย + กล่องแพ็ก) ตามสูตรให้อัตโนมัติ</td>
+          </tr>
+          <tr>
+            <td><strong>ร้านไอที / มือถือ / เครื่องใช้ไฟฟ้า</strong></td>
+            <td><code>unit_type = 0</code> หรือ <code>1</code>, เปิดคุม <code>ic_serial_no = 1</code> (<code>ic_serial</code>)</td>
+            <td>ซื้อเข้า 3 เครื่องระบุ <code>serial_number</code> ครบ 3 เลข ขาย โอนออก หรือส่งเคลมให้เลือกเลขที่มีในคลังต้นทาง รับคืนจากลูกค้าใช้เลขเดิมที่ตรวจสอบกับประวัติการขายได้</td>
+          </tr>
+          <tr>
+            <td><strong>รับเหมา / ติดตั้ง / ศูนย์ซ่อมบริการ</strong></td>
+            <td>อะไหล่-วัสดุ: <code>item_type = 0</code><br />ค่าแรง-ค่าบริการ: <code>item_type = 1</code></td>
+            <td>เปิดบิลเดียวกันได้ทั้งอุปกรณ์ที่ตัดสต็อก (<code>สายไฟ</code>, <code>แอร์ + S/N</code>) คู่กับค่าแรงติดตั้ง (<code>item_type = 1</code>) ที่ไม่ตัดสต็อก</td>
+          </tr>
+        </tbody>
+      </table></div>
+      <div class="result">สรุปสำหรับเลือกใช้งาน: เริ่มจากกำหนด <code>item_type</code> + <code>unit_type</code> + <code>cost_type</code> ให้ตรงลักษณะสินค้าก่อนเริ่มมีเอกสารรายวัน</div>
+    </section>
+  </main>
+</body>
+
+</html>

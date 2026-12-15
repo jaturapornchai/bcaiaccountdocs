@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คู่มือวิธีการปิดงวดและปิดบัญชี (Periodic &amp; Perpetual · ตัวอย่าง Dr./Cr. + การกลับรายการ)</title>
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/global.css" />
+</head>
+
+<body>
+  <nav class="docs-path" aria-label="ตำแหน่งในคู่มือ"><a href="../index.html">คู่มือทั้งหมด</a><span aria-hidden="true">/</span><span>บัญชีและการปิดงวด</span></nav>
+  <header>
+    <h1>คู่มือวิธีการปิดงวดและปิดบัญชี (Period Close &amp; Year-End Close — Periodic vs Perpetual)</h1>
+    <p>
+      คู่มือฉบับเริ่มต้นเข้าใจง่ายสำหรับทั้งคนที่ไม่ถนัดบัญชี นักบัญชี และทีมพัฒนาระบบ BC Ai Account —
+      อธิบายตั้งแต่พื้นฐานวิธีอ่าน <strong>เดบิต (Dr.) / เครดิต (Cr.)</strong>, เหตุผลว่าทำไมบางรายการต้อง <strong>กลับรายการ (Reversal)</strong>,
+      ขั้นตอนปิดงวด <strong>7 Steps</strong>, Spec <strong>6 หน้าจอ</strong>, พร้อม <strong>ตัวอย่างตัวเลขจริง</strong>
+      ครบทั้งระบบ <strong>Periodic (<code>inventory_gl_post = 0</code>)</strong> และ <strong>Perpetual (<code>inventory_gl_post = 1</code>)</strong>,
+      การล็อกงวดด้วย <strong>Snapshot</strong> และการปรับผลต่างต้นทุนงวดก่อนโดยไม่งบเพี้ยนย้อนหลัง
+    </p>
+    <div class="gl-nav">
+      <a class="gl-nav-pill" href="#basics">1. ปูพื้นฐาน Dr./Cr. &amp; กลับรายการ</a>
+      <a class="gl-nav-pill" href="#rules">2. กฎเหล็ก 6 ข้อ</a>
+      <a class="gl-nav-pill" href="#steps-screens">3. 7 ขั้นตอน &amp; 6 หน้าจอ</a>
+      <a class="gl-nav-pill highlight" href="#adjustments">4. ตัวอย่างปรับปรุง + JVR-</a>
+      <a class="gl-nav-pill highlight" href="#cogs-close">5. ปิด COGS Periodic vs Perpetual</a>
+      <a class="gl-nav-pill" href="#cutoff-diff">6. ล็อกงวด Snapshot &amp; Diff</a>
+      <a class="gl-nav-pill" href="#year-end-close">7. ปิดบัญชีสิ้นปี</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =================================================================== -->
+    <section id="basics">
+      <h2 id="basics-title">1. ปูพื้นฐาน 1 นาที: อ่าน Dr./Cr., การกลับรายการ และ Periodic vs Perpetual</h2>
+      <p>
+        ก่อนดูตัวอย่างปิดงวด ให้จำหลักเพียง <strong>3 เรื่องนี้</strong> แล้วทุกตารางด้านล่างจะอ่านออกทันทีโดยไม่ต้องท่องตำราบัญชีครับ:
+      </p>
+
+      <h3 id="basics-drcr">1.1 เดบิต (Dr.) กับ เครดิต (Cr.) จำง่ายแค่ 2 ฝั่ง</h3>
+      <aside class="ok">
+        <strong>สูตรจำ 2 บรรทัดสำหรับมือใหม่:</strong>
+        <ul style="margin:6px 0 0 18px;padding:0">
+          <li><b>ฝั่งซ้าย — สินทรัพย์ (หมวด 1) + ต้นทุน/ค่าใช้จ่าย (หมวด 5):</b> ตัวเลข <b>เพิ่มขึ้น</b> ให้ลงฝั่ง <b>เดบิต (Dr.)</b> · ตัวเลข <b>ลดลง/ล้างยอด</b> ให้ลงฝั่ง <b>เครดิต (Cr.)</b></li>
+          <li><b>ฝั่งขวา — หนี้สิน (หมวด 2) + ทุน/กำไรสะสม (หมวด 3) + รายได้ (หมวด 4):</b> ตัวเลข <b>เพิ่มขึ้น</b> ให้ลงฝั่ง <b>เครดิต (Cr.)</b> · ตัวเลข <b>ลดลง/ล้างยอด</b> ให้ลงฝั่ง <b>เดบิต (Dr.)</b></li>
+          <li><b>กฎเหล็กสมดุล:</b> ทุกใบสำคัญบัญชี (JV) ยอดรวม <b>Dr. ต้องเท่ากับ Cr. เสมอ</b> และเวลา <b>"กลับรายการ"</b> ก็คือการ <b>สลับฝั่ง Dr. ↔ Cr. ด้วยยอดเงินเท่าเดิมเป๊ะ</b> เพื่อล้างบัญชีชั่วคราวให้กลับมาเป็นศูนย์ครับ</li>
+        </ul>
+      </aside>
+
+      <div class="bc-ref-table-wrap"><table>
+        <thead>
+          <tr>
+            <th>หมวดบัญชี</th>
+            <th>ตัวอย่างชื่อบัญชีในธุรกิจ</th>
+            <th class="center">ถ้าเพิ่มขึ้น<br />ลงฝั่งไหน?</th>
+            <th class="center">ถ้าลดลง / ปิดบัญชี<br />ลงฝั่งไหน?</th>
+            <th>ความหมายตอนสิ้นปี (ปิดงบ)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-in">
+            <td><strong>หมวด 1 · สินทรัพย์</strong></td>
+            <td>เงินสด, ธนาคาร, ลูกหนี้, <strong>สินค้าคงเหลือ</strong>, ค่าเช่าจ่ายล่วงหน้า</td>
+            <td class="center in">Dr. (เดบิต)</td>
+            <td class="center out">Cr. (เครดิต)</td>
+            <td><strong>ยกยอดไปปีหน้า</strong> (ไม่ล้างเป็น 0)</td>
+          </tr>
+          <tr class="row-out">
+            <td><strong>หมวด 2 · หนี้สิน</strong></td>
+            <td>เจ้าหนี้การค้า, ภาษีขาย, <strong>ค่าใช้จ่ายค้างจ่าย</strong></td>
+            <td class="center out">Cr. (เครดิต)</td>
+            <td class="center in">Dr. (เดบิต)</td>
+            <td><strong>ยกยอดไปปีหน้า</strong> (ไม่ล้างเป็น 0)</td>
+          </tr>
+          <tr class="row-out">
+            <td><strong>หมวด 3 · ส่วนของเจ้าของ</strong></td>
+            <td>ทุนจดทะเบียน, <strong>กำไร(ขาดทุน)สะสม</strong></td>
+            <td class="center out">Cr. (เครดิต)</td>
+            <td class="center in">Dr. (เดบิต)</td>
+            <td><strong>รับยอดกำไร/ขาดทุนสุทธิ</strong> แล้วยกยอดไปปีหน้า</td>
+          </tr>
+          <tr class="row-adj">
+            <td><strong>หมวด 4 · รายได้</strong></td>
+            <td>รายได้จากการขายสินค้า, รายได้ค่าบริการ, กำไร FX</td>
+            <td class="center out">Cr. (เครดิต)</td>
+            <td class="center in">Dr. (เดบิต)</td>
+            <td><strong>ปิดเป็น 0.00 ทุกสิ้นปี</strong> เข้ากำไรสะสม</td>
+          </tr>
+          <tr class="row-trf">
+            <td><strong>หมวด 5 · ต้นทุนและค่าใช้จ่าย</strong></td>
+            <td>ซื้อสินค้า, <strong>ต้นทุนขาย (COGS)</strong>, ค่าไฟ, ค่าเสื่อมราคา</td>
+            <td class="center in">Dr. (เดบิต)</td>
+            <td class="center out">Cr. (เครดิต)</td>
+            <td><strong>ปิดเป็น 0.00 ทุกสิ้นปี</strong> เข้ากำไรสะสม</td>
+          </tr>
+        </tbody>
+      </table></div>
+
+      <h3 id="basics-reversal">1.2 "การกลับรายการ (Auto-Reversal)" คืออะไร? ทำไปทำไม?</h3>
+      <aside>
+        <strong>นึกภาพตามจริงเรื่อง "บิลค่าไฟเดือนธันวาคม" (เข้าใจภายใน 10 วินาที):</strong>
+        <ul style="margin:6px 0 0 18px;padding:0">
+          <li>เราเปิดร้านใช้ไฟตลอดเดือน <b>ธันวาคม</b> ประมาณ <b>15,000 บาท</b> แต่บิลค่าไฟจะส่งมาและจ่ายเงินจริงวันที่ <b>10 มกราคม</b></li>
+          <li>ถ้าไม่ทำอะไรเลย → งบเดือน <b>ธันวาคม</b> จะมีค่าไฟ <b>0 บาท</b> (กำไรปลอมสูงเกินจริง) แล้วงบเดือน <b>มกราคม</b> จะโดนบิลเบิ้ล!</li>
+          <li><b>วิธีแก้มาตรฐานสากล:</b> (1) วันที่ <b>31 ธ.ค.</b> บันทึกตั้งค้างจ่าย <b>+15,000</b> เข้าเดือน ธ.ค. → (2) วันที่ <b>1 ม.ค.</b> ระบบ<b>กลับรายการ (หักออก -15,000)</b> รอไว้ล่วงหน้า → (3) วันที่ <b>10 ม.ค.</b> พอพนักงานคีย์จ่ายบิลค่าไฟตามปกติ <b>+15,000</b> ยอดในเดือน ม.ค. จะหักล้างกันเหลือ <b>0 บาท</b> อัตโนมัติ (พนักงานคีย์จ่ายบิลตามปกติได้เลย ไม่ต้องคอยกังวลว่าบิลนี้เคยตั้งค้างไว้หรือยัง!)</li>
+        </ul>
+      </aside>
+
+      <h3 id="basics-per-vs-perp">1.3 แบบ Periodic กับ Perpetual ต่างกันตรงไหนตอนปิดงวด?</h3>
+      <div class="grid-2">
+        <article>
+          <h3>แบบ Periodic (<code>inventory_gl_post = 0</code>)</h3>
+          <p><strong>เปรียบเหมือน: "จดยอดซื้อไว้ก่อน แล้วนับสต็อกมาคิดต้นทุนขายตอนสิ้นงวด"</strong></p>
+          <ul>
+            <li><b>ระหว่างงวด</b> ลงบัญชีซื้อสินค้า และบันทึกยอดขายโดยยังไม่ตัดต้นทุนขาย ข้าม Action <code>101, 103, 104, 105, 1802</code> และไม่ลง GL รายวันจากเอกสารสต็อกภายใน <code>56, 58, 60, 66, 68, 72/70</code> ตามปกติ</li>
+            <li><b>ตอนปิดงวด:</b> ต้องใช้ <b>Stock Card ปลายงวด</b> มาสร้าง JV ปิดเพื่อคำนวณว่า <b>ต้นทุนขาย (COGS)</b> งวดนี้เท่ากับเท่าไร</li>
+            <li><b>เหมาะกับ:</b> ธุรกิจที่ตรวจนับ/สรุปยอดปลายงวด หรือขายก่อนซื้อบ่อยโดยไม่อยากแก้ GL รายบิล</li>
+          </ul>
+        </article>
+        <article>
+          <h3>แบบ Perpetual (<code>inventory_gl_post = 1</code>)</h3>
+          <p><strong>เปรียบเหมือน: "ตัดต้นทุนขายและสต็อกแบบ Real-Time ทุกใบขาย"</strong></p>
+          <ul>
+            <li><b>ระหว่างงวด:</b> ซื้อของเข้าบัญชี <code>สินค้าคงเหลือ</code> ทันที · ขายของเมื่อไรลง <code>Dr. ต้นทุนขาย (101) / Cr. สินค้าคงเหลือ (103)</code> ทันที</li>
+            <li><b>ตอนปิดงวด:</b> <b>ไม่ต้อง</b>สร้าง JV ปิดซื้อ/ต้นงวดอีกรอบ ทำแค่ <b>กระทบยอด Stock Card == GL</b> ให้ตรงกันทุกบาท</li>
+            <li><b>เหมาะกับ:</b> ธุรกิจที่คุมสต็อกและดูงบกำไรขาดทุนรายวันแบบ Real-Time</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <section id="rules">
+      <h2 id="rules-title">2. กฎเหล็ก 6 ข้อของการปิดงวดบัญชี (Final Spec Rules)</h2>
+      <div class="bc-ref-table-wrap"><table>
+        <thead>
+          <tr>
+            <th class="center">ข้อ</th>
+            <th>ชื่อกฎหลัก</th>
+            <th>ข้อกำหนดในระบบ BC Ai Account (Final Spec)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="center"><strong>1</strong></td>
+            <td><strong>แยกโหมดตาม <code>erp_option.inventory_gl_post</code></strong></td>
+            <td><code>0 = Periodic</code> (ปิดต้นทุนขายตอนสิ้นงวดในหน้าจอสรุปต้นทุนขาย) · <code>1 = Perpetual</code> (ตัด <code>101/103</code> รายบิลแล้ว ตอนปิดงวดเน้นกระทบยอด <code>Stock Card == GL</code>)</td>
+          </tr>
+          <tr>
+            <td class="center"><strong>2</strong></td>
+            <td><strong>ล็อกงวด + เก็บ Closing Stock Snapshot</strong></td>
+            <td>เมื่อปิดงวดถึงวันที่ <code>lock_date</code> เอกสาร <code>doc_date &lt;= lock_date</code> ถูกบล็อกห้ามเพิ่ม/แก้/ลบ (<code>checkOpenPeriod</code>) และบันทึกตาราง <code>ic_period_snapshot</code> ไว้ให้ <code>menu_ic_recalc</code> เดินต่อเฉพาะ <code>doc_date &gt; lock_date</code> เท่านั้น เพื่อไม่ให้งบที่ปิดแล้วเปลี่ยนย้อนหลัง</td>
+          </tr>
+          <tr>
+            <td class="center"><strong>3</strong></td>
+            <td><strong>แยกประเภทสมุดรายวัน <code>journal_type</code></strong></td>
+            <td>รายการปรับปรุงสิ้นงวด, ปิดต้นทุนขาย (Periodic), และใบกลับรายการ ใช้ <strong><code>journal_type = 0</code></strong> (เพื่อให้งบกำไรขาดทุนยังอ่านยอดได้) · รายการปิดรายได้–ค่าใช้จ่ายเข้ากำไรสะสม ใช้ <strong><code>journal_type = 2</code></strong> (ตัวอย่างปิดปีนี้ใช้ <code>trans_flag = 1999</code>)</td>
+          </tr>
+          <tr>
+            <td class="center"><strong>4</strong></td>
+            <td><strong>Auto-Reversal วันแรกของงวดถัดไป</strong></td>
+            <td>รายการประมาณการ/ประเมินมูลค่าชั่วคราว (ค่าใช้จ่ายค้างจ่าย, รายได้ค้างรับ, FX สิ้นงวด, ปิดสินค้าคงเหลือรายเดือน Periodic) ต้องสร้างใบกลับรายการ <code>JVR-</code> ลงวันที่ 1 ของงวดถัดไปอัตโนมัติ</td>
+          </tr>
+          <tr>
+            <td class="center"><strong>5</strong></td>
+            <td><strong>แก้ผลต่างต้นทุนงวดเก่าด้วยใบปรับวันแรกของงวดเปิด</strong></td>
+            <td>เมื่อพบผลต่างของงวดที่ล็อก ให้จำลองคำนวณใหม่ด้วย <strong>Shadow Recalculate</strong> และเก็บยอดเดิมไว้ ลง <code>AD (qty = 0)</code> สำหรับผลต่างงวดเก่าพร้อม JV ที่อ้างถึงกันในวันแรกของงวดเปิด เลือกคู่บัญชีตาม <a href="#ex-6-2">ตัวอย่าง 6.2</a></td>
+          </tr>
+          <tr>
+            <td class="center"><strong>6</strong></td>
+            <td><strong>Exact Money (<code>*big.Rat</code>) &amp; Balance Guard</strong></td>
+            <td>ทุกยอดคำนวณด้วยเศษส่วนแม่นยำสูง ปัด <code>RoundHalfUp(2)</code> และตรวจ <code>SUM(debit) == SUM(credit)</code> เสมอ; รายการที่ปรับในงวดเปิดห้ามติดสถานะ Draft ค้าง</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <section id="steps-screens">
+      <h2 id="steps-screens-title">3. ลำดับ 7 ขั้นตอนปิดงวด &amp; Spec 6 หน้าจอในระบบ</h2>
+
+      <h3 id="steps-flow">3.1 ลำดับขั้นตอน 7 Steps (Periodic vs Perpetual)</h3>
+      <div class="bc-ref-table-wrap"><table>
+        <thead>
+          <tr>
+            <th class="center">Step</th>
+            <th>ชื่อขั้นตอน</th>
+            <th>สิ่งที่ทำในโหมด Periodic (<code>0</code>)</th>
+            <th>สิ่งที่ทำในโหมด Perpetual (<code>1</code>)</th>
+            <th>หน้าจอ / โค้ดที่เกี่ยวข้อง</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-adj">
+            <td class="center"><strong>1</strong></td>
+            <td><strong>Pre-Check ก่อนปิดงวด</strong></td>
+            <td>ตรวจเอกสารค้างลง GL, <code>Dr ≠ Cr</code>, เอกสารยังไม่อนุมัติ, และตรวจสต็อกติดลบเบื้องต้น</td>
+            <td><strong>บังคับตรวจ</strong> สต็อกติดลบ (<code>balance_qty &lt; 0</code>), ยอดปรับราคาที่พักไว้เมื่อ <code>balance_qty = 0</code> หรือติดลบ โดย <code>qty = 0</code> หมายถึงบิลปรับเฉพาะมูลค่า, และยอดค้าง <code>104/105</code></td>
+            <td><code>menu_gl_check_data</code> + Pre-Check ใน Wizard <em>(เพิ่มสต็อกเช็ก)</em></td>
+          </tr>
+          <tr class="row-in">
+            <td class="center"><strong>2</strong></td>
+            <td><strong>ประมวลผลต้นทุน</strong><br>ปันส่วนต้นทุนแฝงก่อน เฉพาะรุ่นที่รองรับและบริษัทที่เปิดใช้</td>
+            <td>รัน <code>menu_ic_recalc</code> เพื่อหามูลค่า <strong>สินค้าปลายงวดใน Stock Card</strong></td>
+            <td>รัน <code>menu_ic_recalc</code> และตรวจ GL Action <code>101/103/104/105/1802</code> ตามรายการที่เกิดขึ้น</td>
+            <td>รุ่น Standard หรือบริษัทที่ปิดต้นทุนแฝงให้ข้ามเฉพาะ <code>menu_ic_hidden_cost_process</code> (เมนู 2051) ทุกกรณียังต้องรัน <code>menu_ic_recalc</code> ถึงวันสิ้นงวด</td>
+          </tr>
+          <tr class="row-trf">
+            <td class="center"><strong>3</strong></td>
+            <td><strong>ปิดต้นทุนขาย &amp; สินค้าคงเหลือ</strong></td>
+            <td><strong>สร้าง JV ปิดต้นทุนขาย (COGS)</strong> โดยดึงยอดสินค้าปลายงวดจาก Stock Card <em>(รายเดือนกลับรายการ / สิ้นปีไม่กลับ)</em></td>
+            <td><strong>ไม่ต้องปิดซื้อ/ต้นงวด</strong> — ทำแค่เทียบยอด <code>Stock Card == GL สินค้าคงเหลือ</code> + ตรวจปรับ NRV (ถ้ามี)</td>
+            <td><code>menu_product_sale_cost_close</code> <em>(อัปเกรด Backend + UI)</em></td>
+          </tr>
+          <tr>
+            <td class="center"><strong>4</strong></td>
+            <td><strong>ปรับปรุงสิ้นงวด &amp; กลับรายการ</strong></td>
+            <td colspan="2">คำนวณค่าเสื่อมราคา, FX สิ้นงวดเมื่อมีรายการเงินตราต่างประเทศ (<code>JVR-</code>), ค้างรับ/ค้างจ่าย (<code>JVR-</code>), ตัดจ่าย/รับล่วงหน้า, ปิดภาษีซื้อ–ขาย ภ.พ.30</td>
+            <td><code>menu_asset_transfers</code>, <code>menu_gl_fx_revaluation</code> และ JV กลับรายการอัตโนมัติ<br />เมนู FX <code>9021</code> และเมนูตั้งตารางตัดจ่ายล่วงหน้า <code>9007</code> มีในรุ่น Professional และ Enterprise ตาม <a href="../overview/spec.html">ตารางรุ่น</a> แยกจากการบันทึก JV เอง</td>
+          </tr>
+          <tr>
+            <td class="center"><strong>5</strong></td>
+            <td><strong>กระทบยอด Subledger ↔ GL</strong></td>
+            <td>เทียบ <code>AR / AP / IC / FA</code> กับบัญชีคุม GL <strong>หลังลง JV ใน Step 3</strong> ต้องได้ผลต่าง <code>= 0.00</code></td>
+            <td>เทียบ <code>AR / AP / IC / FA</code> กับ GL ทุกบัญชีคุม ต้องได้ผลต่าง <code>= 0.00</code></td>
+            <td><code>reconcile-subledger</code> (<code>subledger_reconcile.go:241</code>)</td>
+          </tr>
+          <tr class="row-out">
+            <td class="center"><strong>6</strong></td>
+            <td><strong>ปิดรายได้และค่าใช้จ่ายเฉพาะสิ้นปี</strong></td>
+            <td colspan="2">เมื่อจบปีให้ลง JV ณ วันสิ้นปี ปิดหมวด <code>4</code> (รายได้) และหมวด <code>5</code> (ต้นทุนขายและค่าใช้จ่าย) เข้ากำไรสะสม ตรวจยอดทั้งสองหมวดเป็น <code>0.00</code> ก่อนล็อก หากปิดเดือนระหว่างปีให้ข้ามขั้นนี้</td>
+            <td><code>menu_gl_end_of_year</code> (<code>workflow.go:824 GLClose</code>)</td>
+          </tr>
+          <tr class="row-in">
+            <td class="center"><strong>7</strong></td>
+            <td><strong>ล็อกงวดและบันทึก Snapshot</strong></td>
+            <td colspan="2">ทั้งสองระบบต้องสะสางสต็อกติดลบและยอดพัก DN/CN ก่อนล็อกงวด กรณีรับของแล้วแต่ยังไม่มีใบแจ้งหนี้ให้ตรวจรายการรับของค้างจ่าย (GR-IR) เมื่อบันทึก JV ของงวดครบแล้ว ให้ปิดงวดใน <code>erp_account_period</code> และเก็บ <code>ic_period_snapshot</code> เป็นยอดยกมา ห้ามเพิ่ม แก้ หรือลบเอกสารที่ <code>doc_date &lt;= lock_date</code></td>
+            <td><code>menu_account_period</code> <em>(เพิ่มปุ่ม Lock &amp; Snapshot)</em></td>
+          </tr>
+        </tbody>
+      </table></div>
+
+      <h3 id="screens-spec">3.2 Spec 6 หน้าจอสำหรับระบบปิดงวด (ของเดิม vs ที่ต้องทำเพิ่ม)</h3>
+      <div class="bc-ref-table-wrap"><table>
+        <thead>
+          <tr>
+            <th class="center">หน้าจอ</th>
+            <th>ชื่อหน้าจอ / เมนู</th>
+            <th>สถานะปัจจุบัน</th>
+            <th>หน้าที่สำคัญและสิ่งที่ต้องพัฒนา / ปรับปรุง</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-in">
+            <td class="center"><strong>จอที่ 1</strong></td>
+            <td><strong>ผู้ช่วยปิดงวดบัญชี (Period Close Wizard)</strong></td>
+            <td><span class="neg">สร้างใหม่</span></td>
+            <td>หน้าหลักนำทาง User เรียง Step 1–7 แสดงสถานะ <code>ผ่าน / รอทำ / ติด Error</code>, สลับ Step 3 อัตโนมัติตาม <code>inventory_gl_post</code>, และรวม Pre-Check สต็อกติดลบ/GL</td>
+          </tr>
+          <tr>
+            <td class="center"><strong>จอที่ 2</strong></td>
+            <td><strong>ปรับปรุงสิ้นงวด &amp; กลับรายการ (Adjust &amp; Auto-Reverse)</strong></td>
+            <td><span class="pl">มีบางส่วน</span></td>
+            <td>มีแล้ว: <code>menu_asset_transfers</code> (ค่าเสื่อม), <code>menu_gl_fx_revaluation</code> (FX เมนู 9021 ในรุ่น Professional และ Enterprise พร้อม <code>JVR-</code>) · <strong>เพิ่ม:</strong> ตัวช่วยสร้างค้างรับ/ค้างจ่าย + <code>JVR-</code> และปุ่มสร้าง JV ปิด VAT ภ.พ.30</td>
+          </tr>
+          <tr class="row-trf">
+            <td class="center"><strong>จอที่ 3</strong></td>
+            <td><strong>สรุปบัญชีสินค้าและต้นทุนขาย (<code>menu_product_sale_cost_close</code>)</strong></td>
+            <td><span class="neg">ต้องอัปเกรดจริง</span></td>
+            <td>ปัจจุบัน UI ยิงเข้า <code>GLClose</code> (ผิดวัตถุประสงค์) · <strong>ต้องแก้ Backend</strong> ให้แยก 2 โหมด: <b>Periodic</b> สร้าง JV ปิด COGS (รายเดือน/สิ้นปี) และ <b>Perpetual</b> แสดงตาราง Tie-Out <code>Stock Card == GL</code> + ปรับ NRV</td>
+          </tr>
+          <tr class="row-in">
+            <td class="center"><strong>จอที่ 4</strong></td>
+            <td><strong>ล็อกงวด &amp; Snapshot สินค้า (<code>menu_account_period</code>)</strong></td>
+            <td><span class="pl">มีล็อกงวดแล้ว</span></td>
+            <td>ทำใน Step 7 หลังตรวจรายการของงวดครบ รวมถึง JV ปิดรายได้และค่าใช้จ่ายเมื่อสิ้นปี เก็บ <code>ic_period_snapshot</code> ณ <code>lock_date</code> ให้ <code>menu_ic_recalc</code> ใช้เป็นยอดยกมาและคำนวณต่อเฉพาะงวดเปิด</td>
+          </tr>
+          <tr class="row-adj">
+            <td class="center"><strong>จอที่ 5</strong></td>
+            <td><strong>จำลองคำนวณเทียบและปรับผลต่าง (Shadow Recalc &amp; Diff)</strong></td>
+            <td><span class="neg">สร้างใหม่</span></td>
+            <td>ใช้เฉพาะเวลาแก้บั๊กสูตรย้อนหลัง — แสดงตาราง 3 ช่อง (<code>เดิมที่ปิดไว้ | คำนวณใหม่ | Diff</code>) แล้วกดสร้าง <code>AD (qty=0)</code> สำหรับผลต่างงวดเก่าพร้อม JV ลงวันแรกของงวดเปิด เข้า <code>ต้นทุนขาย</code> หรือ <code>กำไรสะสมต้นงวด</code></td>
+          </tr>
+          <tr>
+            <td class="center"><strong>จอที่ 6</strong></td>
+            <td><strong>ปิดบัญชีรายได้–ค่าใช้จ่าย (<code>menu_gl_end_of_year</code>)</strong></td>
+            <td><span class="cost">พร้อมใช้งาน</span></td>
+            <td>มีแล้วใน <code>workflow.go:768-824</code> (<code>trans_flag=1999</code>, <code>journal_type=2</code>) — เชื่อมเข้า Step 6 ของ Wizard เมื่อผ่าน Step 1–5 แล้ว ลง JV ปิดปีให้เสร็จก่อนล็อกงวดใน Step 7</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <section id="adjustments">
+      <h2 id="adjustments-title">4. ตัวอย่างการปรับปรุงสิ้นงวด &amp; การกลับรายการ Dr./Cr. ทีละสเต็ป</h2>
+      <p>
+        ด้านล่างคือ <strong>4 ตัวอย่างจริง</strong> ที่ใช้บ่อยที่สุดตอนปิดงวด พร้อมตารางพิสูจน์ว่าทำไมเมื่อรวม 2 เดือนแล้ว <strong>ยอดรายได้–ค่าใช้จ่ายจึงไม่เบิ้ลและลงตัวพอดี</strong>
+      </p>
+
+      <h3 id="ex-4-1">ตัวอย่าง 4.1 ค่าใช้จ่ายค้างจ่าย — ค่าไฟฟ้า ธ.ค. 15,000.00 (บิลมาจ่ายเงิน 10 ม.ค.) <span class="badge">ต้องกลับรายการ 1 ม.ค.</span></h3>
+      <p>ใช้ไฟเดือน ธ.ค. จริง <code>15,000.00 บาท</code> (ยังไม่มีบิลภาษีซื้อ รอจ่ายจริงวันที่ 10 ม.ค. พร้อม VAT 7% = <code>1,050.00</code> รวมจ่าย <code>16,050.00</code>)</p>
+      <div class="bc-ref-table-wrap"><table>
+        <thead>
+          <tr>
+            <th class="center">วันที่</th>
+            <th>เหตุการณ์ / เลขที่เอกสาร</th>
+            <th>ชื่อรายการบัญชี</th>
+            <th class="num">เดบิต (Dr.)</th>
+            <th class="num">เครดิต (Cr.)</th>
+            <th>อธิบายเข้าใจง่าย</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-adj">
+            <td class="center"><code>31/12/69</code></td>
+            <td><strong>ตั้งค้างจ่ายสิ้นงวด</strong><br /><code>JV-6912-01</code> (<code>journal_type = 0</code>)</td>
+            <td>ค่าไฟฟ้า (หมวด 5)<br />&nbsp;&nbsp;&nbsp;&nbsp;ค่าใช้จ่ายค้างจ่าย (หมวด 2)</td>
+            <td class="num"><strong>15,000.00</strong><br /></td>
+            <td class="num"><br /><strong>15,000.00</strong></td>
+            <td>รับรู้ค่าไฟ <code>15,000</code> เข้าเดือน ธ.ค. ให้ตรงงวดที่ใช้จริง และตั้งหนี้ค้างจ่ายรอไว้</td>
+          </tr>
+          <tr class="row-trf">
+            <td class="center"><code>01/01/70</code></td>
+            <td><strong>กลับรายการอัตโนมัติ</strong><br /><code>JVR-6912-01</code> (<code>journal_type = 0</code>)</td>
+            <td>ค่าใช้จ่ายค้างจ่าย (หมวด 2)<br />&nbsp;&nbsp;&nbsp;&nbsp;ค่าไฟฟ้า (หมวด 5)</td>
+            <td class="num"><strong>15,000.00</strong><br /></td>
+            <td class="num"><br /><strong>15,000.00</strong></td>
+            <td>สลับฝั่ง <b>Dr. ↔ Cr.</b> ล้างค้างจ่ายออกเป็น <code>0</code> และติดลบค่าไฟ <code>-15,000</code> รอรับบิลจริงเดือน ม.ค.</td>
+          </tr>
+          <tr class="row-out">
+            <td class="center"><code>10/01/70</code></td>
+            <td><strong>จ่ายบิลค่าไฟจริง</strong><br /><code>PV-7001-05</code></td>
+            <td>ค่าไฟฟ้า (หมวด 5)<br />ภาษีซื้อ (หมวด 1)<br />&nbsp;&nbsp;&nbsp;&nbsp;เงินฝากธนาคาร (หมวด 1)</td>
+            <td class="num"><strong>15,000.00</strong><br /><strong>1,050.00</strong><br /></td>
+            <td class="num"><br /><br /><strong>16,050.00</strong></td>
+            <td>พนักงานคีย์จ่ายบิลค่าไฟตามปกติ ไม่ต้องเปิดดูว่าเดือนก่อนเคยตั้งค้างจ่ายไว้หรือไม่</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="6" class="center">
+              <strong>พิสูจน์ยอดบัญชีค่าไฟฟ้า:</strong> เดือน ธ.ค. = <span class="cost">+15,000.00</span> · เดือน ม.ค. = <code>-15,000.00 + 15,000.00</code> = <span class="cost">0.00</span>
+              (ถ้าบิลจริง 10 ม.ค. มา <code>15,200.00</code> เดือน ม.ค. จะรับรู้เฉพาะส่วนต่าง <code>+200.00</code> โดยไม่แก้งบ ธ.ค.!)
+            </td>
+          </tr>
+        </tfoot>
+      </table></div>
+
+      <h3 id="ex-4-2">ตัวอย่าง 4.2 รายได้ค้างรับ — ส่งมอบงานบริการ ธ.ค. 20,000.00 (ออกใบเสร็จรับเงิน 15 ม.ค.) <span class="badge">ต้องกลับรายการ 1 ม.ค.</span></h3>
+      <div class="bc-ref-table-wrap"><table>
+        <thead>
+          <tr>
+            <th class="center">วันที่</th>
+            <th>เหตุการณ์ / เอกสาร</th>
+            <th>ชื่อรายการบัญชี</th>
+            <th class="num">เดบิต (Dr.)</th>
+            <th class="num">เครดิต (Cr.)</th>
+            <th>อธิบายเข้าใจง่าย</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-adj">
+            <td class="center"><code>31/12/69</code></td>
+            <td><strong>ตั้งรายได้ค้างรับ</strong><br /><code>JV-6912-02</code></td>
+            <td>รายได้ค้างรับ (หมวด 1)<br />&nbsp;&nbsp;&nbsp;&nbsp;รายได้ค่าบริการ (หมวด 4)</td>
+            <td class="num"><strong>20,000.00</strong><br /></td>
+            <td class="num"><br /><strong>20,000.00</strong></td>
+            <td>ส่งมอบงานจบใน ธ.ค. แล้ว จึงดึงรายได้ <code>20,000</code> เข้าปี 69</td>
+          </tr>
+          <tr class="row-trf">
+            <td class="center"><code>01/01/70</code></td>
+            <td><strong>กลับรายการอัตโนมัติ</strong><br /><code>JVR-6912-02</code></td>
+            <td>รายได้ค่าบริการ (หมวด 4)<br />&nbsp;&nbsp;&nbsp;&nbsp;รายได้ค้างรับ (หมวด 1)</td>
+            <td class="num"><strong>20,000.00</strong><br /></td>
+            <td class="num"><br /><strong>20,000.00</strong></td>
+            <td>สลับฝั่งล้างรายได้ค้างรับเป็น <code>0</code> รอออกใบเสร็จปกติในเดือน ม.ค.</td>
+          </tr>
+          <tr class="row-in">
+            <td class="center"><code>15/01/70</code></td>
+            <td><strong>ออกใบเสร็จรับเงิน</strong><br /><code>RV-7001-08</code> (VAT 7%)</td>
+            <td>เงินฝากธนาคาร (หมวด 1)<br />&nbsp;&nbsp;&nbsp;&nbsp;รายได้ค่าบริการ (หมวด 4)<br />&nbsp;&nbsp;&nbsp;&nbsp;ภาษีขาย (หมวด 2)</td>
+            <td class="num"><strong>21,400.00</strong><br /><br /></td>
+            <td class="num"><br /><strong>20,000.00</strong><br /><strong>1,400.00</strong></td>
+            <td>รับเงินจริงจากลูกค้าตามปกติ ยอดรายได้เดือน ม.ค. จะหักล้างเหลือ <code>0.00</code> พอดี</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="6" class="center">
+              <strong>พิสูจน์ยอดรายได้ค่าบริการ:</strong> ปี 69 (ธ.ค.) = <span class="cost">+20,000.00</span> · ปี 70 (ม.ค.) = <code>-20,000.00 + 20,000.00</code> = <span class="cost">0.00</span>
+            </td>
+          </tr>
+        </tfoot>
+      </table></div>
+
+      <h3 id="ex-4-3">ตัวอย่าง 4.3 ปรับปรุงอัตราแลกเปลี่ยนสิ้นงวด FX (<code>menu_gl_fx_revaluation</code> · เมนู 9021 ในรุ่น Professional และ Enterprise · เจ้าหนี้ 1,000 USD) <span class="badge">ต้องกลับรายการ 1 ม.ค.</span></h3>
+      <p>
+        วันที่ 15 ธ.ค. ซื้อสินค้าต่างประเทศ <code>1,000 USD</code> เรตวันรับของ <code>35.00 บาท/USD</code> = ตั้งเจ้าหนี้ <code>35,000.00 บาท</code> ·
+        วันที่ 31 ธ.ค. อัตราแลกเปลี่ยนปิดสิ้นปีขึ้นเป็น <code>36.00 บาท/USD</code> (หนี้ตีมูลค่าเป็น <code>36,000.00</code> จึงขาดทุน FX ชั่วคราว <code>1,000.00</code>) ·
+        วันที่ 20 ม.ค. โอนจ่ายเงินจริงเรต <code>36.20 บาท/USD</code> (= จ่ายจริง <code>36,200.00 บาท</code>)
+      </p>
+      <div class="bc-ref-table-wrap"><table>
+        <thead>
+          <tr>
+            <th class="center">วันที่</th>
+            <th>เหตุการณ์ / เอกสาร</th>
+            <th>ชื่อรายการบัญชี</th>
+            <th class="num">เดบิต (Dr.)</th>
+            <th class="num">เครดิต (Cr.)</th>
+            <th>อธิบายเข้าใจง่าย</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-adj">
+            <td class="center"><code>31/12/69</code></td>
+            <td><strong>ประเมิน FX สิ้นงวด</strong><br /><code>FX-6912-01</code></td>
+            <td>ขาดทุน FX ที่ยังไม่เกิดจริง (หมวด 5)<br />&nbsp;&nbsp;&nbsp;&nbsp;เจ้าหนี้การค้า ตปท. (หมวด 2)</td>
+            <td class="num"><strong>1,000.00</strong><br /></td>
+            <td class="num"><br /><strong>1,000.00</strong></td>
+            <td>ปรับยอดหนี้ในงบปี 69 จาก <code>35,000</code> → <code>36,000</code> ตามเรตวันสิ้นปี</td>
+          </tr>
+          <tr class="row-trf">
+            <td class="center"><code>01/01/70</code></td>
+            <td><strong>กลับรายการอัตโนมัติ</strong><br /><code>JVR-FX-6912-01</code></td>
+            <td>เจ้าหนี้การค้า ตปท. (หมวด 2)<br />&nbsp;&nbsp;&nbsp;&nbsp;ขาดทุน FX ที่ยังไม่เกิดจริง (หมวด 5)</td>
+            <td class="num"><strong>1,000.00</strong><br /></td>
+            <td class="num"><br /><strong>1,000.00</strong></td>
+            <td>คืนยอดเจ้าหนี้ในบัญชีย่อยกลับมาเป็น <code>35,000.00</code> ตามบิลเดิม เพื่อเตรียมตัดจ่ายจริง</td>
+          </tr>
+          <tr class="row-out">
+            <td class="center"><code>20/01/70</code></td>
+            <td><strong>โอนเงินจ่ายเจ้าหนี้</strong><br /><code>PV-7001-12</code> (เรต 36.20)</td>
+            <td>เจ้าหนี้การค้า ตปท. (หมวด 2)<br />ขาดทุน FX เกิดขึ้นจริง (หมวด 5)<br />&nbsp;&nbsp;&nbsp;&nbsp;เงินฝากธนาคาร (หมวด 1)</td>
+            <td class="num"><strong>35,000.00</strong><br /><strong>1,200.00</strong><br /></td>
+            <td class="num"><br /><br /><strong>36,200.00</strong></td>
+            <td>ปิดเจ้าหนี้เดิม <code>35,000</code> ด้วยเงิน <code>36,200</code> — ต้นทุนสินค้าไม่เปลี่ยน (TAS 21)</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="6" class="center">
+              <strong>พิสูจน์ขาดทุน FX สุทธิ:</strong> ปี 69 = <span class="neg">-1,000.00</span> · ปี 70 = <code>+1,000.00 − 1,200.00</code> = <span class="neg">-200.00</span> ·
+              <strong>รวม 2 ปี = ขาดทุน <code>1,200.00 บาท</code></strong> ตรงกับเงินจ่ายเกินจริงเป๊ะ! <em>(ถ้าเรตลงจะเป็นกำไร FX สลับด้านกัน)</em>
+            </td>
+          </tr>
+        </tfoot>
+      </table></div>
+
+      <h3 id="ex-4-4">ตัวอย่าง 4.4 รายการปรับปรุงที่ "ไม่ต้องกลับรายการ" (ค่าเสื่อมราคา · ค่าเช่าจ่ายล่วงหน้า · ปิด VAT ภ.พ.30)</h3>
+      <div class="bc-ref-table-wrap"><table>
+        <thead>
+          <tr>
+            <th>รายการ / เมนูในระบบ</th>
+            <th class="center">วันที่</th>
+            <th>ชื่อรายการบัญชี (Dr. / Cr.)</th>
+            <th class="num">เดบิต (Dr.)</th>
+            <th class="num">เครดิต (Cr.)</th>
+            <th>ทำไมจึง "ไม่กลับรายการ"?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>(ก) ค่าเสื่อมราคาประจำเดือน</strong><br /><code>menu_asset_transfers</code> (<code>fa_depreciation.go</code>)</td>
+            <td class="center"><code>31/12/69</code></td>
+            <td>ค่าเสื่อมราคา — อุปกรณ์ (หมวด 5)<br />&nbsp;&nbsp;&nbsp;&nbsp;ค่าเสื่อมราคาสะสม — อุปกรณ์ (หมวด 1)</td>
+            <td class="num"><strong>2,000.00</strong><br /></td>
+            <td class="num"><br /><strong>2,000.00</strong></td>
+            <td>เป็นการตัดมูลค่าใช้งานจริงของเดือนนั้น ไม่มีการจ่ายซ้ำซ้อนในเดือนหน้า ค่าเสื่อมสะสมต้องทบไปเรื่อยๆ</td>
+          </tr>
+          <tr>
+            <td><strong>(ข) ตัดจ่ายล่วงหน้า</strong><br />(จ่ายค่าเช่าทั้งปีไว้ <code>120,000</code>)</td>
+            <td class="center"><code>31/12/69</code></td>
+            <td>ค่าเช่าสำนักงาน (หมวด 5)<br />&nbsp;&nbsp;&nbsp;&nbsp;ค่าเช่าจ่ายล่วงหน้า (หมวด 1)</td>
+            <td class="num"><strong>10,000.00</strong><br /></td>
+            <td class="num"><br /><strong>10,000.00</strong></td>
+            <td>เดือน ธ.ค. ใช้พื้นที่จริงไป 1 เดือน (<code>1/12</code>) ยอด <code>ค่าเช่าจ่ายล่วงหน้า</code> ต้องลดลงถาวรเหลือ 11 เดือน</td>
+          </tr>
+          <tr class="row-out">
+            <td><strong>(ค-1) ปิด VAT ภ.พ.30: ต้องนำส่ง</strong><br />(ภาษีขาย <code>35,000</code> &gt; ภาษีซื้อ <code>21,000</code>)</td>
+            <td class="center"><code>31/12/69</code></td>
+            <td>ภาษีขาย (หมวด 2)<br />&nbsp;&nbsp;&nbsp;&nbsp;ภาษีซื้อ (หมวด 1)<br />&nbsp;&nbsp;&nbsp;&nbsp;เจ้าหนี้กรมสรรพากร (หมวด 2)</td>
+            <td class="num"><strong>35,000.00</strong><br /><br /></td>
+            <td class="num"><br /><strong>21,000.00</strong><br /><strong>14,000.00</strong></td>
+            <td>ล้างภาษีซื้อ–ขายของเดือน ธ.ค. เป็น <code>0</code> ทั้งคู่ ยกยอด <code>เจ้าหนี้กรมสรรพากร 14,000</code> รอจ่าย ภ.พ.30 ภายใน 15 ม.ค. (ตอนจ่ายจริงลง <code>Dr. เจ้าหนี้กรมสรรพากร / Cr. เงินฝากธนาคาร</code>)</td>
+          </tr>
+          <tr class="row-in">
+            <td><strong>(ค-2) ปิด VAT ภ.พ.30: เครดิตยกไป</strong><br />(ภาษีซื้อ <code>28,000</code> &gt; ภาษีขาย <code>20,000</code>)</td>
+            <td class="center"><code>31/12/69</code></td>
+            <td>ภาษีขาย (หมวด 2)<br />ลูกหนี้กรมสรรพากร / เครดิตภาษีซื้อยกไป (หมวด 1)<br />&nbsp;&nbsp;&nbsp;&nbsp;ภาษีซื้อ (หมวด 1)</td>
+            <td class="num"><strong>20,000.00</strong><br /><strong>8,000.00</strong><br /></td>
+            <td class="num"><br /><br /><strong>28,000.00</strong></td>
+            <td>ล้างภาษีซื้อ–ขายเป็น <code>0</code> แล้วยกสิทธิ์เครดิต <code>8,000.00</code> ไปหักลบภาษีขายในงวด ม.ค. ต่อได้ทันที</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <section id="cogs-close">
+      <h2 id="cogs-close-title">5. ตัวอย่างปิดต้นทุนขาย &amp; สินค้าคงเหลือ: เทียบ Periodic vs Perpetual บนโจทย์เดียวกัน</h2>
+      <aside>
+        <strong>โจทย์ตัวอย่างเดียวกันสำหรับเปรียบเทียบ (ตัวเลขจริงจาก Stock Card ต้นทุนเฉลี่ย/FIFO/ฯลฯ):</strong>
+        <ul style="margin:6px 0 0 18px;padding:0">
+          <li><b>สินค้าคงเหลือต้นงวด (ยกมา):</b> <code>50,000.00</code></li>
+          <li><b>ระหว่างงวด:</b> ซื้อสินค้า <code>200,000.00</code> · ค่าขนส่งเข้าตามบิลที่รวมในทุนปกติ <code>5,000.00</code> · ส่งคืนผู้ขาย <code>10,000.00</code> · ส่วนลดรับจากใบลดหนี้ปรับราคาสินค้า <code>5,000.00</code> (ใช้วิธีเฉลี่ยขณะมีสินค้าคงเหลือ แยกจากส่วนลดท้ายบิลและต้นทุนแฝง) <em>(รวมซื้อสุทธิ = <code>200,000 + 5,000 − 10,000 − 5,000 = 190,000.00</code>)</em></li>
+          <li><b>ยอดขายสินค้า (ไม่รวม VAT):</b> <code>350,000.00</code> · <b>สินค้าคงเหลือปลายงวด (จาก Stock Card ที่คำนวณแล้ว):</b> <code>60,000.00</code></li>
+          <li><b>ต้นทุนขาย (COGS) ที่ถูกต้องตามหลักบัญชี:</b> <code>ต้นงวด 50,000 + ซื้อสุทธิ 190,000 − ปลายงวด 60,000</code> = <b><code>180,000.00 บาท</code></b> (กำไรขั้นต้น = <code>350,000 − 180,000 = 170,000.00</code>)</li>
+        </ul>
+      </aside>
+
+      <h3 id="ex-5-1">ตัวอย่าง 5.1 โหมด Periodic (<code>inventory_gl_post = 0</code>) — ใช้หน้าจอ <code>menu_product_sale_cost_close</code></h3>
+      <p>ระหว่างงวด ระบบลงซื้อ/ค่าขนส่งเข้า/ส่งคืน/ส่วนลดรับ ไว้ที่บัญชีหมวด <code>51xx</code> (ยังไม่ได้แตะบัญชี <code>สินค้าคงเหลือ</code>) จึงมี <strong>2 แบบ</strong> ตามรอบการปิดงวด:</p>
+
+      <h4>5.1A ปิดงวดเดือนระหว่างปี (Interim Monthly Close) — <span class="badge">ต้องกลับรายการวันที่ 1 เดือนถัดไป</span></h4>
+      <p><strong>เหตุผล:</strong> ระหว่างปีเรายังอยากให้บัญชี <code>ซื้อสินค้า / ส่งคืน / ส่วนลดรับ</code> สะสมยอดตั้งแต่ต้นปีไปจนถึงสิ้นปี (ไม่ล้างทิ้งกลางปี) จึงบันทึกเฉพาะ <strong>ผลต่างระหว่างสินค้าต้นงวดกับปลายงวด</strong> แล้วกลับรายการวันที่ 1 เดือนถัดไป:</p>
+      <div class="bc-ref-table-wrap"><table>
+        <thead>
+          <tr>
+            <th class="center">วันที่</th>
+            <th>รายการ / เอกสาร</th>
+            <th>ชื่อรายการบัญชี</th>
+            <th class="num">เดบิต (Dr.)</th>
+            <th class="num">เครดิต (Cr.)</th>
+            <th>ผลลัพธ์ในงบเดือนนี้</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-in">
+            <td class="center"><code>31/01/69</code></td>
+            <td><strong>ปิดสินค้าคงเหลือรายเดือน</strong><br /><code>JV-COGS-M01</code> (<code>journal_type = 0</code>)</td>
+            <td>สินค้าคงเหลือ — ปลายงวด (หมวด 1)<br />&nbsp;&nbsp;&nbsp;&nbsp;สินค้าคงเหลือ — ต้นงวด (หมวด 1)<br />&nbsp;&nbsp;&nbsp;&nbsp;ต้นทุนขาย — เปลี่ยนแปลงสินค้าคงเหลือ (หมวด 5)</td>
+            <td class="num"><strong>60,000.00</strong><br /><br /></td>
+            <td class="num"><br /><strong>50,000.00</strong><br /><strong>10,000.00</strong></td>
+            <td>หมวด 1 เหลือสินค้า <code>60,000.00</code> ตรง Stock Card<br />หมวด 5 รวม = ซื้อสุทธิ <code>190,000 − 10,000 = 180,000.00</code></td>
+          </tr>
+          <tr class="row-trf">
+            <td class="center"><code>01/02/69</code></td>
+            <td><strong>กลับรายการอัตโนมัติ</strong><br /><code>JVR-COGS-M01</code> (<code>journal_type = 0</code>)</td>
+            <td>สินค้าคงเหลือ — ต้นงวด (หมวด 1)<br />ต้นทุนขาย — เปลี่ยนแปลงสินค้าคงเหลือ (หมวด 5)<br />&nbsp;&nbsp;&nbsp;&nbsp;สินค้าคงเหลือ — ปลายงวด (หมวด 1)</td>
+            <td class="num"><strong>50,000.00</strong><br /><strong>10,000.00</strong><br /></td>
+            <td class="num"><br /><br /><strong>60,000.00</strong></td>
+            <td>คืนสถานะกลับเป็นต้นงวดสะสม เพื่อสิ้นเดือน ก.พ. คิดยอดสะสมจากต้นปีถึง ก.พ. ใหม่ได้ทันทีไม่เบิ้ล</td>
+          </tr>
+        </tbody>
+      </table></div>
+
+      <h4>5.1B ปิดงบสิ้นปี (Year-End COGS Closing) — <span class="badge">ไม่กลับรายการ</span></h4>
+      <p><strong>เหตุผล:</strong> วันสิ้นปี (31 ธ.ค.) ต้องล้างบัญชี <code>ซื้อสินค้า / ค่าขนส่งเข้า / ส่งคืน / ส่วนลดรับ / สินค้าต้นงวด</code> ทั้งหมดให้เป็น <code>0.00</code> เพื่อสรุปยอด <strong>ต้นทุนขาย (COGS)</strong> ก้อนเดียว และตั้ง <strong>สินค้าคงเหลือปลายงวด</strong> ยกไปปีถัดไป:</p>
+      <div class="bc-ref-table-wrap"><table>
+        <thead>
+          <tr>
+            <th class="center">วันที่</th>
+            <th>เอกสารปิดต้นทุนขาย</th>
+            <th>ชื่อรายการบัญชี</th>
+            <th class="num">เดบิต (Dr.)</th>
+            <th class="num">เครดิต (Cr.)</th>
+            <th>ความหมาย</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-in">
+            <td class="center" rowspan="7"><code>31/12/69</code></td>
+            <td rowspan="7"><strong>ปิดต้นทุนขายสิ้นปี (Periodic)</strong><br /><code>JV-COGS-Y69</code><br />(<code>journal_type = 0</code> · ไม่กลับรายการ)</td>
+            <td>สินค้าคงเหลือ — ปลายงวด (หมวด 1 · จาก Stock Card)</td>
+            <td class="num"><strong>60,000.00</strong></td>
+            <td class="num"></td>
+            <td>ตั้งยอดสินค้าคงเหลือยกไปปี 70 ให้ตรง Stock Card</td>
+          </tr>
+          <tr class="row-in">
+            <td>ส่งคืนสินค้า (หมวด 5)</td>
+            <td class="num"><strong>10,000.00</strong></td>
+            <td class="num"></td>
+            <td>ล้างบัญชีส่งคืนสินค้า (เดิมอยู่ฝั่ง Cr.) เป็น <code>0.00</code></td>
+          </tr>
+          <tr class="row-in">
+            <td>ส่วนลดรับ (หมวด 5)</td>
+            <td class="num"><strong>5,000.00</strong></td>
+            <td class="num"></td>
+            <td>ล้างบัญชีส่วนลดรับ (เดิมอยู่ฝั่ง Cr.) เป็น <code>0.00</code></td>
+          </tr>
+          <tr class="row-adj">
+            <td><strong>ต้นทุนขาย (COGS · หมวด 5)</strong></td>
+            <td class="num cost"><strong>180,000.00</strong></td>
+            <td class="num"></td>
+            <td><strong>ยอดต้นทุนขายสุทธิของปี 69</strong> (รอปิดเข้ากำไรสะสมในขั้นที่ 6)</td>
+          </tr>
+          <tr class="row-out">
+            <td>&nbsp;&nbsp;&nbsp;&nbsp;สินค้าคงเหลือ — ต้นงวด (หมวด 1)</td>
+            <td class="num"></td>
+            <td class="num"><strong>50,000.00</strong></td>
+            <td>ล้างสินค้ายกมาต้นปี 69 ออกไปเป็นต้นทุนขาย</td>
+          </tr>
+          <tr class="row-out">
+            <td>&nbsp;&nbsp;&nbsp;&nbsp;ซื้อสินค้า (หมวด 5)</td>
+            <td class="num"></td>
+            <td class="num"><strong>200,000.00</strong></td>
+            <td>ล้างบัญชียอดซื้อสินค้า (เดิมอยู่ฝั่ง Dr.) เป็น <code>0.00</code></td>
+          </tr>
+          <tr class="row-out">
+            <td>&nbsp;&nbsp;&nbsp;&nbsp;ค่าขนส่งเข้า (หมวด 5)</td>
+            <td class="num"></td>
+            <td class="num"><strong>5,000.00</strong></td>
+            <td>ล้างบัญชีค่าขนส่งเข้า (เดิมอยู่ฝั่ง Dr.) เป็น <code>0.00</code></td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th colspan="3" class="num">รวมสมดุล JV ปิดต้นทุนขายสิ้นปี (SUM Dr. == SUM Cr.)</th>
+            <th class="num"><strong>255,000.00</strong></th>
+            <th class="num"><strong>255,000.00</strong></th>
+            <th>ทุกบัญชีซื้อ/ต้นงวดเป็น 0 · เหลือสินค้า 60,000 + COGS 180,000</th>
+          </tr>
+        </tfoot>
+      </table></div>
+
+      <h3 id="ex-5-2">ตัวอย่าง 5.2 โหมด Perpetual (<code>inventory_gl_post = 1</code>) กระทบยอด Stock Card กับ GL โดยไม่ลง JV ปิดซื้อซ้ำ</h3>
+      <p>ในโหมด Perpetual ระบบลงบัญชีสต็อกรายบิลมาตลอดงวดแล้ว จึง <strong>ห้ามลง JV ปิดซื้อ 5.1 ซ้ำเด็ดขาด</strong> (ไม่งั้นจะดับเบิลต้นทุนขายเป็นสองเท่า!): หน้าจอ <code>menu_product_sale_cost_close</code> จะสรุปยอดตรวจสอบดังนี้:</p>
+      <div class="bc-ref-table-wrap"><table>
+        <thead>
+          <tr>
+            <th>รายการที่เกิดระหว่างงวด (บันทึกอัตโนมัติรายบิล)</th>
+            <th>บัญชีที่ใช้ใน Perpetual</th>
+            <th class="num">ผลรวมยอดเดบิต</th>
+            <th class="num">ผลรวมยอดเครดิต</th>
+            <th class="num">ยอดคงเหลือ GL</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ยอดยกมาต้นงวด</td>
+            <td>สินค้าคงเหลือ (หมวด 1)</td>
+            <td class="num">50,000.00</td>
+            <td class="num"></td>
+            <td class="num"><strong>50,000.00</strong></td>
+          </tr>
+          <tr class="row-in">
+            <td>ซื้อสินค้า + ค่าขนส่งเข้า (รวมในทุนปกติตามบิล)</td>
+            <td><code>Dr.</code> สินค้าคงเหลือ</td>
+            <td class="num">205,000.00</td>
+            <td class="num"></td>
+            <td class="num"><strong>255,000.00</strong></td>
+          </tr>
+          <tr class="row-adj">
+            <td>ส่งคืนผู้ขาย + ลดราคาสินค้าตามใบลดหนี้ (Action <code>18</code> = <code>sum_of_cost</code>)</td>
+            <td><code>Cr.</code> สินค้าคงเหลือ</td>
+            <td class="num"></td>
+            <td class="num">15,000.00</td>
+            <td class="num"><strong>240,000.00</strong></td>
+          </tr>
+          <tr class="row-out">
+            <td>บิลขายทุกใบตลอดงวด (Action <code>101/103</code>)</td>
+            <td><code>Dr. ต้นทุนขาย 180,000 / Cr. สินค้าคงเหลือ 180,000</code></td>
+            <td class="num"></td>
+            <td class="num">180,000.00</td>
+            <td class="num cost"><strong>60,000.00</strong></td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th colspan="2" class="num">Stock Card = <strong>60,000.00</strong> · GL สินค้าคงเหลือ = 255,000.00 − 195,000.00 = <strong>60,000.00</strong></th>
+            <th class="num">255,000.00</th>
+            <th class="num">195,000.00</th>
+            <th class="num cost">Diff = 0.00 ✅</th>
+          </tr>
+        </tfoot>
+      </table></div>
+      <aside class="warn">
+        <strong>สิ่งที่ต้องตรวจเพิ่มใน Perpetual ก่อนปิดงวด (<code>104/105</code> &amp; <code>PPV</code>):</strong>
+        <ul style="margin:6px 0 0 18px;padding:0">
+          <li><b>ผลต่างต้นทุน <code>104/105</code></b> ตรวจผลต่างตอนรับเข้าปิดส่วนขาดและผลต่างจากใบขายล็อกทุนแยกจากยอดขาย <code>101/103</code> ใช้ผลต่างจริงของรายการ บวกลง Dr.104 / Cr.105 ลบให้สลับด้าน ศูนย์ไม่ลงคู่ปรับ เช่น ใบขายล็อกทุนมาตรฐาน <a href="../costing/itemcalcstandardcost.html#ex-9">IV6908-015</a> ตัดตามที่ล็อก 250.00 จากทุนมาตรฐาน 270.00 จึงมีผลต่าง +20.00 บาท</li>
+          <li><b>ผลต่างราคา</b> วิธีมาตรฐานใช้ <code>104</code> สำหรับ PPV ซื้อ รับซื้อ และเพิ่มหรือลดหนี้เพื่อปรับราคาซื้ออย่างเดียว ตรวจ <code>1802</code> สำหรับส่วนต่างระหว่างยอดส่งคืนก่อน VAT กับต้นทุนสินค้าที่ตัดออกทั้ง PT และ PIA รวมกรณีลดมูลค่าจากการรับ <code>311</code> และกรณีบิลคืนมียอดศูนย์ อย่าลงผลต่างเดียวกันซ้ำทั้งสองบัญชี ตรวจสอบและปิดยอด PPV เข้าต้นทุนขายหรือปันส่วนตาม TAS 2 หากมีสาระสำคัญ</li>
+        </ul>
+      </aside>
+
+      <h3 id="ex-5-3">ตัวอย่าง 5.3 ปรับลดมูลค่าสินค้าตาม NRV ตอนสิ้นปี (ใช้ได้ทั้ง Periodic และ Perpetual)</h3>
+      <p>สิ้นปีพบว่าสินค้าที่ตีราคาทุนไว้ <code>60,000.00 บาท</code> ราคาขายสุทธิที่จะได้รับจริง (NRV) เหลือเพียง <code>52,000.00 บาท</code> (ตกรุ่น/เสื่อมสภาพ <code>8,000.00 บาท</code>):</p>
+      <div class="bc-ref-table-wrap"><table>
+        <thead>
+          <tr>
+            <th class="center">วันที่</th>
+            <th>รายการ</th>
+            <th>ชื่อรายการบัญชี</th>
+            <th class="num">เดบิต (Dr.)</th>
+            <th class="num">เครดิต (Cr.)</th>
+            <th>กลับรายการ?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-out">
+            <td class="center"><code>31/12/69</code></td>
+            <td><strong>ปรับลดมูลค่า NRV</strong><br /><code>JV-NRV-69</code> (<code>journal_type = 0</code>)</td>
+            <td>ขาดทุนจากการปรับลดมูลค่าสินค้า (หมวด 5)<br />&nbsp;&nbsp;&nbsp;&nbsp;ค่าเผื่อการลดมูลค่าสินค้า (หักจากหมวด 1)</td>
+            <td class="num"><strong>8,000.00</strong><br /></td>
+            <td class="num"><br /><strong>8,000.00</strong></td>
+            <td><strong>ไม่กลับ</strong> (คงไว้ในงบจนกว่าจะขาย/ทำลายหรือกลับรายการส่วนต่างปีหน้าเมื่อราคาฟื้นตัว)</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <section id="cutoff-diff">
+      <h2 id="cutoff-diff-title">6. ตัวอย่างการล็อกงวด (Snapshot) &amp; ปรับผลต่างต้นทุนงวดก่อน (Shadow Recalc &amp; Diff)</h2>
+      <p>
+        <strong>ตัวอย่าง</strong> บริษัทลง JV ปิดปี 69 ในขั้นที่ 6 แล้วจึงล็อกงวด <code>lock_date = 31/12/69</code> ในขั้นที่ 7 พร้อมเก็บ <code>ic_period_snapshot</code> มูลค่าสินค้าคงเหลือ <code>60,000.00 บาท</code>
+        ต่อมาในเดือน ก.พ. 70 ขณะที่งวด ม.ค. 70 ยังเปิดอยู่ ทีมงานพบข้อผิดพลาดสูตรคำนวณบางเคสในปี 69 และสั่งจำลองคำนวณเทียบ (<strong>Shadow Recalculate</strong>) พบว่ามูลค่าที่ควรเป็นคือ <code>57,000.00 บาท</code> (<strong>ผลต่าง Diff = <code>-3,000.00 บาท</code></strong>)
+      </p>
+
+      <h3 id="ex-6-1">6.1 หน้าจอจำลองคำนวณเทียบ 3 ช่อง (Preview ก่อนอนุมัติ)</h3>
+      <div class="bc-ref-table-wrap"><table>
+        <thead>
+          <tr>
+            <th>รหัสสินค้า / คลัง</th>
+            <th class="num">ยอดเดิมที่ปิดงบไว้ (Frozen 31/12/69)</th>
+            <th class="num">ยอดคำนวณใหม่ (Simulated)</th>
+            <th class="num">ผลต่าง (Diff = ใหม่ − เดิม)</th>
+            <th>ผลกระทบ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-out">
+            <td><strong>ITEM-A · คลัง 01</strong> (<code>100 ชิ้น</code>)</td>
+            <td class="num">60,000.00</td>
+            <td class="num">57,000.00</td>
+            <td class="num neg"><strong>-3,000.00</strong></td>
+            <td>สินค้าในงบเก่าสูงเกินจริง <code>3,000.00</code> (งบปี 69 ที่ยื่นแล้วห้ามแก้ทับ!)</td>
+          </tr>
+        </tbody>
+      </table></div>
+
+      <h3 id="ex-6-2">6.2 สร้างใบปรับผลต่างงวดเก่า <code>AD (qty = 0)</code> พร้อม JV วันที่ <code>01/01/70</code> ซึ่งเป็นวันแรกของงวดเปิด</h3>
+      <p>เมื่ออนุมัติผลต่างจากการจำลอง ให้ AD ปรับเฉพาะมูลค่าใน Stock Card และให้ JV ที่อ้างถึงกันปรับบัญชีครั้งเดียวทั้งใน Periodic และ Perpetual ตารางด้านล่างแสดงสองทางเลือกสำหรับ JV ให้เลือกเพียงกรณีเดียว</p>
+      <p>แยกใบปรับนี้ออกจาก AD สต็อกปกติ ซึ่ง Periodic รอลงตอนปิดงวด ส่วน Perpetual ใช้คู่บัญชีปรับสต็อกตามรายการ โดยวิธีมาตรฐานรักษามูลค่าตามอัตราเดิมเมื่อ AD ปกติปรับเฉพาะมูลค่า ห้ามใช้คู่บัญชี AD ปกติซ้ำกับ JV ผลต่างงวดเก่า</p>
+      <div class="bc-ref-table-wrap"><table>
+        <thead>
+          <tr>
+            <th>ระดับความสำคัญของยอด Diff (ตาม TAS 8 / TFRS for NPAEs บทที่ 5)</th>
+            <th class="center">วันที่เอกสารปรับ</th>
+            <th>ชื่อรายการบัญชี (Dr. / Cr.)</th>
+            <th class="num">เดบิต (Dr.)</th>
+            <th class="num">เครดิต (Cr.)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-adj">
+            <td><strong>กรณี 1: ปิดงวดเดือนในรอบปีเดียวกัน หรือ Diff ไม่มีสาระสำคัญ</strong><br /><em>(เช่น ต่างหลักร้อย/ไม่กระทบการตัดสินใจ)</em></td>
+            <td class="center"><code>01/01/70</code><br />(JV คู่กับ <code>AD qty=0</code>)</td>
+            <td>ต้นทุนขาย / ผลต่างปรับปรุงต้นทุนงวดก่อน (หมวด 5)<br />&nbsp;&nbsp;&nbsp;&nbsp;สินค้าคงเหลือ (หมวด 1)</td>
+            <td class="num"><strong>3,000.00</strong><br /></td>
+            <td class="num"><br /><strong>3,000.00</strong></td>
+          </tr>
+          <tr class="row-out">
+            <td><strong>กรณี 2: ปิดงบปีไปแล้ว และ Diff มีสาระสำคัญ (Prior-Period Error)</strong><br /><em>(เพื่อไม่ให้กำไรขาดทุนปีใหม่ 70 บิดเบือน)</em></td>
+            <td class="center"><code>01/01/70</code><br />(JV คู่กับ <code>AD qty=0</code>)</td>
+            <td>กำไร(ขาดทุน)สะสมต้นงวด (หมวด 3)<br />&nbsp;&nbsp;&nbsp;&nbsp;สินค้าคงเหลือ (หมวด 1)</td>
+            <td class="num"><strong>3,000.00</strong><br /></td>
+            <td class="num"><br /><strong>3,000.00</strong></td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="5" class="center">
+              <strong>หลังอนุมัติ</strong> ยอดงวดปี 69 ที่ล็อกไว้ยังคง <code>60,000.00</code> วันที่ 01/01/70 ใบ AD ลดมูลค่าสต็อก 3,000.00 บาทโดยไม่เปลี่ยนจำนวน และ JV ลดบัญชีสินค้าคงเหลือเท่ากัน ทั้งสองยอดจึงเป็น <span class="cost">57,000.00</span> บาท หาก <code>Diff = +3,000.00</code> ให้สลับด้านเป็น Dr. สินค้าคงเหลือ / Cr. คู่ปรับ
+            </td>
+          </tr>
+        </tfoot>
+      </table></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <section id="year-end-close">
+      <h2 id="year-end-close-title">7. ตัวอย่างปิดบัญชีรายได้–ค่าใช้จ่ายสิ้นปีเข้ากำไรสะสม (<code>menu_gl_end_of_year</code>, <code>journal_type = 2</code>)</h2>
+      <p>
+        <strong>ขั้นที่ 6 สำหรับงวดสิ้นปี</strong> เมื่อผ่านขั้นที่ 1–5 แล้ว ให้บันทึกใบปิดปีลงวันที่ 31/12/69 ก่อนล็อกงวดในขั้นที่ 7
+        หน้าจอ <code>menu_gl_end_of_year</code> (<code>workflow.go:768-824</code> · <code>trans_flag = 1999</code>) จะรวบยอด <strong>หมวด 4 (รายได้)</strong> และ <strong>หมวด 5 (ต้นทุนขาย + ค่าใช้จ่าย)</strong> ทั้งหมดตลอดปีมาล้างเป็น <code>0.00</code> แล้วโอนกำไรสุทธิเข้า <strong>กำไร(ขาดทุน)สะสม</strong>:
+      </p>
+
+      <div class="bc-ref-table-wrap"><table>
+        <thead>
+          <tr>
+            <th class="center">วันที่</th>
+            <th>เอกสารปิดบัญชีสิ้นปี</th>
+            <th>ชื่อรายการบัญชี</th>
+            <th class="num">เดบิต (Dr.)</th>
+            <th class="num">เครดิต (Cr.)</th>
+            <th>ความหมาย</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-adj">
+            <td class="center" rowspan="10"><code>31/12/69</code></td>
+            <td rowspan="10"><strong>ปิดบัญชีสิ้นปี 2569</strong><br /><code>JV-CLOSE-69</code><br />(<code>trans_flag = 1999</code><br /><code>journal_type = 2</code><br />· ไม่กลับรายการ)</td>
+            <td>รายได้จากการขายสินค้า (หมวด 4)</td>
+            <td class="num"><strong>350,000.00</strong></td>
+            <td class="num"></td>
+            <td>ล้างรายได้ขาย (จากตัวอย่างข้อ 5) ให้เหลือ <code>0.00</code></td>
+          </tr>
+          <tr class="row-adj">
+            <td>รายได้ค่าบริการ (หมวด 4)</td>
+            <td class="num"><strong>20,000.00</strong></td>
+            <td class="num"></td>
+            <td>ล้างรายได้บริการ (จากตัวอย่าง 4.2) ให้เหลือ <code>0.00</code></td>
+          </tr>
+          <tr class="row-trf">
+            <td>&nbsp;&nbsp;&nbsp;&nbsp;ต้นทุนขาย COGS (หมวด 5)</td>
+            <td class="num"></td>
+            <td class="num"><strong>180,000.00</strong></td>
+            <td>ล้างต้นทุนขาย (จากข้อ 5 — ใช้ได้ทั้ง Periodic/Perpetual) เป็น <code>0.00</code></td>
+          </tr>
+          <tr class="row-trf">
+            <td>&nbsp;&nbsp;&nbsp;&nbsp;ค่าไฟฟ้า (หมวด 5)</td>
+            <td class="num"></td>
+            <td class="num"><strong>15,000.00</strong></td>
+            <td>ล้างค่าไฟฟ้า (จากตัวอย่าง 4.1) ให้เหลือ <code>0.00</code></td>
+          </tr>
+          <tr class="row-trf">
+            <td>&nbsp;&nbsp;&nbsp;&nbsp;ขาดทุน FX ที่ยังไม่เกิดจริง (หมวด 5)</td>
+            <td class="num"></td>
+            <td class="num"><strong>1,000.00</strong></td>
+            <td>ล้างขาดทุนอัตราแลกเปลี่ยนสิ้นปี (จากตัวอย่าง 4.3) ให้เหลือ <code>0.00</code></td>
+          </tr>
+          <tr class="row-trf">
+            <td>&nbsp;&nbsp;&nbsp;&nbsp;ค่าเสื่อมราคา (หมวด 5 · <code>2,000×12</code>)</td>
+            <td class="num"></td>
+            <td class="num"><strong>24,000.00</strong></td>
+            <td>ล้างค่าเสื่อมราคาทั้งปี (จากตัวอย่าง 4.4 ก) ให้เหลือ <code>0.00</code></td>
+          </tr>
+          <tr class="row-trf">
+            <td>&nbsp;&nbsp;&nbsp;&nbsp;ค่าเช่าสำนักงาน (หมวด 5)</td>
+            <td class="num"></td>
+            <td class="num"><strong>10,000.00</strong></td>
+            <td>ล้างค่าเช่าที่ตัดจ่ายเดือน ธ.ค. (จากตัวอย่าง 4.4 ข) ให้เหลือ <code>0.00</code></td>
+          </tr>
+          <tr class="row-trf">
+            <td>&nbsp;&nbsp;&nbsp;&nbsp;ขาดทุนจากการปรับลดมูลค่าสินค้า NRV (หมวด 5)</td>
+            <td class="num"></td>
+            <td class="num"><strong>8,000.00</strong></td>
+            <td>ล้างขาดทุนปรับลด NRV (จากตัวอย่าง 5.3) ให้เหลือ <code>0.00</code></td>
+          </tr>
+          <tr class="row-trf">
+            <td>&nbsp;&nbsp;&nbsp;&nbsp;เงินเดือนและค่าใช้จ่ายบริหาร (หมวด 5)</td>
+            <td class="num"></td>
+            <td class="num"><strong>120,000.00</strong></td>
+            <td>ล้างค่าใช้จ่ายอื่นๆ ทั้งปีให้เหลือ <code>0.00</code></td>
+          </tr>
+          <tr class="row-in">
+            <td>&nbsp;&nbsp;&nbsp;&nbsp;<strong>กำไร(ขาดทุน)สะสม (หมวด 3 · <code>close_to_account</code>)</strong></td>
+            <td class="num"></td>
+            <td class="num cost"><strong>12,000.00</strong></td>
+            <td><strong>กำไรสุทธิปี 69</strong> (<code>370,000 − 358,000 = +12,000</code> · ถ้าขาดทุนจะลงฝั่ง <b>Dr.</b> แทน)</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th colspan="3" class="num">รวมสมดุลปิดบัญชีสิ้นปี (SUM Dr. == SUM Cr.)</th>
+            <th class="num"><strong>370,000.00</strong></th>
+            <th class="num"><strong>370,000.00</strong></th>
+            <th>หมวด 4 &amp; 5 เป็น 0.00 ทั้งหมด · หมวด 1, 2, 3 ยกยอดขึ้นปี 70</th>
+          </tr>
+        </tfoot>
+      </table></div>
+
+      <aside class="ok">
+        <strong>ตรวจยอดหลังลง JV ปิดปีในขั้นที่ 6 และล็อกงวดพร้อมบันทึก Snapshot ในขั้นที่ 7</strong>
+        <ul style="margin:6px 0 0 18px;padding:0">
+          <li><b>บัญชีที่เริ่ม <code>0.00</code> ในวันขึ้นปีใหม่ (<code>01/01/70</code>):</b> รายได้ทุกบัญชี (หมวด 4) และ ต้นทุน/ค่าใช้จ่ายทุกบัญชี (หมวด 5) — <em>ยกเว้นใบกลับรายการอัตโนมัติ <code>JVR-</code> ในข้อ 4 ที่ตั้งรอหักบิลจริงของเดือน ม.ค.</em></li>
+          <li><b>บัญชีที่ยกยอดต่อเนื่อง (Balance Carry Forward):</b> เงินสด, ธนาคาร, ลูกหนี้, <b>สินค้าคงเหลือ (<code>60,000.00</code> หัก ค่าเผื่อการลดมูลค่าสินค้า <code>8,000.00</code> เหลือสุทธิ <code>52,000.00</code>)</b>, ค่าเสื่อมสะสม, เจ้าหนี้, ทุน และ <b>กำไรสะสม (บวกเพิ่ม <code>+12,000.00</code>)</b></li>
+        </ul>
+      </aside>
+    </section>
+
+  </main>
+
+</body>
+
+</html>
