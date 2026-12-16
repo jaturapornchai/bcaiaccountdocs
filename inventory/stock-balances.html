@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="เอกสารนี้อธิบายวิธีคำนวณยอดสินค้า ตั้งแต่บันทึกยอดยกมา ยกเลิกและเรียกคืนเอกสาร ไปจนถึงการคำนวณต้นทุน การตรวจสินค้าก่อนขาย และการสั่งซื้อเพิ่ม โดยคงเงื่อนไขที่แตกต่างกันของแต่ละหน้าจอไว้เพื่อใช้พัฒนาระบบให้ได้ผลแบบเดิม">
+<title>ระบบสต็อกและยอดค้างรับ ค้างจอง ค้างส่ง</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#162f31;--soft:#506a6c;--teal:#006c62;--line:#d4e3e0;--tint:#e5f4f0;--top:66px;--paper:#fff;--bg:#f5f8f7;--gutter:clamp(20px,3.4vw,56px);scroll-padding-top:calc(var(--top) + 22px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.78 "Leelawadee UI","Noto Sans Thai","Thonburi",Tahoma,sans-serif}
+a{color:var(--teal);text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:7px;background:none;padding:6px 12px}
+:focus-visible{outline:3px solid #ebac4d;outline-offset:2px}
+.bar{position:sticky;top:0;background:#103f3d;color:white;z-index:5;box-shadow:0 2px 6px #0b35330d}
+.wrap{max-width:1490px;margin:auto;padding-inline:var(--gutter)}
+.tools,.brand,.find,.actions{display:flex;align-items:center;gap:12px}
+.tools{height:var(--top);justify-content:space-between;font-size:15px}
+.brand{color:inherit;white-space:nowrap}
+.brand strong{font:bold 19px "Segoe UI",sans-serif;letter-spacing:-.4px}
+.brand span{border-left:1px solid #658680;padding-left:16px;color:#ddf3ee}
+.find{background:#fff;color:var(--ink);border-radius:8px;padding:4px;gap:1px;flex:1;max-width:415px;margin-left:auto;min-width:0}
+.find input{min-width:45px;flex:1;width:100%;border:0;background:transparent;padding:3px 9px}
+.find button{font:bold 21px/1 "Segoe UI";padding:5px 9px}
+.find button:hover{background:var(--tint)}
+.find output{font-size:13px;color:#496765;white-space:nowrap}
+button:disabled{opacity:.4;cursor:default}
+.tools>.print,.menu{border:1px solid #70948e}
+.tools>.print:hover,.menu:hover{background:#ffffff20}
+.menu{display:none}
+#progress{position:absolute;bottom:0;left:0;height:3px;background:#65d8b5;width:0}
+.layout{display:grid;grid-template-columns:clamp(242px,21vw,302px) minmax(0,1fr);gap:var(--gutter);align-items:start}
+aside{position:sticky;top:calc(var(--top) + 26px);max-height:calc(100dvh - var(--top) - 48px);overflow:auto;padding:4px}
+.contents{display:flex;align-items:center;justify-content:space-between;padding:0 10px 12px;margin:0 0 12px;border-bottom:1px solid var(--line);font-size:17px}
+.contents small{font-size:13px;color:var(--soft);font-weight:400}
+nav a{display:grid;grid-template-columns:26px 1fr;gap:7px;padding:11px 10px;margin-bottom:3px;line-height:1.52;color:#345352;font-size:16px;border-radius:7px;border-left:3px solid transparent}
+nav a span{font:600 13px/1.9 "Segoe UI",sans-serif;color:#557976}
+nav a:hover,.up:hover{background:#e9f1ee}
+nav a[aria-current]{background:#dcefe9;border-color:var(--teal);color:#005e54;font-weight:bold}
+nav a[aria-current] span{color:var(--teal)}
+.up{display:block;margin-top:16px;padding:10px 14px;font-size:15px;border-top:1px solid var(--line)}
+main{background:#fff;padding:clamp(24px,3.1vw,48px);border-inline:1px solid var(--line);min-width:0;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;align-items:center;color:#486562;font-size:14px;gap:7px 12px;margin-bottom:13px}
+.meta b{color:var(--teal)}
+.meta span{border-left:1px solid #c4d6d0;padding-left:12px;line-height:1.3}
+h1,h2,h3,h4{line-height:1.47;margin:0;font-weight:700;text-wrap:pretty}
+h1{font-size:clamp(28px,2.56vw,40px);color:#103f3d;line-height:1.42}
+.lead{color:#425e5f;font-size:1.04em;margin:12px 0 22px}
+.note,blockquote{background:#fff8e8;color:#594224;border-inline-start:4px solid #d79324;border-radius:0 7px 7px 0;padding:15px 20px;margin:20px 0}
+.note strong,blockquote strong{color:#884c0b;margin-right:6px}
+.note code,blockquote code{background:#f7e9ca;color:#68451c}
+blockquote p{margin:0}
+section{margin:34px 0 0;border-top:1px solid var(--line);padding-top:31px}
+h2{font-size:clamp(22px,1.85vw,28px);display:flex;align-items:baseline;gap:13px;margin-bottom:18px;color:#153f3d}
+.num{font:600 .76em/1.9 "Segoe UI",sans-serif;color:#fff;background:var(--teal);padding:0 .52em;border-radius:6px;align-self:flex-start;text-align:center}
+h3{font-size:1.2em;color:var(--teal);margin:30px 0 10px}
+h2+h3{margin-top:14px}
+h4{font-size:1.08em;margin-top:22px}
+p,ol,ul{margin:12px 0}
+ol,ul{padding-inline-start:26px}
+li{padding-left:3px;margin:5px 0}
+li::marker{color:var(--teal);font-weight:700}
+code{font:.91em/1.6 Consolas,"Leelawadee UI",monospace;background:#eef4f4;color:#155750;padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:#103e3e;color:#effffb;padding:18px 22px;border-radius:8px;white-space:pre-wrap;line-height:1.9}
+pre code,th code,td:first-child code{background:transparent;color:inherit;padding:0}
+.grid{margin:15px 0 23px;border:1px solid #cfdfdc;border-radius:8px;overflow:auto;scrollbar-color:#aacbc1 #edf4f2}
+table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:16px;line-height:1.65;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;overflow-wrap:anywhere}
+th{background:#e4f1ee;color:#154e47;vertical-align:middle}
+td{border-top:1px solid #dce7e4}
+td+td,th+th{border-left:1px solid #e2ebe8}
+tbody tr:nth-child(even){background:#f8fbfa}
+tbody tr:hover{background:#ecf8f5}
+td:first-child{font-weight:600;color:#164f4c}
+td:first-child code{font-weight:bold}
+.n3 table{min-width:550px}.n4 table{min-width:655px}.n5 table,.n6 table{min-width:760px}
+.n4 :is(th,td),.n5 :is(th,td),.n6 :is(th,td){padding:10px}
+.n5 table,.n6 table{font-size:15px}
+td.plus{color:#006a50;font-weight:bold}
+td.minus{color:#a03a23;font-weight:bold}
+td.dash{color:#708887}
+mark{background:#fff1a7;color:inherit;border-radius:2px}mark.current{background:#ffbe5d;color:#302317;outline:2px solid #c07708}
+footer{display:flex;justify-content:space-between;gap:20px;padding-top:20px;margin-top:30px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+@media(max-width:1060px){.layout{display:block}.brand span{display:none}.menu{display:block}.layout>aside{display:none;position:fixed;z-index:4;top:var(--top);left:0;width:min(90vw,375px);padding:20px;background:white;max-height:calc(100dvh - var(--top));box-shadow:0 12px 30px #0e3b3b33}.layout>aside.open{display:block}.layout.wrap{padding:0}.tools{gap:8px}main{border:0}}
+@media(max-width:700px){:root{--top:58px;--gutter:12px}.brand{display:none}.print{display:none}.tools{font-size:14px}.menu{padding:6px 9px}.find{max-width:none}.find input{font-size:16px;padding-inline:5px}.find button{padding-inline:7px}main{padding:23px 16px}body{font-size:16px}.meta{font-size:13px;gap:6px}.meta span{padding-left:7px}h1{font-size:26px}h2{gap:9px;font-size:21px}.note,blockquote,pre{padding:13px 15px}section{margin-top:25px;padding-top:25px}th,td{padding:9px 10px}table{font-size:15px}.n2 col:first-child{width:36%!important}.n2 col+col{width:64%!important}.table-1 table,.table-2 table{min-width:458px}.grid{margin-bottom:17px}.grid.wide{border-bottom:3px solid #a0cbc2}.hint{margin:0 0 5px;color:#4e716d;font-size:13px}.hint+.grid{margin-top:4px}}
+.hint{display:block;font-size:13px;color:#4b6f69}
+@media print{@page{size:A4;margin:14mm}body,main{background:white;font-size:10.5pt;color:black}.bar,aside,footer,.hint{display:none!important}.wrap,main{padding:0;border:none}.layout{display:block}section{margin:12pt 0;padding-top:12pt}h1{font-size:20pt}h2{font-size:15pt}h3{font-size:13pt}.grid{overflow:visible;border-radius:0}table,.grid table{min-width:0!important;font-size:9pt}thead{display:table-header-group}h1,h2,h3,h4{break-after:avoid}tr,blockquote,pre,.note{break-inside:avoid}table tr :is(th,td){padding:4pt!important}.num,pre,pre code,mark,mark.current{background:none;color:#122e2d;outline:none}.num{padding:0}*{print-color-adjust:exact}}</style>
+</head>
+<body id="top">
+<header class="bar" id="bar">
+<div class="wrap tools">
+<button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="side">สารบัญ</button>
+<a class="brand" href="#top"><strong>BC Ai Account</strong><span>คู่มือระบบสินค้า</span></a>
+<div class="find" role="search">
+<input id="query" aria-label="ค้นหาในเอกสาร" type="search" placeholder="ค้นหาในเอกสาร" autocomplete="off" maxlength="100">
+<output id="count" aria-live="polite"></output>
+<button type="button" id="prev" title="ผลก่อนหน้า" aria-label="ผลก่อนหน้า" disabled>↑</button>
+<button type="button" id="next" title="ผลถัดไป" aria-label="ผลถัดไป" disabled>↓</button>
+</div>
+<button class="print" id="print" type="button">พิมพ์ / PDF</button>
+</div><div id="progress"></div>
+</header>
+<div class="layout wrap">
+<aside id="side"><h2 class="contents">สารบัญ <small>8 หมวด</small></h2><nav aria-label="สารบัญ"><a href="#fields"><span>01</span>ข้อมูลและความหมายของสถานะ</a><a href="#flags"><span>02</span>รหัสเอกสารและผลต่อยอด</a><a href="#opening"><span>03</span>การบันทึก ยกเลิก และเรียกคืนยอดยกมา</a><a href="#stock"><span>04</span>จำนวนคงเหลือ มูลค่าสต็อก และต้นทุน</a><a href="#outstanding"><span>05</span>ค้างรับ ค้างจอง และค้างส่ง</a><a href="#availability"><span>06</span>ยอดขายได้ การควบคุมสต็อก และจุดสั่งซื้อ</a><a href="#processing"><span>07</span>ลำดับการประมวลผลและผลกระทบ</a><a href="#acceptance"><span>08</span>กรณีตรวจรับสำหรับโครงการใหม่</a></nav><a class="up" href="#top">↑ กลับด้านบน</a></aside>
+<main>
+<article id="reader">
+<div class="meta"><b>สินค้าและสต็อก</b><span>26 ตาราง</span><span>24 กรณีตรวจรับ</span></div>
+<h1>ระบบสต็อกและยอดค้างรับ ค้างจอง ค้างส่ง</h1>
+<p class="lead">เอกสารนี้อธิบายวิธีคำนวณยอดสินค้า ตั้งแต่บันทึกยอดยกมา ยกเลิกและเรียกคืนเอกสาร ไปจนถึงการคำนวณต้นทุน การตรวจสินค้าก่อนขาย และการสั่งซื้อเพิ่ม โดยคงเงื่อนไขที่แตกต่างกันของแต่ละหน้าจอไว้เพื่อใช้พัฒนาระบบให้ได้ผลแบบเดิม</p>
+<p class="note"><strong>หลักสำคัญ</strong> ยอดคงเหลืออ่านสถานะจากรายการสินค้า หากยกเลิกหัวเอกสารยอดยกมาแล้ว แต่รายการสินค้ายังมี <code>last_status = 0</code> ระบบยังนับจำนวนและมูลค่าของรายการนั้น และยังนำไปคำนวณต้นทุน</p>
+<section id="fields">
+<h2><span class="num">01</span>ข้อมูลและความหมายของสถานะ</h2>
+<div aria-label="ตารางที่ 1 01 ข้อมูลและความหมายของสถานะ" class="grid n2 table-1" role="region" tabindex="0"><table><colgroup><col style="width:28%"/><col style="width:72%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">กลุ่มข้อมูล</th>
+<th scope="col">หน้าที่</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ic_trans</code></td>
+<td>หัวเอกสาร เก็บประเภท เลขที่ การอ้างอิง สถานะยกเลิก และผลการดำเนินการ</td>
+</tr>
+<tr>
+<td><code>ic_trans_detail</code></td>
+<td>รายการสินค้า เก็บจำนวน หน่วย คลัง ที่เก็บ ทิศทางสต็อก สถานะ และต้นทุน</td>
+</tr>
+<tr>
+<td><code>ic_inventory</code></td>
+<td>ข้อมูลสินค้าและยอดสรุปที่บันทึกไว้หลังประมวลผล</td>
+</tr>
+<tr>
+<td><code>ic_inventory_detail</code></td>
+<td>ข้อมูลประกอบของสินค้า เช่น จุดสั่งซื้อ</td>
+</tr>
+</tbody>
+</table></div>
+<div aria-label="ตารางที่ 2 01 ข้อมูลและความหมายของสถานะ" class="grid n2 table-2" role="region" tabindex="0"><table><colgroup><col style="width:28%"/><col style="width:72%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">ฟิลด์</th>
+<th scope="col">ความหมายและวิธีใช้</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>trans_flag</code></td>
+<td>ประเภทเอกสาร ใช้เลือกสูตรและกลุ่มรายการที่นำมาคำนวณ</td>
+</tr>
+<tr>
+<td><code>doc_no</code></td>
+<td>เลขที่เอกสาร จับคู่หัวกับรายการด้วย <code>doc_no</code> และ <code>trans_flag</code></td>
+</tr>
+<tr>
+<td><code>doc_ref</code></td>
+<td>เลขเอกสารอ้างอิงที่หัวเอกสาร เช่น หัว 55 อ้างเลขที่เอกสาร 54</td>
+</tr>
+<tr>
+<td><code>ref_doc_no</code></td>
+<td>เลขที่เอกสารต้นทางในรายการสินค้า ใช้หักยอดค้าง</td>
+</tr>
+<tr>
+<td><code>ref_row</code></td>
+<td>เลขบรรทัดต้นทาง ใช้จับคู่กับ <code>line_number</code> ในการตรวจจองบางกรณี</td>
+</tr>
+<tr>
+<td><code>doc_ref_type</code></td>
+<td>ประเภทการอ้างอิงรายการขาย โดย <code>2</code> อ้างใบจอง และ <code>3</code> อ้างใบสั่งขาย</td>
+</tr>
+<tr>
+<td><code>is_cancel</code></td>
+<td>ค่าบนหัวเอกสารเดิม โดย <code>1</code> หมายถึงมีการยกเลิกโดยตรง</td>
+</tr>
+<tr>
+<td><code>last_status</code></td>
+<td><code>0</code> ใช้งาน และ <code>1</code> ยกเลิก หัวเอกสารกับรายการเก็บค่าแยกกัน</td>
+</tr>
+<tr>
+<td><code>cancel_type</code></td>
+<td>สำหรับใบสั่งซื้อ ใบจอง และใบสั่งขาย ค่า <code>1</code> ยกเลิกทั้งใบ ค่า <code>2</code> ยกเลิกบางส่วน</td>
+</tr>
+<tr>
+<td><code>doc_success</code></td>
+<td><code>0</code> ยังไม่เสร็จ และ <code>1</code> ดำเนินการเสร็จ ตรวจแยกจากสถานะยกเลิก</td>
+</tr>
+<tr>
+<td><code>calc_flag</code></td>
+<td>ตัวคูณจำนวนของรายการสต็อก โดย <code>+1</code> รับเข้า และ <code>-1</code> จ่ายออก</td>
+</tr>
+<tr>
+<td><code>inquiry_type</code></td>
+<td>ประเภทย่อยที่ใช้แยกรายการกระทบจำนวนกับรายการปรับมูลค่าในเอกสารบางชนิด</td>
+</tr>
+<tr>
+<td><code>is_doc_copy</code></td>
+<td><code>0</code> เป็นรายการที่ผ่านเงื่อนไขเอกสารปกติของการคำนวณสต็อก</td>
+</tr>
+<tr>
+<td><code>wh_code</code> และ <code>shelf_code</code></td>
+<td>คลังและที่เก็บ ใช้แยกยอดตามระดับการควบคุม</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="fields-1">หน่วยที่ใช้คำนวณ</h3>
+<p>ใช้ตัวตั้ง <code>stand_value</code> และตัวหาร <code>divide_value</code> ของแต่ละหน่วย แปลงทุกบรรทัดเป็นหน่วยฐานก่อนรวม สำหรับ BC ให้เก็บจำนวนเป็นเศษส่วนเต็ม คำนวณมูลค่าก่อนหารด้วยจำนวนฐาน แล้วจึงปัดต้นทุนต่อหน่วย ดู<a href="../costing/itemcalcindex.html#unit-cost">ตัวอย่างรับและจ่ายต่างหน่วย</a></p>
+<pre><code class="language-text">จำนวนฐานต่อรายการ = qty × stand_value ÷ divide_value
+จำนวนสุทธิของรายการสต็อก = จำนวนฐาน × calc_flag
+</code></pre>
+<p>ในสูตรยอดค้าง ให้ <code>Q6</code> หมายถึงผลรวมจำนวนฐานของรายการรหัส 6 ที่ผ่านเงื่อนไข รหัสอื่นใช้หลักเดียวกัน เช่น <code>Q12</code> และ <code>Q310</code> ยอดค้างใช้การบวกหรือลบตามบทบาทเอกสารโดยตรง จึงไม่คูณ <code>calc_flag</code> อีกครั้ง</p>
+<p>เมื่อเปรียบเทียบยอด ให้แยกข้อมูลสามระดับออกจากกัน</p>
+<div aria-label="ตารางที่ 3 หน่วยที่ใช้คำนวณ" class="grid n3 table-3" role="region" tabindex="0"><table><colgroup><col style="width:20%"/><col style="width:44%"/><col style="width:36%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">ระดับ</th>
+<th scope="col">ข้อมูลที่ใช้</th>
+<th scope="col">เหตุที่ผลอาจต่างกัน</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ยอดสรุปสินค้า</td>
+<td><code>balance_qty</code>, <code>accrued_in_qty</code>, <code>book_out_qty</code> และ <code>accrued_out_qty</code> ใน <code>ic_inventory</code></td>
+<td>ขึ้นกับรอบประมวลผลล่าสุด</td>
+</tr>
+<tr>
+<td>หน้าสอบถามและการตรวจขาย</td>
+<td>รายการปัจจุบัน ยอดอ้างอิง คลัง และที่เก็บตามเงื่อนไขของหน้าจอ</td>
+<td>อาจรวมเฉพาะบางคลังหรือตัดเอกสารที่กำลังแก้ออก</td>
+</tr>
+<tr>
+<td>รายงาน</td>
+<td>วันที่ตัดยอด กลุ่มรหัส เงื่อนไขย่อย และหน่วยแสดงผลของรายงานนั้น</td>
+<td>บางรายงานคำนวณยอดเอง แม้ใช้ชื่อคอลัมน์เดียวกับยอดสรุป</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="flags">
+<h2><span class="num">02</span>รหัสเอกสารและผลต่อยอด</h2>
+<h3 id="flags-1">2.1 เอกสารที่ใช้คำนวณยอดค้าง</h3>
+<div aria-label="ตารางที่ 4 2.1 เอกสารที่ใช้คำนวณยอดค้าง" class="grid n6 table-4" role="region" tabindex="0"><table><colgroup><col style="width:8%"/><col style="width:21%"/><col style="width:14%"/><col style="width:19%"/><col style="width:19%"/><col style="width:19%"/></colgroup>
+<thead>
+<tr>
+<th scope="col" style="text-align:right">รหัส</th>
+<th scope="col">เอกสาร</th>
+<th scope="col" style="text-align:right"><code>calc_flag</code> ที่กำหนด</th>
+<th scope="col">ค้างรับ</th>
+<th scope="col">ค้างจอง</th>
+<th scope="col">ค้างส่ง</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">6</td>
+<td>ใบสั่งซื้อ</td>
+<td class="plus" style="text-align:right">+1</td>
+<td class="plus">เพิ่ม</td>
+<td class="dash">—</td>
+<td class="dash">—</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>ยกเลิกใบสั่งซื้อ</td>
+<td class="minus" style="text-align:right">-1</td>
+<td class="minus">ลดบางส่วน</td>
+<td class="dash">—</td>
+<td class="dash">—</td>
+</tr>
+<tr>
+<td style="text-align:right">12</td>
+<td>ซื้อสินค้า</td>
+<td class="plus" style="text-align:right">+1</td>
+<td>ลดเมื่ออ้างใบสั่งซื้อ</td>
+<td class="dash">—</td>
+<td class="dash">—</td>
+</tr>
+<tr>
+<td style="text-align:right">310</td>
+<td>รับสินค้า</td>
+<td class="plus" style="text-align:right">+1</td>
+<td>ลดเมื่ออ้างใบสั่งซื้อ</td>
+<td class="dash">—</td>
+<td class="dash">—</td>
+</tr>
+<tr>
+<td style="text-align:right">34</td>
+<td>ใบจองสินค้า</td>
+<td class="plus" style="text-align:right">+1</td>
+<td class="dash">—</td>
+<td class="plus">เพิ่ม</td>
+<td class="dash">—</td>
+</tr>
+<tr>
+<td style="text-align:right">36</td>
+<td>ใบสั่งขาย</td>
+<td class="plus" style="text-align:right">+1</td>
+<td class="dash">—</td>
+<td>ลดเมื่ออ้างใบจอง</td>
+<td class="plus">เพิ่ม</td>
+</tr>
+<tr>
+<td style="text-align:right">37</td>
+<td>ยกเลิกใบสั่งขาย</td>
+<td class="minus" style="text-align:right">-1</td>
+<td class="dash">—</td>
+<td class="dash">—</td>
+<td class="minus">ลดบางส่วน</td>
+</tr>
+<tr>
+<td style="text-align:right">39</td>
+<td>ยกเลิกใบจอง</td>
+<td class="minus" style="text-align:right">-1</td>
+<td class="dash">—</td>
+<td class="minus">ลดบางส่วน</td>
+<td class="dash">—</td>
+</tr>
+<tr>
+<td style="text-align:right">44</td>
+<td>ขายสินค้า</td>
+<td class="minus" style="text-align:right">-1</td>
+<td class="dash">—</td>
+<td>ลดเมื่ออ้างใบจอง</td>
+<td>ลดเมื่ออ้างใบสั่งขาย</td>
+</tr>
+<tr>
+<td style="text-align:right">54</td>
+<td>ยอดยกมา</td>
+<td class="plus" style="text-align:right">+1</td>
+<td class="dash">—</td>
+<td class="dash">—</td>
+<td class="dash">—</td>
+</tr>
+<tr>
+<td style="text-align:right">55</td>
+<td>ยกเลิกยอดยกมา</td>
+<td style="text-align:right">0 เมื่อใช้ค่าเริ่มต้น</td>
+<td class="dash">—</td>
+<td class="dash">—</td>
+<td class="dash">—</td>
+</tr>
+</tbody>
+</table></div>
+<p>การมี <code>calc_flag</code> ในใบสั่งซื้อ ใบจอง หรือใบสั่งขาย ไม่ทำให้จำนวนคงเหลือจริงเปลี่ยน เพราะรหัสเหล่านี้อยู่นอกกลุ่มคำนวณจำนวนคงเหลือ</p>
+<h3 id="flags-2">2.2 กลุ่มรหัสที่ใช้เลือกข้อมูลสต็อก</h3>
+<div aria-label="ตารางที่ 5 2.2 กลุ่มรหัสที่ใช้เลือกข้อมูลสต็อก" class="grid n2 table-5" role="region" tabindex="0"><table><colgroup><col style="width:32%"/><col style="width:68%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">ชุดคำนวณ</th>
+<th scope="col">รหัสที่ใช้เลือกข้อมูล</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ยอดรวมรายงานคงเหลือ 16 รหัส</td>
+<td><code>12, 14, 16, 44, 46, 48, 54, 56, 58, 60, 66, 68, 70, 72, 310, 311</code></td>
+</tr>
+<tr>
+<td>ประมวลผลสต็อกและสอบถามยอดตามคลัง 28 รหัส</td>
+<td>16 รหัสข้างต้น รวมกับ <code>55, 57, 59, 61, 62, 63, 64, 65, 67, 69, 71, 73</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>รายการที่ผ่านกลุ่มรหัสยังต้องผ่านเงื่อนไขสถานะและประเภทย่อยในหัวข้อ 4 ด้วย ค่าตัวคูณที่กำหนดไว้สำหรับประเภทเอกสารไม่ได้ยืนยันว่ามีการบันทึกรายการสินค้าด้วยรหัสนั้น</p>
+<h3 id="flags-3">2.3 รหัสเพิ่มเติม 12 รหัส</h3>
+<p>คอลัมน์ <code>calc_flag</code> แสดงค่าที่ได้เมื่อขอตัวคูณของ <strong>รหัสในแถว</strong> ส่วนคอลัมน์สุดท้ายอธิบายรายการเดิมที่ยังเก็บตัวคูณของตัวเองไว้ ขั้นตอนบันทึกมาตรฐานที่ตรวจพบไม่ได้สร้างรายการสินค้ากลับเครื่องหมายด้วยรหัสทั้ง 12 นี้</p>
+<div aria-label="ตารางที่ 6 2.3 รหัสเพิ่มเติม 12 รหัส" class="grid n4 table-6" role="region" tabindex="0"><table><colgroup><col style="width:10%"/><col style="width:29%"/><col style="width:16%"/><col style="width:45%"/></colgroup>
+<thead>
+<tr>
+<th scope="col" style="text-align:right">รหัส</th>
+<th scope="col">ความหมาย</th>
+<th scope="col" style="text-align:right"><code>calc_flag</code></th>
+<th scope="col">การจัดการรายการเดิม</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">55</td>
+<td>ยกเลิกยอดยกมา</td>
+<td style="text-align:right">0</td>
+<td>ตรวจหัว 54 แยกจากการปรับสถานะรายการ ดูหัวข้อ 3</td>
+</tr>
+<tr>
+<td style="text-align:right">57</td>
+<td>ยกเลิกเบิกวัตถุดิบ</td>
+<td class="plus" style="text-align:right">+1</td>
+<td>ปิดรายการ 56 คงตัวคูณ -1</td>
+</tr>
+<tr>
+<td style="text-align:right">59</td>
+<td>ยกเลิกรับคืนจากการเบิก</td>
+<td class="minus" style="text-align:right">-1</td>
+<td>ปิดรายการ 58 คงตัวคูณ +1</td>
+</tr>
+<tr>
+<td style="text-align:right">61</td>
+<td>ยกเลิกรับสินค้าสำเร็จรูป</td>
+<td class="minus" style="text-align:right">-1</td>
+<td>ปิดรายการ 60 คงตัวคูณ +1</td>
+</tr>
+<tr>
+<td style="text-align:right">62</td>
+<td>ตรวจสอบสินค้า</td>
+<td style="text-align:right">0</td>
+<td>ไม่พบการสร้างรายการสต็อกในขั้นตอนมาตรฐาน</td>
+</tr>
+<tr>
+<td style="text-align:right">63</td>
+<td>ยกเลิกตรวจสอบสินค้า</td>
+<td style="text-align:right">0</td>
+<td>ไม่พบการสร้างรายการสต็อกในขั้นตอนมาตรฐาน</td>
+</tr>
+<tr>
+<td style="text-align:right">64</td>
+<td>ตรวจนับสินค้า</td>
+<td class="plus" style="text-align:right">+1</td>
+<td>เมนูตรวจนับใช้ 76 และเมนูขอตรวจนับใช้ 276</td>
+</tr>
+<tr>
+<td style="text-align:right">65</td>
+<td>ยกเลิกตรวจนับสินค้า</td>
+<td style="text-align:right">0</td>
+<td>ไม่พบการสร้างรายการสต็อกในขั้นตอนมาตรฐาน</td>
+</tr>
+<tr>
+<td style="text-align:right">67</td>
+<td>ยกเลิกปรับปรุงเพิ่ม</td>
+<td class="minus" style="text-align:right">-1</td>
+<td>ปิดรายการ 66 คงตัวคูณ +1</td>
+</tr>
+<tr>
+<td style="text-align:right">69</td>
+<td>ยกเลิกปรับปรุงขาด</td>
+<td class="plus" style="text-align:right">+1</td>
+<td>ปิดรายการ 68 คงตัวคูณ -1</td>
+</tr>
+<tr>
+<td style="text-align:right">71</td>
+<td>ยกเลิกโอนเข้า</td>
+<td class="minus" style="text-align:right">-1</td>
+<td>การโอนคู่ใช้ 73 ยกเลิกทั้งสองขา</td>
+</tr>
+<tr>
+<td style="text-align:right">73</td>
+<td>ยกเลิกโอนออก</td>
+<td class="plus" style="text-align:right">+1</td>
+<td>ปิด 72 ขาออกและ 70 ขาเข้า คงตัวคูณ -1 และ +1 ตามลำดับ</td>
+</tr>
+</tbody>
+</table></div>
+<p>ค่า 0 ในตารางนี้เป็นค่าเริ่มต้นสำหรับรหัสที่ไม่มีกฎตัวคูณเฉพาะ หากมีรายการนำเข้า ให้ใช้ค่า <code>calc_flag</code> ที่เก็บในรายการจริง ไม่สร้างแถวหักล้าง 55 หรือ 71 จากชื่อเอกสารเพียงอย่างเดียว</p>
+</section>
+<section id="opening">
+<h2><span class="num">03</span>การบันทึก ยกเลิก และเรียกคืนยอดยกมา</h2>
+<h3 id="opening-1">3.1 เงื่อนไขยกเลิก</h3>
+<p>เมื่อประมวลผลเอกสาร 54 ให้ถือว่ายกเลิกเมื่อพบอย่างน้อยหนึ่งเงื่อนไข</p>
+<ul>
+<li>หัวเอกสาร 54 เดิมมี <code>is_cancel = 1</code></li>
+<li>พบหัวเอกสาร 55 ที่มี <code>doc_ref</code> ตรงกับ <code>doc_no</code> ของ 54</li>
+</ul>
+<p>เงื่อนไขที่สองตรวจการมีอยู่ของหัว 55 โดยไม่ได้กรอง <code>last_status</code> หรือ <code>cancel_type</code> ของ 55 และไม่ต้องมีรายการสินค้า 55 หากยังมีหัว 55 ที่อ้างถึงเอกสารเดิม การล้าง <code>is_cancel</code> ที่หัว 54 เพียงอย่างเดียวอาจทำให้สถานะกลับเป็นยกเลิกเมื่อประมวลผลซ้ำ</p>
+<h3 id="opening-2">3.2 ลำดับสถานะที่ต้องแยกให้ออก</h3>
+<div aria-label="ตารางที่ 7 3.2 ลำดับสถานะที่ต้องแยกให้ออก" class="grid n5 table-7" role="region" tabindex="0"><table><colgroup><col style="width:26%"/><col style="width:17%"/><col style="width:17%"/><col style="width:23%"/><col style="width:17%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">เหตุการณ์</th>
+<th scope="col" style="text-align:right"><code>is_cancel</code> หัว 54</th>
+<th scope="col" style="text-align:right"><code>last_status</code> หัว 54</th>
+<th scope="col"><code>last_status</code> รายการ 54</th>
+<th scope="col" style="text-align:right"><code>calc_flag</code> รายการ 54</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>บันทึกยอดยกมา</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td>0</td>
+<td class="plus" style="text-align:right">+1</td>
+</tr>
+<tr>
+<td>ยกเลิกโดยตรงก่อนประมวลผลสถานะ</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td>คงค่าเดิม</td>
+<td class="plus" style="text-align:right">+1</td>
+</tr>
+<tr>
+<td>ประมวลผลพบว่า 54 ถูกยกเลิกโดยตรง</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td>คงค่าเดิม อาจยังเป็น 0</td>
+<td class="plus" style="text-align:right">+1</td>
+</tr>
+<tr>
+<td>ประมวลผลพบหัว 55 อ้างถึง 54</td>
+<td style="text-align:right">อาจเป็น 0</td>
+<td style="text-align:right">1</td>
+<td>คงค่าเดิม อาจยังเป็น 0</td>
+<td class="plus" style="text-align:right">+1</td>
+</tr>
+<tr>
+<td>ตรวจสอบ Flow การอ้างอิงเอกสาร เมื่อหัว 54 เป็น 1</td>
+<td style="text-align:right">คงค่าเดิม</td>
+<td style="text-align:right">1</td>
+<td>จาก 0 เป็น 1</td>
+<td class="plus" style="text-align:right">+1</td>
+</tr>
+<tr>
+<td>เรียกคืนเอกสารโดยไม่มีหัว 55 อ้างถึง</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td>คงค่าเดิม อาจยังเป็น 1</td>
+<td class="plus" style="text-align:right">+1</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>ข้อจำกัดของพฤติกรรมเดิม</strong> การประมวลผลสถานะเอกสารทั่วไปข้ามการปรับรายการ 54 ทั้งตอนยกเลิกและเรียกคืน จึงอาจเกิดหัว 1 รายการ 0 หรือหัว 0 รายการ 1 ตารางนี้แสดงผลของแต่ละขั้นตอนแยกกัน</p>
+</blockquote>
+<h3 id="opening-3">3.3 การประมวลผลแต่ละคำสั่ง</h3>
+<div aria-label="ตารางที่ 8 3.3 การประมวลผลแต่ละคำสั่ง" class="grid n2 table-8" role="region" tabindex="0"><table><colgroup><col style="width:25%"/><col style="width:75%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">คำสั่ง</th>
+<th scope="col">สิ่งที่เปลี่ยน</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ยกเลิกโดยตรง</td>
+<td>ในรุ่นที่เปิดใช้ <code>Ctrl+F12</code> ต้องผ่านการตรวจแก้ไข งวดเปิด และการยืนยัน ตั้งหัวเป็น <code>is_cancel = 1</code> และ <code>last_status = 0</code> บันทึกผู้ยกเลิก เวลา และเหตุผล แล้วส่งเลขเอกสารไปประมวลผลสถานะเบื้องหลัง</td>
+</tr>
+<tr>
+<td>เรียกคืน</td>
+<td><code>Shift+F12</code> ตรวจงวดและขอคำยืนยัน ตั้งหัวเป็น <code>is_cancel = 0</code> และ <code>last_status = 0</code> บันทึกเหตุการณ์เรียกคืน แล้วประมวลผลสถานะอีกครั้ง</td>
+</tr>
+<tr>
+<td>ตรวจสถานะตามช่วงเอกสาร</td>
+<td>ตรวจหัวตามเงื่อนไขเดิม จึงยังไม่ปรับสถานะรายการ 54</td>
+</tr>
+<tr>
+<td>ตรวจสอบ Flow การอ้างอิงเอกสาร</td>
+<td>ตั้งหัวที่ <code>is_cancel = 1</code> และ <code>last_status &lt;&gt; 1</code> เป็น 1 แล้วตั้งรายการที่ <code>last_status &lt;&gt; 1</code> เป็น 1 เมื่อหัวมีสถานะ 1 และตรงกันทั้งเลขที่และประเภท</td>
+</tr>
+<tr>
+<td>คำนวณสต็อกใหม่</td>
+<td>อ่านสถานะที่มีอยู่ในรายการสินค้าแล้วคำนวณยอดใหม่ ไม่แก้ความต่างระหว่างสถานะหัวกับรายการ</td>
+</tr>
+</tbody>
+</table></div>
+<p>การตรวจแก้ไข 54 ในเส้นทางปกติจะไม่ผ่านเมื่อ <code>used_status</code>, <code>used_status_2</code>, <code>doc_success</code> หรือ <code>last_status</code> มีค่า 1 หรือเมื่อหัวเป็นสำเนา <code>is_doc_copy = 1</code> การยกเลิกบันทึกประวัติด้วย <code>cancel_flag = 0</code> และการเรียกคืนใช้ <code>cancel_flag = 1</code> ฟิลด์ประวัตินี้แยกจาก <code>is_cancel</code> และ <code>calc_flag</code></p>
+<p>คำสั่งตรวจสอบ Flow การอ้างอิงเอกสารครอบคลุมทุกประเภทและทุกวันที่ ปรับไปเป็น 1 ทางเดียว เงื่อนไข <code>&lt;&gt; 1</code> ไม่รวม <code>NULL</code> และคำสั่งนี้ไม่ได้คำนวณสต็อกหรือต้นทุนต่อโดยอัตโนมัติ</p>
+<p><strong>ลำดับมีผลต่อ 55</strong> หากมีเพียงหัว 55 อ้างถึง 54 แต่หัว 54 ยังเป็น <code>is_cancel = 0</code> และ <code>last_status = 0</code> คำสั่งตรวจสอบ Flow การอ้างอิงเอกสารจะไม่ค้นหัว 55 เอง ต้องประมวลผลสถานะของเลขเอกสาร 54 ก่อน จึงจะมีสถานะหัว 1 ให้ใช้ปรับรายการ 54 ที่ตรงกัน</p>
+<p>ขั้นตอนตรวจความสมบูรณ์ข้อมูลบางจุดเปลี่ยน <code>NULL</code> เป็น 0 เท่านั้น ส่วนการยกเลิกบิลหน้าขายมีการปรับสถานะด้วย <code>doc_no</code> เพียงฟิลด์เดียว จึงอาจกระทบเอกสารต่างประเภทที่ใช้เลขซ้ำกันได้หากผ่านเงื่อนไขของหน้าขาย</p>
+</section>
+<section id="stock">
+<h2><span class="num">04</span>จำนวนคงเหลือ มูลค่าสต็อก และต้นทุน</h2>
+<h3 id="stock-1">4.1 จำนวนคงเหลือ</h3>
+<pre><code class="language-text">balance_qty = ผลรวมของ (qty × calc_flag × stand_value ÷ divide_value)
+</code></pre>
+<p>ยอดรวมรายสินค้าใช้ชุด 28 รหัส กรอง <code>last_status = 0</code> และ <code>is_doc_copy = 0</code> จากรายการสินค้า ประเภทสินค้าที่นำมารวมคือ <code>0, 4, 6</code> แต่แหล่งที่อ่านประเภทแตกต่างกัน</p>
+<div aria-label="ตารางที่ 9 4.1 จำนวนคงเหลือ" class="grid n3 table-9" role="region" tabindex="0"><table><colgroup><col style="width:34%"/><col style="width:33%"/><col style="width:33%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">จุดคำนวณ</th>
+<th scope="col">แหล่งของ <code>item_type</code></th>
+<th scope="col">การกรองสำเนา</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ยอดรวมที่บันทึกใน <code>ic_inventory</code></td>
+<td>จากรายการ หลังปรับประเภทที่ต่างจากข้อมูลสินค้าหลัก</td>
+<td><code>is_doc_copy = 0</code></td>
+</tr>
+<tr>
+<td>สอบถามสินค้ารายตัวตามคลังหรือที่เก็บ</td>
+<td>จากข้อมูลสินค้าหลัก</td>
+<td><code>is_doc_copy = 0</code></td>
+</tr>
+<tr>
+<td>สอบถามด้วยบาร์โค้ดหรือรายการหลายรหัสสำหรับตรวจคลัง</td>
+<td>จากรายการ</td>
+<td>ไม่มีเงื่อนไขสำเนาในสูตรหลักของสองกรณีนี้</td>
+</tr>
+</tbody>
+</table></div>
+<p>เมื่อไม่มีรายการที่ผ่านเงื่อนไข ยอดรวมที่คำนวณได้เป็น 0 การเขียน <code>balance_qty</code> จะทำเมื่อค่าเดิมต่างจากยอดใหม่ด้วย <code>&lt;&gt;</code> หากค่าเดิมเป็น <code>NULL</code> การเปรียบเทียบนี้อาจไม่ผ่าน เช่นเดียวกับการเทียบประเภทสินค้าก่อนคำนวณ</p>
+<div aria-label="ตารางที่ 10 4.1 จำนวนคงเหลือ" class="grid n3 table-10" role="region" tabindex="0"><table><colgroup><col style="width:10%"/><col style="width:45%"/><col style="width:45%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">รหัส</th>
+<th scope="col">เงื่อนไขที่ตัดออกจากจำนวนในยอดรวม</th>
+<th scope="col">เงื่อนไขที่ตัดออกจากจำนวนในหน้าสอบถามตามคลัง</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14, 311</td>
+<td><code>inquiry_type</code> เป็น 1 หรือ 3</td>
+<td><code>inquiry_type</code> เป็น 1</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>inquiry_type</code> เป็น 1 หรือ 3</td>
+<td><code>inquiry_type</code> เป็น 1 หรือ 3</td>
+</tr>
+<tr>
+<td>46</td>
+<td><code>inquiry_type &lt;&gt; 0</code></td>
+<td><code>inquiry_type &lt;&gt; 0</code></td>
+</tr>
+<tr>
+<td>48</td>
+<td><code>inquiry_type &gt; 1</code></td>
+<td><code>inquiry_type &gt; 1</code></td>
+</tr>
+<tr>
+<td>54, 55</td>
+<td>ไม่มีข้อจำกัดเฉพาะของ <code>inquiry_type</code></td>
+<td>ไม่มีข้อจำกัดเฉพาะของ <code>inquiry_type</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>รายการ 54 ปกติมีตัวคูณ +1 จึงเพิ่มจำนวนฐานเต็มจำนวน หากมีเพียงหัว 55 จะไม่มีบรรทัดปริมาณติดลบมาหัก 54 โดยอัตโนมัติ</p>
+<h3 id="stock-2">4.2 รายงานคงเหลือและมูลค่าสต็อก</h3>
+<p>ตารางนี้แสดงเกณฑ์ของ <strong>ยอดรวมในรายงานคงเหลือ 16 รหัส</strong> คอลัมน์จำนวนและมูลค่าตรวจแยกจากกัน ตัวเลขในสองคอลัมน์สุดท้ายหมายถึงค่า <code>inquiry_type</code> ที่นำมารวม คำว่า “ทุกค่า” หมายถึงไม่มีเงื่อนไขประเภทย่อยเพิ่มสำหรับรหัสนั้น</p>
+<div aria-label="ตารางที่ 11 4.2 รายงานคงเหลือและมูลค่าสต็อก" class="grid n5 table-11" role="region" tabindex="0"><table><colgroup><col style="width:9%"/><col style="width:25%"/><col style="width:14%"/><col style="width:26%"/><col style="width:26%"/></colgroup>
+<thead>
+<tr>
+<th scope="col" style="text-align:right">รหัส</th>
+<th scope="col">เอกสาร</th>
+<th scope="col" style="text-align:right"><code>calc_flag</code> ปกติ</th>
+<th scope="col">เกณฑ์จำนวน</th>
+<th scope="col">เกณฑ์มูลค่า</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">12</td>
+<td>ซื้อสินค้าและค่าบริการ</td>
+<td class="plus" style="text-align:right">+1</td>
+<td>ทุกค่า</td>
+<td>ทุกค่า</td>
+</tr>
+<tr>
+<td style="text-align:right">14</td>
+<td>เพิ่มหนี้ซื้อหรือปรับราคาซื้อ</td>
+<td class="plus" style="text-align:right">+1</td>
+<td>0</td>
+<td>ทุกค่า</td>
+</tr>
+<tr>
+<td style="text-align:right">16</td>
+<td>ส่งคืนสินค้าหรือลดหนี้ซื้อ</td>
+<td class="minus" style="text-align:right">-1</td>
+<td>0, 2</td>
+<td>ทุกค่า</td>
+</tr>
+<tr>
+<td style="text-align:right">44</td>
+<td>ขายสินค้าและบริการ</td>
+<td class="minus" style="text-align:right">-1</td>
+<td>ทุกค่า</td>
+<td>ทุกค่า</td>
+</tr>
+<tr>
+<td style="text-align:right">46</td>
+<td>เพิ่มหนี้ขาย</td>
+<td class="minus" style="text-align:right">-1</td>
+<td>0, 2</td>
+<td>ทุกค่า</td>
+</tr>
+<tr>
+<td style="text-align:right">48</td>
+<td>รับคืนจากการขายหรือลดหนี้ขาย</td>
+<td class="plus" style="text-align:right">+1</td>
+<td>น้อยกว่า 2</td>
+<td>น้อยกว่า 2</td>
+</tr>
+<tr>
+<td style="text-align:right">54</td>
+<td>ยอดยกมา</td>
+<td class="plus" style="text-align:right">+1</td>
+<td>ทุกค่า</td>
+<td>ทุกค่า</td>
+</tr>
+<tr>
+<td style="text-align:right">56</td>
+<td>เบิกวัตถุดิบ</td>
+<td class="minus" style="text-align:right">-1</td>
+<td>ทุกค่า</td>
+<td>ทุกค่า</td>
+</tr>
+<tr>
+<td style="text-align:right">58</td>
+<td>รับคืนจากการเบิก</td>
+<td class="plus" style="text-align:right">+1</td>
+<td>ทุกค่า</td>
+<td>ทุกค่า</td>
+</tr>
+<tr>
+<td style="text-align:right">60</td>
+<td>รับสินค้าสำเร็จรูป</td>
+<td class="plus" style="text-align:right">+1</td>
+<td>ทุกค่า</td>
+<td>ทุกค่า</td>
+</tr>
+<tr>
+<td style="text-align:right">66</td>
+<td>ปรับปรุงสต็อก</td>
+<td class="plus" style="text-align:right">+1</td>
+<td>แยกรับหรือจ่ายตามเครื่องหมาย <code>qty</code></td>
+<td>แยกตามเครื่องหมาย <code>qty</code> หรือ <code>sum_of_cost</code></td>
+</tr>
+<tr>
+<td style="text-align:right">68</td>
+<td>ปรับปรุงสต็อกขาด</td>
+<td class="minus" style="text-align:right">-1</td>
+<td>ทุกค่า</td>
+<td>ทุกค่า</td>
+</tr>
+<tr>
+<td style="text-align:right">70</td>
+<td>โอนเข้า</td>
+<td class="plus" style="text-align:right">+1</td>
+<td>ทุกค่า</td>
+<td>ทุกค่า</td>
+</tr>
+<tr>
+<td style="text-align:right">72</td>
+<td>โอนออก</td>
+<td class="minus" style="text-align:right">-1</td>
+<td>ทุกค่า</td>
+<td>ทุกค่า</td>
+</tr>
+<tr>
+<td style="text-align:right">310</td>
+<td>รับสินค้า</td>
+<td class="plus" style="text-align:right">+1</td>
+<td>ทุกค่า</td>
+<td>ทุกค่า</td>
+</tr>
+<tr>
+<td style="text-align:right">311</td>
+<td>ส่งคืนจากการรับสินค้าหรือปรับราคา</td>
+<td class="minus" style="text-align:right">-1</td>
+<td>0</td>
+<td>ทุกค่า</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>ฝั่งจ่าย</strong> ตัดรายการที่ <code>is_pos = 1</code> และ <code>doc_ref</code> ไม่ว่างออกจากทั้งจำนวนและมูลค่า ไม่ควรนำเงื่อนไขนี้ไปใช้กับทุกสูตรในหัวข้อ 4.1</li>
+<li><strong>รหัส 46 ประเภทย่อย 2</strong> รายงานนี้นับจำนวนจ่าย แต่ยอดสรุปสินค้าและหน้าสอบถามตามคลังตัดจำนวนออก และการประมวลผลต้นทุนข้ามรายการ</li>
+<li><strong>รหัส 66</strong> จำนวนบวกเป็นรับ จำนวนลบเป็นจ่าย จำนวนศูนย์ไม่เปลี่ยนจำนวน แต่ยังมีมูลค่าได้หาก <code>sum_of_cost</code> ไม่เป็นศูนย์ เมื่อ <code>qty &lt; 0</code> ยอดมูลค่าคงเหลือใช้ <code>calc_flag × (−ต้นทุนที่เลือก + ผลต่างต้นทุน)</code> หากจำนวนกับต้นทุนมีเครื่องหมายสวนกัน อาจเข้าได้ทั้งเงื่อนไขมูลค่ารับและมูลค่าจ่าย ยอดคงเหลือทดสอบสองเงื่อนไขด้วย “หรือ” จึงนับแถวเดียวครั้งเดียว</li>
+<li><strong>การโอน</strong> เมื่อขาออก 72 และขาเข้า 70 มีจำนวนฐานเท่ากันและบันทึกครบคู่ จำนวนรวมบริษัทคงเดิม <strong>ต่างคลัง</strong> คลังต้นทางลดและปลายทางเพิ่มเท่ากัน <strong>คลังเดียวกัน</strong> เปลี่ยนเฉพาะจำนวนแต่ละที่เก็บ ยอดรวมคลังเดิมคงที่ ดู<a href="../flow/inventory.html#warehouse-moves">ใบโอนข้อ 1 และ 5</a></li>
+</ul>
+<p>รายงานคงเหลือใช้รายการที่ <code>last_status = 0</code>, <code>is_doc_copy = 0</code>, ประเภทสินค้าในรายการไม่เท่ากับ 5 และประเภทในข้อมูลสินค้าหลักไม่อยู่ในกลุ่ม 1 หรือ 3 กรอง <code>doc_date_calc</code> ถึงวันสิ้นสุดรายงาน และใช้คลังหรือที่เก็บตามที่เลือก</p>
+<p>สำหรับรายการ 54 ที่ผ่านเงื่อนไข ให้ใช้สูตรต่อไปนี้</p>
+<pre><code class="language-text">จำนวนในรายงาน = calc_flag × ปัดจำนวนฐานตามทศนิยมจำนวนสินค้า
+ต้นทุนที่เลือก = sum_of_cost สำหรับชุดปกติ หรือ sum_of_cost_1 สำหรับชุดที่สอง
+มูลค่ารายการ = calc_flag × (ต้นทุนที่เลือก + profit_lost_cost_amount)
+ต้นทุนเฉลี่ยคงเหลือ = มูลค่าคงเหลือ ÷ จำนวนคงเหลือ
+</code></pre>
+<ul>
+<li>ใช้ 0 แทน <code>profit_lost_cost_amount</code> ที่ไม่มีค่า ถ้าจำนวนคงเหลือเป็น 0 ให้ต้นทุนเฉลี่ยคงเหลือเป็น 0</li>
+<li>ก่อนแสดงผล ให้หารจำนวนฐานด้วยอัตรา <code>stand_value ÷ divide_value</code> ของหน่วยมาตรฐานใน <code>ic_unit_use</code> และคูณต้นทุนเฉลี่ยต่อหน่วยฐานด้วยอัตราเดียวกัน หากไม่มีอัตราให้ใช้ 1 มูลค่ารวมไม่แปลงซ้ำ</li>
+<li><code>average_cost_end</code> อ่าน <code>average_cost</code> ของรายการล่าสุดรายสินค้าที่ใช้งานและเข้าเกณฑ์มูลค่าถึงวันสิ้นสุด เรียง <code>doc_date_calc</code>, <code>doc_time</code> และ <code>line_number</code> จากมากไปน้อย ไม่จำกัดคลังและที่เก็บตามยอดที่กำลังแสดง กรองสำเนาเฉพาะเมื่อเปิดเงื่อนไขแสดงภาษี แล้วคูณ <code>unit_standard_stand_value ÷ unit_standard_divide_value</code> จาก <code>ic_inventory</code></li>
+<li>เมื่อปิดการแสดงต้นทุนสินค้าและผู้ใช้ไม่มีสิทธิ์ดูต้นทุน รายงานแสดงต้นทุนและมูลค่าเป็น 0 โดยไม่เปลี่ยนจำนวน</li>
+<li>รายงานสรุปเคลื่อนไหวแยกคอลัมน์ 54 ใช้ <code>last_status = 0</code> กับ <code>doc_date_calc</code> ตามช่วงเวลา ไม่กรองสำเนาเพิ่มในสูตรคอลัมน์นี้ ใช้ <code>calc_flag × ต้นทุนที่เลือก</code> โดยไม่บวก <code>profit_lost_cost_amount</code></li>
+</ul>
+<h3 id="stock-3">4.3 ต้นทุนและผลต่อรายการถัดไป</h3>
+<p>เลือกข้อมูลรายสินค้าจากชุด 28 รหัส เฉพาะรายการ <code>last_status = 0</code> และ <code>is_doc_copy = 0</code> ตัดรายการหน้าขายที่มี <code>is_pos = 1</code> และ <code>doc_ref</code> ไม่ว่างออก การอ่านรายการต้นทุนไม่ได้กรอง <code>item_type IN (0, 4, 6)</code> เหมือนยอดจำนวนรวม</p>
+<div aria-label="ตารางที่ 12 4.3 ต้นทุนและผลต่อรายการถัดไป" class="grid n2 table-12" role="region" tabindex="0"><table><colgroup><col style="width:32%"/><col style="width:68%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">เงื่อนไข</th>
+<th scope="col">ผลก่อนหรือระหว่างการคำนวณต้นทุน</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>46 ที่ <code>inquiry_type</code> เป็น 1 หรือ 2 และ 48 ที่ <code>inquiry_type &gt; 1</code></td>
+<td>ข้ามรายการก่อนส่งให้วิธีคำนวณต้นทุน</td>
+</tr>
+<tr>
+<td>14 ประเภท 1, 16 ประเภท 1 หรือ 3, 311 ประเภท 1</td>
+<td>ในวิธีปกติเมื่อไม่ล็อกต้นทุน ปรับจำนวนสำหรับคำนวณเป็นศูนย์และพิจารณามูลค่าแยก อย่าใช้เกณฑ์ตัดจำนวนของยอดรวมแทน เช่น 311 ประเภท 3 ไม่อยู่ในเงื่อนไขนี้</td>
+</tr>
+<tr>
+<td>66 ที่ <code>qty &lt; 0</code></td>
+<td>ในขั้นตอนต้นทุนแปลงเป็น 68 ใช้จำนวนบวกและตัวคูณ -1 การแปลงนี้เกิดในการประมวลผล ไม่ได้เปลี่ยนประเภทของเอกสารต้นทาง</td>
+</tr>
+<tr>
+<td>66 ที่ <code>qty &gt; 0</code></td>
+<td>ในวิธีปกติเมื่อไม่ล็อกต้นทุน ประเภท 1 คงมูลค่าที่รับมา ประเภทอื่นใช้ต้นทุนเฉลี่ย หรือใช้ต้นทุนล่าสุดเมื่อจำนวนคงเหลือเป็นศูนย์</td>
+</tr>
+<tr>
+<td>54 และ 55</td>
+<td>ไม่มีตัวกรองประเภทย่อยเฉพาะ ไม่มีการสร้างต้นทุนหักกลับจากหัว 55 โดยอัตโนมัติ ถ้ามีรายการ 55 จริง ต้องตรวจตัวคูณที่เก็บไว้</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ลำดับของรายการ</strong> ปกติเรียง <code>doc_date_calc</code>, <code>doc_time_calc</code>, <code>calc_flag</code> จากมากไปน้อยเฉพาะฟิลด์นี้ แล้วเรียง <code>trans_flag</code>, <code>doc_no</code>, <code>line_number</code> จากน้อยไปมาก เมื่อเปิด <code>ignore_all_case</code> ให้ใช้ <code>doc_date</code>, <code>doc_time</code>, <code>trans_flag</code>, <code>doc_no</code>, <code>line_number</code> ตามลำดับแทน จึงอาจเปลี่ยนลำดับรับและจ่ายที่เกิดพร้อมกัน</p>
+<p><strong>ความถูกต้องของหน่วย</strong> ต้องตรวจทั้ง <code>stand_value</code> และ <code>divide_value</code> ก่อนคำนวณ เนื่องจากจำนวนฐานต้องหารด้วย <code>divide_value</code> การตรวจหน่วยในขั้นตอนต้นทุนที่พบตรวจ <code>stand_value</code> ซ้ำ จึงยังอาจเกิดข้อผิดพลาดเมื่อหารด้วยศูนย์ การตรวจตอนกรอกบางจุดใช้จำนวนที่กรอกโดยตรงเมื่อพบตัวหารศูนย์</p>
+<h3 id="stock-4">4.4 วิธีคิดต้นทุนและการตัดล็อต</h3>
+<div aria-label="ตารางที่ 13 4.4 วิธีคิดต้นทุนและการตัดล็อต" class="grid n2 table-13" role="region" tabindex="0"><table><colgroup><col style="width:28%"/><col style="width:72%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">วิธี</th>
+<th scope="col">ผลจากรายการ 54 ที่ยังใช้งาน</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cost_type = 0</code> ต้นทุนเฉลี่ย</td>
+<td>เพิ่มจำนวนและมูลค่าในฐานต้นทุนเฉลี่ยเคลื่อนไหว ใช้ค่าเฉลี่ยก่อนจ่ายสำหรับการตัดจ่ายปกติ</td>
+</tr>
+<tr>
+<td><code>cost_type = 1</code> เข้าก่อนออกก่อน (FIFO)</td>
+<td>การรับปกติสร้างล็อตตามลำดับ ตัดล็อตแรกที่ยังมีจำนวนก่อน</td>
+</tr>
+<tr>
+<td><code>cost_type = 2</code> ระบุล็อต</td>
+<td>จับคู่ด้วย <code>lot_number_1</code> ของรายการและใช้การตั้งค่ารวมคลังหรือแยกคลัง รวมถึงตัวเลือกประมวลผลล็อตตามปี</td>
+</tr>
+<tr>
+<td><code>cost_type = 3</code> หมดอายุก่อนออกก่อน (FEFO)</td>
+<td>เรียงล็อตตามวันหมดอายุ 54 ใช้ <code>date_expire</code> ถ้าไม่มีใช้ <code>doc_date</code> ส่วน 70 ใช้เลขล็อตที่รับโอน</td>
+</tr>
+<tr>
+<td><code>cost_type = 4</code> ต้นทุนมาตรฐาน</td>
+<td>ใช้อัตรามาตรฐานที่มีผลตามวันที่เอกสารคูณจำนวนฐานเมื่อมีอัตราที่เข้าเงื่อนไข</td>
+</tr>
+<tr>
+<td><code>cost_type = 5</code> ราคาล่าสุด</td>
+<td>12, 310 และ 54 กำหนดราคาทุนรับล่าสุดจากมูลค่ารับหารจำนวนฐาน ใช้ราคานี้กับรายการจ่ายถัดไปตามเงื่อนไข</td>
+</tr>
+<tr>
+<td><code>is_lock_cost = 1</code> ในขั้นตอนรับเข้าปกติ</td>
+<td>ใช้ <code>sum_of_cost_fix</code> สำหรับชุดแรก และบวก <code>hidden_cost_1_exclude_vat</code> สำหรับชุดที่สอง ข้ามการแทนมูลค่ารับด้วยต้นทุนมาตรฐาน</td>
+</tr>
+</tbody>
+</table></div>
+<p>การรับเข้าปกติใช้ <code>sum_amount_exclude_vat</code> เป็นฐานมูลค่าชุดแรก ชุดที่สองเพิ่ม <code>hidden_cost_1_exclude_vat</code> หากเปลี่ยนสถานะรายการ 54 เป็น 1 ระบบจะข้ามรายการนี้ในการคำนวณรอบถัดไป โดยไม่จำเป็นต้องล้างค่าต้นทุนที่เก็บไว้ในแถวเดิม</p>
+<p><strong>การคำนวณแบบเฉลี่ย</strong></p>
+<ul>
+<li>เมื่อ <code>cost_warehouse = 1</code> ให้แยกฐานจำนวนและมูลค่ารายคลัง มิฉะนั้นใช้ฐานร่วม การแยกคลังต้นทุนกับการกรองคลังในรายงานเป็นคนละเงื่อนไข</li>
+<li><b>ระบบอ้างอิง</b> ในการคำนวณต้นทุนแบบปกติ ปัดจำนวนฐานด้วย <code>item_qty_decimal</code> ราคาต่อหน่วยด้วย <code>item_price_decimal</code> และมูลค่าจ่ายที่คำนวณด้วย <code>item_amount_decimal</code> จุดที่ปัดใช้ <code>HALF_UP</code> ส่วนการรวมจำนวนในหัวข้อ 4.1 ไม่ได้ปัดรายแถวแบบเดียวกัน</li>
+<li>การรับปกติบวกมูลค่ารับและผลต่างต้นทุนเข้าแต่ละชุด แล้วคำนวณค่าเฉลี่ยจากมูลค่าคงเหลือของชุดนั้นหารจำนวนคงเหลือ ถ้าจำนวนหรือมูลค่าชุดแรกเป็นศูนย์ ให้ค่าเฉลี่ยทั้งสองชุดเป็นศูนย์</li>
+<li>เมื่อจ่ายปกติบางส่วน ใช้จำนวนฐานคูณต้นทุนเฉลี่ยก่อนจ่ายแล้วปัดมูลค่า สำหรับ BC ใช้ <code>มูลค่าก่อนจ่าย × จำนวนฐานที่จ่าย ÷ จำนวนฐานก่อนจ่าย</code> โดยไม่ปัดอัตราระหว่างทาง เมื่อจ่ายหมดใช้มูลค่าคงเหลือทั้งก้อนเพื่อตัดเศษค้าง หลักเดียวกันนี้ใช้เมื่อตัดล็อต FIFO หรือ FEFO หมดล็อต โดยใช้มูลค่าที่เหลือของล็อตนั้น</li>
+<li>เมื่อมีเอกสารอ้างอิง การรับคืน 48 ค้นต้นทุนจาก 44 การรับคืน 58 ค้นจาก 56 และขาเข้า 70 อาจใช้ต้นทุนจากขาออก 72 ตามเลขเอกสารและบรรทัด จึงต้องเก็บข้อมูลอ้างอิงไว้ในการประมวลผลใหม่</li>
+</ul>
+<p><strong>ผลปลายงวดขึ้นกับรายการที่เกิดภายหลัง</strong> การตัดยอดยกมาออกอาจทำให้ต้นทุนขาย ต้นทุนเบิก หรือล็อตที่ถูกตัดเปลี่ยนไป จึงไม่สามารถหามูลค่าปลายงวดใหม่ด้วยการลบมูลค่ายกมาอย่างเดียวได้ทุกกรณี</p>
+</section>
+<section id="outstanding">
+<h2><span class="num">05</span>ค้างรับ ค้างจอง และค้างส่ง</h2>
+<h3 id="outstanding-1">5.1 สูตรยอดรวมรายสินค้า</h3>
+<div aria-label="ตารางที่ 14 5.1 สูตรยอดรวมรายสินค้า" class="grid n4 table-14" role="region" tabindex="0"><table><colgroup><col style="width:20%"/><col style="width:22%"/><col style="width:29%"/><col style="width:29%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">ยอดสรุป</th>
+<th scope="col">สูตร</th>
+<th scope="col">เงื่อนไขเอกสารตั้งยอด</th>
+<th scope="col">เงื่อนไขเอกสารหักยอด</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ค้างรับ <code>accrued_in_qty</code></td>
+<td><code>Q6 − Q12 − Q310 − Q7</code></td>
+<td>ใบสั่งซื้อ 6</td>
+<td>ซื้อ 12 หรือรับ 310 ที่อ้างใบสั่งซื้อ และ 7 ที่หัวมี <code>cancel_type = 2</code></td>
+</tr>
+<tr>
+<td>ค้างจอง <code>book_out_qty</code></td>
+<td><code>Q34 − Q36 − Q44 − Q39</code></td>
+<td>ใบจอง 34 ที่หัวมี <code>doc_success = 0</code></td>
+<td>36 และ 44 ต้องมี <code>doc_ref_type = 2</code> ส่วน 39 ต้องมี <code>cancel_type = 2</code></td>
+</tr>
+<tr>
+<td>ค้างส่ง <code>accrued_out_qty</code></td>
+<td><code>Q36 − Q44 − Q37</code></td>
+<td>ใบสั่งขาย 36</td>
+<td>44 ต้องมี <code>doc_ref_type = 3</code> ส่วน 37 ต้องมี <code>cancel_type = 2</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>กติกาที่ใช้ร่วมกัน</strong></p>
+<ol>
+<li>เลือกรายการตั้งยอดและรายการหักยอดที่ <code>last_status = 0</code> ทั้งสองฝั่ง</li>
+<li>รวมจำนวนฐานของเอกสารตั้งยอดตาม <code>doc_no</code> และ <code>item_code</code></li>
+<li>หักจำนวนที่มี <code>ref_doc_no</code> ตรงกับเลขเอกสารต้นทางและ <code>item_code</code> เดียวกัน</li>
+<li>รวมยอดที่เหลือของทุกเอกสารตามสินค้า การคำนวณยอดรวมไม่ตัดค่าติดลบของแต่ละเอกสารให้เป็นศูนย์</li>
+<li>การปรับยอดหลักใช้สินค้าประเภท <code>0, 4, 6</code> และมีขั้นตอนตั้งยอดที่ไม่มีเอกสารตั้งยอดที่ยังใช้งานให้เป็น 0</li>
+<li>สูตรทั้งสามไม่กรอง <code>inquiry_type</code>, <code>is_doc_copy</code> หรือ <code>last_status</code> ของหัวโดยตรง และไม่ใช้ <code>calc_flag</code> คูณจำนวน</li>
+</ol>
+<p>ในขั้นตอนปรับยอดที่บันทึกไว้ มีการตั้ง <code>accrued_in_qty</code> ที่เป็น <code>NULL</code> ให้เป็น 0 ก่อนเปรียบเทียบ ส่วน <code>book_out_qty</code> และ <code>accrued_out_qty</code> ใช้การเปรียบเทียบ <code>&lt;&gt;</code> กับค่าเดิม จึงอาจคงค่า <code>NULL</code> หากค่าเดิมเป็น <code>NULL</code></p>
+<h3 id="outstanding-2">5.2 ยกเลิกทั้งใบและยกเลิกบางส่วน</h3>
+<div aria-label="ตารางที่ 15 5.2 ยกเลิกทั้งใบและยกเลิกบางส่วน" class="grid n3 table-15" role="region" tabindex="0"><table><colgroup><col style="width:34%"/><col style="width:33%"/><col style="width:33%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">ประเภท</th>
+<th scope="col" style="text-align:right">เอกสารเดิม</th>
+<th scope="col" style="text-align:right">เอกสารยกเลิก</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ใบสั่งซื้อ</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">7</td>
+</tr>
+<tr>
+<td>ใบจอง</td>
+<td style="text-align:right">34</td>
+<td style="text-align:right">39</td>
+</tr>
+<tr>
+<td>ใบสั่งขาย</td>
+<td style="text-align:right">36</td>
+<td style="text-align:right">37</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>ยกเลิกทั้งใบ</strong> เมื่อหัวเอกสารยกเลิกมี <code>cancel_type = 1</code> และอ้างถึงเอกสารเดิม หรือหัวเดิมมี <code>is_cancel = 1</code> ระบบปรับ <code>last_status</code> ของหัวและรายการเดิมเป็น 1 รายการตั้งยอดจึงถูกตัดออก</li>
+<li><strong>ยกเลิกบางส่วน</strong> เมื่อ <code>cancel_type = 2</code> ระบบใช้จำนวนรายการยกเลิกที่อ้างถึงเอกสารเดิมเป็นยอดหัก ปริมาณส่วนที่เหลือยังเป็นยอดค้างได้</li>
+<li>เอกสาร 7, 39 และ 37 รองรับการบันทึกรายการยกเลิกสินค้า เงื่อนไขนี้ต่างจากการปิดยอดยกมา 54 ด้วยหัว 55</li>
+</ul>
+<h3 id="outstanding-3">5.3 เปรียบเทียบยอดรวมกับหน้าจอแยกคลังและที่เก็บ</h3>
+<p>คอลัมน์ขวาใช้กับหน้าจอที่เปิดแสดงยอดค้างแยกคลังและที่เก็บในรุ่น SML CM หรือ SMLCM เท่านั้น การสอบถามคงเหลือรายคลังทั่วไปอาจแสดงเฉพาะยอดคงเหลือ</p>
+<div aria-label="ตารางที่ 16 5.3 เปรียบเทียบยอดรวมกับหน้าจอแยกคลังและที่เก็บ" class="grid n3 table-16" role="region" tabindex="0"><table><colgroup><col style="width:21%"/><col style="width:38%"/><col style="width:41%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">เงื่อนไข</th>
+<th scope="col">ยอดรวมรายสินค้า</th>
+<th scope="col">หน้าจอแยกคลังและที่เก็บที่แสดงยอดค้าง</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ค้างรับ</td>
+<td>6 หัก 12, 310, 7</td>
+<td>6 หัก 12, 310, 7</td>
+</tr>
+<tr>
+<td>ค้างจอง</td>
+<td>34 หัก 36, 44, 39</td>
+<td>34 หัก 36, 44, 39</td>
+</tr>
+<tr>
+<td>ค้างส่ง</td>
+<td>36 หัก 44, 37</td>
+<td>36 หัก 44, 37</td>
+</tr>
+<tr>
+<td>สถานะรายการ</td>
+<td>ทั้งสองฝั่งต้องเป็น 0</td>
+<td>ทั้งสองฝั่งต้องเป็น 0</td>
+</tr>
+<tr>
+<td>จับคู่เอกสาร</td>
+<td>เอกสารอ้างอิงและสินค้า</td>
+<td>เพิ่มคลังและที่เก็บที่ตรงกัน</td>
+</tr>
+<tr>
+<td>ประเภทการยกเลิก</td>
+<td>ตรวจ <code>cancel_type = 2</code> สำหรับรายการหักยกเลิก</td>
+<td>ไม่ตรวจเพิ่มในสูตรนี้</td>
+</tr>
+<tr>
+<td>ประเภทเอกสารอ้างอิง</td>
+<td>ตรวจ <code>doc_ref_type</code> สำหรับจองและสั่งขาย</td>
+<td>ไม่ตรวจเพิ่มในสูตรนี้</td>
+</tr>
+<tr>
+<td>สถานะใบจอง</td>
+<td>ตรวจ <code>doc_success = 0</code></td>
+<td>ไม่ตรวจเพิ่มในสูตรนี้</td>
+</tr>
+</tbody>
+</table></div>
+<p>การนำยอดรายที่เก็บมาบวกกันจึงอาจได้ผลต่างจากยอดรวมรายสินค้า โดยเฉพาะเมื่อมีการอ้างข้ามที่เก็บหรือเอกสารมีสถานะดำเนินการเสร็จแล้ว</p>
+<h3 id="outstanding-4">5.4 ค้างเบิกและค้างโอน</h3>
+<div aria-label="ตารางที่ 17 5.4 ค้างเบิกและค้างโอน" class="grid n4 table-17" role="region" tabindex="0"><table><colgroup><col style="width:22%"/><col style="width:14%"/><col style="width:42%"/><col style="width:22%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">รายการ</th>
+<th scope="col">ตั้งยอด</th>
+<th scope="col">ใช้เทียบจำนวนที่ดำเนินการแล้ว</th>
+<th scope="col">ตรวจการยกเลิก</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ขอเบิกวัตถุดิบ</td>
+<td>122</td>
+<td>56 และ 123</td>
+<td>123</td>
+</tr>
+<tr>
+<td>ขอโอนสินค้า</td>
+<td>124</td>
+<td>72</td>
+<td>125</td>
+</tr>
+</tbody>
+</table></div>
+<p>การตรวจความสำเร็จของคำขอใช้จำนวนฐานของรายการที่มี <code>last_status = 0</code> เมื่อจำนวนที่ดำเนินการเท่ากับจำนวนที่ขอและไม่เป็นศูนย์ ให้ <code>doc_success = 1</code> รหัส 54 และ 55 ไม่อยู่ในยอดตั้งหรือยอดหักของคำขอทั้งสองกลุ่ม</p>
+<h3 id="outstanding-5">5.5 สถานะเสร็จของเอกสารกับยอดค้างรายสินค้า</h3>
+<p><code>doc_success</code> เป็นสถานะหัวเอกสาร ส่วนยอดค้างเป็นจำนวนต่อสินค้า ใช้เกณฑ์ต่างกัน แม้จะมีเลขที่เอกสารต้นทางเดียวกัน</p>
+<div aria-label="ตารางที่ 18 5.5 สถานะเสร็จของเอกสารกับยอดค้างรายสินค้า" class="grid n3 table-18" role="region" tabindex="0"><table><colgroup><col style="width:16%"/><col style="width:43%"/><col style="width:41%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">เอกสาร</th>
+<th scope="col">เกณฑ์ตรวจ <code>doc_success</code></th>
+<th scope="col">จุดต่างจากยอดค้างในหัวข้อ 5.1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6 ใบสั่งซื้อ</td>
+<td>มีรายการที่ใช้งาน จำนวนตั้งเท่าจำนวนอ้างอิงจาก 7, 12, 310 และมีจำนวนอ้างอิงไม่เป็นศูนย์หรือ <code>used_status = 1</code> อีกทางหนึ่งคือยอดเงินที่ใช้ผ่านเอกสาร 87, 260 มากกว่า 0 และเท่ากับยอดเอกสาร</td>
+<td>ยอดค้างรับยังคำนวณจากจำนวนโดยไม่กรอง <code>doc_success</code></td>
+</tr>
+<tr>
+<td>34 ใบจอง</td>
+<td>เทียบรายสินค้าโดยหัก 36, 44, 39 ที่อ้างถึงเลขเอกสารและสินค้าเดียวกัน</td>
+<td>การตรวจความสำเร็จรายสินค้าไม่จำกัด <code>doc_ref_type</code> และ <code>cancel_type</code> แบบสูตรยอดรวม แต่ยอดรวมจะเลือกเฉพาะหัว 34 ที่ยังไม่เสร็จ</td>
+</tr>
+<tr>
+<td>36 ใบสั่งขาย</td>
+<td>การตรวจรายสินค้าที่ใช้กำหนดสถานะหัก 44 โดยตรง ส่วนการตรวจจำนวนตั้งต้นรวมของเอกสารตัด <code>item_type = 3</code> ออก</td>
+<td>ยอดค้างส่งรวมใช้ 44 ที่ <code>doc_ref_type = 3</code> และ 37 ที่ <code>cancel_type = 2</code> จึงอาจเหลือศูนย์ในขณะที่ใบสั่งขายยังไม่เสร็จ</td>
+</tr>
+</tbody>
+</table></div>
+<p>สำหรับ 34 และ 36 เมื่อมีผลตรวจรายสินค้า ระบบให้สถานะเสร็จเมื่อจำนวนตั้งรวมเป็นบวกและไม่มีสินค้าตัวใดเหลือมากกว่า 0 การอ้างเกินจำนวนในสินค้าหนึ่งตัวจึงไม่ชดเชยยอดค้างของสินค้าอีกตัว</p>
+</section>
+<section id="availability">
+<h2><span class="num">06</span>ยอดขายได้ การควบคุมสต็อก และจุดสั่งซื้อ</h2>
+<h3 id="availability-1">6.1 สูตรที่แสดงในแต่ละหน้าจอ</h3>
+<div aria-label="ตารางที่ 19 6.1 สูตรที่แสดงในแต่ละหน้าจอ" class="grid n2 table-19" role="region" tabindex="0"><table><colgroup><col style="width:31%"/><col style="width:69%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">หน้าจอ</th>
+<th scope="col">สูตร</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ยอดที่ขายได้ในหน้าเอกสารและหน้าดูสินค้า</td>
+<td><code>คงเหลือ − ค้างส่ง</code></td>
+</tr>
+<tr>
+<td>จำนวนพร้อมขายในรายงานสรุปยอดสินค้าค้างรับ</td>
+<td><code>คงเหลือ + ค้างรับ − ค้างส่ง</code></td>
+</tr>
+<tr>
+<td>แจ้งเตือนจุดสั่งซื้อ</td>
+<td>จุดสั่งซื้อไม่เท่ากับ 0 และคงเหลือต่ำกว่าจุดสั่งซื้อ</td>
+</tr>
+<tr>
+<td>คัดรายการเพื่อเสนอซื้อ</td>
+<td><code>item_type &lt;&gt; 5</code> จุดสั่งซื้อมากกว่า 0 และคงเหลือต่ำกว่าจุดสั่งซื้อ</td>
+</tr>
+<tr>
+<td>จำนวนสั่งซื้อแนะนำในโหมดคำนวณจำนวน</td>
+<td><code>จุดสั่งซื้อ − (คงเหลือ + ค้างรับ)</code> สูตรนี้ไม่ตัดค่าติดลบเป็น 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>ยอดที่ขายได้บนหน้าเอกสารไม่บวกค้างรับและไม่หักค้างจองซ้ำ การจำกัดการขายตามยอดจองเป็นเงื่อนไขควบคุมแยกต่างหาก</p>
+<h4>ที่มาของยอดในรายงานสรุปยอดสินค้าค้างรับ</h4>
+<p>รายงานนี้สร้างยอดทั้งสามขึ้นเองตาม <code>trans_type</code> และ <code>trans_flag</code> ภายในช่วงรหัสสินค้าที่กำหนด การเรียกรายงานที่ตรวจพบส่งช่วงรหัสสินค้าคงที่ จึงไม่ควรถือว่าครอบคลุมสินค้าทั้งหมดโดยอัตโนมัติ</p>
+<p>สูตรต่อไปนี้ใช้ <code>Q</code> เป็นจำนวนฐานตามหัวข้อ 1 เฉพาะรายการที่ผ่านเกณฑ์ของรายงานนี้ โดยไม่กรอง <code>last_status</code>, <code>is_doc_copy</code> หรือเลขเอกสารอ้างอิง และไม่คูณ <code>calc_flag</code> รายงานนี้ใช้ชื่อฟิลด์ <code>inquiry</code> ในเงื่อนไขประเภทย่อย ต้องตรวจการจับคู่กับ <code>inquiry_type</code> ก่อนใช้ข้อมูลเดียวกัน</p>
+<div aria-label="ตารางที่ 20 ที่มาของยอดในรายงานสรุปยอดสินค้าค้างรับ" class="grid n2 table-20" role="region" tabindex="0"><table><colgroup><col style="width:30%"/><col style="width:70%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">คอลัมน์ในรายงาน</th>
+<th scope="col">สูตรเฉพาะรายงาน</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ค้างรับ กลุ่มซื้อ <code>trans_type = 1</code></td>
+<td><code>(Q12 + Q310 − Q13) + (Q14 − Q15) − (Q16 + Q311 − Q17) − (Q18 − Q19)</code></td>
+</tr>
+<tr>
+<td>ค้างส่ง กลุ่มขาย <code>trans_type = 2</code></td>
+<td><code>(Q44 − Q45) + (Q46 − Q47) − (Q48 − Q49)</code> โดย 46 ใช้ <code>inquiry = 0</code> และ 48 ใช้ <code>inquiry &lt;= 1</code></td>
+</tr>
+<tr>
+<td>พร้อมขาย</td>
+<td>คงเหลือของรายงาน + ค้างรับของรายงาน − ค้างส่งของรายงาน</td>
+</tr>
+</tbody>
+</table></div>
+<p>คอลัมน์คงเหลือของรายงานนี้นำผลจากหกกลุ่มต่อไปนี้มาบวกกันตามเครื่องหมายในแต่ละแถว สำหรับคอลัมน์มูลค่าให้ใช้ผลรวม <code>sum_of_cost</code> แทนจำนวนฐานในกลุ่มเดียวกัน</p>
+<div aria-label="ตารางที่ 21 ที่มาของยอดในรายงานสรุปยอดสินค้าค้างรับ" class="grid n2 table-21" role="region" tabindex="0"><table><colgroup><col style="width:26%"/><col style="width:74%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">กลุ่ม</th>
+<th scope="col">จำนวนสุทธิในสูตรคงเหลือของรายงาน</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ซื้อ <code>trans_type = 1</code></td>
+<td><code>Q12 + Q14 + Q18 + Q310 − Q13 − Q15 − Q19</code></td>
+</tr>
+<tr>
+<td>รับคืนจากการขาย <code>trans_type = 2</code></td>
+<td><code>Q48 − Q49</code> โดย 48 ใช้ <code>inquiry &lt;= 1</code></td>
+</tr>
+<tr>
+<td>รับสินค้าในคลัง <code>trans_type = 3</code></td>
+<td><code>Q60 + Q58 + Q66 + Q70 − Q61 − Q59 − Q67 − Q71</code></td>
+</tr>
+<tr>
+<td>ขาย <code>trans_type = 2</code></td>
+<td><code>Q44 + Q46 − Q45 − Q47</code> โดย 44 และ 46 ใช้ <code>inquiry = 0</code></td>
+</tr>
+<tr>
+<td>ส่งคืนฝั่งซื้อ <code>trans_type = 1</code></td>
+<td><code>Q16 + Q311 − Q17</code></td>
+</tr>
+<tr>
+<td>จ่ายสินค้าในคลัง <code>trans_type = 3</code></td>
+<td><code>Q56 + Q68 + Q72 − Q57 − Q69 − Q73</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ข้อจำกัดในการเทียบผล</strong> กลุ่มเหล่านี้ไม่มี 54 หรือ 55 และสูตรคงเหลือบวกผลกลุ่มจ่ายตามที่แสดงไว้ด้วย จึงไม่ควรใช้รายงานนี้แทนยอดสรุปตามหัวข้อ 4 และ 5 ผลต่างระหว่างจำนวนพร้อมขายของรายงานกับหน้าขายจะเท่ากับค้างรับของรายงานก็ต่อเมื่อผลสุทธิของคงเหลือลบค้างส่งทั้งสองหน้าตรงกันในหน่วยเดียวกัน</p>
+<h3 id="availability-2">6.2 ระหว่างกรอกรายการและก่อนบันทึก</h3>
+<div aria-label="ตารางที่ 22 6.2 ระหว่างกรอกรายการและก่อนบันทึก" class="grid n3 table-22" role="region" tabindex="0"><table><colgroup><col style="width:20%"/><col style="width:40%"/><col style="width:40%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">ขั้นตอน</th>
+<th scope="col">วิธีตรวจค้างจอง</th>
+<th scope="col">วิธีตรวจค้างส่ง</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ตรวจทีละบรรทัด</td>
+<td>34 หัก 44 และ 39 ถ้าแยกที่เก็บใช้ 34 ที่ยังไม่เสร็จ หัก 36, 44 และ 39 ในคลังและที่เก็บเดียวกัน</td>
+<td>36 ที่หัวมี <code>doc_success = 0</code> หัก 44, 39 และ 37 ที่ <code>cancel_type = 2</code> โดยเงื่อนไขประเภทการยกเลิกใช้กับ 37 เท่านั้น</td>
+</tr>
+<tr>
+<td>ตรวจทั้งเอกสารก่อนบันทึก</td>
+<td>ถ้าควบคุมตามที่เก็บ ใช้ 34 หัก 36, 44, 39 และจับคู่ <code>ref_row = line_number</code> ด้วย หากควบคุมรวมใช้ยอดจองของสินค้า</td>
+<td>36 ที่หัวมี <code>doc_success = 0</code> หัก 44 และ 37 ตามระดับการควบคุมสินค้า คลัง หรือที่เก็บ</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ขอบเขตการตรวจ</strong></p>
+<ul>
+<li>ตอนแก้หนึ่งบรรทัด ระบบรวมจำนวนของสินค้าเดียวกันในเอกสารตามขอบเขตที่ตรวจ และตัดยอดค้างติดลบรายเอกสารเป็น 0 ก่อนรวม การเลือกบรรทัดเพื่อตรวจรองรับ <code>item_type</code> เป็น 0, 2, 4 ซึ่งต่างจากประเภทที่ใช้คำนวณยอดสรุป</li>
+<li>ค้างส่งมีสามระดับ ได้แก่ 0 รายสินค้า 1 รายคลัง และ 2 รายคลังกับที่เก็บ เมื่อมีเลขอ้างอิงหรือแก้เอกสารเดิม จะตัดเลขเอกสารที่อ้างอยู่และเลขเดิมออกจากชุดที่ตรวจเพื่อไม่กันจำนวนซ้ำ</li>
+<li>สำหรับเอกสารขายใหม่ การตรวจทั้งใบก่อนบันทึกทำงานเมื่อเปิด <code>issue_stock_control</code> การตรวจจองทั้งใบใช้กับการขายสินค้าและบริการเมื่อเปิด <code>stock_reserved_control</code> การตรวจค้างส่งใช้ <code>accrued_control</code></li>
+<li>ก่อนบันทึกจะอ่านคงเหลือจากรายการสินค้าโดยตรงตามระดับที่ตรวจ ส่วนยอดจองรวมอ่านจาก <code>book_out_qty</code> หากควบคุมตามที่เก็บจะคำนวณจองจากรายการอ้างอิงตามบรรทัด และนับจำนวนจองที่นำมาใช้เมื่อ <code>doc_ref_type = 2</code></li>
+</ul>
+<div aria-label="ตารางที่ 23 6.2 ระหว่างกรอกรายการและก่อนบันทึก" class="grid n2 table-23" role="region" tabindex="0"><table><colgroup><col style="width:30%"/><col style="width:70%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">การควบคุม</th>
+<th scope="col">เงื่อนไขที่ถือว่าจำนวนไม่พอ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>คงเหลือ</td>
+<td><code>คงเหลือ − จำนวนที่ขอ &lt; 0</code></td>
+</tr>
+<tr>
+<td>ค้างจองรวม</td>
+<td><code>คงเหลือ − ค้างจอง − จำนวนที่ขอ &lt; 0</code></td>
+</tr>
+<tr>
+<td>ค้างจองตามที่เก็บเมื่ออ้างใบจอง</td>
+<td><code>คงเหลือ − (ค้างจอง − จำนวนจองที่อ้างในรายการนี้) − จำนวนที่ขอ &lt; 0</code></td>
+</tr>
+<tr>
+<td>ค้างส่ง</td>
+<td><code>คงเหลือ − ค้างส่ง − จำนวนที่ขอ &lt; 0</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ผลเมื่อจำนวนไม่พอ</strong> การตรวจระหว่างกรอกจะแจ้งเตือนเมื่อเกินค้างส่ง และปรับจำนวนบรรทัดเป็น 0 เมื่อเปิด <code>ic_stock_control</code> ส่วนการตรวจจองที่พบว่าเกินจะปรับจำนวนเป็น 0 ในขั้นตอนตรวจทั้งใบ หากพบข้อความแจ้งปัญหาจะหยุดบันทึก</p>
+<p>ไม่ควรรวมการตรวจจองและค้างส่งเป็นการหักทั้งสองยอดพร้อมกันในสูตรเดียว เพราะมีการตรวจแยกตามการตั้งค่าและเอกสารอ้างอิง</p>
+</section>
+<section id="processing">
+<h2><span class="num">07</span>ลำดับการประมวลผลและผลกระทบ</h2>
+<h3 id="processing-1">7.1 เงื่อนไขเริ่มคำนวณ</h3>
+<p>เมื่อมีรายการสินค้าให้ประมวลผล เปิดคำนวณอัตโนมัติ และไม่ได้ตั้งค่าให้ข้ามการประมวลผล ระบบจะเลือกกลุ่มยอดตามประเภทเอกสารที่ส่งเข้ามา</p>
+<div aria-label="ตารางที่ 24 7.1 เงื่อนไขเริ่มคำนวณ" class="grid n5 table-24" role="region" tabindex="0"><table><colgroup><col style="width:39%"/><col style="width:16%"/><col style="width:15%"/><col style="width:15%"/><col style="width:15%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">ประเภทที่ส่งให้ประมวลผล</th>
+<th scope="col" style="text-align:center">คงเหลือ</th>
+<th scope="col" style="text-align:center">ค้างรับ</th>
+<th scope="col" style="text-align:center">ค้างจอง</th>
+<th scope="col" style="text-align:center">ค้างส่ง</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ทุกประเภท <code>*</code></td>
+<td class="plus" style="text-align:center">ใช่</td>
+<td class="plus" style="text-align:center">ใช่</td>
+<td class="plus" style="text-align:center">ใช่</td>
+<td class="plus" style="text-align:center">ใช่</td>
+</tr>
+<tr>
+<td>กลุ่มสต็อก 28 รหัส รวม 54 และ 55</td>
+<td class="plus" style="text-align:center">ใช่</td>
+<td class="plus" style="text-align:center">ใช่</td>
+<td class="plus" style="text-align:center">ใช่</td>
+<td class="plus" style="text-align:center">ใช่</td>
+</tr>
+<tr>
+<td>6, 7</td>
+<td class="dash" style="text-align:center">—</td>
+<td class="plus" style="text-align:center">ใช่</td>
+<td class="dash" style="text-align:center">—</td>
+<td class="dash" style="text-align:center">—</td>
+</tr>
+<tr>
+<td>34, 36, 37, 39</td>
+<td class="dash" style="text-align:center">—</td>
+<td class="dash" style="text-align:center">—</td>
+<td class="plus" style="text-align:center">ใช่</td>
+<td class="plus" style="text-align:center">ใช่</td>
+</tr>
+</tbody>
+</table></div>
+<p>รหัสที่ส่งให้ประมวลผลกำหนดว่าจะคำนวณยอดใดใหม่ ส่วน <code>calc_flag</code> ในรายการสินค้ากำหนดเครื่องหมายของจำนวนในสูตรสต็อก การส่ง 54 หรือ 55 จึงเริ่มคำนวณยอดค้างใหม่ได้ แม้ทั้งสองรหัสไม่มีจำนวนในสูตรยอดค้าง</p>
+<h3 id="processing-2">7.2 ลำดับการเปลี่ยนแปลง</h3>
+<ol>
+<li>บันทึกเอกสารและส่งเลขที่เอกสารที่เกี่ยวข้องไปประมวลผลสถานะ สำหรับการยกเลิกหรือเรียกคืน 54 โดยตรง ขั้นตอนนี้ส่งเลขเอกสารให้ตรวจสถานะเบื้องหลัง ไม่ได้เรียกคำนวณยอดสินค้าใหม่ในคำสั่งเดียวกัน</li>
+<li>เมื่อเรียกคำนวณสต็อก ระบบปรับ <code>item_type</code> ที่ต่างจากสินค้าหลักสำหรับสินค้าที่ระบุ แล้วประมวลผลกลุ่มยอดตามตาราง 7.1</li>
+<li>ถ้าเปิดส่งงานต้นทุน จะส่งรายการสินค้าไปยังคิวที่ตั้งไว้ หรือบันทึกเป็นงาน <code>IC</code> ในตาราง <code>process</code> หลังเรียกปรับยอด การพบงานในคิวไม่ยืนยันว่าปรับยอดสำเร็จ เพราะถ้าขั้นตอนปรับยอดส่งข้อความผิดพลาดกลับมาโดยไม่หยุดการทำงาน ระบบยังอาจส่งงานต่อ</li>
+<li>ในโหมดบันทึกผล 0 หรือ 10 เมื่อเปิดประมวลผลต้นทุน ระบบปรับข้อมูลที่เปลี่ยนตามลำดับรายการ โหมด 0 อาจส่งงานเข้าคิวแทนการทำทันที เมื่อปิดประมวลผลต้นทุนด้วย <code>disable_ic_cost_process = 1</code> จะไม่ใช้ขั้นตอนเขียนผลปกตินี้</li>
+<li>สำหรับวิธีล็อต ระบบเปรียบเทียบผลคำนวณใหม่กับ <code>ic_trans_detail_lot</code> รายสินค้า เพิ่มล็อตใหม่ ปรับล็อตที่เปลี่ยน และลบแถวล็อตเดิมที่ไม่มีคู่ในผลใหม่ เมื่อรายการ 54 ที่ถูกยกเลิกไม่มีคู่แล้ว แถวล็อตที่เกี่ยวข้องจึงอาจหายไป แต่แถวต้นทางใน <code>ic_trans_detail</code> ยังคงอยู่</li>
+<li>ค่าเป้าหมายของ <code>ic_inventory.average_cost</code> มาจากต้นทุนเฉลี่ยคงเหลือของรายการสุดท้ายที่ประมวลผล หรือ 0 เมื่อไม่มีรายการ หากแยกต้นทุนตามคลัง ค่านี้อาจต่างจากค่าเฉลี่ยที่คำนวณจากมูลค่าและจำนวนรวมทุกคลัง</li>
+</ol>
+<p>หน้าจอที่อ่านรายการโดยตรงอาจแสดงผลต่างจากหน้าจอที่อ่านยอดสรุปในช่วงก่อนประมวลผลครบ การแก้สถานะรายการเพียงอย่างเดียวไม่ได้ทำให้ยอดสรุปและต้นทุนที่บันทึกไว้เปลี่ยนพร้อมกัน</p>
+<h3 id="processing-3">7.3 เมื่อหัว 54 ยกเลิกแล้วแต่รายการยังใช้งาน</h3>
+<div aria-label="ตารางที่ 25 7.3 เมื่อหัว 54 ยกเลิกแล้วแต่รายการยังใช้งาน" class="grid n2 table-25" role="region" tabindex="0"><table><colgroup><col style="width:30%"/><col style="width:70%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">สิ่งที่ตรวจ</th>
+<th scope="col">ผลเมื่อรายการ 54 ยังเป็น 0 และผ่านเงื่อนไขอื่น</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>จำนวนคงเหลือ</td>
+<td>ยังรวมจำนวนฐานของยอดยกมา</td>
+</tr>
+<tr>
+<td>มูลค่าสต็อก</td>
+<td>ยังรวมมูลค่ารายการยกมา</td>
+</tr>
+<tr>
+<td>ต้นทุนเฉลี่ย ราคาล่าสุด และล็อต</td>
+<td>ยอดยกมายังอยู่ในฐานประมวลผล</td>
+</tr>
+<tr>
+<td>ต้นทุนขาย เบิก และโอน</td>
+<td>อาจเปลี่ยนตามฐานต้นทุนและลำดับการตัดจ่าย</td>
+</tr>
+<tr>
+<td>ค้างรับ ค้างจอง ค้างส่ง ค้างเบิก ค้างโอน</td>
+<td>ไม่มีผลโดยตรงจากปริมาณ 54 หรือ 55</td>
+</tr>
+<tr>
+<td>ยอดที่ขายได้ในหน้าเอกสารและการตรวจห้ามติดลบ</td>
+<td>ยอดยกมาที่เป็นบวกอาจทำให้แสดงจำนวนขายได้สูงเกินจริงและผ่านการตรวจจำนวน</td>
+</tr>
+<tr>
+<td>รายงานสรุปยอดสินค้าค้างรับ</td>
+<td>สูตรเฉพาะรายงานไม่รวม 54 และ 55 จึงไม่เปลี่ยนโดยตรงจากการปิด 54</td>
+</tr>
+<tr>
+<td>จุดสั่งซื้อ</td>
+<td>อาจไม่แจ้งเตือนหรือแนะนำให้สั่งน้อยเกินไป</td>
+</tr>
+</tbody>
+</table></div>
+<p>กรณีตรงข้าม เมื่อหัวเอกสารกลับมาใช้งานแล้วแต่รายการยังเป็น 1 ระบบจะข้ามรายการยกมานั้นจนกว่าสถานะรายการจะกลับเป็น 0 และมีการประมวลผลยอดที่เกี่ยวข้องอีกครั้ง</p>
+</section>
+<section id="acceptance">
+<h2><span class="num">08</span>กรณีตรวจรับสำหรับโครงการใหม่</h2>
+<p>ตารางนี้เป็นเกณฑ์สำหรับเปรียบเทียบพฤติกรรม ยังไม่มีผลทดสอบจากฐานข้อมูลของโครงการใหม่ แต่ละกรณีให้บันทึกสถานะหัว รายการ ยอดสรุป และต้นทุนก่อนและหลังแต่ละขั้นตอนแยกกัน</p>
+<div aria-label="ตารางที่ 26 08 กรณีตรวจรับสำหรับโครงการใหม่" class="grid n3 table-26" role="region" tabindex="0"><table><colgroup><col style="width:9%"/><col style="width:40%"/><col style="width:51%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">กรณี</th>
+<th scope="col">วิธีตรวจ</th>
+<th scope="col">ผลที่คาดตามพฤติกรรมที่อธิบายไว้</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>บันทึก 54 แล้วประมวลผล</td>
+<td>รายการมีสถานะ 0 ตัวคูณ +1 จำนวนเพิ่มตามหน่วยและมูลค่าเข้าฐานต้นทุน</td>
+</tr>
+<tr>
+<td>02</td>
+<td>ยกเลิก 54 โดยตรงและตรวจหลังประมวลผลสถานะ</td>
+<td>หัวเป็น 1 รายการอาจยังเป็น 0 ถ้าเป็น 0 จะยังนับยอดยกมา</td>
+</tr>
+<tr>
+<td>03</td>
+<td>ตรวจเอกสาร 54 ที่มีหัว 55 อ้างถึง</td>
+<td>หัว 54 ถูกตรวจพบว่ายกเลิกแม้ไม่มีรายการ 55</td>
+</tr>
+<tr>
+<td>04</td>
+<td>ตรวจสอบ Flow การอ้างอิงเอกสารเมื่อหัว 54 เป็น 1</td>
+<td>รายการ 54 ที่เป็น 0 เปลี่ยนเป็น 1 ตัวคูณและจำนวนเดิมคงอยู่</td>
+</tr>
+<tr>
+<td>05</td>
+<td>คำนวณยอดหลังรายการ 54 เป็น 1 แล้วตรวจอีกครั้งหลังประมวลผลต้นทุน</td>
+<td>จำนวนตัดยอดยกมาออก ต้นทุนและมูลค่าของรายการถัดไปเปลี่ยนตามวิธีต้นทุน</td>
+</tr>
+<tr>
+<td>06</td>
+<td>เรียกคืน 54 ที่ไม่มีหัว 55 อ้างอยู่</td>
+<td>หัวกลับเป็น 0 หากรายการยังเป็น 1 ยอดยกมายังไม่กลับเข้าสต็อก</td>
+</tr>
+<tr>
+<td>07</td>
+<td>รับสินค้าบางส่วนอ้าง 6 แล้วใช้ 7 ยกเลิกบางส่วน</td>
+<td>ค้างรับลดเฉพาะจำนวนรับและจำนวนยกเลิกที่อ้างถึงสินค้าเดียวกัน</td>
+</tr>
+<tr>
+<td>08</td>
+<td>สร้าง 36 อ้าง 34 ด้วย <code>doc_ref_type = 2</code></td>
+<td>ค้างจองลด ค้างส่งเพิ่ม จำนวนคงเหลือจริงไม่เปลี่ยนจากใบสั่งขาย</td>
+</tr>
+<tr>
+<td>09</td>
+<td>ขาย 44 อ้าง 36 ด้วย <code>doc_ref_type = 3</code></td>
+<td>ค้างส่งลดและจำนวนคงเหลือลด ไม่หักใบจองเดิมซ้ำโดยตรง</td>
+</tr>
+<tr>
+<td>10</td>
+<td>ยกเลิกทั้งใบของ 6, 34 หรือ 36</td>
+<td>สถานะหัวและรายการเดิมเป็น 1 เอกสารเดิมออกจากฐานยอดค้าง</td>
+</tr>
+<tr>
+<td>11</td>
+<td>คำนวณยอดใหม่หลังเปลี่ยนเฉพาะสถานะรายการ 54</td>
+<td>ถ้าเอกสารอื่นคงเดิม ยอดค้างทั้งสามไม่มีผลต่างจาก 54 โดยตรง ยอดขายได้เปลี่ยนตามคงเหลือ</td>
+</tr>
+<tr>
+<td>12</td>
+<td>เทียบยอดพร้อมขายของรายงานค้างรับกับหน้าขาย</td>
+<td>ตรวจแหล่งยอดทั้งสามแยกกัน ผลต่างเท่าค้างรับของรายงานเฉพาะเมื่อยอดสุทธิก่อนบวกค้างรับตรงกันในหน่วยเดียวกัน</td>
+</tr>
+<tr>
+<td>13</td>
+<td>จองและตัดรายการอ้างอิงข้ามที่เก็บ</td>
+<td>ยอดรวมจับคู่ตามเลขเอกสารและสินค้า ส่วนหน้าจอรายที่เก็บหักเฉพาะรายการที่คลังและที่เก็บตรงกัน</td>
+</tr>
+<tr>
+<td>14</td>
+<td>ทดสอบ 46 ประเภทย่อย 2 ที่ผ่านเกณฑ์อื่นและไม่ใช่รายการหน้าขายอ้างซ้ำ</td>
+<td>รายงานคงเหลือ 16 รหัสนับจำนวนและมูลค่า ยอดรวม 28 รหัสตัดจำนวนออก และขั้นตอนต้นทุนข้ามแถว</td>
+</tr>
+<tr>
+<td>15</td>
+<td>ทดสอบ 311 ประเภทย่อย 3</td>
+<td>ยอดรวมและรายงาน 16 รหัสไม่รวมจำนวน แต่หน้าสอบถามคลังรวมจำนวน และรายงาน 16 รหัสยังพิจารณามูลค่า</td>
+</tr>
+<tr>
+<td>16</td>
+<td>บันทึก 66 จำนวนลบ</td>
+<td>รายงานแสดงการจ่ายและกลับเครื่องหมายต้นทุนตามหัวข้อ 4.2 การประมวลผลต้นทุนใช้ 68 จำนวนบวกและตัวคูณ -1</td>
+</tr>
+<tr>
+<td>17</td>
+<td>ทดสอบใบโอนสองกรณีแยกกัน ขาออก 72 และขาเข้า 70 มีจำนวนฐานเท่ากัน แล้วใช้ 73 ยกเลิกแต่ละใบ</td>
+<td><b>ย้ายในคลังเดิม</b> W01/002 ไป W01/001 จำนวน 24 ขวด ยอด W01 ยังเป็น 48 ขวด<br><b>โอนต่างคลัง</b> W01 ไป W02 จำนวน 12 ขวด ยอด W01 จาก 38 เหลือ 26 และ W02 จาก 24 เป็น 36 ขวด<br><b>หลังยกเลิก</b> ไม่นับทั้ง 72 และ 70 ของใบนั้น ยอดรายที่เก็บและรายคลังกลับเท่าก่อนโอนเมื่อไม่มีรายการอื่นแทรก ยอดรวมบริษัทคงเดิมทั้งสองกรณี</td>
+</tr>
+<tr>
+<td>18</td>
+<td>ปิดรายการ 54 ของสินค้าล็อต แล้วประมวลผลแบบบันทึกโดยเปิดคำนวณต้นทุน</td>
+<td>รายการต้นทางยังอยู่ ล็อตเดิมที่ไม่มีคู่ในผลใหม่ถูกลบ การจ่ายถัดไปใช้ผลล็อตที่คำนวณใหม่</td>
+</tr>
+<tr>
+<td>19</td>
+<td>จ่ายสินค้าต้นทุนเฉลี่ยจนหมดโดยไม่มีต้นทุนพิเศษ</td>
+<td>ตัดมูลค่าที่เหลือทั้งก้อน ค่าเฉลี่ยเป็น 0 เมื่อจำนวนฐานเป็น 0</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ยกเลิกบางส่วนด้วย 37 แล้วขายส่วนที่เหลืออ้าง 36</td>
+<td>ค้างส่งอาจเป็น 0 แม้ <code>doc_success</code> ของ 36 ยังเป็น 0 เพราะการตรวจรายสินค้าหักเฉพาะ 44</td>
+</tr>
+<tr>
+<td>21</td>
+<td>อ้างเกินจำนวนต้นทางในเอกสารที่ยังผ่านเงื่อนไข</td>
+<td>ยอดค้างสรุปอาจติดลบ ขั้นตอนตรวจทีละบรรทัดใช้ 0 แทนยอดติดลบของเอกสารนั้น</td>
+</tr>
+<tr>
+<td>22</td>
+<td>คำนวณรายการ 54 ที่มีหัว 55 อ้างอยู่แต่หัว 54 ยังเป็น 0 และ <code>is_cancel = 0</code></td>
+<td>ตรวจ Flow การอ้างอิงอย่างเดียวยังไม่ปิดรายการ ต้องประมวลผลหัว 54 ก่อน แล้วจึงปรับสถานะรายการตามหัว</td>
+</tr>
+<tr>
+<td>23</td>
+<td>สินค้าคงเหลือต่ำกว่าจุดสั่งซื้อ แต่คงเหลือบวกค้างรับสูงกว่าจุดสั่งซื้อ</td>
+<td>สินค้ายังผ่านเกณฑ์คัดเสนอซื้อได้ จำนวนสั่งซื้อแนะนำตามสูตรมีค่าติดลบ</td>
+</tr>
+<tr>
+<td>24</td>
+<td>มีเฉพาะยอดยกมา 54 ที่ใช้งาน โดยไม่มีเอกสารอื่น</td>
+<td>คงเหลือมาตรฐานรวม 54 ส่วนสูตรเฉพาะของรายงานสรุปยอดสินค้าค้างรับไม่รวม 54</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ขอบเขตการเทียบผล</strong> ใช้สินค้า หน่วย คลัง ที่เก็บ วันตัดยอด และวิธีต้นทุนเดียวกันเมื่อเปรียบเทียบผล ตรวจแยกช่วงหลังบันทึก หลังประมวลผลสถานะ หลังคำนวณจำนวน และหลังประมวลผลต้นทุน เพื่อระบุได้ว่าความต่างเกิดขึ้นในขั้นตอนใด</p>
+</section>
+</article>
+<footer><span>BC Ai Account</span><a href="#top">กลับด้านบน ↑</a></footer>
+</main>
+</div>
+<script>const byId=id=>document.getElementById(id)
+const q=byId('query'),reader=byId('reader'),side=byId('side'),menu=byId('menu')
+const chapters=Array.from(reader.querySelectorAll('section')),links=Array.from(side.querySelectorAll('nav a'))
+function toggle(open){
+ side.classList.toggle('open',open)
+ menu.setAttribute('aria-expanded',String(open))
+}
+menu.onclick=()=>toggle(!side.classList.contains('open'))
+side.onclick=e=>{if(e.target.closest('a')) toggle(false)}
+reader.addEventListener('click',()=>toggle(false))
+function position(){
+ const top=byId('bar').offsetHeight
+ let n=0
+ chapters.forEach((s,i)=>{if(s.getBoundingClientRect().top<=top+55)n=i})
+ const max=document.documentElement.scrollHeight-innerHeight
+ if(max>0&&scrollY>=max-2)n=chapters.length-1
+ links.forEach((a,i)=>{if(i===n)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
+ byId('progress').style.width=Math.min(100,Math.max(0,scrollY/Math.max(1,max)*100))+'%'
+}
+window.addEventListener('scroll',position,{passive:true})
+function tables(){
+ document.querySelectorAll('.hint').forEach(x=>x.remove())
+ document.querySelectorAll('.grid').forEach(g=>{
+ const wide=g.scrollWidth>g.clientWidth+2
+ g.classList.toggle('wide',wide)
+ if(wide){
+ const el=document.createElement('small')
+ el.className='hint'
+ el.textContent='เลื่อนตารางซ้าย–ขวาเพื่ออ่านครบทุกคอลัมน์'
+ g.before(el)
+ }
+ })
+ position()
+}
+window.addEventListener('resize',tables)
+tables()
+let hits=[],index=-1,timer
+const prev=byId('prev'),next=byId('next'),count=byId('count')
+function move(step){
+ if(!hits.length)return
+ if(index>=0)hits[index].classList.remove('current')
+ index=(index+step+hits.length)%hits.length
+ const hit=hits[index]
+ hit.classList.add('current')
+ hit.scrollIntoView({block:'center',inline:'nearest'})
+ count.textContent=(index+1)+'/'+hits.length
+ position()
+}
+function find(){
+ clearTimeout(timer)
+ const parents=new Set(hits.map(el=>el.parentNode))
+ hits.forEach(el=>el.replaceWith(...el.childNodes))
+ parents.forEach(p=>p.normalize())
+ hits=[];index=-1
+ const word=q.value.trim().toLowerCase()
+ if(word){
+ const nodes=[],walk=document.createTreeWalker(reader,NodeFilter.SHOW_TEXT)
+ while(walk.nextNode()){
+ const node=walk.currentNode
+ if(!node.parentElement.closest('.hint,.num,.meta')&&node.data.toLowerCase().includes(word))nodes.push(node)
+ }
+ for(const node of nodes){
+ const data=node.data,lower=data.toLowerCase(),frag=document.createDocumentFragment()
+ let start=0,at
+ while((at=lower.indexOf(word,start))!==-1){
+ const hit=document.createElement('mark')
+ hit.textContent=data.slice(at,at+word.length)
+ frag.append(data.slice(start,at),hit)
+ hits.push(hit)
+ start=at+word.length
+ }
+ frag.append(data.slice(start))
+ node.replaceWith(frag)
+ }
+ }
+ prev.disabled=next.disabled=!hits.length
+ count.textContent=word?'ไม่พบ':''
+ if(hits.length)move(1)
+ timer=null
+}
+q.oninput=()=>{clearTimeout(timer);timer=setTimeout(find,180)}
+prev.onclick=()=>move(-1)
+next.onclick=()=>move(1)
+q.onkeydown=e=>{
+ if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(timer)find();else move(e.shiftKey?-1:1)}
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){toggle(false);q.value='';find();q.blur()}
+ if(e.key==='/'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&e.target!==q){e.preventDefault();q.focus();q.select()}
+})
+byId('print').onclick=()=>window.print()
+</script>
+</body></html>

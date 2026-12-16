@@ -10,12 +10,13 @@
 <body class="docs-home">
   <header>
     <h1>คู่มือ BC Ai Account</h1>
-    <p>เลือกอ่านตามระบบ หรือค้นตัวอย่างจากทั้ง 6 วิธีคำนวณต้นทุน</p>
+    <p>เลือกอ่านตามระบบ หรือค้นตัวอย่างจากทั้ง 6 วิธีคำนวณต้นทุนของ BC</p>
   </header>
   <main aria-label="คู่มือแยกตามระบบ">
     <section id="costing">
       <h2>ต้นทุนสินค้า</h2>
-      <a class="guide-link" href="costing/itemcalcindex.html">หลักคำนวณและตารางเปรียบเทียบ 6 วิธี</a>
+      <a class="guide-link" href="costing/itemcalcindex.html">เทียบเกณฑ์สต็อกกับวิธีต้นทุนทั้ง 6 ของ BC</a>
+      <a class="guide-link" href="accounting/branch-accounting.html">คำนวณต้นทุนรวมทุกคลังและแยกคลัง <span>เทียบบิลเดียวกัน</span></a>
       <a class="guide-link guide-search" href="costing/itemcalcusecases.html">ค้นตัวอย่างตามสินค้า วิธีต้นทุน และคลัง <span>223 ตัวอย่าง</span></a>
       <h3>คู่มือแต่ละวิธี</h3>
       <a class="guide-link" href="costing/itemcalcaveragecost.html">ต้นทุนเฉลี่ยเคลื่อนไหว <span>33 ตัวอย่าง</span></a>
@@ -29,16 +30,42 @@
       <h2>ภาพรวมระบบ</h2>
       <a class="guide-link" href="overview/global.html">เป้าหมายและขอบเขตการใช้งาน</a>
       <a class="guide-link" href="overview/spec.html">เปรียบเทียบฟีเจอร์และเมนูแต่ละรุ่น</a>
+      <p>หากเปิดร่าง PR #2 ให้ใช้<a href="#draft-flags">ตารางรหัสเอกสารฉบับตรวจแล้ว</a> สำหรับคลัง ขาย เจ้าหนี้ ลูกหนี้ เงินสดและธนาคาร</p>
     </section>
     <section id="inventory">
       <h2>สินค้าและสต็อก</h2>
+      <a class="guide-link guide-search" href="inventory/stock-balances.html">ระบบสต็อกและยอดค้างรับ ค้างจอง ค้างส่ง <span>เกณฑ์อ้างอิง</span></a>
       <a class="guide-link" href="inventory/stock.html">หน่วยนับ หน่วยคู่ขนาน และการเคลื่อนไหวสินค้า</a>
+      <a class="guide-link" href="flow/inventory.html">ขั้นตอนคลังสินค้า <span>ฉบับในเครื่อง</span></a>
+      <a class="guide-link" href="flow/inventory.html#warehouse-example">ตัวอย่างเบิก โอน และคิดต้นทุน <span>3 คลัง 11 ที่เก็บ</span></a>
+      <a class="guide-link" href="flow/inventory.html#warehouse-eight">กระจายสินค้าไปอีก 5 คลัง <span>8 คลัง 34 ที่เก็บ</span></a>
+      <a class="guide-link" href="flow/so.html">ขั้นตอนขายและยอดค้าง <span>ฉบับในเครื่อง</span></a>
     </section>
     <section id="accounting">
       <h2>บัญชีและการปิดงวด</h2>
+      <a class="guide-link" href="accounting/branch-accounting.html#branch-options">สำนักงานใหญ่แห่งเดียว หรือเพิ่ม 3 สาขา <span>ใช้ 8 คลังร่วมกัน</span></a>
+      <a class="guide-link" href="accounting/branch-accounting.html#branch-96">ฝึกลงบัญชีสาขาแบบผูกและไม่ผูกคลัง <span>6 วิธีต้นทุน · 96 กรณี</span></a>
+      <a class="guide-link" href="accounting/branch-accounting.html#branch">ลงบัญชีสาขาเมื่อใช้คลังร่วมกัน <span>ตัวอย่างเดบิตและเครดิต</span></a>
       <a class="guide-link" href="accounting/periodclose.html">ปรับปรุงบัญชี ปิดงวด และปิดบัญชีสิ้นปี</a>
       <a class="guide-link" href="costing/itemcalcaveragecost.html#gl-ex12-walkthrough">ตัวอย่างลงบัญชีรายเอกสารข้ามปี</a>
     </section>
   </main>
+  <section id="draft-flags" aria-labelledby="draft-flags-title">
+    <h2 id="draft-flags-title">รหัสเอกสารสำหรับอ่านคู่กับร่าง PR #2</h2>
+    <p>เลขสี่หลักคือเมนู BC ตัวเลขหลังลูกศรคือ <code>trans_flag</code> ใช้ตารางนี้เมื่อรหัสในร่างต่างจากฉบับในเครื่อง</p>
+    <div class="bc-ref-table-wrap"><table>
+      <thead><tr><th scope="col">ระบบ</th><th scope="col">เมนู → รหัสเอกสาร</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="flow/inventory.html#L175">คลังสินค้า</a></th><td>2035 รับผลิต → 60 · 2036 ขอเบิก → 122 · 2075 ยกเลิกขอเบิก → 123<br>2037 เบิก → 56 · 2038 คืนเบิก → 58 · 2040 โอนออก → 72 และรับโอน → 70<br>2041 ปรับเพิ่ม → 66 · 2042 ปรับลด → 68</td></tr>
+        <tr><th scope="row"><a href="flow/so.html#L206">ขาย</a></th><td>4003 ใบสั่งจอง → 34 · 4005 ใบสั่งขาย → 36 · 4013 ขาย → 44<br>4014 รับคืนหรือลดหนี้ → 48 · 4015 เพิ่มหนี้ → 46</td></tr>
+        <tr><th scope="row"><a href="overview/spec.html#menu5">เจ้าหนี้</a></th><td>5010 ตั้งหนี้อื่น → 87 · 5019 ยกเลิกตั้งหนี้อื่น → 88 · 5012 เพิ่มหนี้อื่น → 89<br>5013 ลดหนี้อื่น → 91 · 5014 รับวางบิล → 213 · 5016 จ่ายชำระหนี้ → 19</td></tr>
+        <tr><th scope="row"><a href="overview/spec.html#menu6">ลูกหนี้</a></th><td>6016 ตั้งหนี้อื่น → 99 · 6028 ยกเลิกตั้งหนี้อื่น → 100 · 6019 เพิ่มหนี้อื่น → 101<br>6020 ลดหนี้อื่น → 103 · 6021 วางบิล → 235 · 6023 รับชำระหนี้ → 239</td></tr>
+        <tr><th scope="row"><a href="overview/spec.html#menu7">เงินสด</a></th><td>7002 รับหรือเพิ่มวงเงินสดย่อย → 301 · 7003 คืนหรือลดวงเงินสดย่อย → 300<br>7006 รายได้อื่น → 250 · 7009 ค่าใช้จ่ายอื่น → 260</td></tr>
+        <tr><th scope="row"><a href="overview/spec.html#menu7">ธนาคาร</a></th><td>7014 ฝาก → 401 · 7047 ยกเลิกฝาก → 403 · 7015 ถอน → 402<br>7016 โอนระหว่างธนาคาร ขาออก → 422 และขาเข้า → 420</td></tr>
+      </tbody>
+    </table></div>
+    <p><small>ตรวจรหัสจากคู่มือคลังและขายในเครื่อง รวมถึงโค้ด BC ใน <code>doc_flow_graph.go</code> บรรทัด 183–205 และ 230–252 และ <code>report_menu_cb.go</code> บรรทัด 186–187 สำหรับทิศทางโอนเงิน</small></p>
+    <a href="#overview">กลับไปที่ภาพรวมระบบ ↑</a>
+  </section>
 </body>
 </html>

@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ระบบขาย (Sales) | BC Ai Account</title>
+  <meta name="description" content="ขั้นตอนงานขายใน BC Ai Account ตั้งแต่ใบเสนอราคา (4001) ใบสั่งขาย (4005) บิลขาย (4013) วางบิลและรับชำระหนี้ลูกหนี้ (6021/6023) ขายสด มัดจำ รับคืน และยกเลิก">
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/global.css">
+<style>
+      li:target { outline: 2px solid var(--primary); outline-offset: 4px; scroll-margin: 3rem; }
+    body.flow-page {
+  max-width: 1100px;
+  margin: auto;
+  padding: 22px 24px 40px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.flow-page a { color: var(--primary); text-underline-offset: .2em; }
+.flow-page a:focus-visible,
+.flow-page button:focus-visible,
+.flow-page summary:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.flow-page header,
+.flow-page section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 26px 32px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+}
+.flow-page header { border-top: 5px solid var(--primary); }
+.flow-page .mast,
+.flow-page footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.flow-page .brand,
+.flow-page .step {
+  color: var(--primary);
+  font-size: .85em;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.flow-page #print {
+  color: var(--primary);
+  background: var(--card);
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+}
+.flow-page #print:hover { text-decoration: underline; }
+.flow-page header h1 { font-size: clamp(28px, 4vw, 40px); margin: 12px 0 6px; line-height: 1.35; }
+.flow-page header p { margin: 0; color: var(--text-muted); }
+
+/* Top step diagram */
+.flow-diagram {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.flow-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px 6px;
+}
+.flow-node {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--muted-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  font-size: .92em;
+  line-height: 1.35;
+  transition: border-color .15s, background-color .15s;
+}
+.flow-node:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.flow-node-num {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+.flow-node small {
+  display: block;
+  font-size: .82em;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.flow-arrow {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-muted);
+  font-weight: 700;
+  padding: 0 2px;
+  user-select: none;
+}
+
+/* Overview end-to-end map (flow/index.html) */
+.flow-map {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.flow-track {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  background: var(--muted-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.flow-track-label {
+  min-width: 112px;
+  font-size: .84em;
+  font-weight: 700;
+  color: var(--primary);
+}
+.flow-box {
+  display: inline-flex;
+  flex-direction: column;
+  padding: 7px 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  font-size: .92em;
+  line-height: 1.35;
+}
+.flow-box:hover { border-color: var(--primary); background: var(--primary-soft); }
+.flow-box small { font-size: .8em; font-weight: 500; color: var(--text-muted); }
+
+/* Chapter layout */
+.flow-page .chapter {
+  display: grid;
+  grid-template-columns: 23% minmax(0, 1fr);
+  gap: 24px;
+}
+.flow-page h2 { font-size: 1.4em; margin: 3px 0 0; line-height: 1.45; }
+.flow-page h3 { margin: 0 0 6px; font-size: 1.08em; line-height: 1.55; }
+.flow-page .menu {
+  display: inline-block;
+  font: 700 .88em/1.55 ui-monospace, Consolas, monospace;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 1px 7px;
+  border-radius: 5px;
+  margin-right: 4px;
+}
+.flow-page p { margin: 0; }
+.flow-page h3:not(:first-child),
+.flow-page p + p,
+.flow-page details,
+.flow-page .flow-example,
+.flow-page .unconfirmed-box { margin-top: 14px; }
+.flow-page ul,
+.flow-page ol { margin: 8px 0 0; padding-left: 1.35em; }
+.flow-page li + li { margin-top: 5px; }
+.flow-page .hint { color: var(--text-muted); font-size: .94em; }
+.flow-page .chapter:target,
+.flow-page article:target { border-color: var(--primary); }
+
+/* Effect badges */
+.fx-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 10px;
+}
+.fx {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: .82em;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--muted-bg);
+  color: var(--text-muted);
+}
+.fx-doc { background: var(--primary-soft); border-color: var(--border); color: var(--primary); }
+.fx-in { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+.fx-out { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); }
+.fx-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+.fx-gl { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+.fx-zero { background: var(--muted-bg); border-color: var(--border); color: var(--text-muted); }
+
+/* Unconfirmed on BC label */
+.unconfirmed-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: .78em;
+  font-weight: 700;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-text);
+  vertical-align: middle;
+}
+.unconfirmed-box {
+  background: var(--warn-bg);
+  border-left: 4px solid var(--warn-border);
+  color: var(--warn-text);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: .93em;
+}
+
+/* Worked example & routes */
+.flow-page .routes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+.flow-page .route { color: var(--primary); font-weight: 700; padding-bottom: 6px; }
+.flow-page article {
+  background: var(--muted-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  overflow: visible;
+}
+.flow-page article h3 { font-size: 1em; }
+.flow-page .notice {
+  background: var(--warn-bg);
+  border-left: 4px solid var(--warn-border);
+  color: var(--warn-text);
+  border-radius: 5px;
+  padding: 10px 14px;
+  margin-top: 12px;
+}
+.flow-example {
+  background: var(--muted-bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
+  padding: 14px 18px;
+}
+.flow-example h3 { color: var(--primary); margin-bottom: 8px; }
+.flow-example table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: .92em;
+}
+.flow-example th,
+.flow-example td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.flow-example th { color: var(--text-muted); font-weight: 600; }
+.flow-example .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Developer collapsible */
+.flow-page details {
+  background: var(--muted-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 16px;
+}
+.flow-page details summary { cursor: pointer; font-weight: 600; }
+.flow-page details ul { margin-top: 10px; }
+.flow-page .sources { font-size: .9em; color: var(--text-muted); overflow-wrap: anywhere; }
+.flow-page footer { font-size: .87em; color: var(--text-muted); margin-top: 16px; }
+.flow-grid-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.flow-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 18px;
+  background: var(--muted-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text);
+}
+.flow-card:hover { border-color: var(--primary); background: var(--primary-soft); }
+.flow-card strong { font-size: 1.05em; color: var(--primary); }
+.flow-card p { margin-top: 6px; font-size: .92em; color: var(--text-muted); }
+
+@media (max-width: 920px) {
+  .flow-page .chapter { grid-template-columns: 1fr; gap: 12px; }
+  .flow-page .chapter > div:first-child { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+}
+@media (max-width: 640px) {
+  body.flow-page { padding: 12px 10px 24px; font-size: 15px; }
+  .flow-page section,
+  .flow-page header { padding: 18px 16px; }
+  .flow-page .brand { flex-basis: 100%; }
+  .flow-page .routes,
+  .flow-grid-cards { grid-template-columns: 1fr; }
+  .flow-nodes { flex-direction: column; }
+  .flow-arrow { justify-content: center; transform: rotate(90deg); }
+  .flow-page article { padding: 14px; }
+  .flow-page h2 { font-size: 1.3em; }
+}
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body.flow-page { padding: 0; font-size: 10pt; line-height: 1.42; }
+  .flow-page header,
+  .flow-page section { padding: 6pt 0; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; margin: 0; }
+  .flow-page header h1 { margin-top: 4pt; font-size: 21pt; }
+  .flow-page footer,
+  .flow-page #print { display: none; }
+  .flow-page .chapter { display: block; }
+  .flow-page .chapter > div:first-child { display: flex; align-items: baseline; gap: 8pt; margin-bottom: 4pt; }
+  .flow-page a { text-decoration: none; }
+}
+  @media print { .flow-page .sources { display:block; } }
+</style></head>
+<body class="flow-page" id="top">
+  <nav class="docs-path" aria-label="ตำแหน่งในคู่มือ">
+    <a href="../index.html">คู่มือทั้งหมด</a><span aria-hidden="true">/</span>
+    <a href="../inventory/stock-balances.html">สต็อกและยอดค้าง</a><span aria-hidden="true">/</span>
+    <span>ระบบขาย</span>
+  </nav>
+  <header>
+    <div class="mast">
+      <span class="brand">BC Ai Account &nbsp; / &nbsp; คู่มือขั้นตอนการทำงาน</span>
+      <button id="print" type="button" onclick="window.print()">พิมพ์คู่มือ</button>
+    </div>
+    <h1>ขั้นตอนการขายสินค้าและบริการ (Sales)</h1>
+    <p class="note">ฉบับในเครื่องจากร่าง PR #2 · ดู<a href="#L206">รหัสเอกสารที่เทียบกับคู่มือสต็อก</a></p>
+    <p>เริ่มจากใบเสนอราคา → ใบสั่งขาย (SO) → เปิดบิลขายสินค้าและบริการ → ตั้งลูกหนี้เมื่อขายเชื่อ → วางบิลและรับชำระเงิน พร้อมกรณีขายสด มัดจำ รับคืน/ปรับหนี้ และยกเลิก</p>
+
+    <nav class="flow-diagram" aria-label="แผนภาพขั้นตอนการขาย">
+      <div class="flow-nodes">
+        <a class="flow-node" href="#sq"><span class="flow-node-num">1</span><span>เสนอราคา &amp; อนุมัติ<small>4001 · 4002</small></span></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-node" href="#so"><span class="flow-node-num">2</span><span>สั่งขาย &amp; อนุมัติ<small>4005 · 4006</small></span></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-node" href="#sale"><span class="flow-node-num">3</span><span>ขายสินค้า/บริการ<small>4013</small></span></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-node" href="#collect"><span class="flow-node-num">4</span><span>วางบิล &amp; รับเงิน<small>6021 → 6023</small></span></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-node" href="#special"><span class="flow-node-num">5</span><span>สด / มัดจำ / คืน / ยกเลิก<small>4008–4019</small></span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="chapter" id="sq" aria-labelledby="sq-heading">
+      <div>
+        <span class="step">ขั้นที่ 01</span>
+        <h2 id="sq-heading">ใบเสนอราคาขาย</h2>
+      </div>
+      <div>
+        <h3><span class="menu">4001</span> ใบเสนอราคาขาย</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: SO-… (บน BC)</span>
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-zero">หนี้ลูกหนี้: ไม่เกิด</span>
+          <span class="fx fx-zero">GL: ยังไม่ลงบัญชี</span>
+        </div>
+        <p>พนักงานขายเปิด <b>4001</b> กด <b>เพิ่มใหม่</b> เลือกลูกค้า (บังคับต้องระบุ) กรอกสินค้า จำนวน ราคา และส่วนลด แล้วกด <b>บันทึก</b> (บน BC Ai Account หน้า 4001 ออกเลขที่เอกสารขึ้นต้นด้วย <code>SO-…</code>)</p>
+
+        <h3><span class="menu">4002</span> อนุมัติใบเสนอราคาขาย</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: SOA-…</span>
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-zero">หนี้ลูกหนี้: ไม่เกิด</span>
+          <span class="fx fx-zero">GL: ยังไม่ลงบัญชี</span>
+        </div>
+        <p>ผู้มีสิทธิ์เปิด <b>4002</b> เลือกใบเสนอราคา ตรวจราคาและเงื่อนไข แล้วกด <b>บันทึกอนุมัติ</b></p>
+      </div>
+    </section>
+
+    <section class="chapter" id="so" aria-labelledby="so-heading">
+      <div>
+        <span class="step">ขั้นที่ 02</span>
+        <h2 id="so-heading">ใบสั่งขายสินค้า (SO)</h2>
+      </div>
+      <div>
+        <h3><span class="menu">4005</span> ใบสั่งขายสินค้า</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: SS-…</span>
+          <span class="fx fx-zero">สต็อก: ไม่ตัดสต็อก</span>
+          <span class="fx fx-zero">หนี้ลูกหนี้: ไม่เกิด</span>
+          <span class="fx fx-zero">GL: ยังไม่ลงบัญชี</span>
+        </div>
+        <p>เมื่อลูกค้าตกลงสั่งซื้อ เปิด <b>4005</b> กด <b>เพิ่มใหม่</b> แล้วเลือกลูกค้า หากเปิด <a href="../overview/spec.html#option-sale">ใบสั่งขายอ้างอิงเสนอราคาเท่านั้น</a> ต้องกด <b>ดึงเอกสาร</b> จากใบเสนอราคา <b>4001</b> หากปิดตัวเลือกนี้จึงกรอกรายการเองหรือเลือกใบสั่งจองที่อ้างอิงได้ กด <b>บันทึก</b> ได้เลขที่ <code>SS-…</code></p>
+        <p class="notice"><b>ยืนยันจากการทดสอบจริง:</b> ใบสั่งขาย (4005) ยังไม่ตัดสต็อกและยังไม่ตั้งหนี้ลูกหนี้ในหน้า 6021</p>
+        <p><b>กรณีลูกค้าจองไว้ก่อน</b> เมื่อออกใบสั่งขาย 4005 อ้างใบสั่งจอง 4003 จำนวนที่ดึงมาจะย้ายจากค้างจองไปเป็นค้างส่ง สินค้าจริงยังอยู่ในคลัง หากเปิด <a href="../overview/spec.html#option-sale">ห้ามใส่จำนวนเกินเอกสารอ้างอิง</a> ให้ตรวจจำนวนหน่วยฐานที่เหลือของแต่ละบรรทัดในใบเสนอราคาหรือใบสั่งจองก่อนบันทึก</p>
+
+        <h3><span class="menu">4006</span> อนุมัติใบสั่งขายสินค้า</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: SSA-…</span>
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-zero">หนี้ลูกหนี้: ไม่เกิด</span>
+          <span class="fx fx-zero">GL: ยังไม่ลงบัญชี</span>
+        </div>
+        <p>ผู้อนุมัติเปิด <b>4006</b> เลือกใบสั่งขาย ตรวจวงเงินและจำนวนสินค้า แล้วกด <b>บันทึกอนุมัติ</b></p>
+        <p>หากเปิด <a href="../overview/spec.html#option-sale">เปิดใช้ระบบอ้างอิงใบสั่งขายที่อนุมัติแล้วเท่านั้น</a> ต้องอนุมัติใบสั่งขาย 4005 ที่เมนู 4006 ก่อนดึงไปขายที่ 4013</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="sale" aria-labelledby="sale-heading">
+      <div>
+        <span class="step">ขั้นที่ 03</span>
+        <h2 id="sale-heading">ขายสินค้าและเปิดบิล</h2>
+      </div>
+      <div>
+        <h3><span class="menu">4013</span> ขายสินค้า/บริการ</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: SI-…</span>
+          <span class="fx fx-out">ตัดเฉพาะสินค้าที่คุมสต็อก</span>
+          <span class="fx fx-warn">หนี้ลูกหนี้ + (ถ้าขายเชื่อ)</span>
+          <span class="fx fx-gl">GL + ภาษีขาย</span>
+        </div>
+        <p>เมื่อส่งของและออกใบกำกับภาษี/บิลขาย เปิด <b>4013</b> กด <b>เพิ่มใหม่</b> เลือกลูกหนี้ กรอกรายการขายตรง หรือกด <b>ดึงเอกสาร</b> จากใบสั่งจองหรือใบสั่งขายที่ผ่านเงื่อนไขอนุมัติ ระบุจำนวนมากกว่า 0 และราคาขาย สำหรับสินค้าที่คุมสต็อกให้ระบุคลังและที่เก็บด้วย</p>
+        <p><b>ก่อนดึงเอกสารไปขาย</b> ตรวจลูกค้าและประเภทภาษีให้ตรงกับต้นทาง หากกำหนดให้ใช้เฉพาะใบที่อนุมัติแล้ว ให้ตรวจใบสั่งจอง 4003 ที่เมนู 4004 หรือใบสั่งขาย 4005 ที่เมนู 4006 ตาม<a href="../overview/spec.html#option-sale">ตัวเลือกของเอกสารแต่ละประเภท</a> เมื่อขายตามใบสั่งขาย ให้หักเฉพาะค้างส่ง ไม่หักค้างจองซ้ำ</p>
+        <p><b>ก่อนบันทึกใบขายใหม่</b> เมื่อเปิด <code>issue_stock_control</code> ให้ตรวจจำนวนพร้อมขายทั้งใบ ตรวจยอดค้างจองตาม <code>stock_reserved_control</code> และค้างส่งตาม <code>accrued_control</code> ถ้าแยกตามคลังหรือที่เก็บ ให้ตรวจระดับเดียวกับที่ตั้งไว้ ดู<a href="../inventory/stock-balances.html#availability-2">วิธีตรวจจำนวนพร้อมขาย</a></p>
+        <p class="notice"><strong>บิลที่มีทั้งสินค้าและบริการ</strong> ตัดเฉพาะสินค้าที่คุมสต็อก <a href="../inventory/stock.html#other-cases">ค่าบริการ (<code>item_type = 1</code>)</a> ไม่ตัดสต็อกและไม่คำนวณต้นทุนสินค้า ยอดสรุปและต้นทุนอาจเปลี่ยนหลัง<a href="../inventory/stock-balances.html#processing-2">ประมวลผลรายการ</a></p>
+        <ul>
+          <li id="L109">เลือก <b>ขายเชื่อ</b> → ระบบตั้งยอดลูกหนี้ไปรอวางบิลที่ <b>6021</b> และลงบัญชี + ภาษีขาย (9035)</li>
+          <li id="L110">เลือก <b>ขายสด</b> → กรอกยอดรับเงินในแท็บ <b>การรับ/จ่ายชำระเงิน</b> ระบบบันทึกการรับเงิน <b>ไม่เกิดหนี้ค้างใน 6021</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="chapter" id="collect" aria-labelledby="collect-heading">
+      <div>
+        <span class="step">ขั้นที่ 04</span>
+        <h2 id="collect-heading">วางบิลและรับชำระหนี้</h2>
+      </div>
+      <div>
+        <h3><span class="menu">6021</span> ใบวางบิล</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: ED-…</span>
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-zero">หนี้ลูกหนี้: รวมบิลรอเก็บเงิน</span>
+          <span class="fx fx-zero">GL: ยังไม่ลงบัญชี</span>
+        </div>
+        <p>เปิด <b>6021</b> กด <b>เพิ่มใหม่</b> เลือกลูกหนี้ กด <b>ดึงเอกสารค้างชำระ</b> เลือกบิลขายเชื่อ (<code>SI-…</code>) ที่ถึงกำหนดวางบิล แล้วกด <b>บันทึก</b></p>
+
+        <h3><span class="menu">6023</span> รับชำระหนี้ / ใบเสร็จรับเงิน</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: EE-…</span>
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-in">หนี้ลูกหนี้ - (ล้างหนี้)</span>
+          <span class="fx fx-gl">GL: รับเงิน / ล้างลูกหนี้</span>
+        </div>
+        <p>เปิด <b>6023</b> กด <b>เพิ่มใหม่</b> แล้วเลือกลูกหนี้ หากเปิด <a href="../overview/spec.html#option-gl">รับชำระหนี้อ้างอิงวางบิลทุกครั้ง</a> ต้องดึงจาก <b>ใบวางบิล (6021)</b> ทุกครั้ง หากปิดตัวเลือกนี้จะเลือก <b>ดึงเอกสารค้างชำระ</b> โดยตรงก็ได้</p>
+        <p>ระบุช่องทางรับเงิน (เงินสด/โอน/เช็ค) ให้ครบตามยอดที่รับ กด <b>บันทึก</b> แล้วตรวจยอดค้างชำระที่ลดลงตามจำนวนเงินที่รับ</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="special" aria-labelledby="special-heading">
+      <div>
+        <span class="step">ขั้นที่ 05</span>
+        <h2 id="special-heading">มัดจำ รับคืน เพิ่มหนี้ และยกเลิก</h2>
+      </div>
+      <div>
+        <h3>รับเงินล่วงหน้า / รับเงินมัดจำ <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></h3>
+        <div class="fx-row">
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-warn">เกิดยอดมัดจำรับล่วงหน้า</span>
+        </div>
+        <p>กรณีเก็บเงินมัดจำจากลูกค้าก่อนส่งของ ใช้ <span class="menu">4008</span> <b>รับเงินล่วงหน้า</b> หรือ <span class="menu">4011</span> <b>รับเงินมัดจำ</b> และนำมาตัดยอดตอนออกบิลขายที่ <b>4013</b> ในแท็บ <b>ใช้เงินมัดจำ</b></p>
+
+        <h3><span class="menu">4014</span> รับคืนสินค้า/ลดหนี้ขาย</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: ST-…</span>
+          <span class="fx fx-in">สต็อก + เฉพาะรับคืนสินค้า (48 ประเภท 0 หรือ 1)</span>
+          <span class="fx fx-in">หนี้ลูกหนี้ -</span>
+          <span class="fx fx-gl">GL + ลดภาษีขาย</span>
+        </div>
+        <p>เปิด <b>4014</b> ดึงบิลขายเดิม หากเปิด <a href="../overview/spec.html#option-sale">ลดหนี้ต้องอ้างอิงเอกสารทุกครั้ง</a> ต้องระบุเอกสารต้นทางทุกใบ</p>
+        <p>สำหรับ<a href="../inventory/stock-balances.html#stock-2">รหัส 48</a> เมื่อ <code>inquiry_type</code> เป็น 0 หรือ 1 ให้ระบุจำนวนที่รับคืนเข้าคลังเพื่อเพิ่มสต็อกและลดหนี้ลูกหนี้ หาก <code>inquiry_type &gt; 1</code> การลดหนี้ไม่เพิ่มจำนวนหรือมูลค่าสต็อก และระบบข้ามรายการนี้ก่อนคำนวณต้นทุน</p>
+        <p><b>คืนบางส่วน</b> ตรวจเลขบิลขาย 44 บรรทัดสินค้า จำนวนที่รับคืนจริง และราคาสุทธิของส่วนนั้น เมื่อดึงบิลเดิม BC นำราคาและส่วนลดรายบรรทัดมาด้วย ให้ตรวจส่วนลดท้ายบิลและการคิด VAT แยกต่างหาก หากใช้ราคาสุทธิหลังลดแล้ว อย่าหักส่วนลดเดิมซ้ำ</p>
+
+        <h3><span class="menu">4015</span> เพิ่มหนี้ขาย/ราคาผิด</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: SA-…</span>
+          <span class="fx fx-zero">สต็อก: คงเดิม (กรณีราคาผิด)</span>
+          <span class="fx fx-warn">หนี้ลูกหนี้ +</span>
+          <span class="fx fx-gl">GL + เพิ่มภาษีขาย</span>
+        </div>
+        <p>เมื่อเปิดบิลขายราคาต่ำกว่าที่ตกลงไว้ เปิด <b>4015</b> เลือก <b>1: ราคาผิด</b> ระบุส่วนต่างราคา ระบบจะเพิ่มยอดหนี้ลูกหนี้โดยไม่ลดสต็อกเพิ่ม</p>
+
+        <h3><span class="menu">4019</span> ยกเลิกใบเสนอราคาขาย</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: SOC-…</span>
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-zero">ดึงไปออก SO (4005) ไม่ได้</span>
+        </div>
+        <p>เปิด <b>4019</b> เลือกใบเสนอราคาที่ต้องการยกเลิก แล้วกดบันทึกยกเลิก จากนั้นจะไม่สามารถดึงใบเสนอราคานี้ไปเปิดใบสั่งขายใน 4005 ได้อีก</p>
+
+        <div class="flow-example">
+          <h3 id="sal-examples">ตัวอย่างการขายแยกตามกรณี (SAL-H01 ถึง SAL-H10)</h3>
+          <p>สินค้าทดสอบ <code>I001</code> คลัง <code>WH01</code> ที่เก็บ <code>A-01</code> ภาษีมูลค่าเพิ่ม 7% <b>อ่านแต่ละแถวเป็นกรณีแยกกัน</b> รหัส SAL-H ระบุหมายเลขตัวอย่าง การตามยอดข้ามเอกสารต้องตรวจลูกค้าและเลขบิลที่แต่ละรายการอ้างถึงก่อน</p>
+          <table>
+            <thead>
+              <tr><th>รายการ (เคส)</th><th>เมนู &amp; เลขที่เอกสาร</th><th>รายละเอียดและเลขอ้างอิง</th><th class="num">ยอดรวม VAT 7%</th><th>ผลต่อสต็อก / หนี้</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ใบเสนอราคา (<code>SAL-H01</code>)</td><td><span class="menu">4001</span> <code>SO-26110002</code></td><td>เสนอราคา <code>AR001</code></td><td class="num">304.95</td><td>สต็อกคงเดิม · ไม่เกิดหนี้</td></tr>
+              <tr><td>ใบสั่งขาย (<code>SAL-H04</code>)</td><td><span class="menu">4005</span> <code>SS-26110001</code></td><td>ดึงจากใบเสนอราคา แต่ไม่ระบุเลขใบเสนอราคา · <a href="#sal-h04-note">ตรวจยอดค้างส่ง</a></td><td class="num">304.95</td><td>สต็อกคงเดิม · ไม่พบหนี้ใน 6021</td></tr>
+              <tr><td>ขายเชื่อ (<code>SAL-H06</code>)</td><td><span class="menu">4013</span> <code>SI-26110002</code></td><td>2 × 150.00 + VAT 21.00 · <a href="#sal-h04-note">ไม่ระบุเลขใบสั่งขาย</a></td><td class="num">321.00</td><td>สต็อก -2 · ลูกหนี้ +321.00</td></tr>
+              <tr><td>วางบิล &amp; รับเงิน (<code>SAL-H07</code>)</td><td><span class="menu">6021</span> <code>ED-26110001</code> → <span class="menu">6023</span> <code>EE-26110001</code></td><td>ระบุคู่ใบวางบิลกับใบรับเงิน · <a href="#sal-h07-note">ไม่ระบุเลขบิลขายที่ตัดชำระ</a></td><td class="num">321.00</td><td>สต็อกคงเดิม · ลดหนี้เฉพาะบิลที่รับชำระ · ลง 9004</td></tr>
+              <tr><td>ขายสด (<code>SAL-H08</code>)</td><td><span class="menu">4013</span> <code>SI-26110001</code></td><td>1 × 150.00 (<code>AR002</code>)</td><td class="num">160.50</td><td>สต็อก -1 · ไม่ค้างหนี้ใน 6021</td></tr>
+              <tr><td>รับคืน/ลดหนี้ (<code>SAL-H09</code>)</td><td><span class="menu">4014</span> <code>ST-26110001</code></td><td>คืน 1 ชิ้น ยังไม่ระบุบิลขายเดิม · <a href="#sal-h09-note">ตรวจยอดรับคืน</a></td><td class="num">152.48</td><td>สต็อก +1 · ลดหนี้ 152.48 บาท</td></tr>
+              <tr><td>เพิ่มหนี้ราคาผิด (<code>SAL-H10</code>)</td><td><span class="menu">4015</span> <code>SA-26110001</code></td><td>ส่วนต่าง 1 × 20.00 บาท ยังไม่ระบุบิลขายเดิม · <a href="#sal-h10-note">ดูกรณีสมมติว่าลด 5%</a></td><td class="num">20.33</td><td>สต็อกคงเดิม · เพิ่มหนี้ 20.33 บาท</td></tr>
+            </tbody>
+          </table>
+          <div id="sal-h04-note" class="notice">
+            <strong>SAL-H04 กับ SAL-H06 มียอดต่างกัน 321.00 − 304.95 = 16.05 บาท</strong>
+            <p>ใบสั่งขาย <code>SS-26110001</code> รวม 304.95 บาท ไม่ระบุจำนวนที่สั่ง ใบขาย <code>SI-26110002</code> รวม 321.00 บาท ระบุขาย 2 ชิ้น แต่ไม่มีเลขใบสั่งขายอ้างอิงในตัวอย่าง จึงยังยืนยันไม่ได้ว่าขายตามใบสั่งนี้หรือเหลือค้างส่งกี่ชิ้น</p>
+            <p>ตรวจว่าใบขายระบุ <code>ref_doc_no = SS-26110001</code> และ <code>doc_ref_type = 3</code> หรือไม่ จากนั้นเทียบรหัสสินค้า จำนวนหน่วยฐาน ราคา และส่วนลดของแต่ละบรรทัด ใช้จำนวนที่ส่งจริงและที่ยกเลิกตาม<a href="../inventory/stock-balances.html#outstanding">เกณฑ์ค้างส่ง</a> ไม่ใช้ส่วนต่างเงินบาทแทนจำนวนสินค้า</p>
+            <p id="sal-h07-note"><b>SAL-H07 ยืนยันได้เฉพาะคู่ใบวางบิล <code>ED-26110001</code> กับใบรับเงิน <code>EE-26110001</code></b> ยอดรับ 321.00 บาทเท่ากับยอดขายใน SAL-H06 แต่ยังไม่มีเลขบิลที่ตัดชำระ จึงยังสรุปไม่ได้ว่า <code>SI-26110002</code> ปิดหนี้แล้ว หากรายการตัดชำระระบุบิลนี้ มียอดค้างก่อนรับเงิน 321.00 บาท และจัดสรรให้บิลนี้เต็มจำนวน ยอดค้างจึงเป็น <code>321.00 − 321.00 = 0.00</code> บาท</p>
+          </div>
+          <div id="sal-h09-note" class="notice">
+            <strong>SAL-H09 · คืน 1 ชิ้น ยอดลดหนี้ 152.48 บาท</strong>
+            <p>คู่มือระบุใบรับคืน <code>ST-26110001</code> และจำนวนเพิ่มในคลัง 1 ชิ้น ยังไม่พบเลขบิลขายต้นทาง ราคาสุทธิต่อชิ้น หรือหลักฐานส่วนลดที่ใช้กับใบนี้</p>
+            <p><b>ตัวอย่างคำนวณที่ให้ยอดตรงกัน</b> สมมติว่าราคาต่อชิ้นก่อน VAT เท่ากับ 150.00 บาท ลดเฉพาะบรรทัด 5% ไม่มีส่วนลดท้ายบิลหรือรายการปรับอื่น</p>
+            <ol>
+              <li>หักส่วนลด 150.00 × 5% = 7.50 บาท เหลือฐานก่อน VAT 142.50 บาท</li>
+              <li>VAT 7% ของ 142.50 บาท = 9.975 บาท ปัดเป็น 9.98 บาทตาม<a href="https://www.rd.go.th/3568.html">หลักปัดภาษีในใบกำกับภาษีของกรมสรรพากร</a></li>
+              <li>รวม 142.50 + 9.98 = <b>152.48 บาท</b> หากราคาสุทธิก่อน VAT เป็น 142.50 บาทอยู่แล้ว ก็ได้ยอดเดียวกัน จึงสรุปจากยอดรวมเพียงอย่างเดียวไม่ได้ว่าลด 5%</li>
+            </ol>
+            <p><b>วิธีตรวจใบจริง</b> เทียบเลขใบกำกับภาษีเดิม มูลค่าเดิม มูลค่าที่ถูกต้อง ส่วนต่าง และภาษีที่คืน ตาม<a href="https://www.rd.go.th/5208.html">มาตรา 86/10 (5)</a> ถ้าคืนบางส่วน ให้ตรวจว่าส่วนลดท้ายบิลจัดสรรให้รายการที่คืนเท่าไร และมีใบลดหนี้ก่อนหน้าแล้วหรือไม่</p>
+            <p><b>ผลต่อสต็อก</b> การรับของคืนเพิ่มจำนวนตามที่รับจริง หากลดราคาอย่างเดียว จำนวนคงเดิม ทุนสินค้าที่รับกลับต้องดู<a href="../costing/itemcalcindex.html#return-cost">วิธีต้นทุนและตัวเลือก <code>cn_actual_cost</code></a> แยกจากยอดลดหนี้รวม VAT</p>
+            <p><small>ตัวอย่างจากระบบอื่น <a href="https://www.senfos.com/docs/pos/after-sale/">Senfos</a> ใช้ราคาสุทธิหลังจัดสรรส่วนลดเดิม ส่วน <a href="https://www.peakaccount.com/peak-manual/sales-document/create-credit-note/issue-credit-note-reference-document">PEAK</a> ให้เลือกเฉพาะจำนวนที่คืนและแยกการรับของคืนออกจากการลดราคา</small></p>
+          </div>
+          <div id="sal-h10-note" class="notice">
+            <strong>SAL-H10 · เพิ่มหนี้เฉพาะราคา สต็อกคงเดิม</strong>
+            <p>สมมติว่าส่วนต่างราคา 20.00 บาทได้รับส่วนลด 5% (1.00 บาท) จะเหลือ 19.00 บาทก่อน VAT บวก VAT 7% อีก 1.33 บาท รวม <strong>20.33 บาท</strong> ตรงกับยอดที่บันทึกไว้ในคู่มือ</p>
+            <p>หาก 20.00 บาทเป็นส่วนต่างสุทธิก่อน VAT แล้ว ให้บวก VAT 1.40 บาท รวม <strong>21.40 บาท</strong></p>
+            <p>ยังไม่พบเลขบิลขายต้นทางของ <code>SA-26110001</code> จึงยืนยันส่วนลด 5% ไม่ได้ ให้เทียบเลขใบกำกับภาษีเดิม มูลค่าเดิม มูลค่าที่ถูกต้อง ส่วนต่าง และภาษีที่เรียกเก็บเพิ่มตาม<a href="https://www.rd.go.th/5208.html">มาตรา 86/9 (5)</a></p>
+          </div>
+          <p><b>ยอดค้างของบิล <code>SI-26110002</code> หลังรับเงินและปรับหนี้ยังระบุไม่ได้</b> ต้องตรวจบิลที่ SAL-H07 ตัดชำระและบิลขายเดิมที่ SAL-H09 กับ SAL-H10 อ้างถึงก่อน จึงจะนำยอดรับเงิน 321.00 บาท ยอดลดหนี้ 152.48 บาท หรือยอดเพิ่มหนี้ 20.33 บาทมาคำนวณกับบิลนี้ได้</p>
+          <p><b>เมื่อยืนยันเลขบิลและลูกค้าแล้ว</b> เริ่มจากยอดค้างก่อนทำรายการ หักเงินที่จัดสรรชำระบิลนั้นและยอดลดหนี้ แล้วบวกยอดเพิ่มหนี้ นับเฉพาะส่วนที่เป็นของบิลนั้นและยังไม่รวมในยอดตั้งต้น</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>รายละเอียดทางเทคนิคสำหรับทีมพัฒนา</h2>
+      <ul>
+        <li id="L204"><b>ตารางหลัก:</b> <code>ic_trans</code>, <code>ic_trans_detail</code>, <code>ap_ar_trans</code>, <code>gl_journal</code></li>
+        <li id="L205"><b>ข้อสังเกต Prefix บน BC:</b> หน้าจอ <code>4001</code> ใบเสนอราคาขายออกเลข <code>SO-*</code> และหน้าจอ <code>4005</code> ใบสั่งขายออกเลข <code>SS-*</code> (ต่างจากเอกสาร SML เดิมที่ใช้ QT)</li>
+        <li id="L206"><strong>รหัสเอกสาร <code>trans_flag</code></strong> ใบเสนอราคา 4001 ใช้ 30 (ยกเลิก 31) ใบจองใช้ <code>34</code> (ยกเลิก 39) ใบสั่งขาย 4005 ใช้ <code>36</code> (ยกเลิก 37) ขายสินค้า/บริการ 4013 ใช้ 44 รับคืน/ลดหนี้ 4014 ใช้ 48 เพิ่มหนี้ 4015 ใช้ 46 ที่ <code>inquiry_type = 1</code> ไม่ตัดจำนวนสต็อก</li>
+        <li><a href="../inventory/stock-balances.html#outstanding">การหักยอดค้าง</a> ใช้จำนวนหน่วยฐานของรายการที่ยังใช้งาน จับคู่เลขเอกสารอ้างอิงกับรหัสสินค้าเดียวกัน ใบสั่งจอง 34 ที่ยังไม่เสร็จเป็นยอดตั้งค้างจอง ใบสั่งขาย 36 เป็นยอดตั้งค้างส่ง
+          <ul>
+            <li><b>36 อ้าง 34</b> ใช้ <code>doc_ref_type = 2</code> ลดค้างจอง เพิ่มค้างส่ง คงเหลือจริงเท่าเดิม</li>
+            <li><b>44 อ้าง 34</b> ใช้ <code>doc_ref_type = 2</code> ขายจากใบจองโดยตรง ลดค้างจองและตัดสินค้าที่จ่ายจริง</li>
+            <li><b>44 อ้าง 36</b> ใช้ <code>doc_ref_type = 3</code> ลดค้างส่งและตัดสินค้าที่จ่ายจริง แม้ใบสั่งขายมาจากใบจองก็ไม่หักค้างจองซ้ำ</li>
+            <li>ยกเลิกบางส่วน (<code>cancel_type = 2</code>) ใช้ 39 หักค้างจอง หรือ 37 หักค้างส่งตามจำนวนที่ยกเลิก หากยกเลิกทั้งใบ รายการเดิมที่หมดสถานะใช้งานจะไม่เป็นยอดตั้ง</li>
+          </ul>
+        </li>
+        <li id="L207"><b>แหล่งอ้างอิง:</b> <code>/mnt/d/sml-uitest/docs/cases/bc-sales.md</code>, <code>sales-uat-report.md</code>, <code>overview/spec.html</code>, และ <code>user-guide/flows/so_flow.md</code></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>BC Ai Account · <a href="../inventory/stock-balances.html">สต็อกและยอดค้าง</a> · <a href="../index.html">คู่มือทั้งหมด</a></span>
+    <a href="#top">กลับด้านบน ↑</a>
+  </footer>
+</body>
+</html>

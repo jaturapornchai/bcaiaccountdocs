@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>สารบัญรวมวิธีคำนวณต้นทุนสินค้าทั้งหมด 6 แบบ (BC Ai Account · cost_type 0..5)</title>
+  <title>วิธีต้นทุนตามคู่มือสต็อกและตัวอย่าง BC Ai Account</title>
   <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/global.css" />
 </head>
@@ -12,23 +12,69 @@
 <body>
   <nav class="docs-path" aria-label="ตำแหน่งในคู่มือ"><a href="../index.html">คู่มือทั้งหมด</a><span aria-hidden="true">/</span><span>ต้นทุนสินค้า</span></nav>
   <header>
-    <h1>สารบัญรวมวิธีคำนวณต้นทุนสินค้าทั้งหมด 6 แบบ (BC Ai Account · <code>ic_inventory.cost_type = 0..5</code>)</h1>
+    <h1>วิธีคำนวณต้นทุนสินค้าและตัวอย่าง BC Ai Account</h1>
     <p>
-      คู่มืออ้างอิงกลางและตารางเปรียบเทียบครบทุกวิธีคำนวณต้นทุนสินค้าในเอนจิน <code>stock_cost_engine.go</code>
-      (<code>CalculateItemStockCost</code> · คำนวณด้วยเศษส่วนแม่นยำสูง <code>*big.Rat</code> ปัดแบบ <code>RoundHalfUp</code>)
-      สอดคล้องมาตรฐานการบัญชีไทย <strong>TAS 2 (สินค้าคงเหลือ)</strong> — กดเปิดดูคู่มือและเคสตัวอย่างครบทุกวิธีได้จากตารางด้านล่าง หรือเปิด <a href="itemcalcusecases.html"><strong>สารบัญรวม 223 Use Case แยกหมวดหมู่ตามเงื่อนไข</strong></a> เพื่อค้นหาและกระโดดไปยังตัวอย่างที่ต้องการได้ทันที
+      ใช้ <a href="../inventory/stock-balances.html#stock">ระบบสต็อกและยอดค้าง หัวข้อ 4</a> เป็นเกณฑ์อ้างอิงเมื่อตรวจยอด แยกตัวอย่างของ BC ตามชื่อวิธีใน <code>stock_cost_engine.go</code>
+      และตรวจรหัสให้ตรงกับระบบก่อนนำตัวอย่างไปใช้
+      <a href="itemcalcusecases.html"><strong>ค้นตัวอย่าง BC ทั้ง 223 กรณี</strong></a>
+      · <a href="../accounting/branch-accounting.html">ตัวอย่างรวมคลัง แยกคลัง และลงบัญชีสาขา</a>
     </p>
   </header>
 
   <main>
-
+    <section id="stock-rules">
+      <h2>เทียบวิธีคิดต้นทุนก่อนเลือกตัวอย่าง</h2>
+      <p>คอลัมน์กลางใช้ตรวจพฤติกรรมตามคู่มือสต็อก คอลัมน์ขวาอธิบายเงื่อนไขที่ใช้ทำตัวอย่าง BC เมื่อเลขเดียวกันมีความหมายต่างกัน ให้จับคู่ด้วยชื่อวิธี</p>
+      <aside id="precision" class="note">
+        <h3>การปัดเศษและจำนวนตำแหน่งทศนิยม</h3>
+        <p><strong>เกณฑ์ของ BC Ai Account</strong> ผู้ใช้กำหนดวิธีปัดเศษและจำนวนทศนิยมของจำนวนสินค้า ราคาต่อหน่วย และมูลค่าสินค้าได้ ส่วนบัญชีแยกประเภท (GL) ล็อกไว้ที่ 2 ตำแหน่ง ทั้งเดบิตและเครดิต การกำหนดจำนวนตำแหน่งกับการเลือกวิธีปัดเป็นคนละเรื่อง</p>
+        <p><strong>วิธีอ่านตัวอย่าง</strong> ตัวอย่างต้นทุนใช้มูลค่าสินค้า 2 ตำแหน่งและปัดแบบ <code>RoundHalfUp</code> เว้นแต่ระบุค่าอื่น ราคาต่อหน่วยอาจละเอียดกว่า เช่น 0.0040 บาท × 1,000 ชิ้น = 4.00 บาท จึงต้องคำนวณจากอัตราที่ใช้จริงก่อนปัดมูลค่า</p>
+        <p>ตั้งทศนิยมจำนวน ราคา และมูลค่าสินค้าแยกกันได้ตั้งแต่ 0 ถึง 6 ตำแหน่ง โปรแกรมอ่าน <code>item_amount_decimal</code> แยกจาก <code>gl_no_decimal</code> ดู <code>service.go:188–208</code>, <code>grid_calc.go:70–76</code> และ <code>OptionsForm.tsx:214–217,317–321</code></p>
+      </aside>
+    <aside class="note" id="unit-cost">
+      <h3>ต้นทุนสินค้าหน่วยเดียวและหลายหน่วยนับ</h3>
+      <p><strong>คำนวณมูลค่าก่อน หารด้วยจำนวนหน่วยฐาน แล้วจึงปัด</strong> เช่น ใน<a href="itemcalcaveragecost.html#ex-32">ตัวอย่าง 32.1</a> สินค้าหน่วยเดียว 9 ชิ้นมีทุน 1,281 บาท ขาย 5 ชิ้น ตัด <code>1,281 × 5 ÷ 9 ≈ 711.67</code> บาท เหลือ 4 ชิ้น มูลค่า <code>569.33</code> บาท</p>
+      <ol>
+        <li><b>แปลงจำนวนทีละบรรทัด</b> ใช้ตัวตั้ง <code>stand_value</code> และตัวหาร <code>divide_value</code> ของหน่วยในบิล ทั้งคู่ต้องมากกว่าศูนย์ คำนวณ <code>จำนวนฐาน = จำนวนในบิล × ตัวตั้ง ÷ ตัวหาร</code> เก็บเป็นเศษส่วนเต็มจนจบการคำนวณ สินค้าหน่วยเดียวใช้ 1/1 สำหรับหลายหน่วยนับ ให้รวมจำนวนของสินค้าเดียวกันหลังแปลงเป็นหน่วยฐานแล้ว</li>
+        <li><b>หามูลค่า</b> ใช้ยอดสุทธิที่เป็นต้นทุนของแต่ละรายการ เช่น ซื้อปกติในตัวอย่างนี้ใช้ยอดหลังส่วนลดที่ไม่รวม VAT การรับเข้าปกติแบบเฉลี่ยให้บวกมูลค่ารับและจำนวนฐานเข้ากับยอดเดิมตามขอบเขตคลังที่กำหนด</li>
+        <li><b>หารแล้วจึงปัด</b> ทุนต่อหน่วยของรายการ = มูลค่าต้นทุนรายการ ÷ จำนวนฐานของรายการ ส่วนทุนเฉลี่ยคงเหลือ = มูลค่าคงเหลือ ÷ จำนวนฐานคงเหลือ สำหรับรายการจ่ายใช้จำนวนที่จ่ายเป็นบวก ถ้าจำนวนเป็นศูนย์หรือมีส่วนขาดให้ใช้<a href="#unit-zero">กฎยอดคงเหลือ</a> ปัดราคาเพื่อแสดงตาม <code>PriceScale</code> โดยเก็บอัตราเต็มไว้คำนวณ</li>
+        <li><b>จ่ายบางส่วนด้วยวิธีเฉลี่ย</b> คำนวณ <code>มูลค่าก่อนจ่าย × จำนวนฐานที่จ่าย ÷ จำนวนฐานก่อนจ่าย</code> แล้วปัดมูลค่าตาม <code>AmountScale</code> หักยอดที่ตัดจริงออกจากมูลค่าเดิม เมื่อจ่ายหมดให้ตัดมูลค่าที่เหลือทั้งก้อน</li>
+        <li><b>กรณีอื่น</b> FIFO, LOT, FEFO และ Serial ให้รวมทุนของชั้นหรือเลขเครื่องที่จ่ายจริงก่อนหารหาทุนต่อหน่วย หากรับคืนตามทุนบิลเดิมให้ใช้มูลค่าที่อ้างอิงได้ตาม<a href="#return-cost">วิธีรับคืน</a> ส่วนต้นทุนมาตรฐานให้ใช้อัตราเต็มของงวดที่มีผลก่อนปัดมูลค่ารายการ</li>
+      </ol>
+      <p><strong>ตัวอย่างรับ 2 หน่วย แล้วจ่ายต่างหน่วย 2 ครั้ง</strong> ตั้งราคา 2 ตำแหน่ง มูลค่าสินค้า 4 ตำแหน่ง ตาม <code>item_precision_test.go:23–39</code></p>
+      <div class="bc-ref-table-wrap"><table>
+        <thead><tr><th>รายการ</th><th>แปลงเป็นหน่วยฐาน</th><th>มูลค่าที่รับหรือตัด (บาท)</th><th>คงเหลือ (หน่วยฐาน)</th><th>มูลค่าคงเหลือ (บาท)</th></tr></thead>
+        <tbody>
+          <tr><td>รับ 2 หน่วย หน่วยละ 5 บาท</td><td>2 × 3 ÷ 2 = 3</td><td>2 × 5 = 10.0000</td><td class="num">3</td><td class="num">10.0000</td></tr>
+          <tr><td>จ่าย 3 หน่วยย่อย</td><td>3 × 1 ÷ 3 = 1</td><td>10 × 1 ÷ 3 ≈ 3.3333</td><td class="num">2</td><td class="num">6.6667</td></tr>
+          <tr><td>จ่ายที่เหลือทั้งหมด</td><td>2 × 1 ÷ 1 = 2</td><td>10.0000 − 3.3333 = 6.6667</td><td class="num">0</td><td class="num">0.0000</td></tr>
+        </tbody>
+      </table></div>
+      <p>ราคาที่แสดงหลังรับคือ 10 ÷ 3 ≈ <b>3.33</b> บาท แต่ตัดต้นทุนรวม <b>3.3333 + 6.6667 = 10.0000</b> บาท บัญชีแยกประเภทแสดง 2 ตำแหน่ง ดู<a href="itemcalcaveragecost.html#ex-3">ตัวอย่างซื้อเป็นกล่อง ขายเป็นโหล</a> และ<a href="itemcalcstandardcost.html#ex-36">การแปลงอัตราต้นทุนมาตรฐาน</a></p>
+      <p><small>หลักต้นทุนถัวเฉลี่ยถ่วงน้ำหนักดู <a href="https://eservice.tfac.or.th/get_file/index.php?file=TAS_2_revised_2568.pdf#page=10">TAS 2 ย่อหน้า 25 และ 27</a> ส่วนสูตรแปลงหน่วยและจุดปัดของ BC ดู <code>stock_cost_engine.go:121–134,418–429,745–757,790–795,818–824</code></small></p>
+    </aside>
+      <div class="bc-ref-table-wrap"><table>
+        <thead><tr><th>จุดตรวจ</th><th><a href="../inventory/stock-balances.html#stock">เกณฑ์จาก stock-balances.html</a></th><th>ขอบเขตตัวอย่าง BC Ai Account</th></tr></thead>
+        <tbody>
+          <tr><th>วิธี 0–3</th><td colspan="2">0 เฉลี่ยเคลื่อนไหว · 1 FIFO · 2 ระบุล็อต · 3 FEFO</td></tr>
+          <tr><th><code>cost_type = 4</code></th><td><strong>ต้นทุนมาตรฐาน</strong> ใช้อัตราที่มีผลตามวันที่เอกสารเมื่อเข้าเงื่อนไข</td><td>BC ใช้ 4 สำหรับ <a href="itemcalcserial.html">Serial</a> ส่วน<a href="itemcalcstandardcost.html">ต้นทุนมาตรฐาน</a>ใช้รหัส BC 5</td></tr>
+          <tr><th><code>cost_type = 5</code></th><td><strong>ราคาล่าสุด</strong> รหัส 12, 310 และ 54 กำหนดราคาทุนรับล่าสุดจากมูลค่ารับหารจำนวนฐาน เพื่อใช้กับการจ่ายถัดไปตามเงื่อนไข</td><td>BC ใช้ 5 สำหรับต้นทุนมาตรฐาน ชุดตัวอย่างนี้ไม่มีวิธีราคาล่าสุดแยกต่างหาก ฟิลด์ <code>last_cost</code> เก็บค่าและไม่ได้กำหนดวิธีต้นทุน</td></tr>
+          <tr><th><a href="../inventory/stock-balances.html#flags-2">รายการที่นำมาคิด</a></th><td>ยอดรวมจำนวนและขั้นอ่านต้นทุนใช้ชุด 28 รหัส กรองรายการ <code>last_status = 0</code> และ <code>is_doc_copy = 0</code> ยอดจำนวนรวมกรองประเภท 0, 4, 6 ส่วนขั้นอ่านต้นทุนไม่กรองประเภทนี้และข้ามรายการ POS ที่มีเลขอ้างอิง</td><td>ตารางตัวอย่าง BC แสดงเอกสารหลัก 16 รหัสและคัดประเภท 0, 4, 6 ในชุดตัวอย่าง ดูเกณฑ์รายงานคงเหลือ 16 รหัสแยกที่ <a href="../inventory/stock-balances.html#stock-2">หัวข้อ 4.2</a></td></tr>
+          <tr><th><a href="../inventory/stock-balances.html#stock-3">ปรับเฉพาะมูลค่า</a></th><td>ต้นทุนปกติเมื่อไม่ล็อกใช้จำนวนคำนวณเป็นศูนย์สำหรับ 14 และ 311 ประเภท 1 กับ 16 ประเภท 1 หรือ 3 ส่วนยอดจำนวนรวมตัดประเภท 1 และ 3 ของทั้งสามรหัส</td><td>ตัวอย่างปรับราคา BC ใช้จำนวนศูนย์สำหรับ 14, 16 และ 311 ประเภท 1 หรือ 3 จึงต้องแยกกรณี 14 และ 311 ประเภท 3 ก่อนเทียบต้นทุน</td></tr>
+          <tr><th>ลำดับรายการ</th><td>เรียง <code>doc_date_calc, doc_time_calc, calc_flag DESC, trans_flag, doc_no, line_number</code> ถ้าเปิด <code>ignore_all_case</code> ใช้ <code>doc_date, doc_time, trans_flag, doc_no, line_number</code> ตามลำดับ เมื่อเวลาเรียงเท่ากัน 70 มาก่อน 72 ตามคีย์เหล่านี้ ขา 70 อาจอ้างต้นทุนของ 72 ด้วยเลขเอกสารและบรรทัด</td><td>ตัวอย่าง BC แยกโหมด <code>inbound_first</code> กับโหมดตามเวลา และคำนวณ 72 ก่อน 70 สำหรับใบโอนคู่เดียวกัน</td></tr>
+          <tr><th><a href="../inventory/stock-balances.html#stock-4">จำนวนและทศนิยม</a></th><td>ต้นทุนปกติปัด HALF_UP ตาม <code>item_qty_decimal</code> สำหรับจำนวนฐาน <code>item_price_decimal</code> สำหรับราคาต่อหน่วย และ <code>item_amount_decimal</code> สำหรับมูลค่าจ่ายที่คำนวณ ยอดจำนวนรวมไม่ปัดรายแถวแบบนี้</td><td>BC เก็บจำนวนฐานเป็นเศษส่วน <a href="#unit-cost">คำนวณมูลค่าก่อนหาร</a> แล้วปัดราคาและมูลค่าแยกกันตาม<a href="#precision">การตั้งค่า</a></td></tr>
+          <tr><th>คลังและต้นทุนชุดที่สอง</th><td>แยกคลังเมื่อ <code>cost_warehouse = 1</code> ฐานรับปกติใช้ <code>sum_amount_exclude_vat</code> เมื่อล็อกทุนใช้ <code>sum_of_cost_fix</code> ชุดที่สองบวก <code>hidden_cost_1_exclude_vat</code></td><td>ตัวอย่าง BC ระบุ <code>cost_by_wh</code> และ <code>hidden_cost_amount</code> ตรวจความหมายและฐานมูลค่าก่อนเทียบฟิลด์ข้ามระบบ</td></tr>
+          <tr><th>FEFO</th><td>ยอดยกมา 54 ใช้ <code>date_expire</code> หากว่างใช้ <code>doc_date</code> ส่วน 70 ใช้เลขล็อตรับโอน</td><td>ตัวอย่าง BC เรียงล็อตที่ยังไม่มีวันหลังล็อตที่มีวัน เมื่อเทียบยอดยกมา 54 ให้กำหนดวันตามเกณฑ์อ้างอิงก่อนเรียง</td></tr>
+        </tbody>
+      </table></div>
+    </section>
     <section id="catalog">
-      <h2>1. คู่มือวิธีคำนวณต้นทุนสินค้าครบทั้ง 6 วิธี (คลิกเปิดเอกสารแต่ละวิธี)</h2>
+      <h2>1. ตัวอย่าง BC Ai Account แยกตามวิธีต้นทุน</h2>
       <div class="bc-ref-table-wrap"><table>
         <thead>
           <tr>
             <th class="center">ลำดับ</th>
-            <th class="center">Go Engine<br /><code>cost_type</code></th>
+            <th class="center">BC Go Engine<br /><code>cost_type</code></th>
             <th>ชื่อวิธีคำนวณต้นทุน</th>
             <th>ฟังก์ชันใน <code>stock_<wbr>cost_<wbr>engine.<wbr>go</code></th>
             <th>ธุรกิจที่เหมาะสมตาม TAS 2</th>
@@ -68,7 +114,7 @@
             <td class="center"><strong>4</strong></td>
             <td class="center"><code>3</code></td>
             <td><strong>ต้นทุน FEFO ตามวันหมดอายุ (First-Expired, First-Out)</strong></td>
-            <td><code>calcItemLayerCost</code> (<code>date_expire ASC</code>) + <code>stock_expiry_fefo.go</code><br>LOT Auto ใช้วันหมดอายุใกล้สุดก่อน เมื่อเท่ากันใช้ลำดับรับ ล็อตที่ไม่ระบุวันอยู่ท้ายคิว ตัดข้ามล็อตจนได้จำนวนที่ต้องการและเก็บรายละเอียดทุกชั้นเช่นเดียวกับ FIFO</td>
+            <td><code>calcItemLayerCost</code> (<code>date_expire ASC</code>) + <code>stock_expiry_fefo.go</code><br>LOT Auto ใช้วันหมดอายุใกล้สุดก่อน เมื่อเท่ากันใช้ลำดับรับ สำหรับยอดยกมา 54 ใช้วันที่เอกสารแทนวันหมดอายุที่ว่างก่อนเรียง ล็อตที่ยังไม่มีวันอยู่ท้ายคิวในตัวอย่าง BC ตัดข้ามล็อตจนได้จำนวนที่ต้องการและเก็บรายละเอียดทุกชั้นเช่นเดียวกับ FIFO</td>
             <td>ยาและเวชภัณฑ์, อาหาร/เครื่องดื่ม, เครื่องสำอาง, สินค้าแช่เย็น และรองรับทำลายสินค้า ป.79/2541</td>
             <td class="center"><strong>38 เคส</strong></td>
             <td class="center"><a href="itemcalcfefo.html"><strong>itemcalcfefo.html</strong></a></td>
@@ -94,28 +140,28 @@
         </tbody>
         <tfoot>
           <tr>
-            <th class="center" colspan="5">รวมเอกสารคู่มือคำนวณต้นทุนสินค้าทั้งระบบ (6 วิธี) · กติกาตัดข้ามล็อตและเก็บรายละเอียดมีผลกับ LOT Auto ทุกแบบ รวมถึง LIFO หากเปิดใช้ในอนาคต ปัจจุบันยังไม่มีรหัส LIFO</th>
+            <th class="center" colspan="5">ตัวอย่างต้นทุน BC ทั้ง 6 วิธี</th>
             <th class="center"><strong>223 เคส</strong></th>
-            <th class="center">ครบ 100%</th>
+            <th class="center"><a href="itemcalcusecases.html">ค้นตัวอย่าง</a></th>
           </tr>
         </tfoot>
       </table></div>
 
       <aside class="ok">
-        <strong>การจับคู่รหัส <code>cost_type</code> (ตรงกัน 100% ระหว่าง Go Engine, หน้าจอ และรายงาน)</strong>
-        ทั้งเอนจิน Go (<code>stock_cost_engine.go:43, 85-88</code>), หน้าจอสินค้า <code>ItemScreen.tsx:2992-2997</code> และรายงานสินค้า <code>report_menu_ic.go:976</code> ใช้รหัสตรงกันครบทั้ง 6 วิธี:
-        <code>0 = ต้นทุนเฉลี่ย</code>, <code>1 = LOT FIFO</code>, <code>2 = LOT กำหนดเอง</code>, <code>3 = FEFO (วันหมดอายุ)</code>, <code>4 = ต้นทุนระบุรายชิ้น / Serial Number (Identified)</code> และ <code>5 = ต้นทุนมาตรฐาน (Standard Cost · ic_standard_cost)</code>
+        <strong>รหัสในตารางตัวอย่าง BC</strong>
+        ตัวเลขในตารางนี้เป็นรหัสตามคู่มือ Go Engine, หน้าจอสินค้า และรายงานของ BC สำหรับกฎตั้งต้นและการเทียบข้ามระบบ ดู <a href="#stock-rules">ตารางเทียบวิธีต้นทุน</a>
+        เมื่อเทียบกับคู่มือสต็อก ให้จับคู่ต้นทุนมาตรฐานรหัสอ้างอิง 4 กับ BC 5 ส่วน Serial ของ BC และราคาล่าสุดของคู่มือสต็อกเป็นคนละวิธี
       </aside>
       <aside class="ok" id="exercise-prices">
         <strong>วิธีตรวจยอดบิลในแบบฝึกหัด B001–B166</strong>
-        <p>รหัส B ระบุราคาที่ตั้งเพิ่มสำหรับฝึกลงบัญชีในกรณีที่โจทย์เดิมไม่ได้ให้ยอดบิล ใช้ยอดสุทธิก่อน VAT และแสดงคู่บัญชีโดยไม่รวมภาษีในส่วนนี้ คลิกเลขเอกสารเพื่อดูเดบิตและเครดิต รหัส B เดียวกันใช้ยอดเดียวกันทุกวิธีและทุกตาราง</p>
+        <p>รหัส B ระบุราคาที่ตั้งเพิ่มสำหรับฝึกลงบัญชีในกรณีที่โจทย์เดิมไม่ได้ให้ยอดบิล ใช้ยอดสุทธิก่อน VAT และแสดงคู่บัญชีโดยไม่รวมภาษีในส่วนนี้ ดูยอดเดบิตและเครดิตตามเลขที่เอกสารในตารางบัญชีใต้รายการเคลื่อนไหว รหัส B เดียวกันใช้ยอดเดียวกันทุกวิธีและทุกตาราง</p>
         <p>คูณจำนวนที่ขายทั้งบิลด้วยราคาฝึกต่อหน่วย หรือรวมราคาตามเลขเครื่อง แล้วปัดยอดครั้งเดียวเป็นสตางค์แบบ RoundHalfUp เช่น <a href="itemcalcaveragecost.html#ex-23">ข้อ 23</a> ใช้ราคา 15 บาทต่อขวดตามตัวอย่างขาย 12 ขวด 180 บาท ดังนั้น 3 ลัง 2 ขวด เท่ากับ 74 ขวด ยอดขาย 1,110 บาท บันทึกรายได้ครั้งเดียวที่แถวหลัก ส่วนแถว <code>+IV</code> ใช้แยกต้นทุนเท่านั้น</p>
         <p>ยอดขายเป็นคนละยอดกับต้นทุนที่ตัดในสมการตรวจสต็อก ใบรับคืนจากลูกค้าลดรายได้ตามราคาขายของรายการที่คืน ส่วนใบส่งคืนผู้ขายลดยอดเจ้าหนี้ตามข้อตกลงกับผู้ขาย ดู <a href="itemcalcserial.html#ex-36">ตัวอย่างส่งคืนผู้ขาย</a> และ <a href="itemcalcserial.html#ex-40">การรับคืนบางเครื่อง</a></p>
       </aside>
     </section>
 
     <section id="compare-all">
-      <h2>2. เปรียบเทียบผลลัพธ์ตัวเลขทั้ง 6 วิธีบนชุดเอกสารซื้อ-ขายชุดเดียวกัน</h2>
+      <h2>2. เปรียบเทียบตัวอย่าง BC ทั้ง 6 วิธีด้วยชุดเอกสารเดียวกัน</h2>
       <p>
         สมมติมีบิลซื้อ 3 รอบรวม <strong>30 ชิ้น มูลค่า 3,600.00 บาท</strong> (<code>L1</code> ซื้อ 1/1 หมดอายุ <code>31/12/70</code> · 10 ชิ้น @ <code>100.00</code>,
         <code>L2</code> ซื้อ 5/1 หมดอายุ <code>30/06/70</code> · 10 ชิ้น @ <code>120.00</code>,
@@ -125,7 +171,7 @@
       <div class="bc-ref-table-wrap"><table>
         <thead>
           <tr>
-            <th>วิธีคำนวณต้นทุน</th>
+            <th>วิธีคำนวณและรหัส BC</th>
             <th>รายการ/เกณฑ์ที่ระบบเลือกตัดขาย (10 ชิ้น)</th>
             <th class="num">ต้นทุนขาย (COGS)</th>
             <th class="num">ผลต่าง PPV</th>
@@ -172,7 +218,7 @@
             <td class="num"><strong>3,600.00</strong></td>
           </tr>
           <tr>
-            <td><strong>5. Identified Serial</strong> (<code>4</code>)</td>
+            <td><strong>5. Identified Serial</strong> (BC <code>4</code>)</td>
             <td>ตัดตรง 10 เครื่องที่ระบุ Serial จากชุด <code>L2</code> (10 × 120.00)</td>
             <td class="num out">1,200.00</td>
             <td class="num">-</td>
@@ -181,7 +227,7 @@
             <td class="num"><strong>3,600.00</strong></td>
           </tr>
           <tr class="row-in">
-            <td><strong>6. Standard Cost</strong> (<code>5</code>)</td>
+            <td><strong>6. Standard Cost</strong> (BC <code>5</code>)</td>
             <td>ตัดด้วยมาตรฐาน <code>115.00/ชิ้น</code> (ซื้อจริง 3,600 − มาตรฐาน 3,450 = PPV +150)</td>
             <td class="num out">1,150.00</td>
             <td class="num pl">+150.00</td>
@@ -195,9 +241,9 @@
     </section>
 
     <section id="final-spec-rules">
-      <h2>3. กฎการคำนวณต้นทุนสินค้า (Final Spec)</h2>
+      <h2>3. เงื่อนไขที่ใช้คำนวณตัวอย่าง BC Ai Account</h2>
       <p>
-        สรุปกฎมาตรฐานกลาง (Final Spec) ที่ยึดตรงกันทุกวิธีคำนวณและสอดคล้องกับมาตรฐานการบัญชีไทย (<strong>TAS 2</strong> / <strong>TFRS for NPAEs</strong>)
+        ส่วนนี้ใช้ตรวจตัวเลขในตัวอย่าง BC สำหรับเกณฑ์สต็อกและยอดค้าง ให้เริ่มจาก <a href="#stock-rules">ตารางเทียบวิธีต้นทุน</a>
         เพื่อใช้อ้างอิงและตรวจสอบความสอดคล้องของสต็อกการ์ดกับบัญชีแยกประเภท (ดูตัวอย่างจริงทั้งหมดได้ใน <a href="itemcalcaveragecost.html"><strong>คู่มือต้นทุนเฉลี่ย 33 เคส</strong></a>)
       </p>
 
@@ -206,7 +252,7 @@
         <thead>
           <tr>
             <th>หัวข้อ</th>
-            <th>กฎ Final Spec</th>
+            <th>เงื่อนไขตัวอย่าง BC</th>
             <th>Option / เงื่อนไข</th>
             <th class="center">เคสอ้างอิง</th>
           </tr>
@@ -214,32 +260,32 @@
         <tbody>
           <tr>
             <td><strong>ตัวกรองเอกสาร</strong></td>
-            <td>คำนวณแถวสต็อก <code>item_type IN (0, 4, 6)</code> ที่ <code>last_status = 0</code> และ <code>is_doc_copy = 0</code> ข้ามใบกำกับเต็มรูปที่ออกแทนบิล POS (<code>144</code>) และบริการ (<code>1</code>) สินค้าชุด (<code>3</code>) ตัดเฉพาะส่วนประกอบตามสูตร ไม่ตัดตัวแม่ซ้ำ</td>
+            <td>ชุดตัวอย่าง BC เลือกแถวสต็อก <code>item_type IN (0, 4, 6)</code> ที่ <code>last_status = 0</code> และ <code>is_doc_copy = 0</code> ข้ามใบกำกับเต็มรูปที่ออกแทนบิล POS (<code>144</code>) และบริการ (<code>1</code>) สินค้าชุด (<code>3</code>) ตัดเฉพาะส่วนประกอบตามสูตร ไม่ตัดตัวแม่ซ้ำ</td>
             <td>ทำงานอัตโนมัติ</td>
             <td class="center"><a href="itemcalcaveragecost.html#ex-29"><code>Ex 29</code></a></td>
           </tr>
           <tr>
             <td><strong>แปลงหน่วยนับ &amp; ความแม่นยำ</strong></td>
-            <td>แปลงเป็นหน่วยต้นทุนด้วย <code>base_qty = qty × (stand_value ÷ divide_value)</code> เก็บอัตราและจำนวนเป็นเศษส่วน <code>*big.Rat</code> โดยไม่ปัดระหว่างทาง เช่น 2 แผ่น × 1/8 = 0.25 กล่อง ปัดมูลค่ารวมเป็น 2 ตำแหน่งตามข้อ 3.2 กฎที่ 5 คำนวณต่อเนื่องข้ามเดือนและปีภายในงวดที่เปิดอยู่</td>
-            <td>ใช้เหมือนกันทั้ง 6 วิธี</td>
+            <td>แปลงจำนวนแต่ละบรรทัดด้วย <code>base_qty = qty × stand_value ÷ divide_value</code> เช่น 2 แผ่น × 1 ÷ 8 = 0.25 กล่อง เก็บเป็นเศษส่วน <code>*big.Rat</code> ระหว่างคำนวณ <a href="#unit-cost">คิดมูลค่าก่อนหารหาทุนต่อหน่วย</a> แล้วปัดตามข้อ 3.2 กฎที่ 5 คำนวณข้ามเดือนและปีได้เฉพาะงวดที่ยังเปิดอยู่</td>
+            <td>ตัวอย่าง BC ทั้ง 6 วิธี ดูจุดปัดตามเกณฑ์อ้างอิงที่ <a href="../inventory/stock-balances.html#stock-4">หัวข้อ 4.4</a></td>
             <td class="center"><a href="itemcalcaveragecost.html#ex-2"><code>Ex 2</code></a>, <a href="itemcalcaveragecost.html#ex-3"><code>Ex 3</code></a>, <a href="itemcalcaveragecost.html#ex-13"><code>Ex 13</code></a></td>
           </tr>
           <tr>
-            <td><strong>ขอบเขตคลัง</strong></td>
-            <td>เมื่อรวมคลัง คิดต้นทุนสินค้าเดียวกันจากทุกคลังรวมกัน เมื่อแยกคลัง ให้คำนวณจำนวนและมูลค่าของแต่ละคลังแยกกัน <strong>ที่เก็บมีเฉพาะจำนวน ไม่มีต้นทุนหรือมูลค่าประจำที่เก็บ</strong> การระบุที่เก็บในบิลและประวัติการตัดล็อตมีไว้ตรวจย้อนกลับ</td>
+            <td><strong>คลังและที่เก็บ (Location)</strong></td>
+            <td><a href="../accounting/branch-accounting.html#combined">รวมทุกคลัง</a> ใช้ยอดสินค้าเดียวกันจากทุกคลังร่วมกัน ส่วน<a href="../accounting/branch-accounting.html#separate">แยกคลัง</a> ใช้จำนวนและมูลค่าของแต่ละคลังแยกกัน <strong>ที่เก็บใช้คุมจำนวน ไม่มีต้นทุนหรือมูลค่าประจำที่เก็บ</strong> ระบุที่เก็บในบิลและประวัติการตัดล็อตเพื่อตรวจย้อนกลับ คลังหนึ่งอาจให้บริการหลายสาขา จึงต้องดู<a href="../accounting/branch-accounting.html#branch">สาขาที่รับผิดชอบรายการบัญชี</a> แยกต่างหาก</td>
             <td><code>cost_by_wh = false</code> (รวมคลัง)<br /><code>cost_by_wh = true</code> (แยกคลัง)</td>
             <td class="center"><a href="itemcalcaveragecost.html#ex-21"><code>Ex 21</code></a> vs <a href="itemcalcaveragecost.html#ex-8"><code>8</code></a>, <a href="itemcalcaveragecost.html#ex-18"><code>18</code></a>, <a href="itemcalcaveragecost.html#ex-22"><code>22</code></a>, <a href="itemcalcaveragecost.html#ex-23"><code>23</code></a>, <a href="itemcalcaveragecost.html#ex-26"><code>26</code></a></td>
           </tr>
           <tr>
             <td><strong>ลำดับเอกสารในวันเดียวกัน</strong></td>
-            <td>เรียงตาม <code>doc_date</code> ภายในวันเดียวกันเลือกให้รับเข้าก่อนจ่ายออกทั้งวัน หรือเรียงตามเวลา <code>doc_time</code> ของเอกสาร ใช้กฎเดียวกันเมื่อคำนวณย้อนหลัง ใบโอนเดียวกันคำนวณขาออก <code>72</code> ก่อนขาเข้า <code>70</code> เสมอ</td>
+            <td>ตัวอย่าง BC ใช้วันและเวลาคำนวณเมื่อมี แล้วเลือกเรียงตามเวลาหรือรับเข้าก่อนจ่ายทั้งวัน คำนวณใบโอนคู่เดียวกันจาก 72 ไป 70 เมื่อตรวจลำดับตามคู่มือสต็อกให้ใช้ <a href="../inventory/stock-balances.html#stock-3">คีย์เรียงในหัวข้อ 4.3</a></td>
             <td><code>inbound_first = 1</code> รับเข้าก่อน (Inbound-First)<br /><code>inbound_first = 0</code> ตามเวลา (ค่าเริ่มต้นของต้นทุนเฉลี่ย)</td>
             <td class="center"><a href="itemcalcaveragecost.html#ex-12"><code>Ex 12</code></a> vs <a href="itemcalcaveragecost.html#ex-27"><code>Ex 27</code></a></td>
           </tr>
         </tbody>
       </table></div>
 
-      <h3>3.2 กฎเหล็กยอดคงเหลือ · ศูนย์ · สต็อกติดลบ · ขายก่อนซื้อ</h3>
+      <h3 id="unit-zero">3.2 กฎเหล็กยอดคงเหลือ · ศูนย์ · สต็อกติดลบ · ขายก่อนซื้อ</h3>
       <div class="bc-ref-table-wrap"><table>
         <thead>
           <tr>
@@ -263,14 +309,14 @@
             <td>
             วิธีเฉลี่ยเมื่อขายข้ามศูนย์ตามวันจริงให้แยกเป็นสองส่วน
               <b><code>.1</code></b> ตัดของที่มีจนเหลือ <code>0</code> (<code>มูลค่าคงเหลือ = 0.00</code>, <code>avg = 0.00</code>) +
-             .2 ตัดส่วนเกินด้วย <code>average_cost</code> ก่อนขายบิลนั้น วิธีแยกชั้นให้ตรวจส่วนที่มีและส่วนขาดจากรายละเอียดของบิล แม้ตารางหลักรวมเป็นแถวเดียว วิธีมาตรฐานใช้จำนวนทั้งบิลคูณอัตรามาตรฐาน
+             .2 ตัดส่วนเกินด้วยอัตราเฉลี่ยเต็มก่อนขายบิลนั้น โดยปัดมูลค่าหลังคำนวณส่วนขาด วิธีแยกชั้นให้ตรวจส่วนที่มีและส่วนขาดจากรายละเอียดของบิล แม้ตารางหลักรวมเป็นแถวเดียว วิธีมาตรฐานใช้จำนวนทั้งบิลคูณอัตรามาตรฐาน
             </td>
             <td class="center"><a href="itemcalcaveragecost.html#ex-6"><code>Ex 6.2</code></a>, <a href="itemcalcaveragecost.html#ex-7"><code>7.2</code></a>, <a href="itemcalcaveragecost.html#ex-13"><code>13</code></a>, <a href="itemcalcaveragecost.html#ex-23"><code>23</code></a>, <a href="itemcalcaveragecost.html#ex-24"><code>24</code></a>, <a href="itemcalcaveragecost.html#ex-26"><code>26</code></a>, <a href="itemcalcaveragecost.html#ex-28"><code>28.2</code></a></td>
           </tr>
           <tr class="row-out">
             <td><strong>3. ขาออกติดลบต่อเนื่องในวิธีเฉลี่ย</strong></td>
             <td>
-            กรณีเรียงตามวันจริง วิธีเฉลี่ยใช้ <code>base_qty × prev_avg</code> โดยแปลงจำนวนเป็นหน่วยต้นทุนก่อน แล้วแยกอัตราที่ใช้ตัดส่วนขาดออกจากอัตราที่แสดงเมื่อปิดยอดแล้ว
+            กรณีเรียงตามวันจริง วิธีเฉลี่ยใช้ <code>base_qty × prev_avg</code> โดยใช้จำนวนฐานและอัตราก่อนขายเต็มความละเอียด แล้วแยกอัตราที่ใช้ตัดส่วนขาดออกจากอัตราที่แสดงเมื่อปิดยอดแล้ว
               (ก) ก่อนขาย <code>prev_avg = 0.00</code> (สินค้าใหม่ หรือเพิ่งจบสต็อก <code>0</code> ไปแล้ว) → ตัด <code>0.00</code> ·
             (ข) หากยังมีจำนวนติดลบและ <code>prev_avg &gt; 0</code> ให้ใช้อัตรานั้นต่อไปจนปิดส่วนขาด สำหรับ FIFO, Lot, FEFO และ Serial ให้ตรวจชั้นที่จ่ายหรือหลักฐานของส่วนขาดโดยตรง ห้ามนำอัตราเฉลี่ยหลังรายการมาแทนทุนจ่าย
             </td>
@@ -285,10 +331,10 @@
             <td class="center"><a href="itemcalcaveragecost.html#ex-6"><code>Ex 6</code></a>, <a href="itemcalcaveragecost.html#ex-11"><code>11</code></a>, <a href="itemcalcaveragecost.html#ex-16"><code>16.3/16.4</code></a>, <a href="itemcalcaveragecost.html#ex-24"><code>24</code></a>, <a href="itemcalcaveragecost.html#ex-32"><code>32</code></a></td>
           </tr>
           <tr class="row-adj">
-            <td><strong>5. จุดทศนิยมมูลค่าสินค้า = จุดทศนิยมบันทึกบัญชี (ช่องตั้งค่าเดียว <code>AmountScale = 2</code>)</strong></td>
+            <td><strong>5. ทศนิยมจำนวน ราคา มูลค่าสินค้า และบัญชีแยกประเภท</strong></td>
             <td>
-              <strong>มูลค่ารวมสินค้า (<code>sum_of_cost</code>, <code>balance_amount</code>)</strong> ปัดแบบ <code>RoundHalfUp</code> ตามช่องทศนิยมบัญชีเพียงช่องเดียว <code>amount_decimal = 2</code> ใช้ยอดเดียวกันใน Stock Card และ GL โดย Perpetual กระทบยอดตามรายการ ส่วน Periodic กระทบยอดเมื่อผ่านใบปิดต้นทุนขายของงวดแล้ว<br />
-              <b>วิธีเฉลี่ย</b> ปัดต้นทุนต่อหน่วย (<code>average_cost</code>) ตาม <code>PriceScale</code> ค่าเริ่มต้น 2 ตำแหน่ง หากราคาต่อหน่วยต่ำกว่า 1 สตางค์ เช่น 0.0040 บาท ให้ใช้ 4–6 ตำแหน่ง คูณ <code>base_qty × average_cost</code> ด้วย <code>*big.Rat</code> แล้วปัดมูลค่ารวมเป็น 2 ตำแหน่ง กรณีขายหมดให้ตัดยอดคงเหลือจริงตามกฎที่ 1 <b>วิธีแยกชั้น</b> รวมต้นทุนของชั้นที่จ่ายจริง <b>วิธีมาตรฐาน</b> ใช้อัตรามาตรฐานเต็มก่อนปัดผลคูณ
+              <b>มูลค่าสินค้า</b> ปัด <code>sum_of_cost</code> และ <code>balance_amount</code> ตามวิธีและจำนวนตำแหน่งที่กำหนดสำหรับมูลค่าสินค้า ตัวอย่างนี้ใช้ <code>AmountScale = 2</code> ส่วน <b>GL ล็อกทศนิยม 2 ตำแหน่ง</b> เมื่อกระทบยอดให้เทียบบนฐานเดียวกับยอดที่ลงบัญชีและแสดงผลต่างจากการปัดถ้ามี แบบ Perpetual ให้ตรวจตามรายการ ส่วน Periodic ให้ตรวจหลังลงใบปิดต้นทุนขาย ดู<a href="#precision">สถานะการตั้งค่า</a><br />
+              <b>วิธีเฉลี่ย</b> เมื่อจ่ายบางส่วน ใช้มูลค่าคงเหลือก่อนจ่ายคูณจำนวนฐานที่จ่าย หารด้วยจำนวนฐานก่อนจ่าย แล้วปัดมูลค่ารายการตาม <code>AmountScale</code> แสดง <code>average_cost</code> ตาม <code>PriceScale</code> เท่านั้น เมื่อจ่ายหมดใช้มูลค่าคงเหลือทั้งหมดตามกฎที่ 1 <b>วิธีแยกชั้น</b> รวมมูลค่าของชั้นที่จ่ายจริงก่อนหารหาทุนต่อหน่วย <b>วิธีมาตรฐาน</b> ใช้อัตราเต็มจากตารางมาตรฐานที่มีผลตามวันที่เอกสาร ดู<a href="#unit-cost">ตัวอย่างตัวตั้งและตัวหาร</a>
             </td>
             <td class="center"><a href="itemcalcaveragecost.html#ex-2"><code>Ex 2.2</code></a>, <a href="itemcalcaveragecost.html#ex-33"><code>Ex 33</code></a></td>
           </tr>
@@ -307,7 +353,7 @@
         <tbody>
           <tr class="row-adj">
             <td><strong>ปรับเฉพาะมูลค่า <code>qty = 0</code></strong><br>DN 14 / CN 16 / PIA 311 / AD 66, 68</td>
-            <td>สำหรับ <code>14, 16, 311</code> เมื่อ <code>inquiry_type IN (1, 3)</code> ให้ปรับเฉพาะมูลค่าโดยไม่เปลี่ยนจำนวน ในตารางให้แสดงมูลค่าที่ปรับเป็นจำนวนบวก ใช้ <code>calc_flag</code> กำหนดทิศทางครั้งเดียว เช่น CN 150 บาท × (−1) ลดมูลค่า 150 บาท กฎนี้ใช้กับยอดปรับราคาเท่านั้น<br>วิธีเฉลี่ยและแยกชั้นให้สะสมยอดสุทธิไว้แม้จำนวนเป็นศูนย์หรือติดลบ โดยไม่ลง PL ในแถวพักยอด จำนวนศูนย์แสดงเฉลี่ย 0.00 เมื่อยังติดลบให้เก็บทุนส่วนขาดเดิมไว้ หลังรับเข้าให้รวมยอดพักครั้งเดียว เช่น ข้อ 28.2 เหลือ 7 หน่วย มูลค่า 700 + 20 = 720 บาท แสดงการจำกัดมูลค่าที่ศูนย์ (clamp 0) เฉพาะรายการที่ระบุ PL จากการปรับนั้นจริง ห้ามคำนวณ PL เพิ่มจากเครื่องหมายของยอดค้าง<br>วิธีมาตรฐานคงมูลค่าตามจำนวนและอัตรามาตรฐาน แยกผลต่างราคาซื้อออกจากมูลค่าสต็อก AD ปกติที่ปรับเฉพาะมูลค่าไม่เปลี่ยนทุนมาตรฐาน ส่วน <a href="../accounting/periodclose.html#ex-6-2">AD ผลต่างงวดเก่า</a> ต้องแยกออกจาก AD ปกติและใช้ JV คู่กัน</td>
+            <td>ในตัวอย่างปรับราคา BC สำหรับ <code>14, 16, 311</code> เมื่อ <code>inquiry_type IN (1, 3)</code> ให้ปรับเฉพาะมูลค่าโดยไม่เปลี่ยนจำนวน ในตารางให้แสดงมูลค่าที่ปรับเป็นจำนวนบวก ใช้ <code>calc_flag</code> กำหนดทิศทางครั้งเดียว เช่น CN 150 บาท × (−1) ลดมูลค่า 150 บาท กฎนี้ใช้กับยอดปรับราคาเท่านั้น<br>วิธีเฉลี่ยและแยกชั้นให้สะสมยอดสุทธิไว้แม้จำนวนเป็นศูนย์หรือติดลบ โดยไม่ลง PL ในแถวพักยอด จำนวนศูนย์แสดงเฉลี่ย 0.00 เมื่อยังติดลบให้เก็บทุนส่วนขาดเดิมไว้ หลังรับเข้าให้รวมยอดพักครั้งเดียว เช่น ข้อ 28.2 เหลือ 7 หน่วย มูลค่า 700 + 20 = 720 บาท แสดงการจำกัดมูลค่าที่ศูนย์ (clamp 0) เฉพาะรายการที่ระบุ PL จากการปรับนั้นจริง ห้ามคำนวณ PL เพิ่มจากเครื่องหมายของยอดค้าง<br>วิธีมาตรฐานคงมูลค่าตามจำนวนและอัตรามาตรฐาน แยกผลต่างราคาซื้อออกจากมูลค่าสต็อก AD ปกติที่ปรับเฉพาะมูลค่าไม่เปลี่ยนทุนมาตรฐาน ส่วน <a href="../accounting/periodclose.html#ex-6-2">AD ผลต่างงวดเก่า</a> ต้องแยกออกจาก AD ปกติและใช้ JV คู่กัน</td>
             <td class="center"><a href="itemcalcaveragecost.html#ex-16"><code>Ex 16.2/16.3</code></a>, <a href="itemcalcaveragecost.html#ex-28"><code>Ex 28</code></a></td>
           </tr>
           <tr>
@@ -327,7 +373,7 @@
           </tr>
           <tr>
             <td><strong>รับคืนขาย (<code>48</code>) &amp; ส่งคืนผู้ขาย (<code>16</code>)</strong></td>
-            <td>รับคืนแบบอ้างบิลขาย เมื่อเปิด <code>cn_actual_cost</code> ให้ตรวจทุนจากบิลขายเดิม หากปิดให้ใช้ทุนเฉลี่ยปัจจุบันสำหรับวิธีเฉลี่ย กรณีรับคืนโดยไม่อ้างบิลขายให้ใช้ยอดสุทธิของใบรับคืนเป็นทุนรับเข้าไม่ว่ามีของคงเหลือหรือไม่ เช่น SR6904-002 รับ 1 โหล 84 บาท แปลงเป็น 12 ซอง ทุนรับ 7 บาทต่อซอง วิธีมาตรฐานใช้ทุนตามวันที่เอกสาร<br>เมื่อบันทึกเลข LOT รับคืนใหม่ ให้ตรวจย้อนถึงล็อตที่จ่ายจากบิลขายเดิม กรณี Serial อ้างบิลขายให้รับคืนเลขเครื่องเดิม ส่วนการส่งคืนผู้ขายดู <a href="itemcalcaveragecost.html#ex-5">ตัวอย่างที่ 5 ในคู่มือต้นทุนเฉลี่ย</a></td>
+            <td id="return-cost"><b>แยกยอดลดหนี้ออกจากทุนรับคืน</b> ยอดลดหนี้ใช้ราคาและส่วนลดของรายการขายที่คืน ดู<a href="../flow/so.html#sal-h09-note">ตัวอย่าง SAL-H09</a> ส่วนทุนรับคืนของวิธีเฉลี่ย เมื่ออ้างบิลขาย 44 และเปิด <code>cn_actual_cost</code> ให้ใช้ทุนจากบิลนั้นถ้าพบ หากปิดหรือไม่พบ ให้ใช้ทุนเฉลี่ยปัจจุบันที่มากกว่าศูนย์ ถ้าไม่มีให้ตรวจทุนล่าสุดที่มากกว่าศูนย์ แล้วจึงตรวจทุนบิลอ้างอิงอีกครั้ง<br> กรณีรับคืนโดยไม่อ้างบิลขายให้ใช้ยอดสุทธิของใบรับคืนเป็นทุนรับเข้าไม่ว่ามีของคงเหลือหรือไม่ เช่น SR6904-002 รับ 1 โหล 84 บาท แปลงเป็น 12 ซอง ทุนรับ 7 บาทต่อซอง วิธีมาตรฐานใช้ทุนตามวันที่เอกสาร<br>เมื่อบันทึกเลข LOT รับคืนใหม่ ให้ตรวจย้อนถึงล็อตที่จ่ายจากบิลขายเดิม กรณี Serial อ้างบิลขายให้รับคืนเลขเครื่องเดิม ส่วนการส่งคืนผู้ขายดู <a href="itemcalcaveragecost.html#ex-5">ตัวอย่างที่ 5 ในคู่มือต้นทุนเฉลี่ย</a></td>
             <td class="center"><a href="itemcalcaveragecost.html#ex-5"><code>Ex 5</code></a>, <a href="itemcalcaveragecost.html#ex-15"><code>15</code></a>, <a href="itemcalcaveragecost.html#ex-25"><code>25.1</code></a></td>
           </tr>
           <tr>
@@ -343,7 +389,7 @@
         <strong>หลักจับคู่บัญชีระหว่างงวด และข้อกำหนดปิดงวด (TAS 2):</strong>
         <ul style="margin:6px 0 0 18px;padding:0">
           <li><b>Periodic (<code>inventory_gl_post = 0</code>)</b> ระหว่างงวดข้าม Action <code>101, 103, 104, 105, 1802</code> ไม่แยก PPV และไม่ลง GL รายวันจากเอกสารสต็อกภายในปกติ <code>56, 58, 60, 66, 68, 72/70</code> ปิดต้นทุนขายจากยอด Stock Card ปลายงวดหลังตรวจนับ</li>
-          <li><b>Perpetual (<code>inventory_gl_post = 1</code>)</b> ขาย SI ลง Dr.101 / Cr.103 สลับด้านเมื่อ <code>sum_of_cost &lt; 0</code> รับคืน ST (<code>48</code>) ลง Dr.103 / Cr.101 ผลต่างปิดส่วนขาดและผลต่างจากใบขายล็อกทุนใช้คู่ <code>104/105</code> ตามยอด PL จริง บวกลง Dr.104 / Cr.105 ลบให้สลับด้าน ยอดศูนย์ไม่ลงคู่ปรับ</li>
+          <li><b>Perpetual (<code>inventory_gl_post = 1</code>)</b> <a href="itemcalcaveragecost.html#gl-rule-SI">ขาย SI</a> คิดจากยอดทุนรวมของรายการสต็อกในบิลหลังปัดยอด ทุนบวกลง Dr.101 / Cr.103 ทุนลบลง Dr.103 / Cr.101 หากยอดทุนรวมเป็นศูนย์ให้ข้ามเฉพาะคู่ 101/103 รับคืน ST (<code>48</code>) ลง Dr.103 / Cr.101 ผลต่างปิดส่วนขาดและผลต่างจากใบขายล็อกทุนใช้คู่ <code>104/105</code> ตามยอด PL จริง บวกลง Dr.104 / Cr.105 ลบให้สลับด้าน ยอดศูนย์ไม่ลงคู่ปรับ</li>
           <li><b>ส่งคืนผู้ขาย PT (16) และส่งคืนจากการรับ PIA (311)</b> ใช้ยอดบิลจริงแม้เป็นศูนย์ ในทั้งสองโหมด PT ลง Dr.1 และ PIA ลง Dr.18 ตาม <code>total_amount</code> แยกภาษีซื้อที่เกี่ยวข้องเป็น Cr.2 ตาม <code>total_vat_value</code> ขาส่งคืน PT ใช้ Cr.18 ส่วน PIA ใช้ Cr.1 ใน Periodic ใช้ยอดก่อน VAT ตามใบคืน ใน Perpetual ใช้ <code>SUM(sum_of_cost)</code> ของแถวสต็อก</li>
           <li><b>ผลต่างส่งคืนใน Perpetual</b> คำนวณจากยอดใบคืนก่อน VAT ลบทุนที่ตัด บวกลง Cr.1802 ลบลง Dr.1802 ด้วยค่าสัมบูรณ์ เท่ากันไม่ลงผลต่าง วิธีมาตรฐานใช้หลักนี้กับ PIA ลดมูลค่าจากการรับด้วย ส่วน DN/CN ปรับราคาซื้ออย่างเดียว (<code>14/16</code>) ลงผลต่างราคา <code>104</code> เพียงครั้งเดียว</li>
           <li><b>รับของแถมและรับผลิต</b> ของแถมมูลค่าศูนย์ไม่ตั้งหนี้เพิ่ม วิธีเฉลี่ยและแยกชั้นรับของแถมด้วยยอดศูนย์ ส่วนวิธีมาตรฐานเพิ่มมูลค่าตามอัตราวันรับและแยก PPV ใบรับผลิต <code>60</code> แยกผลต่างทุนผลิตออกจาก PPV ตามข้อ 3.5</li>
@@ -351,25 +397,25 @@
         </ul>
       </aside>
 
-      <h3>3.5 โครงสร้างตารางและ Field จริงที่ใช้ร่วมกันทุกระบบ</h3>
+      <h3>3.5 ตารางและฟิลด์ของตัวอย่าง BC</h3>
       <aside>
-        <strong>ความแม่นยำ <code>*big.Rat</code> และการปัดเศษ <code>RoundHalfUp</code> (จุดทศนิยมมูลค่าสินค้า = จุดทศนิยมบัญชี):</strong>
-        ระบบคำนวณภายในทั้งหมดด้วยเลขเศษส่วนแม่นยำสูง (<code>math/big.Rat</code> ไม่ใช้ <code>float64</code> เพื่อป้องกันความคลาดเคลื่อนของเลขฐานสอง)
-        เก็บจำนวนเป็นเศษส่วน ใช้อัตราตามวิธีคำนวณในข้อ 3.2 กฎที่ 5 ปัด <code>sum_of_cost</code> และ <code>balance_amount</code> แบบ <code>RoundHalfUp</code> ที่ 2 ตำแหน่งตามช่องทศนิยมบัญชี เมื่อจ่ายจนหมดให้รวมเศษสตางค์ในยอดตัด (Zero-Balance Sweep) โดยแยกจากการพักยอดปรับเฉพาะมูลค่าในข้อ 3.3 กระทบยอด Stock Card กับ GL ตามรอบการลงบัญชีของแต่ละโหมดในข้อ 3.4
+        <strong>การคำนวณด้วย <code>*big.Rat</code> และการปัดยอดก่อนลงบัญชี</strong>
+        ตัวอย่าง BC ใช้ <code>math/big.Rat</code> คำนวณจำนวนฐาน ดู <a href="#stock-rules">จุดปัดของระบบอ้างอิง</a> ก่อนเทียบยอดที่มีเศษส่วน
+        ใช้อัตราตามวิธีคำนวณในข้อ 3.2 กฎที่ 5 ตัวอย่างกำหนดให้ปัด <code>sum_of_cost</code> และ <code>balance_amount</code> แบบ <code>RoundHalfUp</code> ที่ 2 ตำแหน่ง เมื่อจ่ายจนหมดให้รวมเศษสตางค์ในยอดตัด (Zero-Balance Sweep) โดยแยกจากการพักยอดปรับเฉพาะมูลค่าในข้อ 3.3 กระทบยอด Stock Card กับ GL ตามรอบการลงบัญชีของแต่ละโหมดในข้อ 3.4
       </aside>
       <div class="bc-ref-table-wrap"><table>
         <thead>
           <tr>
             <th>ตารางฐานข้อมูล</th>
             <th>ชื่อ Field</th>
-            <th>ความหมายและหน้าที่ที่ใช้ร่วมกันในระบบ</th>
+            <th>ความหมายและหน้าที่ในตัวอย่าง BC</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><code>ic_trans_detail</code></td>
             <td><code>qty</code>, <code>stand_value</code>, <code>divide_value</code></td>
-            <td>จำนวนที่ป้อนในบิลและอัตราแปลงเป็นหน่วยต้นทุน (<code>base_qty = qty × stand_value ÷ divide_value</code>)</td>
+            <td>จำนวนในบิล ตัวตั้ง และตัวหารของหน่วยนั้น (<code>base_qty = qty × stand_value ÷ divide_value</code>) ใช้จำนวนเต็มความละเอียดตาม<a href="#unit-cost">วิธีคำนวณต้นทุน</a></td>
           </tr>
           <tr>
             <td><code>ic_trans_detail</code></td>
@@ -399,7 +445,7 @@
           <tr>
             <td><code>ic_inventory</code></td>
             <td><code>cost_type</code> (<code>0..5</code>), <code>balance_qty</code>, <code>average_cost</code>, <code>average_cost_1</code>, <code>last_cost</code></td>
-            <td>กำหนดวิธีคิดต้นทุนหลักของสินค้า (<code>0</code>=Avg, <code>1</code>=FIFO, <code>2</code>=Custom Lot, <code>3</code>=FEFO, <code>4</code>=Serial, <code>5</code>=Standard) พร้อมยอดคงเหลือหลังประมวลผล โดย <code>ic_inventory.average_cost</code> ระบุอัตราคงเหลือ แยกจาก <code>last_cost</code> ซึ่งเป็นทุนล่าสุด</td>
+            <td>รหัสวิธีต้นทุน BC ดู <a href="#stock-rules">ตารางเทียบรหัสกับคู่มือสต็อก</a> ยอดคงเหลือหลังประมวลผลใช้ <code>ic_inventory.average_cost</code> สำหรับอัตราคงเหลือ แยกจากทุนล่าสุด <code>last_cost</code></td>
           </tr>
           <tr>
             <td><code>ic_trans_detail_lot</code></td>
@@ -413,7 +459,7 @@
           </tr>
           <tr>
             <td><code>erp_option</code></td>
-            <td><code>inventory_gl_post</code>, <code>amount_decimal</code> (ช่องเดียวสำหรับมูลค่าสินค้า &amp; GL = <code>2</code>), <code>price_decimal</code> (<code>PriceScale</code> ต้นทุนต่อหน่วย), <code>find_lot_auto</code>, <code>product_lot_by_year</code>, <code>cost_by_wh</code>, <code>ignore_all_case</code>, <code>inbound_first</code>, <code>cn_actual_cost</code>, <code>issue_return_real_cost</code>, <code>finishgoods_cost_auto</code></td>
+            <td><code>inventory_gl_post</code>, <code>round_type</code>, <code>item_qty_decimal</code>, <code>item_price_decimal</code>, <code>item_amount_decimal</code>, <code>gl_no_decimal</code> (GL ล็อก 2 ตำแหน่ง), <code>find_lot_auto</code>, <code>product_lot_by_year</code>, <code>cost_by_wh</code>, <code>ignore_all_case</code>, <code>inbound_first</code>, <code>cn_actual_cost</code>, <code>issue_return_real_cost</code>, <code>finishgoods_cost_auto</code></td>
             <td>ข้อเลือกการลง GL การปัดมูลค่าและราคา ขอบเขตคลัง ลำดับรายการ การเลือกล็อตอัตโนมัติ ต้นทุนรับคืนขายและคืนเบิก รวมถึงทุนผลิตอัตโนมัติ สำหรับ <code>product_lot_by_year</code> คู่มือนี้ระบุชื่อข้อเลือกไว้ แต่ยังไม่ได้กำหนดวิธีรันเลขล็อตข้ามปี</td>
           </tr>
         </tbody>
@@ -421,7 +467,7 @@
       <aside class="note">
         <strong>ชื่อในสูตรและตัวอย่างข้อมูล</strong>
           <p>ชื่อย่อในคำอธิบายตรงกับฟิลด์ของ <code>erp_option</code> ดังนี้ <code>CostByWh</code> คือ <code>cost_by_wh</code>, <code>IgnoreAllCase</code> คือ <code>ignore_all_case</code>, <code>CnActualCost</code> คือ <code>cn_actual_cost</code> และ <code>IssueReturnRealCost</code> คือ <code>issue_return_real_cost</code></p>
-        <p><code>PriceScale</code> และ <code>AmountScale</code> ในสูตรตรงกับ <code>erp_option.price_decimal</code> และ <code>erp_option.amount_decimal</code> ตามลำดับ ส่วน <code>CostType</code> ในคำอธิบายวิธีคำนวณหมายถึง <code>ic_inventory.cost_type</code></p>
+        <p><code>round_type</code> ระบุวิธีปัดเศษของรายการเอกสาร ส่วน <code>item_qty_decimal</code>, <code>item_price_decimal</code> และ <code>item_amount_decimal</code> ระบุจำนวนตำแหน่งของจำนวนสินค้า ราคาต่อหน่วย และมูลค่าตามลำดับ ในสูตรใช้ชื่อ <code>PriceScale</code> และ <code>AmountScale</code> สำหรับราคาและมูลค่า ดู<a href="#precision">วิธีตั้งค่าและจุดปัด</a> ส่วน <code>CostType</code> หมายถึง <code>ic_inventory.cost_type</code></p>
         <p><code>inboundFirst</code> เป็นคีย์ในตัวอย่าง JSON ของ <a href="itemcalcaveragecost.html#ex-12">ตัวอย่างที่ 12</a> ส่วนฟิลด์ข้อเลือกคือ <code>erp_option.inbound_first</code></p>
         <p><code>ref_doc_no</code> ใช้อ้างบิลต้นทางเพื่อหาต้นทุน ส่วน <code>doc_ref</code> ใช้ตรวจบิล POS อ้างอิงซ้ำร่วมกับ <code>is_pos</code> ให้ตรวจแยกกันตามประเภทเอกสาร</p>
       </aside>
