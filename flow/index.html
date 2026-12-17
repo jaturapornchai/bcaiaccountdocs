@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ภาพรวมขั้นตอนการทำงานทั้งระบบ | BC Ai Account</title>
+  <meta name="description" content="แผนภาพรวมการเชื่อมต่อเอกสารทุกระบบใน BC Ai Account ตั้งแต่จัดซื้อ ขาย ขายหน้าร้าน POS สต็อก เจ้าหนี้-ลูกหนี้ การเงิน สินทรัพย์ ถึงบัญชีและปิดงวด">
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/global.css">
+</head>
+<body class="flow-page" id="top">
+  <nav class="docs-path" aria-label="ตำแหน่งในคู่มือ">
+    <a href="../index.html">คู่มือทั้งหมด</a><span aria-hidden="true">/</span><span>ภาพรวมขั้นตอนระบบ</span>
+  </nav>
+  <header>
+    <div class="mast">
+      <span class="brand">BC Ai Account &nbsp; / &nbsp; คู่มือขั้นตอนการทำงาน</span>
+      <button id="print" type="button" onclick="window.print()">พิมพ์คู่มือ</button>
+    </div>
+    <h1>ภาพรวมขั้นตอนการทำงานทั้งระบบ</h1>
+    <p>ดูว่าเอกสารแต่ละฝ่ายเชื่อมกันอย่างไร ตั้งแต่เริ่มออกเอกสาร ตัดสต็อก ตั้งหนี้ รับ-จ่ายเงิน ไปจนถึงลงบัญชี (GL) และปิดงวด</p>
+
+    <div class="flow-map" aria-label="แผนภาพการเชื่อมต่อทั้งระบบ">
+      <div class="flow-track">
+        <span class="flow-track-label">สายจัดซื้อ</span>
+        <a class="flow-box" href="po.html">ซื้อ (PR → PO → ซื้อ)<small>3001–3016</small></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-box" href="inventory.html">สต็อกเข้า<small>เพิ่มยอดคลัง</small></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-box" href="apar.html">เจ้าหนี้ (AP)<small>วางบิล 5014 · จ่าย 5016</small></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-box" href="cashbank.html">เงินสด/ธนาคาร<small>จ่ายเงิน/เช็ค</small></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-box" href="gl.html">บัญชี (GL)<small>9004 · ภาษีซื้อ 9041</small></a>
+      </div>
+
+      <div class="flow-track">
+        <span class="flow-track-label">สายงานขาย</span>
+        <a class="flow-box" href="so.html">ขาย (เสนอราคา → SO → ขาย)<small>4001–4015</small></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-box" href="inventory.html">สต็อกออก<small>ตัดยอดคลัง</small></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-box" href="apar.html">ลูกหนี้ (AR)<small>วางบิล 6021 · รับ 6023</small></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-box" href="cashbank.html">เงินสด/ธนาคาร<small>รับเงิน/เช็ค</small></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-box" href="gl.html">บัญชี (GL)<small>9004 · ภาษีขาย 9035</small></a>
+      </div>
+
+      <div class="flow-track">
+        <span class="flow-track-label">ขายหน้าร้าน</span>
+        <a class="flow-box" href="pos.html">POS หน้าร้าน<small>เปิดกะ → ขาย → ปิดกะ</small></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-box" href="inventory.html">สต็อกออก<small>ตัดทันทีเมื่อปิดบิล</small></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-box" href="cashbank.html">เงินสด/QR/บัตร<small>ส่งเงินปิดกะ</small></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-box" href="gl.html">บัญชี (GL)<small>ภาษีขาย · รายวัน</small></a>
+      </div>
+
+      <div class="flow-track">
+        <span class="flow-track-label">สินทรัพย์ &amp; ปิดงวด</span>
+        <a class="flow-box" href="asset.html">สินทรัพย์ถาวร<small>8001–8009 ค่าเสื่อม</small></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-box" href="gl.html">บัญชีแยกประเภท (GL)<small>9004 · 9015 · 9017</small></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-box" href="../accounting/periodclose.html">ปิดงวด &amp; ปิดบัญชีสิ้นปี<small>ปรับปรุง · ต้นทุนขาย · งบการเงิน</small></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="chapter" id="modules" aria-labelledby="modules-heading">
+      <div>
+        <span class="step">คู่มือ 8 สายงาน</span>
+        <h2 id="modules-heading">เลือกอ่านตามระบบ</h2>
+      </div>
+      <div>
+        <div class="flow-grid-cards">
+          <a class="flow-card" href="po.html">
+            <strong>1. ระบบจัดซื้อ (Purchasing)</strong>
+            <p>ใบเสนอซื้อ PR (3001) → อนุมัติ → ใบสั่งซื้อ PO (3003) → รับของ/ตั้งหนี้ (3011 หรือ 3014→3016) → รับวางบิล (5014) → จ่ายเงิน (5016), ซื้อสด, คืน/ลดหนี้/เพิ่มหนี้, มัดจำ และยกเลิก</p>
+          </a>
+          <a class="flow-card" href="so.html">
+            <strong>2. ระบบขาย (Sales)</strong>
+            <p>ใบเสนอราคา (4001) → อนุมัติ → ใบสั่งขาย SO (4005) → อนุมัติ → ขายสินค้า/บริการ (4013) → วางบิล (6021) → รับชำระ (6023), ขายสด, คืน/ลดหนี้/เพิ่มหนี้, มัดจำ และยกเลิก</p>
+          </a>
+          <a class="flow-card" href="pos.html">
+            <strong>3. ระบบขายหน้าร้าน (POS)</strong>
+            <p>เปิดกะรับเงินทอน → ยิงบาร์โค้ดขาย/พักบิล → รับเงินสด/QR/บัตร → รับคืนสินค้า → ออกใบกำกับภาษีเต็มรูป → ส่งเงินและปิดกะ</p>
+          </a>
+          <a class="flow-card" href="inventory.html">
+            <strong>4. ระบบสินค้าและสต็อก (Inventory)</strong>
+            <p>รับสินค้าสำเร็จรูป (2035) → ขอเบิก (2036) → เบิกจริง (2037) → รับคืนจากการเบิก (2038) → โอนคลัง/ที่เก็บ (2040) → ปรับปรุงเพิ่ม/ลด (2041/2042) → ตรวจนับสต็อก และยกเลิก (2075)</p>
+          </a>
+          <a class="flow-card" href="apar.html">
+            <strong>5. ระบบเจ้าหนี้และลูกหนี้ (AP &amp; AR)</strong>
+            <p>ตั้งหนี้/เพิ่มหนี้/ลดหนี้อื่นๆ (เจ้าหนี้ 5010/5012/5013, ลูกหนี้ 6016/6019/6020) → วางบิล (5014/6021) → จ่าย/รับชำระหนี้ (5016/6023) และยกเลิกเอกสาร</p>
+          </a>
+          <a class="flow-card" href="cashbank.html">
+            <strong>6. ระบบเงินสด ธนาคาร และเช็ค (Cash &amp; Bank)</strong>
+            <p>รับ/คืนวงเงินสดย่อย (7002/7003) → ฝาก/ถอน/โอนเงินธนาคาร (7014/7015/7016) → รายได้/ค่าใช้จ่ายอื่นๆ (7006/7009) และวงจรเช็ครับ-เช็คจ่าย</p>
+          </a>
+          <a class="flow-card" href="gl.html">
+            <strong>7. ระบบบัญชีแยกประเภทและภาษี (GL &amp; Tax)</strong>
+            <p>บันทึกรายวัน (9004), การลงบัญชีอัตโนมัติ (Realtime GL) จากเอกสาร, ภาษีซื้อ-ขาย-หัก ณ ที่จ่าย และลิงก์ไปคู่มือปิดงวด/ปิดบัญชีสิ้นปี</p>
+          </a>
+          <a class="flow-card" href="asset.html">
+            <strong>8. ระบบสินทรัพย์ถาวร (Fixed Assets)</strong>
+            <p>ซื้อและขึ้นทะเบียนสินทรัพย์ (8001) → คำนวณค่าเสื่อมราคาวิธีเส้นตรง (8007–8009) → โอนเข้าบัญชี (8003) → ขาย/ตัดจำหน่ายสินทรัพย์ (8006)</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="how-to-read" aria-labelledby="read-heading">
+      <div>
+        <span class="step">วิธีอ่านคู่มือ</span>
+        <h2 id="read-heading">หลักจำง่าย 3 อย่างก่อนเริ่ม</h2>
+      </div>
+      <div>
+        <ul>
+          <li><b>เอกสารขอ/สั่ง (เช่น PR, PO, ใบเสนอราคา, SO, ใบขอเบิก):</b> เป็นเพียงใบวางแผนและควบคุมสิทธิ์ <b>ยังไม่เปลี่ยนสต็อก ยังไม่ตั้งหนี้ และยังไม่ลงบัญชี</b></li>
+          <li><b>เอกสารเกิดรายการจริง (เช่น บิลซื้อ 3011, บิลขาย 4013, รับ/เบิกสต็อก, รับ/จ่ายเงิน):</b> จะเปลี่ยนยอดสต็อก เปลี่ยนยอดหนี้เจ้าหนี้-ลูกหนี้ และส่งรายการไปลงบัญชี GL ทันทีตามผังบัญชี</li>
+          <li><b>ป้ายสีบอกผลกระทบในทุกหน้า:</b> ทุกขั้นตอนมีป้ายสั้นๆ บอกทันทีว่าขั้นนั้นเปลี่ยน <span class="fx fx-in">สต็อก</span> <span class="fx fx-warn">หนี้สิน/ลูกหนี้</span> และ <span class="fx fx-gl">บัญชี GL</span> หรือไม่ ส่วนขั้นใดที่อ้างอิงจากระบบ SML เดิมและยังไม่ได้ทดสอบบันทึกจริงบนเว็บ BC Ai Account จะติดป้าย <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span> ไว้อย่างชัดเจน</li>
+        </ul>
+
+        <div class="flow-example">
+          <h3>ตัวอย่างเชื่อมโยงข้ามระบบ (จากข้อมูลทดสอบจริงบน BC Ai Account)</h3>
+          <p>เมื่อกิจการซื้อสินค้า <code>I001</code> จำนวน 5 ชิ้น × 100.00 = 500.00 บาท + VAT 7% (35.00) = <b>535.00 บาท</b> (เคส <code>PUR-H06</code>) แล้วขายออกไป 2 ชิ้น × 150.00 = 300.00 บาท + VAT 7% (21.00) = <b>321.00 บาท</b> (เคส <code>SAL-H06</code>):</p>
+          <table>
+            <thead>
+              <tr><th>ขั้นตอนที่เกิดขึ้น</th><th>เมนู / เอกสาร</th><th>ผลต่อสต็อก</th><th>ผลต่อหนี้ / เงิน</th><th>ผลต่อ GL และภาษี</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. ซื้อเชื่อเข้าคลัง</td><td><span class="menu">3011</span> <code>PU-26110002</code></td><td class="num">+5 ชิ้น</td><td class="num">เจ้าหนี้ +535.00</td><td>ลง GL + ภาษีซื้อ 35.00 (<span class="menu">9041</span>)</td></tr>
+              <tr><td>2. รับวางบิล &amp; จ่ายเจ้าหนี้</td><td><span class="menu">5014</span> → <span class="menu">5016</span> <code>DE-26110001</code></td><td class="num">0</td><td class="num">เจ้าหนี้ -535.00</td><td>ลง GL ล้างเจ้าหนี้ออกเงิน</td></tr>
+              <tr><td>3. ขายเชื่อให้ลูกค้า</td><td><span class="menu">4013</span> <code>SI-26110002</code></td><td class="num">-2 ชิ้น</td><td class="num">ลูกหนี้ +321.00</td><td>ลง GL + ภาษีขาย 21.00 (<span class="menu">9035</span>)</td></tr>
+              <tr><td>4. วางบิล &amp; รับชำระเงิน</td><td><span class="menu">6021</span> → <span class="menu">6023</span> <code>EE-26110001</code></td><td class="num">0</td><td class="num">ลูกหนี้ -321.00</td><td>ลง GL รับเงินล้างลูกหนี้</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <details class="sources">
+      <summary>สำหรับทีมพัฒนา: โครงสร้างข้อมูลกลางและที่มา</summary>
+      <ul>
+        <li><b>ตารางเอกสารหลัก (อ้างอิง SML / BC):</b> เอกสารซื้อ-ขาย-สต็อกบันทึกใน <code>ic_trans</code> / <code>ic_trans_detail</code> แยกประเภทด้วย <code>trans_flag</code>; เอกสารการเงินและหนี้สินเชื่อม <code>ap_ar_trans</code>, <code>cb_trans</code>; บัญชีแยกประเภทบันทึกใน <code>gl_journal</code> / <code>gl_journal_detail</code></li>
+        <li><b>การลงบัญชีอัตโนมัติบนเว็บ BC Ai Account:</b> จากการทดสอบบนฐานข้อมูล <code>aigoh003</code> (<code>bc-accounting.md</code> §4 <code>ACC-H04</code>) เมื่อบันทึกเอกสารซื้อ/ขาย/การเงิน ระบบลงบัญชีไปยัง <code>9004</code>/<code>9015</code>/<code>9017</code> แบบ Realtime GL ทันที</li>
+        <li><b>แหล่งอ้างอิงหลัก:</b> ชุดทดสอบ Live Playwright <code>/mnt/d/sml-uitest/docs/cases/bc-*.md</code> และ <code>*-uat-report.md</code>, คลังความรู้ SML ERP <code>user-guide/flows/*.md</code>, และผังเมนู BC <code>overview/spec.html</code></li>
+      </ul>
+    </details>
+  </main>
+
+  <footer>
+    <span>BC Ai Account · <a href="../index.html">คู่มือทั้งหมด</a></span>
+    <a href="#top">กลับด้านบน ↑</a>
+  </footer>
+</body>
+</html>

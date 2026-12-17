@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ระบบขายหน้าร้าน POS (Retail POS) | BC Ai Account</title>
+  <meta name="description" content="ขั้นตอนขายหน้าร้าน POS ตั้งแต่เปิดกะ รับเงินทอน ยิงบาร์โค้ดขาย พักบิล รับคืนสินค้า ออกใบกำกับภาษีเต็มรูป ส่งเงิน และปิดกะ">
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/global.css">
+</head>
+<body class="flow-page" id="top">
+  <nav class="docs-path" aria-label="ตำแหน่งในคู่มือ">
+    <a href="../index.html">คู่มือทั้งหมด</a><span aria-hidden="true">/</span>
+    <a href="index.html">ภาพรวมขั้นตอนระบบ</a><span aria-hidden="true">/</span>
+    <span>ขายหน้าร้าน POS</span>
+  </nav>
+  <header>
+    <div class="mast">
+      <span class="brand">BC Ai Account &nbsp; / &nbsp; คู่มือขั้นตอนการทำงาน</span>
+      <button id="print" type="button" onclick="window.print()">พิมพ์คู่มือ</button>
+    </div>
+    <h1>ขั้นตอนการขายหน้าร้าน (BC Ai POS)</h1>
+    <p>วงจรงานแคชเชียร์ประจำวัน ตั้งแต่เปิดกะรับเงินทอน สแกนขาย พัก/เรียกบิล รับคืนสินค้า ออกใบกำกับภาษีเต็มรูป ไปจนถึงส่งเงินและปิดกะ</p>
+
+    <nav class="flow-diagram" aria-label="แผนภาพขั้นตอน POS">
+      <div class="flow-nodes">
+        <a class="flow-node" href="#open"><span class="flow-node-num">1</span><span>เปิดกะ &amp; เงินทอน<small>*81 · *82</small></span></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-node" href="#sell"><span class="flow-node-num">2</span><span>ขาย &amp; พัก/เรียกบิล<small>/pos</small></span></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-node" href="#return"><span class="flow-node-num">3</span><span>รับคืน / ยกเลิก<small>4014 · *94</small></span></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-node" href="#fulltax"><span class="flow-node-num">4</span><span>ใบกำกับเต็มรูป<small>ออกแทนบิลย่อ</small></span></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-node" href="#close"><span class="flow-node-num">5</span><span>ส่งเงิน &amp; ปิดกะ<small>*83 · *84</small></span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="chapter" id="open" aria-labelledby="open-heading">
+      <div>
+        <span class="step">ขั้นที่ 01</span>
+        <h2 id="open-heading">เปิดกะและรับเงินทอน</h2>
+      </div>
+      <div>
+        <div class="unconfirmed-box"><b>หมายเหตุสถานะข้อมูล:</b> บนเว็บ BC Ai Account ทดสอบเปิดหน้าจอ <code>/pos</code> แบบอ่านอย่างเดียว (<code>CHQ-H06</code>) แล้ว — ขั้นตอนบันทึกกะ ขาย พักบิล ส่งเงิน และปิดกะด้านล่างอ้างอิงจากระบบ SML เดิม <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></div>
+
+        <h3>ตั้งค่าเริ่มต้น &amp; เปิดหน้าจอ <code>/pos</code> (ยืนยันเส้นทางบน BC)</h3>
+        <p>ผู้ดูแลตั้งค่าเครื่อง POS ที่เมนู <span class="menu">1019</span> กำหนดค่าเริ่มต้น POS, <span class="menu">1020</span> กำหนดรหัสเครื่อง POS และ <span class="menu">1021</span> กำหนดคุณสมบัติของเครื่อง POS จากนั้นแคชเชียร์เข้าหน้าจอ <code>/pos</code> (เริ่มใช้งานได้ตั้งแต่รุ่น Professional ขึ้นไป)</p>
+
+        <h3>เปิดกะ (<code>*81</code>) และรับเงินทอนเปิดลิ้นชัก (<code>*82</code>) <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></h3>
+        <div class="fx-row">
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-zero">หนี้ AR/AP: ไม่เกิด</span>
+          <span class="fx fx-zero">GL: บันทึกยอดเงินทอนตั้งต้นเข้ากะ</span>
+        </div>
+        <p>แคชเชียร์สั่งเปิดกะด้วยคำสั่ง <code>*81</code> และบันทึกเงินทอนตั้งต้นเข้าลิ้นชักด้วยคำสั่ง <code>*82</code> ก่อนเริ่มรับเงินขาย</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="sell" aria-labelledby="sell-heading">
+      <div>
+        <span class="step">ขั้นที่ 02</span>
+        <h2 id="sell-heading">ขายสินค้าและพัก/เรียกบิล</h2>
+      </div>
+      <div>
+        <h3>ขายหน้าร้านที่ <code>/pos</code> <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: ใบกำกับภาษีอย่างย่อ (ABB)</span>
+          <span class="fx fx-out">สต็อก - (ตัดทันทีตามคลัง POS)</span>
+          <span class="fx fx-zero">หนี้ AR: ไม่ค้าง (ขายสด)</span>
+          <span class="fx fx-gl">ภาษีขาย + รอประมวลผล GL</span>
+        </div>
+        <ul>
+          <li><b>สแกนขายและคิดโปรโมชั่น:</b> ยิงบาร์โค้ดหรือค้นหาสินค้า เลือกลูกค้าสมาชิก (ถ้ามี) ระบบดึงราคาและคำนวณโปรโมชั่น/แต้มสะสมให้อัตโนมัติ</li>
+          <li><b>พักบิล / เรียกบิล (Hold / Recall):</b> กรณีลูกค้าเดินไปหยิบของเพิ่ม สามารถพักบิลชั่วคราวแล้วคิดเงินลูกค้ารายถัดไป ก่อนเรียกบิลที่พักไว้กลับมาคิดเงินต่อได้</li>
+          <li><b>รับชำระเงิน:</b> รับได้ทั้งเงินสด บัตรเครดิต เงินโอน QR Payment / e-Wallet คูปอง หรือแต้มสมาชิก เมื่อปิดบิล ระบบตัดสต็อกทันทีและออกสลิปใบกำกับภาษีอย่างย่อ</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="chapter" id="return" aria-labelledby="return-heading">
+      <div>
+        <span class="step">ขั้นที่ 03</span>
+        <h2 id="return-heading">รับคืนสินค้าและยกเลิกบิล</h2>
+      </div>
+      <div>
+        <h3>รับคืนบางรายการ (<span class="menu">4014</span> รับคืนสินค้า/ลดหนี้ขาย) vs ยกเลิกทั้งบิล (<code>*94</code>) <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></h3>
+        <div class="fx-row">
+          <span class="fx fx-in">สต็อก + (คืนเข้าคลัง)</span>
+          <span class="fx fx-in">ลดภาษีขาย / คืนเงิน</span>
+        </div>
+        <ul>
+          <li><b>ลูกค้าคืนเฉพาะบางชิ้น:</b> ไปที่เมนูหลังร้าน <span class="menu">4014</span> <b>รับคืนสินค้า/ลดหนี้ขาย</b> อ้างอิงเลขที่บิล POS เพื่อคืนสต็อกเฉพาะชิ้นที่รับคืนและลดภาษีขาย</li>
+          <li><b>ยกเลิกผิดทั้งบิล:</b> ใช้คำสั่ง <code>*94</code> บนหน้าจอขาย POS เพื่อยกเลิกทั้งใบ ระบบจะคืนสต็อกและกลับยอดภาษีขายของบิลนั้นเป็น 0</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="chapter" id="fulltax" aria-labelledby="fulltax-heading">
+      <div>
+        <span class="step">ขั้นที่ 04</span>
+        <h2 id="fulltax-heading">ออกใบกำกับภาษีเต็มรูป</h2>
+      </div>
+      <div>
+        <h3>ใบกำกับภาษีอย่างเต็มออกแทนบิลย่อ <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></h3>
+        <div class="fx-row">
+          <span class="fx fx-zero">สต็อก: ไม่ตัดซ้ำ</span>
+          <span class="fx fx-zero">ภาษีขาย: ไม่นับซ้ำใน ภ.พ.30</span>
+        </div>
+        <p>เมื่อลูกค้านำสลิปอย่างย่อมาขอใบกำกับภาษีเต็มรูป ให้เปิดรายการใบกำกับภาษีอย่างย่อ ดึงเลขที่บิลเดิม แล้วเลือกลูกค้าที่มีชื่อ-ที่อยู่และเลขประจำตัวผู้เสียภาษีครบ ระบบจะออกเลขที่ใบกำกับเต็มรูปแทนใบเดิมโดย <b>ไม่ตัดสต็อกซ้ำและไม่เบิ้ลยอดภาษีขาย</b></p>
+      </div>
+    </section>
+
+    <section class="chapter" id="close" aria-labelledby="close-heading">
+      <div>
+        <span class="step">ขั้นที่ 05</span>
+        <h2 id="close-heading">ส่งเงิน (Cash Drop) และปิดกะ</h2>
+      </div>
+      <div>
+        <h3>ส่งเงิน (<code>*83</code>) และปิดกะ (<code>*84</code>) <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></h3>
+        <div class="fx-row">
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-zero">GL: รอประมวลผลรายวัน</span>
+        </div>
+        <ol>
+          <li><b>ส่งเงินระหว่างกะ / สิ้นกะ (<code>*83</code>):</b> นับเงินสดในลิ้นชัก สลิปบัตรเครดิต และคูปอง เทียบกับยอดที่ต้องนำส่งตามหน้าจอส่งเงิน แล้วบันทึกใบส่งเงิน</li>
+          <li><b>ปิดกะ (<code>*84</code>):</b> ระบบตรวจสอบว่าส่งเงินครบตามยอดขายของกะแล้วจึงยอมให้ปิดกะ (หรือแจ้งเตือนตามการตั้งค่า POS)</li>
+        </ol>
+
+        <div class="flow-example">
+          <h3>ตัวอย่างตัวเลขจำลองรอบกะ POS <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></h3>
+          <p>แคชเชียร์เปิดกะเครื่อง <code>POS-01</code> (ตัวอย่างอ้างอิงจาก <code>pos_flow.md</code> ยังไม่ได้ทดสอบเขียนจริงบน BC):</p>
+          <table>
+            <thead>
+              <tr><th>ขั้นตอน</th><th>คำสั่ง / รายการ</th><th class="num">จำนวนเงิน (บาท)</th><th>ผลต่อสต็อก / ภาษี / กะ</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. เปิดกะ &amp; เงินทอน</td><td><code>*81</code> → <code>*82</code></td><td class="num">2,000.00</td><td>ตั้งยอดเงินทอนในลิ้นชัก</td></tr>
+              <tr><td>2. ขายสินค้า 2 ชิ้น (ลดโปรโมชั่น 20.00)</td><td>รับชำระ QR <code>ABB6901-0001</code></td><td class="num">980.00</td><td>สต็อก -2 · มูลค่า 915.89 + VAT 64.11</td></tr>
+              <tr><td>3. ออกใบกำกับเต็มรูป</td><td><code>TAX6901-0001</code> แทน <code>ABB6901-0001</code></td><td class="num">980.00</td><td>สต็อก 0 · VAT คงเดิม 64.11 (ไม่เบิ้ล)</td></tr>
+              <tr><td>4. ส่งเงิน &amp; ปิดกะ</td><td><code>*83</code> → <code>*84</code></td><td class="num">เงินสด 2,000.00 / QR 980.00</td><td>ตรวจยอดครบและปิดรอบกะ</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <details class="sources">
+      <summary>สำหรับทีมพัฒนา: รายละเอียดทางเทคนิค (trans_flag, ตาราง, โค้ดอ้างอิง)</summary>
+      <ul>
+        <li><b>การทดสอบบน BC Ai Account:</b> เคส <code>CHQ-H06</code> เปิดตรวจเฉพาะเส้นทาง <code>/pos</code> แบบอ่านอย่างเดียว (<code>nonGet: 0</code>) ใน <code>cheque-pos-uat-report.md</code></li>
+        <li><b>รายละเอียดอ้างอิงระบบ SML เดิม:</b> บิลขาย POS ใช้คลัง/ที่เก็บที่ผูกกับเครื่อง POS, ใบกำกับภาษีอย่างเต็มออกแทนใช้ <code>trans_flag = 144</code> (ไม่ตัดสต็อกซ้ำ/ไม่เบิ้ลภาษีขาย), ใบส่งเงินบันทึกใน <code>POSCashierSettle</code>, และการลง GL เกิดตอนประมวลผลจากข้อมูลรายวัน</li>
+        <li><b>แหล่งอ้างอิง:</b> <code>/mnt/d/sml-uitest/docs/cases/bc-cheque-pos.md</code> (<code>CHQ-H06</code>), <code>overview/spec.html</code> (<code>1019–1021, 1053</code>), และ <code>user-guide/flows/pos_flow.md</code></li>
+      </ul>
+    </details>
+  </main>
+
+  <footer>
+    <span>BC Ai Account · <a href="index.html">ภาพรวมขั้นตอนระบบ</a> · <a href="../index.html">คู่มือทั้งหมด</a></span>
+    <a href="#top">กลับด้านบน ↑</a>
+  </footer>
+</body>
+</html>
