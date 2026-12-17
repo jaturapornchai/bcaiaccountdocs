@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ระบบเงินสด ธนาคาร และเช็ค (Cash &amp; Bank) | BC Ai Account</title>
+  <meta name="description" content="ขั้นตอนจัดการเงินสดย่อย (7002/7003) ฝาก-ถอน-โอนธนาคาร (7014/7015/7016) รายได้-ค่าใช้จ่ายอื่นๆ (7006/7009) และวงจรเช็ครับ-เช็คจ่ายใน BC Ai Account">
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/global.css">
+</head>
+<body class="flow-page" id="top">
+  <nav class="docs-path" aria-label="ตำแหน่งในคู่มือ">
+    <a href="../index.html">คู่มือทั้งหมด</a><span aria-hidden="true">/</span>
+    <a href="index.html">ภาพรวมขั้นตอนระบบ</a><span aria-hidden="true">/</span>
+    <span>เงินสด ธนาคาร และเช็ค</span>
+  </nav>
+  <header>
+    <div class="mast">
+      <span class="brand">BC Ai Account &nbsp; / &nbsp; คู่มือขั้นตอนการทำงาน</span>
+      <button id="print" type="button" onclick="window.print()">พิมพ์คู่มือ</button>
+    </div>
+    <h1>ขั้นตอนระบบเงินสด ธนาคาร และเช็ค (Cash &amp; Bank)</h1>
+    <p>ควบคุมการเบิก-คืนวงเงินสดย่อย ฝาก-ถอน-โอนเงินธนาคาร บันทึกรายได้และค่าใช้จ่ายอื่นๆ รวมถึงวงจรเช็ครับและเช็คจ่าย</p>
+
+    <nav class="flow-diagram" aria-label="แผนภาพขั้นตอนเงินสดและธนาคาร">
+      <div class="flow-nodes">
+        <a class="flow-node" href="#petty"><span class="flow-node-num">1</span><span>เงินสดย่อย<small>7002 · 7003</small></span></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-node" href="#bank"><span class="flow-node-num">2</span><span>ฝาก / ถอน / โอน<small>7014 · 7015 · 7016</small></span></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-node" href="#other"><span class="flow-node-num">3</span><span>รายได้ / รายจ่ายอื่น<small>7006 · 7009</small></span></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-node" href="#cheque"><span class="flow-node-num">4</span><span>วงจรเช็ครับ / จ่าย<small>7023–7026 · 7031–7033</small></span></a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-node" href="#cancel"><span class="flow-node-num">5</span><span>ยกเลิก &amp; รายงาน<small>7047 · 7065–7070</small></span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="chapter" id="petty" aria-labelledby="petty-heading">
+      <div>
+        <span class="step">ขั้นที่ 01</span>
+        <h2 id="petty-heading">วงเงินสดย่อย</h2>
+      </div>
+      <div>
+        <h3><span class="menu">7002</span> รับ/เพิ่ม วงเงินสดย่อย และ <span class="menu">7003</span> คืน/ลด วงเงินสดย่อย</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: PRM-… (7002) / PCD-… (7003)</span>
+          <span class="fx fx-in">7002: เงินสดย่อย +</span>
+          <span class="fx fx-out">7003: เงินสดย่อย -</span>
+          <span class="fx fx-gl">GL: ปรับสมุดเงินสดย่อย</span>
+        </div>
+        <p>ใช้ตั้งต้น เพิ่ม หรือคืนวงเงินสดย่อยประจำสำนักงาน (เช่น รหัส <code>PC01</code>) เปิด <b>7002</b> หรือ <b>7003</b> ระบุรหัสวงเงินสดย่อย จำนวนเงิน และ <b>ต้องกรอกช่องทางรับ/จ่ายในแท็บชำระเงินให้ตรงยอดสุทธิ</b> ก่อนกดบันทึก จากนั้นตรวจยอดคงเหลือได้ที่รายงาน <b>7065</b> และ <b>7066</b></p>
+      </div>
+    </section>
+
+    <section class="chapter" id="bank" aria-labelledby="bank-heading">
+      <div>
+        <span class="step">ขั้นที่ 02</span>
+        <h2 id="bank-heading">ฝาก ถอน และโอนเงินธนาคาร</h2>
+      </div>
+      <div>
+        <h3><span class="menu">7014</span> บันทึกฝากเงิน และ <span class="menu">7015</span> บันทึกถอนเงิน</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: DM-… (7014) / WM-… (7015)</span>
+          <span class="fx fx-in">7014: เงินฝากธนาคาร +</span>
+          <span class="fx fx-out">7015: เงินฝากธนาคาร -</span>
+          <span class="fx fx-gl">GL: ลงบัญชี (9004)</span>
+        </div>
+        <p>เปิด <b>7014</b> (นำเงินสดเข้าธนาคาร) หรือ <b>7015</b> (ถอนเงินจากธนาคาร) เลือกสมุดบัญชีธนาคาร กรอกจำนวนเงิน และกรอกข้อมูลในแท็บชำระเงินให้ครบ จากนั้นกด <b>บันทึก</b> รายการจะถูกส่งลงบัญชีรายวัน (<code>9004</code>) ทันที</p>
+
+        <h3><span class="menu">7016</span> บันทึกโอนเงินระหว่างธนาคาร <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></h3>
+        <div class="fx-row">
+          <span class="fx fx-zero">สต็อก/หนี้: ไม่เปลี่ยน</span>
+          <span class="fx fx-warn">บัญชีต้นทาง - / บัญชีปลายทาง +</span>
+        </div>
+        <p>ใช้โอนเงินจากสมุดเงินฝากบัญชีหนึ่งไปยังอีกบัญชีหนึ่งของบริษัท (บน BC Ai Account ทดสอบเปิดดูโครงหน้าจอแบบอ่านอย่างเดียวในเคส <code>CHQ-H05</code>)</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="other" aria-labelledby="other-heading">
+      <div>
+        <span class="step">ขั้นที่ 03</span>
+        <h2 id="other-heading">รายได้และค่าใช้จ่ายอื่นๆ</h2>
+      </div>
+      <div>
+        <h3><span class="menu">7006</span> รายได้อื่นๆ และ <span class="menu">7009</span> ค่าใช้จ่ายอื่นๆ</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: OI-… (7006) / EPO-… (7009)</span>
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-gl">GL + รายงานภาษี (9035 / 9041)</span>
+        </div>
+        <p>ใช้บันทึกรับเงินหรือจ่ายเงินที่ไม่ใช่การซื้อ-ขายสินค้าปกติ เช่น รายได้ค่าธรรมเนียม หรือค่าใช้จ่ายเบ็ดเตล็ดที่จ่าย/รับทันที พร้อมออกหรือรับใบกำกับภาษี (รายการจะไปปรากฏในรายงาน <b>7067</b> รายได้อื่นๆ, <b>7070</b> ค่าใช้จ่ายอื่นๆ และรายงานภาษี <b>9035/9041</b>)</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="cheque" aria-labelledby="cheque-heading">
+      <div>
+        <span class="step">ขั้นที่ 04</span>
+        <h2 id="cheque-heading">วงจรเช็ครับและเช็คจ่าย</h2>
+      </div>
+      <div>
+        <div class="unconfirmed-box"><b>หมายเหตุสถานะข้อมูล:</b> บนเว็บ BC Ai Account ทดสอบเปิดดูหน้าจอ <code>7023–7026</code> และ <code>7031–7033</code> แบบอ่านอย่างเดียว (<code>CHQ-H04</code>, <code>CHQ-H05</code>) ขั้นตอนการบันทึกสถานะเช็คด้านล่างอ้างอิงระบบ SML เดิม <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></div>
+        <div class="routes">
+          <article>
+            <h3>วงจรเช็ครับ (จากลูกค้า)</h3>
+            <ol>
+              <li><span class="menu">7023</span> <b>ทะเบียนเช็ครับ</b> — ตรวจสอบ/บันทึกเช็คที่รับจาก 6023 หรือขายสด</li>
+              <li><span class="menu">7024</span> <b>บันทึกนำฝาก (เช็ครับ)</b> — นำเช็คเข้าสมุดบัญชีธนาคาร (รอเคลียริ่ง)</li>
+              <li><span class="menu">7025</span> <b>บันทึกเช็คผ่าน (เช็ครับ)</b> — เงินเข้าบัญชีธนาคารจริง</li>
+              <li><span class="menu">7026</span> <b>บันทึกเช็คคืน (เช็ครับ)</b> — กรณีเช็คเด้ง เพื่อกลับรายการและตามหนี้ลูกหนี้ต่อ</li>
+            </ol>
+          </article>
+          <article>
+            <h3>วงจรเช็คจ่าย (ให้เจ้าหนี้)</h3>
+            <ol>
+              <li><span class="menu">7031</span> <b>ทะเบียนเช็คจ่าย</b> — ตรวจสอบ/บันทึกเช็คที่สั่งจ่ายจาก 5016 หรือซื้อสด</li>
+              <li><span class="menu">7032</span> <b>บันทึกเช็คผ่าน (เช็คจ่าย)</b> — เงินถูกตัดออกจากบัญชีธนาคารจริง</li>
+              <li><span class="menu">7033</span> <b>บันทึกเช็คคืน (เช็คจ่าย)</b> — กรณีเช็คถูกยกเลิกหรือคืนเช็ค</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="cancel" aria-labelledby="cancel-heading">
+      <div>
+        <span class="step">ขั้นที่ 05</span>
+        <h2 id="cancel-heading">ยกเลิกเอกสารและตัวอย่างตัวเลขจริง</h2>
+      </div>
+      <div>
+        <h3><span class="menu">7047</span> บันทึกยกเลิกฝากเงิน</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: DMC-…</span>
+          <span class="fx fx-out">กลับยอดฝากเงินธนาคาร</span>
+        </div>
+        <p>เปิด <b>7047</b> เลือกใบฝากเงินที่ต้องการยกเลิก ระบบจะเปลี่ยนสถานะเอกสารเป็น <code>ยกเลิกแล้ว</code></p>
+
+        <div class="flow-example">
+          <h3>ตัวอย่างตัวเลขจริงจากการทดสอบบน BC Ai Account (FIN-H01 .. FIN-O08)</h3>
+          <table>
+            <thead>
+              <tr><th>รายการ (เคส)</th><th>เมนู &amp; เลขที่เอกสาร</th><th>รายละเอียด</th><th class="num">จำนวนเงิน (บาท)</th><th>ผลที่ตรวจพบ</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>รับ/เพิ่มเงินสดย่อย (<code>FIN-H01</code>)</td><td><span class="menu">7002</span> <code>PRM-26110001</code></td><td>วงเงิน <code>PC01</code></td><td class="num">500.00</td><td>รับเข้า <code>PC01</code> +500.00</td></tr>
+              <tr><td>คืน/ลดเงินสดย่อย (<code>FIN-H02</code>)</td><td><span class="menu">7003</span> <code>PCD-26110001</code></td><td>วงเงิน <code>PC01</code></td><td class="num">100.00</td><td>คงเหลือใน 7065/7066 = 400.00</td></tr>
+              <tr><td>ฝากเงินธนาคาร (<code>FIN-H03</code>)</td><td><span class="menu">7014</span> <code>DM-26110001</code></td><td>ฝากเข้าบัญชีธนาคาร</td><td class="num">1,000.00</td><td>พบรายการใน 9004</td></tr>
+              <tr><td>ถอนเงินธนาคาร (<code>FIN-H04</code>)</td><td><span class="menu">7015</span> <code>WM-26110001</code></td><td>ถอนจากบัญชีธนาคาร</td><td class="num">200.00</td><td>บันทึกสำเร็จ</td></tr>
+              <tr><td>รายได้อื่นๆ (<code>FIN-H05</code>)</td><td><span class="menu">7006</span> <code>OI-26110001</code></td><td><code>AR001</code> · 300.00 + VAT 7%</td><td class="num">321.00</td><td>พบในรายงาน 7067 และ 9035</td></tr>
+              <tr><td>ค่าใช้จ่ายอื่นๆ (<code>FIN-H06</code>)</td><td><span class="menu">7009</span> <code>EPO-26110001</code></td><td><code>AP001</code> · 150.00 + VAT 7%</td><td class="num">160.50</td><td>พบในรายงาน 7070 และ 9041</td></tr>
+              <tr><td>ยกเลิกฝากเงิน (<code>FIN-O08</code>)</td><td><span class="menu">7047</span> <code>DMC-26110001</code></td><td>ยกเลิก <code>DM-26110002</code></td><td class="num">—</td><td>แสดงสถานะ <code>ยกเลิกแล้ว</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <details class="sources">
+      <summary>สำหรับทีมพัฒนา: รายละเอียดทางเทคนิค (trans_flag, ตาราง, โค้ดอ้างอิง)</summary>
+      <ul>
+        <li><b>ตารางหลัก:</b> <code>cb_trans</code>, <code>cb_trans_detail</code>, <code>cb_chq_list</code>, <code>gl_journal</code></li>
+        <li><b>ข้อสังเกตการตรวจสอบบน BC:</b> ใน <code>7002</code>/<code>7003</code>/<code>7014</code>/<code>7015</code> หากไม่กรอกแท็บชำระเงิน (ยอดชำระ = 0.00) เซิร์ฟเวอร์จะคืน HTTP 400 (<code>FIN-H01</code> รอบแรก)</li>
+        <li><b>trans_flag (อ้างอิง SML):</b> รับเงินสดย่อย = <code>101</code>, คืนเงินสดย่อย = <code>102</code>, รายได้อื่น = <code>104</code>, ค่าใช้จ่ายอื่น = <code>105</code>, ฝากเงิน = <code>108</code> (ยกเลิก <code>109</code>), ถอนเงิน = <code>110</code>, โอนธนาคาร = <code>112</code></li>
+        <li><b>แหล่งอ้างอิง:</b> <code>/mnt/d/sml-uitest/docs/cases/bc-finance.md</code>, <code>bc-cheque-pos.md</code>, <code>finance-uat-report.md</code>, <code>cheque-pos-uat-report.md</code>, <code>overview/spec.html</code>, และ <code>user-guide/flows/cashbank_flow.md</code></li>
+      </ul>
+    </details>
+  </main>
+
+  <footer>
+    <span>BC Ai Account · <a href="index.html">ภาพรวมขั้นตอนระบบ</a> · <a href="../index.html">คู่มือทั้งหมด</a></span>
+    <a href="#top">กลับด้านบน ↑</a>
+  </footer>
+</body>
+</html>
