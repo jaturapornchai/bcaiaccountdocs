@@ -107,7 +107,7 @@
       ทุกตัวอย่างในคู่มือทั้ง 6 ไฟล์ถูกติด <strong>Tag 3 มิติหลัก</strong> (<code>ประเภทสินค้า</code> · <code>ประเภทต้นทุน</code> · <code>แยกคลัง/รวมคลัง</code>) พร้อมเงื่อนไขพิเศษ เช่น เลือกสินค้าคุม Serial ได้ 8 ตัวอย่าง ส่วนวิธีต้นทุน Serial มี 40 ตัวอย่าง
       — เลือกฟิลเตอร์ผสมข้ามมิติได้ทันที แล้ว <strong>คลิกที่ชื่อตัวอย่างเพื่อกระโดดไปยังเคสนั้นโดยตรง</strong>
     </p>
-    <p>เลือกวิธีด้วยชื่อ รหัสในตัวกรองเป็นรหัส BC โดย BC 4 คือ Serial และ BC 5 คือต้นทุนมาตรฐาน ส่วน <a href="../inventory/stock-balances.html#stock-4">คู่มือสต็อก</a> ใช้ 4 สำหรับต้นทุนมาตรฐาน และ 5 สำหรับราคาล่าสุด ดู<a href="itemcalcindex.html#stock-rules">ตารางเทียบกฎสต็อกกับตัวอย่าง BC</a></p>
+    <p>รหัสวิธีต้นทุนในตัวกรองตรงกับมาตรฐานกลาง BC Ai Account (<a href="../inventory/stock-balances.html#stock-4">คู่มือสต็อก หัวข้อ 4.4</a> และ <a href="itemcalcindex.html#stock-rules">itemcalcindex.html</a>) ทั้งหมด: <code>0</code> เฉลี่ยเคลื่อนไหว · <code>1</code> FIFO · <code>2</code> ระบุล็อต · <code>3</code> FEFO · <code>4</code> Serial · <code>5</code> ต้นทุนมาตรฐาน</p>
     <p>ตัวกรอง <strong>ติดลบ / โป๊ว / PL</strong> รวมผลต่างจากการล็อกต้นทุนด้วย แม้จำนวนคงเหลือเป็นบวก หากมีเฉพาะผลต่างราคาซื้อ (PPV) เช่น ต้นทุนมาตรฐานข้อ 33 จะไม่อยู่ในกลุ่มนี้ ส่วน <strong>ของแถม / FX / VAT-POS</strong> รวมบรรทัดแถมในบิลซื้อ เช่น ข้อ 23 รับฟรี 1 แพ็ค (6 ขวด) ส่วนการรับเข้าโดยไม่กรอกต้นทุนเพียงอย่างเดียวยังสรุปว่าเป็นของแถมไม่ได้</p>
     <p><a href="../accounting/branch-accounting.html#branch-96">ฝึกลงบัญชีสาขา 96 กรณี</a> ใช้บิลขายจากข้อ 21, 22, 3 และ 23 ของทั้ง 6 วิธี ตัวเลข 223 กรณีในสารบัญนับเฉพาะตัวอย่างต้นทุนต้นทาง</p>
     <div class="uc-row" style="margin-top:8px">
@@ -165,7 +165,7 @@
         <div class="uc-row" id="ucFeatBar">
           <span class="uc-lbl">4. เงื่อนไขพิเศษ:</span>
           <button type="button" class="uc-btn active" data-v="all">ทุกเงื่อนไข</button>
-          <button type="button" class="uc-btn" data-v="neg">ติดลบ / โป๊ว / PL (79)</button>
+          <button type="button" class="uc-btn" data-v="neg">ติดลบ / โป๊ว / PL (80)</button>
           <button type="button" class="uc-btn" data-v="return">รับคืน / ส่งคืน (38)</button>
           <button type="button" class="uc-btn" data-v="transfer">โอนคลัง 72→70 (44)</button>
           <button type="button" class="uc-btn" data-v="hidden">ต้นทุนแฝง (13)</button>
@@ -485,13 +485,13 @@
               <td><span class="tag-pill t-feat">โอนคลัง (72→70)</span></td>
               <td class="center"><code>54, 12, 44, 72, 70</code></td>
             </tr>
-            <tr data-item-type="single" data-cost-type="std" data-wh-mode="sep" data-features="transfer" data-search="ตัวอย่างที่ 22 : การคำนวณแบบแยกคลัง + ยอดยกมา ( cost_by_wh = true · 15 บรรทัดหลัก · ทุนมาตรฐาน 121.00 บาท/ชิ้น) สินค้า: หน่วยนับเดียว ต้นทุน: ต้นทุนมาตรฐาน (bc 5) คลัง: แยกคลัง (cost_by_wh = true) โอนคลัง (72→70) transfer 54, 12, 44, 72, 70 itemcalcstandardcost.html">
+            <tr data-item-type="single" data-cost-type="std" data-wh-mode="sep" data-features="neg transfer" data-search="ตัวอย่างที่ 22 : การคำนวณแบบแยกคลัง + ยอดยกมา ( cost_by_wh = true · 15 บรรทัดหลัก · ทุนมาตรฐาน 121.00 บาท/ชิ้น) สินค้า: หน่วยนับเดียว ต้นทุน: ต้นทุนมาตรฐาน (bc 5) คลัง: แยกคลัง (cost_by_wh = true) สต็อกติดลบ / โป๊ว / pl โอนคลัง (72→70) neg transfer 54, 12, 44, 72, 70 itemcalcstandardcost.html">
               <td class="center"><a class="uc-link" data-local="itemcalcstandardcost.html#ex-22" data-web="/manual/reference/standard-cost#ex-22" href="itemcalcstandardcost.html#ex-22"><strong>Ex 22</strong></a></td>
               <td><a class="uc-link" data-local="itemcalcstandardcost.html#ex-22" data-web="/manual/reference/standard-cost#ex-22" href="itemcalcstandardcost.html#ex-22"><strong>ตัวอย่างที่ 22 :</strong> การคำนวณแบบแยกคลัง + ยอดยกมา ( cost_by_wh = true · 15 บรรทัดหลัก · ทุนมาตรฐาน 121.00 บาท/ชิ้น)</a></td>
               <td><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span></td>
               <td class="center"><span class="tag-pill t-cost">ต้นทุน: ต้นทุนมาตรฐาน (BC 5)</span></td>
               <td class="center"><span class="tag-pill t-wh-sep">คลัง: แยกคลัง (cost_by_wh = true)</span></td>
-              <td><span class="tag-pill t-feat">โอนคลัง (72→70)</span></td>
+              <td><span class="tag-pill t-feat">สต็อกติดลบ / โป๊ว / PL</span><span class="tag-pill t-feat">โอนคลัง (72→70)</span></td>
               <td class="center"><code>54, 12, 44, 72, 70</code></td>
             </tr>
             <tr data-item-type="single" data-cost-type="avg" data-wh-mode="sep" data-features="neg transfer hidden split" data-search="ตัวอย่างที่ 26 : โอนคลังพกพาต้นทุนแฝง ( sum_of_cost_1 ) + โอนเข้าคลังปลายทางที่กำลังติดลบ ( 72 → 70 · cost_by_wh = true · เรียงแยกตารางตามคลัง wh01 / wh02 ) สินค้า: หน่วยนับเดียว ต้นทุน: ต้นทุนเฉลี่ย (0) คลัง: แยกคลัง (cost_by_wh = true) สต็อกติดลบ / โป๊ว / pl โอนคลัง (72→70) ต้นทุนแฝง (hidden_cost_amount) แตกบรรทัด (+) neg transfer hidden split 12, 72, 70, 44 itemcalcaveragecost.html">
@@ -1870,9 +1870,9 @@
               <td><span class="tag-pill t-feat">ตัด LOT ที่ระบุ</span> <span class="tag-pill t-feat">แตกบรรทัด (+)</span></td>
               <td class="center"><code>12, 44</code></td>
             </tr>
-            <tr data-item-type="expiry" data-cost-type="fefo" data-wh-mode="all" data-features="split" data-search="ตัวอย่างที่ 34 : ขาย 1 บิล ตัดข้ามหลายล็อตวันหมดอายุพร้อมกัน ( iv6902-001 ตัดข้าม 4 ล็อตเรียง date_expire asc · กระจายบรรทัด + + ic_trans_detail_lot ) (เคสเฉพาะทาง fefo วันหมดอายุ (3)) สินค้า: สินค้าคุมวันหมดอายุ ต้นทุน: fefo หมดอายุ (3) คลัง: รวมคลัง (cost_by_wh = false) แตกบรรทัด (+) split 12, 44 itemcalcfefo.html">
+            <tr data-item-type="expiry" data-cost-type="fefo" data-wh-mode="all" data-features="split" data-search="ตัวอย่างที่ 34 : ขาย 1 บิล ตัดข้ามหลายล็อตวันหมดอายุพร้อมกัน ( iv6902-001 ตัดข้าม 4 ล็อตเรียง date_expire asc nulls last · กระจายบรรทัด + + ic_trans_detail_lot ) (เคสเฉพาะทาง fefo วันหมดอายุ (3)) สินค้า: สินค้าคุมวันหมดอายุ ต้นทุน: fefo หมดอายุ (3) คลัง: รวมคลัง (cost_by_wh = false) แตกบรรทัด (+) split 12, 44 itemcalcfefo.html">
               <td class="center"><a class="uc-link" data-local="itemcalcfefo.html#ex-34" data-web="/manual/reference/fefo-cost#ex-34" href="itemcalcfefo.html#ex-34"><strong>Ex 34</strong></a></td>
-              <td><a class="uc-link" data-local="itemcalcfefo.html#ex-34" data-web="/manual/reference/fefo-cost#ex-34" href="itemcalcfefo.html#ex-34"><strong>ตัวอย่างที่ 34 :</strong> ขาย 1 บิล ตัดข้ามหลายล็อตวันหมดอายุพร้อมกัน ( IV6902-001 ตัดข้าม 4 ล็อตเรียง date_expire ASC · กระจายบรรทัด + + ic_trans_detail_lot ) (เคสเฉพาะทาง FEFO วันหมดอายุ (3))</a></td>
+              <td><a class="uc-link" data-local="itemcalcfefo.html#ex-34" data-web="/manual/reference/fefo-cost#ex-34" href="itemcalcfefo.html#ex-34"><strong>ตัวอย่างที่ 34 :</strong> ขาย 1 บิล ตัดข้ามหลายล็อตวันหมดอายุพร้อมกัน ( IV6902-001 ตัดข้าม 4 ล็อตเรียง date_expire ASC NULLS LAST · กระจายบรรทัด + + ic_trans_detail_lot ) (เคสเฉพาะทาง FEFO วันหมดอายุ (3))</a></td>
               <td><span class="tag-pill t-item">สินค้า: สินค้าคุมวันหมดอายุ</span></td>
               <td class="center"><span class="tag-pill t-cost">ต้นทุน: FEFO หมดอายุ (3)</span></td>
               <td class="center"><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span></td>

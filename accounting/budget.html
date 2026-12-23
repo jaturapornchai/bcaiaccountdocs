@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>คุมงบประมาณแผนก/โครงการ | BC Ai Account</title>
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/global.css" />
+</head>
+<body>
+  <nav class="docs-path" aria-label="ตำแหน่งในคู่มือ"><a href="../index.html">คู่มือทั้งหมด</a><span aria-hidden="true">/</span><span>คุมงบประมาณ</span></nav>
+  <header>
+    <h1>คุมงบประมาณแผนก/โครงการ (เมนู 1096)</h1>
+    <p>เลข <code>16</code> (ส่งคืนผู้ขาย), <code>311</code> (ส่งคืนจากการรับสินค้า), <code>315</code> (ตั้งหนี้ซื้อจากการรับสินค้า), <code>317</code> (ลดหนี้ซื้อจากใบตั้งหนี้) ในหน้านี้คือรหัสประเภทเอกสาร (<code>trans_flag</code> ดูตารางแม่ที่ <a href="../index.html#trans-flags">index.html#trans-flags</a>)</p>
+  </header>
+  <main>
+    <section id="budget-return" aria-labelledby="budget-return-title">
+      <h2 id="budget-return-title">การคืนงบประมาณ</h2>
+      <div class="grid-1">
+        <article id="budget-return-16">
+          <h3>ใบส่งคืนผู้ขาย (<code>16</code>)</h3>
+          <ul>
+            <li>คืนงบตามปีและแผนกของใบซื้อที่อ้างถึง</li>
+            <li>การคืนงบไม่เปิดงวด GL ย้อนหลัง (<a href="periodclose.html#rules">กฎการล็อกและปิดงวด</a>)</li>
+          </ul>
+        </article>
+
+        <article id="budget-return-317">
+          <h3>ใบ <code>317</code> ที่อ้างใบ <code>311</code></h3>
+          <ul>
+            <li>คืนเฉพาะส่วนที่ใช้จริงผ่านใบ <code>315</code> ของสินค้านั้น</li>
+            <li>ห้ามคืนซ้ำส่วนที่ใบ <code>311</code> ตัดภาระไปแล้ว</li>
+            <li>ถ้ามีใบ <code>315</code> หลายใบ ให้เฉลี่ยตามยอดใช้จริง แยกตามปีและแผนก</li>
+            <li>ปัดแบบสะสม 2 ตำแหน่งด้วย <code>RoundHalfUp</code> และยอดคืนต้องไม่เกินยอดใช้จริง</li>
+          </ul>
+        </article>
+
+        <article id="budget-return-multi">
+          <h3>ใบ <code>16</code> หรือ <code>317</code> อ้างหลายบิล</h3>
+          <ul>
+            <li>กระจายยอดสุทธิของใบคืนตามมูลค่าบรรทัดก่อนภาษี</li>
+            <li>ปัดแบบสะสม 2 ตำแหน่งด้วย <code>RoundHalfUp</code> ให้ผลรวมตรงกับยอดสุทธิ (ปัดยอดสะสม แล้วลบยอดสะสมที่ปัดไว้ก่อนหน้า)</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="budget-example" aria-labelledby="budget-example-title">
+      <h2 id="budget-example-title">ตัวอย่าง: ซื้อปีแรก คืนปีถัดไป</h2>
+      <div class="bc-ref-table-wrap"><table>
+        <thead><tr><th scope="col">รายการ</th><th scope="col">จำนวนเงิน</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">ซื้อในปีแรก</th><td>10,000.00</td></tr>
+          <tr><th scope="row">คืนในปีถัดไป อ้างใบซื้อนั้น</th><td>1,000.00</td></tr>
+          <tr><th scope="row">ยอดใช้จริงของปีแรกหลังคืน</th><td><strong>9,000.00</strong></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="budget-scope" aria-labelledby="budget-scope-title">
+      <h2 id="budget-scope-title">เรื่องที่หน้านี้ยังไม่กำหนด</h2>
+      <p>หน้านี้กำหนดเฉพาะกติกาการคืนงบประมาณ (เมนู <code>1096</code>) ส่วนการตั้งงบประมาณ การกัน/ตัดภาระงบประมาณ และสายอนุมัติตามวงเงินอยู่นอกขอบเขตข้อกำหนดของคู่มือรุ่นนี้ หากจะขยายขอบเขตในรุ่นถัดไปให้ทำตาม<a href="../overview/rules.html#ai-unclear">วิธีทำงานของ AI เมื่อข้อกำหนดไม่ชัดเจน</a></p>
+    </section>
+  </main>
+</body>
+</html>
