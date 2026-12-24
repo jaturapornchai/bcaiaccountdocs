@@ -5,15 +5,18 @@
 
 from collections import defaultdict
 from decimal import Decimal, ROUND_HALF_UP
+from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
 import html
+import os
 import re
 import sys
 
 
 ROOT = Path(__file__).resolve().parent
-SKIP_PARTS = {".git", ".github", "__pycache__", "node_modules"}
+# flow-motion เป็นแอป Next.js ไม่ใช่หน้าคู่มือ มีชุดทดสอบของตัวเอง (npm test)
+SKIP_PARTS = {".git", ".github", "__pycache__", "node_modules", "flow-motion"}
 COST_FILES = [
     "itemcalcaveragecost.html",
     "itemcalcfifo.html",
@@ -44,13 +47,24 @@ class DocParser(HTMLParser):
                 self.srcs.append(d["href"])
 
 
+@lru_cache(maxsize=None)
+def project_files():
+    """เดินโฟลเดอร์ครั้งเดียวต่อการรัน และไม่ลงไปในโฟลเดอร์ที่ข้าม"""
+    found = []
+    for folder, dirs, names in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d not in SKIP_PARTS]
+        found += [Path(folder, n) for n in names if n not in SKIP_PARTS]
+    return sorted(found)
+
+
+@lru_cache(maxsize=None)
+def read_text(path, errors="strict"):
+    """อ่านแต่ละไฟล์จากดิสก์ครั้งเดียวต่อการรัน"""
+    return path.read_text(encoding="utf-8", errors=errors)
+
+
 def iter_files(suffixes):
-    for p in sorted(ROOT.rglob("*")):
-        if not p.is_file() or p.suffix not in suffixes:
-            continue
-        if any(part in SKIP_PARTS for part in p.relative_to(ROOT).parts):
-            continue
-        yield p
+    return (p for p in project_files() if p.suffix in suffixes)
 
 
 def parse_money(cell_html):
@@ -73,7 +87,7 @@ NULL_LAST_DAY = (9999, 12, 31)
 
 
 def read_doc(rel):
-    return (ROOT / rel).read_text(encoding="utf-8")
+    return read_text(ROOT / rel)
 
 
 def plain(fragment):
@@ -104,9 +118,12 @@ def table_rows(fragment):
         yield [plain(c) for c in re.findall(r"<t[hd]\b[^>]*>(.*?)</t[hd]>", tr, re.S)]
 
 
+@lru_cache(maxsize=None)
 def cost_articles(fn):
-    for m in re.finditer(r'<article\s+id="(ex-\d+)"([^>]*)>(.*?)</article>', read_doc(f"costing/{fn}"), re.S):
-        yield m.group(1), dict(re.findall(r'data-([a-z-]+)="([^"]*)"', m.group(2))), m.group(3)
+    return [
+        (m.group(1), dict(re.findall(r'data-([a-z-]+)="([^"]*)"', m.group(2))), m.group(3))
+        for m in re.finditer(r'<article\s+id="(ex-\d+)"([^>]*)>(.*?)</article>', read_doc(f"costing/{fn}"), re.S)
+    ]
 
 
 def gl_blocks(body):
@@ -132,7 +149,7 @@ def check_fefo_null_last():
     """1. วันหมดอายุว่างอยู่ท้ายคิวเสมอ และคำนวณขอบเขตจากตัวอย่าง FEFO ข้อ 21"""
     bad = []
     for f in iter_files({".html"}):
-        rel, txt = f.relative_to(ROOT).as_posix(), f.read_text(encoding="utf-8")
+        rel, txt = f.relative_to(ROOT).as_posix(), read_text(f)
         for m in re.finditer(r"date_expire ASC(?! NULLS LAST)", txt):
             bad.append(f"{rel}:{txt.count(chr(10), 0, m.start()) + 1} เรียงวันหมดอายุโดยไม่ระบุ NULLS LAST")
         for m in re.finditer(r"ใช้วันที่เอกสารแทนวันหมดอายุ", txt):
@@ -431,7 +448,7 @@ def main():
         py_path = ROOT / py_name
         if py_path.exists():
             try:
-                compile(py_path.read_text(encoding="utf-8"), py_name, "exec")
+                compile(read_text(py_path), py_name, "exec")
                 print(f"[1] {py_name} syntax: PASS")
             except SyntaxError as e:
                 fails.append(f"{py_name} syntax error: {e}")
@@ -445,7 +462,7 @@ def main():
 
     for f in html_files:
         rel = f.relative_to(ROOT).as_posix()
-        txt = f.read_text(encoding="utf-8")
+        txt = read_text(f)
         p = DocParser()
         p.feed(txt)
         parsed[rel] = (txt, p)
@@ -497,7 +514,7 @@ def main():
     art_meta = {}
 
     for fn in COST_FILES:
-        txt = (ROOT / "costing" / fn).read_text(encoding="utf-8")
+        txt = read_doc(f"costing/{fn}")
         for m in re.finditer(r'<article\s+id="(ex-\d+)"([^>]*)>', txt):
             art_meta[(fn, m.group(1))] = dict(re.findall(r'(data-[a-z-]+)="([^"]*)"', m.group(2)))
         for m in re.finditer(r'data-gl-bill="([^"]+)"\s+data-gl-exercise="(B\d{3})', txt):
@@ -531,7 +548,7 @@ def main():
                     gl_bad += 1
 
     b_bad = [b for b, vals in b_prices.items() if len(vals) > 1]
-    uc_txt = (ROOT / "costing/itemcalcusecases.html").read_text(encoding="utf-8")
+    uc_txt = read_doc("costing/itemcalcusecases.html")
     uc_cnt = uc_bad = 0
     for m in re.finditer(r'<tr\s+(data-item-type=[^>]*)>(.*?)</tr>', uc_txt, re.S):
         uc_cnt += 1
@@ -551,7 +568,7 @@ def main():
     # 4. Menu codes: every code used in index/flow must be named somewhere
     #    (index.html#trans-flags row, flow menu heading, bold "code name", or guide title)
     flow_files = ("flow/po.html", "flow/so.html", "flow/inventory.html")
-    pages = {rel: (ROOT / rel).read_text(encoding="utf-8") for rel in ("index.html",) + flow_files}
+    pages = {rel: read_doc(rel) for rel in ("index.html",) + flow_files}
     sec = re.search(r'<section id="trans-flags".*?</section>', pages["index.html"], re.S)
     sec_txt = re.sub(r"<[^>]+>", "\n", sec.group(0)) if sec else ""
     menu_flags = {}
@@ -575,7 +592,7 @@ def main():
         for code, name in re.findall(r'<h3[^>]*><span class="menu">(\d{4})</span>\s*([^<]+)', pages[rel]):
             menu_names.setdefault(code, set()).add(name.strip())
     for p in iter_files({".html"}):
-        known_menus |= set(re.findall(r"<h1[^>]*>[^<]*\(เมนู (\d{4})\)</h1>", p.read_text(encoding="utf-8")))
+        known_menus |= set(re.findall(r"<h1[^>]*>[^<]*\(เมนู (\d{4})\)</h1>", read_text(p)))
     menu_bad += [f"{c}: {sorted(n)}" for c, n in menu_names.items() if len(n) > 1]
 
     missing_menus = []
@@ -611,7 +628,10 @@ def main():
         for f in iter_files({".html", ".js", ".py"}):
             if f.name == "check_docs.py":
                 continue
-            for i, ln in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            txt = read_text(f, "replace")
+            if not rx.search(txt):  # ไม่พบทั้งไฟล์ จึงไม่ต้องไล่ทีละบรรทัด
+                continue
+            for i, ln in enumerate(txt.splitlines(), 1):
                 if rx.search(ln):
                     hits.append(f"{f.relative_to(ROOT).as_posix()}:{i}")
         if hits:
@@ -630,7 +650,7 @@ def main():
         vals = set()
         rx = re.compile(r"\b" + opt + r"\s*=\s*(true|false|\d+)")
         for f in html_files:
-            for m in rx.finditer(f.read_text(encoding="utf-8")):
+            for m in rx.finditer(read_text(f)):
                 vals.add(m.group(1))
         if ("true" in vals or "false" in vals) and ("0" in vals or "1" in vals):
             mixed_opts.append(f"{opt}={sorted(vals)}")
