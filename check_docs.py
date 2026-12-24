@@ -1,5 +1,5 @@
 """สคริปต์ตรวจมาตรฐานเอกสาร BC Ai Account (ตาม AGENTS.md §6)
-วิธีรัน: python check_docs.py
+วิธีรัน: python -X utf8 check_docs.py
 ออกด้วย exit code 0 เมื่อผ่านครบทุกข้อ, 1 เมื่อพบข้อขัดแย้งหรือข้อผิดพลาด
 """
 
@@ -399,7 +399,7 @@ def check_booking_scope():
     bad = []
     rule = plain(element_by_id(txt, "booking-scope"))
     for need in ("ยังรวมจำนวนจองที่ใบขายใหม่ใบนี้อ้าง", "MIN(จำนวนที่ขอ, จำนวนจองที่เหลือของบรรทัดที่อ้าง)", "doc_ref_type = 2",
-                 "ref_row = line_number", "เลือกใช้สูตรเดียวตามการตั้งค่า"):
+                 "ref_row = line_number", "ควบคุมแยกคลัง ใช้สูตรเดียวกับตามที่เก็บ", "เลือกใช้สูตรเดียวตามการตั้งค่า"):
         if need not in rule:
             bad.append(f"{STOCK_DOC}#booking-scope ไม่ระบุ: {need}")
     seen = {}

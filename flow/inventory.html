@@ -644,7 +644,7 @@
           <thead><tr><th>คลังใหม่</th><th>รหัสและชื่อที่เก็บในคลังนี้</th><th>รับโอนครั้งนี้ที่</th></tr></thead>
           <tbody>
             <tr><td><b>W04 จตุจักร</b></td><td>001 หน้าร้าน · 003 จุดรับสินค้า · 201 จุดจัดสินค้า · 301 จุดรอจัดส่ง · 900 รอส่งคืน · 999 ของเสีย</td><td>W04/003</td></tr>
-            <tr><td><b>W05 นครปฐม</b></td><td>001 หน้าร้าน · 002 หลังร้าน · 102 ชั้นวาง B · 202 จุดแพ็คสินค้า · 301 จุดรอจัดส่ง</td><td>W05/002</td></tr>
+            <tr><td><b>W05 นครปฐม</b></td><td>001 หน้าร้าน · 002 หลังร้าน · 102 จุดเก็บสินค้า B · 202 จุดแพ็คสินค้า · 301 จุดรอจัดส่ง</td><td>W05/002</td></tr>
             <tr><td><b>W06 บางซื่อ</b></td><td>001 หน้าร้าน · 002 หลังร้าน · 201 จุดจัดสินค้า · 900 รอส่งคืน</td><td>W06/002</td></tr>
             <tr><td><b>W07 สีลม</b></td><td>001 หน้าร้าน · 002 หลังร้าน · 201 จุดจัดสินค้า · 202 จุดแพ็คสินค้า · 401 จุดรับหน้าคลัง</td><td>W07/401</td></tr>
             <tr><td><b>W08 มีนบุรี</b></td><td>001 หน้าร้าน · 003 จุดรับสินค้า · 202 จุดแพ็คสินค้า</td><td>W08/003</td></tr>
@@ -693,7 +693,7 @@
     <section class="sources">
       <h2 id="tech-notes">รายละเอียดทางเทคนิคสำหรับทีมพัฒนา</h2>
       <ul>
-        <li id="L174"><b>ตารางหลัก:</b> <code>ic_trans</code>, <code>ic_trans_detail</code> (เก็บคลัง <code>wh_code</code>, ที่เก็บ <code>shelf_code</code>, จำนวน, ต้นทุน)</li>
+        <li id="L174"><b>ตารางหลัก:</b> <code>ic_trans</code>, <code>ic_trans_detail</code> (เก็บคลัง <code>wh_code</code>, ที่เก็บ <code>shelf_code</code>, จำนวน, ต้นทุน) <code>shelf_code</code> คือที่เก็บที่มีจำนวน ไม่ใช่ที่วาง ดู<a href="../inventory/stock-balances.html#stock-levels">สต็อก 3 ระดับ</a></li>
         <li id="L175"><strong>เลขเมนูและรหัสเอกสาร</strong> เลขสี่หลักคือเมนู ตัวเลขหลังชื่อคือ <code>trans_flag</code> ตาม<a href="../inventory/stock-balances.html#stock-2">ตารางเคลื่อนไหวสินค้า</a> และ<a href="../inventory/stock-balances.html#outstanding-4">คำขอเบิกและโอน</a>
 <ul>
           <li>2035 รับสินค้าสำเร็จรูป <code>60</code></li>

@@ -6305,7 +6305,7 @@
         <article id="ex-37" data-item-type="single" data-cost-type="std" data-wh-mode="all" data-features="lock neg">
           <h3 id="case-37">ตัวอย่างที่ 37 : กรณีล็อกต้นทุน (<code>is_lock_cost = 1</code>) และช่วงวันที่ยังไม่ได้ตั้งตารางมาตรฐาน (Fallback ใช้ <code>lastStd</code>) (กรณีเฉพาะทาง ต้นทุนมาตรฐาน (BC 5))</h3>
           <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: ต้นทุนมาตรฐาน (BC 5)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">ล็อกต้นทุน (is_lock_cost)</span><span class="tag-pill t-feat">ผลต่างล็อกต้นทุน (PL)</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
-          <p>(1) ถ้าวันที่เอกสารเลยช่วง <code>date_end</code> ของตาราง <code>ic_standard_cost</code> โปรแกรมใช้ต้นทุนมาตรฐานล่าสุด (<code>lastStd</code>) ต่อ ทุนจึงไม่กลายเป็น 0 (2) ถ้าบรรทัดใดเลือก <code>is_lock_cost = 1</code> โปรแกรมใช้ <code>sum_of_cost_fix</code> แทนค่ามาตรฐาน</p>
+          <p>(1) ถ้าวันที่เอกสารเลยช่วง <code>date_end</code> ของตาราง <code>ic_standard_cost</code> โปรแกรมใช้ต้นทุนมาตรฐานล่าสุด (<code>lastStd</code>) ต่อ ทุนจึงไม่กลายเป็น 0 (2) ถ้าบรรทัดจ่ายออกเลือก <code>is_lock_cost = 1</code> โปรแกรมใช้ <code>sum_of_cost_fix</code> แทนค่ามาตรฐาน ส่วนบรรทัดรับเข้ายังเข้าสต็อกตามอัตรามาตรฐาน ดู<a href="itemcalcindex.html#lock-receipt">รับเข้าล็อกทุน</a></p>
           <div>
             <strong>ตารางกำหนดต้นทุนมาตรฐาน (<code>ic_standard_cost</code>)</strong>
             <div class="bc-ref-table-wrap"><table>
