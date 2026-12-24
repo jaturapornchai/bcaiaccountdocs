@@ -12,10 +12,17 @@
     <h1>คู่มือ BC Ai Account</h1>
     <p>เลือกอ่านตามระบบ หรือค้นตัวอย่างจากทั้ง 6 วิธีคำนวณต้นทุนของ BC</p>
   </header>
+  <section id="motion" aria-labelledby="motion-title">
+    <h2 id="motion-title">ดูเป็นภาพเคลื่อนไหว</h2>
+    <a class="guide-link" href="flow-motion/#purchase">งานซื้อ <span>5 แบบ · ขอซื้อถึงจ่ายเงิน</span></a>
+    <a class="guide-link" href="flow-motion/#sales">งานขาย <span>5 แบบ · เสนอราคาถึงรับเงิน</span></a>
+    <a class="guide-link" href="flow-motion/#cost">คำนวณต้นทุน <span>6 วิธี · คิดให้ดูทีละบรรทัด</span></a>
+  </section>
   <section id="rules" aria-labelledby="rules-title">
     <h2 id="rules-title">กฎสำหรับ AI และนักพัฒนา</h2>
-    <a class="guide-link" href="overview/rules.html#ai-rules">กฎมาตรฐานเอกสารและข้อมูลกลาง <span>SSOT · รหัส · ฟิลด์ · GL · ตรวจรับ</span></a>
-    <a class="guide-link" href="overview/rules.html#testing">ขั้นตอนการทดสอบโปรแกรม <span>8 วิธี · Walk-Forward</span></a>
+    <a class="guide-link" href="overview/rules.html#read-map">แผนที่การอ่านสำหรับ AI <span>เปิดเฉพาะหัวข้อที่ใช้</span></a>
+    <a class="guide-link" href="overview/rules.html#ai-rules">กฎมาตรฐานเอกสารและข้อมูลกลาง <span>แหล่งอ้างอิงหลัก · รหัส · ฟิลด์ · การลงบัญชี · ตรวจรับ</span></a>
+    <a class="guide-link" href="overview/rules.html#testing">ขั้นตอนการทดสอบโปรแกรม <span>8 วิธี · ตรวจทีละขั้น</span></a>
     <a class="guide-link" href="overview/rules.html#ux-ui">กฎการออกแบบ UX/UI <span>หน้าจอ · ตาราง · รายงาน</span></a>
   </section>
   <main aria-label="คู่มือแยกตามระบบ">
@@ -53,7 +60,7 @@
       <a class="guide-link" href="accounting/branch-accounting.html#branch-options">สำนักงานใหญ่แห่งเดียว หรือเพิ่ม 3 สาขา <span>ใช้ 8 คลังร่วมกัน</span></a>
       <a class="guide-link" href="accounting/branch-accounting.html#branch-96">ฝึกลงบัญชีสาขาแบบผูกและไม่ผูกคลัง <span>6 วิธีต้นทุน · 96 กรณี</span></a>
       <a class="guide-link" href="accounting/branch-accounting.html#branch">ลงบัญชีสาขาเมื่อใช้คลังร่วมกัน <span>ตัวอย่างเดบิตและเครดิต</span></a>
-      <a class="guide-link" href="accounting/periodclose.html">ประมวลผล GL และปิดบัญชี <span>Batch หรือ Automatic → รอตรวจ → ผ่านรายการ → ปิดงวดและสิ้นปี</span></a>
+      <a class="guide-link" href="accounting/periodclose.html">ประมวลผล GL และปิดบัญชี <span>สร้างรายการบัญชี → รอตรวจ → ผ่านรายการ → ปิดงวดและสิ้นปี</span></a>
       <a class="guide-link" href="costing/itemcalcaveragecost.html#gl-ex12-walkthrough">ตัวอย่างลงบัญชีรายเอกสารข้ามปี</a>
     </section>
   </main>
@@ -72,7 +79,7 @@
         <tr><th scope="row">ธนาคาร</th><td>7014 ฝาก → 401 · 7047 ยกเลิกฝาก → 403 · 7015 ถอน → 402<br>7016 โอนระหว่างธนาคาร ขาออก → 422 และขาเข้า → 420</td></tr>
       </tbody>
     </table></div>
-    <p><small>ตรวจรหัสจากคู่มือคลังและขายในเครื่อง รวมถึงโค้ด BC ใน <code>doc_flow_graph.go</code> บรรทัด 183–205 และ 230–252 และ <code>report_menu_cb.go</code> บรรทัด 186–187 สำหรับทิศทางโอนเงิน</small></p>
+    <p><small>ตารางนี้เป็นที่เก็บหลักของรหัสเอกสาร หน้าอื่นที่ใช้รหัสเดียวกันต้องตรงกับตารางนี้</small></p>
     <a href="#overview">กลับไปที่ภาพรวมระบบ ↑</a>
   </section>
 </body>
