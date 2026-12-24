@@ -10137,7 +10137,7 @@
     <section id="trans-flag-guide">
       <h2>4. เจาะลึก <code>trans_flag</code> เฉพาะเอกสารที่กระทบต้นทุน (<code>cost_type = 0</code>)</h2>
       <p>
-        ตาม<a href="../inventory/stock-balances.html#stock-3">เกณฑ์ต้นทุนข้อ 4.3</a> ให้เริ่มจากชุด 28 รหัสใน <code>ic_trans_detail</code> เลือกรายการ <code>last_status = 0</code> และ <code>is_doc_copy = 0</code> ข้ามรายการ POS ที่มีเลขอ้างอิง
+        ตาม<a href="../inventory/stock-balances.html#stock-3">เกณฑ์ต้นทุนข้อ 4.3</a> ให้เริ่มจากชุด 28 รหัสใน <code>ic_trans_detail</code> รวมกับ <a href="#gl-rule-316"><code>316</code></a> ที่เพิ่มเฉพาะมูลค่า เลือกรายการ <code>last_status = 0</code> และ <code>is_doc_copy = 0</code> ข้ามรายการ POS ที่มีเลขอ้างอิง
         ขั้นอ่านต้นทุนกรองประเภทสินค้า <code>item_type IN (0, 4, 6)</code> ตาม<a href="../inventory/stock-balances.html#stock-filter">ตัวกรองเดียวกับยอดคงเหลือ</a>
         ตารางต่อไปนี้อธิบาย 16 รหัสหลักในตัวอย่าง BC ดู <a href="../inventory/stock-balances.html#flags-3">อีก 12 รหัสและผลต่อรายการเดิม</a> ประกอบ
         การมีหัว 55 ไม่ตัดยอด 54 อัตโนมัติ ต้องตรวจสถานะของรายการ 54 ด้วย
@@ -10422,10 +10422,13 @@
 <tr><td class="center">105</td><td>Perpetual</td><td>วัตถุดิบคงเหลือ (คู่ปรับยอดจาก PL)</td><td>ถ้า PL &lt; 0: |SUM(profit_lost_cost_amount)|</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>Perpetual PL</td></tr>
 </tbody></table></div>
 <h4 id="gl-rule-IF"><code>IF</code> รับสินค้าสำเร็จรูป (trans_flag = 60 · glRule38)</h4>
-<p>รับสินค้าสำเร็จรูปจากงานระหว่างทำ · Periodic ข้ามไม่ลงรายวัน · หากคลังปลายทางติดลบและเกิด PL สามารถผูก 104/105 เพิ่มได้</p>
+<p>รับสินค้าสำเร็จรูปจากงานระหว่างทำ · Periodic ข้ามไม่ลงรายวัน · วิธีมาตรฐาน (<code>cost_type = 5</code>) เข้าสินค้าตามทุนมาตรฐานและแยกผลต่างต้นทุนผลิต ดู<a href="itemcalcstandardcost.html#ex-30">ตัวอย่างที่ 30</a> · หากคลังปลายทางติดลบและเกิด PL สามารถผูก 104/105 เพิ่มได้</p>
 <div class="bc-ref-table-wrap"><table><thead><tr><th>Action</th><th>วิธีบันทึก</th><th>ชื่อรายการบัญชี</th><th>เดบิต</th><th>เครดิต</th><th>อ้างอิง</th></tr></thead><tbody>
-<tr><td class="center">1</td><td>Perpetual</td><td>สินค้าสำเร็จรูปคงเหลือ</td><td>total_amount (= SUM(sum_of_cost))</td><td></td><td>gl_template_rules_ic.go:132</td></tr>
-<tr><td class="center">2</td><td>Perpetual</td><td>งานระหว่างทำ (WIP)</td><td></td><td>total_amount (= SUM(sum_of_cost))</td><td>gl_template_rules_ic.go:139</td></tr>
+<tr><td class="center">1</td><td>Perpetual (<code>cost_type</code> 0–4)</td><td>สินค้าสำเร็จรูปคงเหลือ</td><td>total_amount (= SUM(sum_of_cost))</td><td></td><td>gl_template_rules_ic.go:132</td></tr>
+<tr><td class="center">2</td><td>Perpetual (<code>cost_type</code> 0–4)</td><td>งานระหว่างทำ (WIP)</td><td></td><td>total_amount (= SUM(sum_of_cost))</td><td>gl_template_rules_ic.go:139</td></tr>
+<tr><td class="center">1</td><td>Perpetual (<code>cost_type = 5</code>)</td><td>สินค้าสำเร็จรูปคงเหลือ (ตามทุนมาตรฐาน ณ วันรับ)</td><td>base_qty × std_unit</td><td></td><td><a href="../flow/inventory.html#fg">ขั้นตอนรับผลิต</a></td></tr>
+<tr><td class="center">104</td><td>Perpetual (<code>cost_type = 5</code>)</td><td>ผลต่างต้นทุนผลิต (ผูกผังบัญชีแยกจาก PPV)</td><td>ถ้าทุนผลิตสุทธิสูงกว่ามาตรฐาน: ส่วนต่าง</td><td>ถ้าทุนผลิตสุทธิต่ำกว่ามาตรฐาน: ส่วนต่าง</td><td><a href="../flow/inventory.html#fg">ขั้นตอนรับผลิต</a></td></tr>
+<tr><td class="center">2</td><td>Perpetual (<code>cost_type = 5</code>)</td><td>งานระหว่างทำ (WIP)</td><td></td><td>ต้นทุนผลิตสุทธิ</td><td><a href="../flow/inventory.html#fg">ขั้นตอนรับผลิต</a></td></tr>
 <tr><td class="center">104</td><td>Perpetual</td><td>ต้นทุนขาย/ผลต่างต้นทุนปิดติดลบ (PL · รับผลิต)</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>ถ้า PL &lt; 0: |SUM(profit_lost_cost_amount)|</td><td>Perpetual PL</td></tr>
 <tr><td class="center">105</td><td>Perpetual</td><td>สินค้าสำเร็จรูปคงเหลือ (คู่ปรับยอดจาก PL)</td><td>ถ้า PL &lt; 0: |SUM(profit_lost_cost_amount)|</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>Perpetual PL</td></tr>
 </tbody></table></div>
@@ -10559,7 +10562,7 @@
               <td><code>IF</code> (<code>60</code>) รับสินค้าสำเร็จรูป</td>
               <td class="center"><code>glRule38</code></td>
               <td>ไม่ลงบัญชีรายวัน</td>
-              <td><b>Dr. สินค้าสำเร็จรูปคงเหลือ<br />Cr. งานระหว่างทำ (WIP)</b> · <i>ปิดติดลบลง 104/105</i></td>
+              <td><b>Dr. สินค้าสำเร็จรูปคงเหลือ<br />Cr. งานระหว่างทำ (WIP)</b> · <i>ปิดติดลบลง 104/105</i> · <i>ทุนมาตรฐานแยก<a href="#gl-rule-IF">ผลต่างต้นทุนผลิต</a></i></td>
               <td><code>1</code> (Dr.สินค้าสำเร็จรูป), <code>2</code> (Cr.WIP)<br /><span class="gl-pill pl-new">104 / 105 (PL)</span></td>
               <td><code>total_amount</code> (ซิงก์จาก <code>sum_of_cost</code>)</td>
             </tr>

@@ -6778,7 +6778,7 @@
     <section id="trans-flag-guide">
       <h2>4. เจาะลึก <code>trans_flag</code> เฉพาะเอกสารที่กระทบต้นทุน FIFO (<code>cost_type = 1</code>)</h2>
       <p>
-        ตาม<a href="../inventory/stock-balances.html#stock-3">เกณฑ์ต้นทุนข้อ 4.3</a> การอ่านต้นทุนใช้ 28 รหัส กรองรายการ <code>last_status = 0</code> และ <code>is_doc_copy = 0</code> ตัดรายการ POS ที่มีเลขอ้างอิง และกรองประเภทสินค้า <code>item_type IN (0, 4, 6)</code> ตาม<a href="../inventory/stock-balances.html#stock-filter">ตัวกรองเดียวกับยอดคงเหลือ</a>
+        ตาม<a href="../inventory/stock-balances.html#stock-3">เกณฑ์ต้นทุนข้อ 4.3</a> การอ่านต้นทุนใช้ 28 รหัส รวมกับ <a href="itemcalcaveragecost.html#gl-rule-316"><code>316</code></a> ที่เพิ่มเฉพาะมูลค่า กรองรายการ <code>last_status = 0</code> และ <code>is_doc_copy = 0</code> ตัดรายการ POS ที่มีเลขอ้างอิง และกรองประเภทสินค้า <code>item_type IN (0, 4, 6)</code> ตาม<a href="../inventory/stock-balances.html#stock-filter">ตัวกรองเดียวกับยอดคงเหลือ</a>
         ตารางตัวอย่าง FIFO ของ BC ใช้ 16 รหัสหลักและประเภทสินค้า 0, 4, 6 เช่นเดียวกับชุดตัวอย่างเฉลี่ย
         ตรวจชั้นต้นทุนแยกล็อตใน <code>ic_trans_detail_lot</code> หลังประมวลผล ดู <a href="../inventory/stock-balances.html#flags-3">อีก 12 รหัสในชุดคำนวณ</a> ก่อนเทียบยอด
       </p>

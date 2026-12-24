@@ -3911,7 +3911,7 @@
   <aside class="ok" style="margin:6px 0">
     <strong>เทียบกับต้นทุนเฉลี่ย (<a href="itemcalcaveragecost.html#ex-20">ตัวอย่างที่ 20</a>) :</strong>
     ชุดเอกสารเคลื่อนไหวสต็อกเดียวกัน คำนวณด้วย <b>LOT กำหนดเอง (cost_type = 2)</b>
-    → คงเหลือ <code>7</code> (มูลค่า <code>742.54</code> vs เฉลี่ย <code>740.00</code> · ต่างจากต้นทุนเฉลี่ย <code>+2.54</code> บาท (742.54 vs 740.00))
+    → คงเหลือ <code>7</code> (มูลค่า <code>742.55</code> vs เฉลี่ย <code>740.00</code> · ต่างจากต้นทุนเฉลี่ย <code>+2.55</code> บาท (742.55 vs 740.00))
   </aside>
   <div class="bc-ref-table-wrap">
 <table>
@@ -3927,8 +3927,8 @@
 <tr class="row-in"><td class="center">4</td><td class="center">25/12/69</td><td class="center"><code>PU6912-035</code></td><td class="in">ซื้อเข้า 10 ชิ้น @ 112.00 ( 12 · 2,220 ÷ 21 = 105.7142… )</td><td class="center"><code>LOT-02</code></td><td class="center">ชิ้น</td><td class="center">WH01</td><td class="center">A02</td><td class="num in">10</td><td class="num out">-</td><td class="num">112.00</td><td class="num"><strong>1,120.00</strong></td><td class="num"><strong>21</strong></td><td class="num cost">105.71</td><td class="num"><strong>2,220.00</strong></td><td class="num">0.00</td></tr>
 <tr data-gl-bill="980.00" data-gl-exercise="B077 · 7 ชิ้น × 140.00" class="row-out"><td class="center">5</td><td class="center">28/12/69</td><td class="center"><code>IV6912-048</code></td><td class="out">บิลขายที่คีย์ย้อนหลังในเดือน 1/70 ( 44 · 7 × 112.00)</td><td class="center"><code>LOT-02</code></td><td class="center">ชิ้น</td><td class="center">WH01</td><td class="center">A01</td><td class="num in">-</td><td class="num out">7</td><td class="num">112.00</td><td class="num"><strong>784.00</strong></td><td class="num"><strong>14</strong></td><td class="num cost">102.57</td><td class="num"><strong>1,436.00</strong></td><td class="num">0.00</td></tr>
 <tr class="row-adj"><td class="center">6</td><td class="center">31/12/69</td><td class="center"><code>AJ6912-001</code></td><td class="out">ปรับลดของหาย/เสื่อมสิ้นปี 3 ชิ้น ( 68 · ป.79/2541 · ตัด 3 × 100.00)</td><td class="center"><code>LOT-01</code></td><td class="center">ชิ้น</td><td class="center">WH01</td><td class="center">A01</td><td class="num in">-</td><td class="num out">3</td><td class="num">100.00</td><td class="num"><strong>300.00</strong></td><td class="num"><strong>11</strong></td><td class="num cost">103.27</td><td class="num"><strong>1,136.00</strong></td><td class="num">0.00</td></tr>
-<tr class="row-adj"><td class="center">7</td><td class="center">2/1/70</td><td class="center"><code>AJ7001-001</code></td><td class="in">ปรับเพิ่มของคืนคลังข้ามปี (66 · ใช้ทุน 1,136 ÷ 11 ≈ 103.27 · 2 × 103.27 = 206.54)</td><td class="center"><code>LOT-03</code></td><td class="center">ชิ้น</td><td class="center">WH01</td><td class="center">A02</td><td class="num in">2</td><td class="num out">-</td><td class="num">103.27</td><td class="num"><strong>206.54</strong></td><td class="num"><strong>13</strong></td><td class="num cost">103.27</td><td class="num"><strong>1,342.54</strong></td><td class="num">0.00</td></tr>
-<tr data-gl-bill="840.00" data-gl-exercise="B078 · 6 ชิ้น × 140.00" class="row-out"><td class="center">8</td><td class="center">6/1/70</td><td class="center"><code>IV7001-004</code></td><td class="out">ขายปีใหม่ 6 ชิ้น ( 44 · 6 × 100.00)</td><td class="center"><code>LOT-01</code></td><td class="center">ชิ้น</td><td class="center">WH01</td><td class="center">A02</td><td class="num in">-</td><td class="num out">6</td><td class="num">100.00</td><td class="num"><strong>600.00</strong></td><td class="num"><strong>7</strong></td><td class="num cost">106.08</td><td class="num"><strong>742.54</strong></td><td class="num">0.00</td></tr>
+<tr class="row-adj"><td class="center">7</td><td class="center">2/1/70</td><td class="center"><code>AJ7001-001</code></td><td class="in">ปรับเพิ่มของคืนคลังข้ามปี (66 · ใช้ทุน 1,136 × 2 ÷ 11 ≈ 206.55 · ทุนรายการ 206.55 ÷ 2 = 103.275 → 103.28)</td><td class="center"><code>LOT-03</code></td><td class="center">ชิ้น</td><td class="center">WH01</td><td class="center">A02</td><td class="num in">2</td><td class="num out">-</td><td class="num">103.28</td><td class="num"><strong>206.55</strong></td><td class="num"><strong>13</strong></td><td class="num cost">103.27</td><td class="num"><strong>1,342.55</strong></td><td class="num">0.00</td></tr>
+<tr data-gl-bill="840.00" data-gl-exercise="B078 · 6 ชิ้น × 140.00" class="row-out"><td class="center">8</td><td class="center">6/1/70</td><td class="center"><code>IV7001-004</code></td><td class="out">ขายปีใหม่ 6 ชิ้น ( 44 · 6 × 100.00)</td><td class="center"><code>LOT-01</code></td><td class="center">ชิ้น</td><td class="center">WH01</td><td class="center">A02</td><td class="num in">-</td><td class="num out">6</td><td class="num">100.00</td><td class="num"><strong>600.00</strong></td><td class="num"><strong>7</strong></td><td class="num cost">106.08</td><td class="num"><strong>742.55</strong></td><td class="num">0.00</td></tr>
 </tbody>
 </table>
 </div>
@@ -3982,9 +3982,9 @@
 </tbody>
 <tbody>
 <tr><th colspan="2" scope="rowgroup"><code>AJ7001-001</code> · 2/1/70 · IA · 66 · glRule36</th><th class="num">Periodic · เดบิต</th><th class="num">Periodic · เครดิต</th><th class="num">Perpetual · เดบิต</th><th class="num">Perpetual · เครดิต</th></tr>
-<tr><td class="center">1</td><td>สินค้าคงเหลือ <small>(SUM(sum_of_cost))</small></td><td colspan="2" class="center">—</td><td class="num">206.54</td><td></td></tr>
-<tr><td class="center">2</td><td>รายได้อื่น / กำไรจากการปรับสต็อก <small>(SUM(sum_of_cost))</small></td><td colspan="2" class="center">—</td><td></td><td class="num">206.54</td></tr>
-<tr><td colspan="6"><small><b>Periodic</b> ปรับปรุงสต็อกเฉพาะยอดตรวจนับปลายงวด · <b>Perpetual</b> ปรับเพิ่มมูลค่าเข้าสินค้าคงเหลือเมื่อผ่านรายการ 206.54</small></td></tr>
+<tr><td class="center">1</td><td>สินค้าคงเหลือ <small>(SUM(sum_of_cost))</small></td><td colspan="2" class="center">—</td><td class="num">206.55</td><td></td></tr>
+<tr><td class="center">2</td><td>รายได้อื่น / กำไรจากการปรับสต็อก <small>(SUM(sum_of_cost))</small></td><td colspan="2" class="center">—</td><td></td><td class="num">206.55</td></tr>
+<tr><td colspan="6"><small><b>Periodic</b> ปรับปรุงสต็อกเฉพาะยอดตรวจนับปลายงวด · <b>Perpetual</b> ปรับเพิ่มมูลค่าเข้าสินค้าคงเหลือเมื่อผ่านรายการ 206.55</small></td></tr>
 </tbody>
 <tbody>
 <tr><th colspan="2" scope="rowgroup"><code>IV7001-004</code> · 6/1/70 · SI · 44 · glRule55 · แบบฝึกหัด B078 · 6 ชิ้น × 140.00</th><th class="num">Periodic · เดบิต</th><th class="num">Periodic · เครดิต</th><th class="num">Perpetual · เดบิต</th><th class="num">Perpetual · เครดิต</th></tr>
@@ -4003,7 +4003,7 @@
 <tr class="row-in"><td class="center"><code>PU6912-035</code></td><td class="center">25/12/69</td><td class="center">รับเข้า (+1)</td><td class="center">WH01/A02</td><td class="center"><code>LOT-02</code></td><td class="num">10</td><td class="num">112.00</td><td class="num">1,120.00</td></tr>
 <tr class="row-out"><td class="center"><code>IV6912-048</code></td><td class="center">28/12/69</td><td class="center">ตัดออก (-1)</td><td class="center">WH01/A01</td><td class="center"><code>LOT-02</code></td><td class="num">7</td><td class="num">112.00</td><td class="num">784.00</td></tr>
 <tr class="row-out"><td class="center"><code>AJ6912-001</code></td><td class="center">31/12/69</td><td class="center">ตัดออก (-1)</td><td class="center">WH01/A01</td><td class="center"><code>LOT-01</code></td><td class="num">3</td><td class="num">100.00</td><td class="num">300.00</td></tr>
-<tr class="row-in"><td class="center"><code>AJ7001-001</code></td><td class="center">2/1/70</td><td class="center">รับเข้า (+1)</td><td class="center">WH01/A02</td><td class="center"><code>LOT-03</code></td><td class="num">2</td><td class="num">103.27</td><td class="num">206.54</td></tr>
+<tr class="row-in"><td class="center"><code>AJ7001-001</code></td><td class="center">2/1/70</td><td class="center">รับเข้า (+1)</td><td class="center">WH01/A02</td><td class="center"><code>LOT-03</code></td><td class="num">2</td><td class="num">103.28</td><td class="num">206.55</td></tr>
 <tr class="row-out"><td class="center"><code>IV7001-004</code></td><td class="center">6/1/70</td><td class="center">ตัดออก (-1)</td><td class="center">WH01/A02</td><td class="center"><code>LOT-01</code></td><td class="num">6</td><td class="num">100.00</td><td class="num">600.00</td></tr>
 </tbody></table></div></div>
 
@@ -4012,7 +4012,7 @@
       <strong>สรุปยอดคงเหลือรวม (ทั้งหมด)</strong>
       <div class="bc-ref-table-wrap"><table>
         <thead><tr><th class="num">คงเหลือรวม</th><th class="num">เฉลี่ย/หน่วย</th><th class="num">มูลค่าคงเหลือ (ต้นทุน: LOT กำหนดเอง (2))</th><th class="num">เทียบต้นทุนเฉลี่ย (<code>cost_type=0</code>)</th></tr></thead>
-        <tbody><tr><td class="num"><strong>7 ชิ้น</strong></td><td class="num cost">106.08</td><td class="num"><strong>742.54</strong></td><td class="num">740.00</td></tr></tbody>
+        <tbody><tr><td class="num"><strong>7 ชิ้น</strong></td><td class="num cost">106.08</td><td class="num"><strong>742.55</strong></td><td class="num">740.00</td></tr></tbody>
       </table></div>
     </div>
     <div class="grid-2">
@@ -4021,7 +4021,7 @@
         <div class="bc-ref-table-wrap"><table>
           <thead><tr><th class="center">คลัง</th><th class="num">คงเหลือ</th><th class="num">เฉลี่ย/หน่วย</th><th class="num">มูลค่าคงเหลือ</th></tr></thead>
           <tbody><tr><td class="center">WH01</td><td class="num">7 ชิ้น</td><td class="center">รวมทุกคลัง</td><td class="center">ดูยอดรวม</td></tr></tbody>
-          <tfoot><tr><th>รวมทั้งหมด</th><th class="num">7 ชิ้น</th><th class="num cost">106.08</th><th class="num">742.54</th></tr></tfoot>
+          <tfoot><tr><th>รวมทั้งหมด</th><th class="num">7 ชิ้น</th><th class="num cost">106.08</th><th class="num">742.55</th></tr></tfoot>
         </table></div>
       </div>
       <div>
@@ -4033,7 +4033,7 @@
         </table></div>
       </div>
     </div>
-  <div class="result"><strong>สรุปผลลัพธ์ (ต้นทุน: LOT กำหนดเอง (2)):</strong> คงเหลือสุทธิ <code>7</code> · มูลค่าคงเหลือรวม <code>742.54</code> บาท (คำนวณจริงจาก <code>CalculateItemStockCost</code> · <a href="itemcalcaveragecost.html#ex-20">เทียบวิธีต้นทุนเฉลี่ย</a>)</div>
+  <div class="result"><strong>สรุปผลลัพธ์ (ต้นทุน: LOT กำหนดเอง (2)):</strong> คงเหลือสุทธิ <code>7</code> · มูลค่าคงเหลือรวม <code>742.55</code> บาท (คำนวณด้วยเศษส่วนเต็มแล้วปัดครึ่งขึ้น · <a href="itemcalcaveragecost.html#ex-20">เทียบวิธีต้นทุนเฉลี่ย</a>)</div>
 </article>
 
         <article id="ex-21" data-item-type="single" data-cost-type="lot" data-wh-mode="all" data-features="transfer">
@@ -8990,7 +8990,7 @@
             <td><code>56</code>, <code>58</code>, <code>60</code></td>
             <td class="adj">เบิกวัตถุดิบ / รับคืนเบิก / รับสินค้าสำเร็จรูป</td>
             <td class="center adj">-1 / +1 / +1</td>
-            <td>เบิกตัดล็อตที่ระบุ คืนเบิกตามทุนใบเบิกเมื่อเปิด <code>issue_return_real_cost = true</code> รับผลิตสร้างล็อตสินค้าสำเร็จรูป ใช้ทุนที่กรอก หากเว้นไว้และเปิด <code>finishgoods_cost_auto = 1</code> ให้ใช้ทุนเฉลี่ยเมื่อมีค่า ตัวอย่าง 30 ปิดตัวเลือกนี้จึงรับรายการที่เว้นทุนด้วยยอด 0.00 บาท</td>
+            <td>เบิกตัดล็อตที่ระบุ คืนเบิกตามทุนใบเบิกเมื่อเปิด <code>issue_return_real_cost = true</code> รับผลิตสร้างล็อตสินค้าสำเร็จรูป ใช้ทุนที่กรอก หากเว้นไว้และเปิด <code>finishgoods_cost_auto = 1</code> ให้ใช้ทุนเฉลี่ยเมื่อมีค่า ตัวอย่าง 30 ปิดตัวเลือกนี้จึงรับรายการที่เว้นทุนด้วยยอด 0.00 บาท ยกเว้นสินค้าประกอบชุดที่ไม่กรอกทุน ให้ใช้ต้นทุนวัตถุดิบที่เบิกตาม<a href="#ex-19">ตัวอย่างที่ 19</a></td>
           </tr>
           <tr class="row-adj">
             <td><strong>ปรับปรุงสต็อก</strong></td>
