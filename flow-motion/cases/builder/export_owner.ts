@@ -2,12 +2,13 @@
 const base = new URL("../../", import.meta.url).href;
 const { buildFlow, FIRST_VARIANT, JOBS, readSelection } = await import(base + "flows/cases.ts");
 const { tileValue } = await import(base + "lib/results.ts");
+const { retell } = await import(base + "cases/facts.ts");
 const { formatBaht } = await import(base + "lib/money.ts");
 const say = (tile: any, value: bigint) => (tile.unit.startsWith("บาท") ? formatBaht(value) : String(value));
 const out: any = {};
 for (const scene of process.argv.slice(2)) {
   const [job, kind] = scene.split("/");
-  const flow: any = buildFlow(readSelection("#" + scene), FIRST_VARIANT);
+  const flow: any = retell(buildFlow(readSelection("#" + scene), FIRST_VARIANT));
   const tiles = flow.tiles.map((tile: any) => ({ label: tile.label, unit: tile.unit, values: [0, ...flow.steps.map((_: any, i: number) => i + 1)].map((at) => say(tile, tileValue(flow, tile, at))),
     moves: flow.steps.map((_: any, i: number) => { const d = (tileValue(flow, tile, i + 1) as bigint) - (tileValue(flow, tile, i) as bigint); return d === 0n ? "" : `${d > 0n ? "เพิ่ม" : "ลด"} ${say(tile, d > 0n ? d : -d)}`; }) }));
   out[scene] = { kind: (JOBS as any)[job].kinds[kind], guide: flow.guide.href, tiles,

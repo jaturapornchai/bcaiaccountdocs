@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { buildFlow } from "./build.ts";
-import { caseFacts, ownerFacts } from "./facts.ts";
+import { caseFacts, ownerFacts, retell } from "./facts.ts";
 import type { Example, Mode, UseCase } from "./read.ts";
 import { loadCases, SYSTEMS } from "./systems.ts";
 import type { SystemId } from "./systems.ts";
@@ -128,7 +128,7 @@ export function CasePlayer({ system, id, example: number, sounds, voices }: Play
   // กรณีที่ตรงกับฉากของเจ้าของคู่มือ ใช้ภาพและเสียงของเขาในหน้าแบบเดียวกัน ฉากต้นทุนเลือกดูได้ทั้ง 6 วิธี
   if (example.scene) {
     return <FlowPlayer key={example.id} sounds={sounds} voices={voices}
-      view={{ ...parts, scene: example.scene, choose: example.scene === "cost/average", story: example.story, facts: ownerFacts }} />;
+      view={{ ...parts, scene: example.scene, choose: example.scene === "cost/average", story: example.story, facts: ownerFacts, retell }} />;
   }
   return <Player system={system} source={source} example={example} mode={mode} {...parts} />;
 }

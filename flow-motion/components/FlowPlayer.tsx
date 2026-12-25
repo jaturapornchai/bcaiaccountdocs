@@ -133,7 +133,7 @@ const TURN = Math.PI / 5;
 const NO_FILES = "ยังไม่มีไฟล์เสียง สร้างได้ด้วยคำสั่ง npm run sounds";
 
 /** เปิดเป็นหน้าของกรณีใช้งานหนึ่งกรณี: ฉากกำหนดไว้แล้ว ใช้หัวข้อ เรื่องย่อ และตัวเลือกของกรณีนั้น */
-interface CaseView extends FixedScene { brand: ReactNode; picker: ReactNode; story: string; after: ReactNode; facts: (flow: Flow) => string[] }
+interface CaseView extends FixedScene { brand: ReactNode; picker: ReactNode; story: string; after: ReactNode; facts: (flow: Flow) => string[]; retell: (flow: Flow) => Flow }
 
 export function FlowPlayer({ sounds, voices, view: caseView }: { sounds: SoundName[]; voices: string[]; view?: CaseView }) {
   const [voiceOn, setVoiceOn] = useSavedSwitch("bc-flow-voice");
@@ -142,7 +142,9 @@ export function FlowPlayer({ sounds, voices, view: caseView }: { sounds: SoundNa
   const { speaker, awake } = useSpeaker(hearing);
   const [speaking, setSpeaking] = useState(false);
   const { say, prepare } = useVoice(voices, voiceOn, speaker, awake, setSpeaking);
-  const { flow, jobs, cases } = useFlowChoice(say, caseView);
+  const { flow: chosen, jobs, cases } = useFlowChoice(say, caseView);
+  const retell = caseView?.retell;
+  const flow = useMemo(() => retell?.(chosen) ?? chosen, [chosen, retell]);
   const [motion, setMotion] = useState(true);
   const [theme, setTheme] = useDocsTheme();
   const player = useStepPlayer({

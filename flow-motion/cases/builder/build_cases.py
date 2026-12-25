@@ -42,7 +42,8 @@ TOP_REASON = {
 }
 # Asked by real users and since covered by the guides
 # Cases added after the list page was frozen, from the owner's own rule and guides
-ADDED = {"OWNER:IC-18": "ic-18"}
+ADDED = {"OWNER:IC-18": "ic-18", "USER:PU-30A": "pu-30", "USER:PU-30B": "pu-30", "USER:SA-26A": "sa-26", "USER:SA-26B": "sa-26"}
+ADDED_KIND = {"ic-18": "return-adjust", "pu-30": "option", "sa-26": "option"}
 # Examples added to a case that was already on the list, from the user's answers
 MORE_EXAMPLES = {"USER:PU-09B": "pu-09"}
 NOW_COVERED = ("pu-27", "ar-09", "gl-08", "gl-10", "cl-05")
@@ -484,9 +485,9 @@ def load_cards():
         need(cards[cid]["origin"] == "web", cid, "expected a web case")
         cards[cid]["origin"], cards[cid]["origin_label"] = "both", both
     ref = next(c["origin_label"] for c in cards.values() if c["origin"] == "ref")
-    for cid in ADDED.values():
+    for cid in dict.fromkeys(ADDED.values()):
         need(cid not in cards, cid, "added case id is already used")
-        cards[cid] = {"id": cid, "line": cid.rsplit("-", 1)[0], "kind": "return-adjust", "origin": "ref",
+        cards[cid] = {"id": cid, "line": cid.rsplit("-", 1)[0], "kind": ADDED_KIND[cid], "origin": "ref",
                       "origin_label": ref, "title": "", "tax": [], "links": [], "top": None}
     ranks = 0
     for li in (n for n in tree.walk() if n.tag == "li" and n.find("fuc-top-rank")):
@@ -1644,9 +1645,10 @@ def main(argv):
         if out is None:
             counts = {p: len(v) for p, v in lines.items()}
             home = REPO / "index.html"
-            write(home, marked(read(home), home_block(counts, names), before='<section id="trans-flags"'))
+            total = re.compile(r"\d+ กรณี(?= · \d+ สายงาน)")  # the count in the hand-written links
+            write(home, marked(total.sub(f"{len(cards)} กรณี", read(home)), home_block(counts, names), before='<section id="trans-flags"'))
             flow = REPO / "flow" / "index.html"
-            write(flow, marked(read(flow), flow_block(names),
+            write(flow, marked(total.sub(f"{len(cards)} กรณี", read(flow)), flow_block(names),
                                after=r'<p class="hint"><a href="usecases\.html">[^\n]*?</p>'))
     except (DataError, KeyError, TypeError, ValueError) as err:
         print(f"FAILED: {type(err).__name__}: {err}", file=sys.stderr)

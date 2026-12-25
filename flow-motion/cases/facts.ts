@@ -1,15 +1,16 @@
 // ใจความสั้นของแต่ละขั้น อ่านฝั่งขวาแล้วรู้ว่าเอกสารนั้นทำอะไร จำนวนเท่าไร
-import type { Flow } from "../flows/types.ts";
+import type { Flow, Step } from "../flows/types.ts";
 import type { Example } from "./read.ts";
 
 const CHECK = "เทียบยอดบนจอกับรายการตรวจ";
+const IF_USED = "(ถ้าใช้การอนุมัติ)";
 const BUY = {
-  pr: "ขอซื้อ 10 หน่วย", "pr-approve": "อนุมัติให้ซื้อ 10 หน่วย", po: "สั่งซื้อ 10 หน่วย หน่วยละ 1,000 บาท",
-  "po-approve": "อนุมัติใบสั่งซื้อ 10 หน่วย 10,700 บาท", pay: "จ่ายผู้ขาย 10,700 บาท", check: CHECK,
+  pr: "ขอซื้อ 10 หน่วย", "pr-approve": `อนุมัติซื้อ 10 หน่วย ${IF_USED}`, po: "สั่งซื้อ 10 หน่วย หน่วยละ 1,000 บาท",
+  "po-approve": `อนุมัติสั่งซื้อ 10,700 บาท ${IF_USED}`, pay: "จ่ายผู้ขาย 10,700 บาท", check: CHECK,
 };
 const sell = (count: number, total: string) => ({
-  quote: `เสนอราคา ${count} ชิ้น ชิ้นละ 150 บาท`, "quote-approve": `อนุมัติราคา ${count} ชิ้น ชิ้นละ 150 บาท`,
-  order: `ลูกค้าสั่ง ${count} ชิ้น`, "order-approve": `อนุมัติใบสั่งขาย ${count} ชิ้น ${total} บาท`, check: CHECK,
+  quote: `เสนอราคา ${count} ชิ้น ชิ้นละ 150 บาท`, "quote-approve": `อนุมัติราคา ${count} ชิ้น ${IF_USED}`,
+  order: `ลูกค้าสั่ง ${count} ชิ้น`, "order-approve": `อนุมัติสั่งขาย ${total} บาท ${IF_USED}`, check: CHECK,
 });
 const RETURN = { sale: "ขาย 2 ชิ้น ลด 5% รวมภาษี 304.95 บาท", return: "รับคืน 1 ชิ้น ลดหนี้ 152.48 บาท", check: CHECK };
 const LOTS = {
@@ -29,6 +30,23 @@ export const OWNER_FACTS: Record<string, Record<string, string>> = {
   "sales-debit": { ...RETURN, debit: "เพิ่มหนี้ส่วนต่างราคา 20.33 บาท" },
   ...Object.fromEntries(["average", "fifo", "lot", "fefo", "serial", "standard"].map((way) => [`cost-${way}`, LOTS])),
 };
+
+/** การอนุมัติเป็นตัวเลือกของบริษัท ปกติดึงเอกสารไปใช้ต่อได้เลย จึงบอกค่าปกติก่อน แล้วค่อยบอกผลเมื่อเปิดตัวเลือก */
+const approval = (next: string, option: string) =>
+  `ปกติ${next}ได้เลยโดยไม่ต้องอนุมัติ ถ้าบริษัทเปิดตัวเลือก “${option}” จึงต้องอนุมัติก่อน`;
+const WORDS: Record<string, Partial<Pick<Step, "what" | "why">>> = {
+  "pr-approve": {
+    what: "ผู้มีสิทธิ์ตรวจจำนวนและราคา แล้วกดอนุมัติ",
+    why: approval("ดึงใบเสนอซื้อไปสั่งซื้อ", "อ้างอิงเอกสารเสนอซื้อที่อนุมัติแล้วเท่านั้น"),
+  },
+  "po-approve": { why: approval("ดึงใบสั่งซื้อไปรับสินค้า", "อ้างอิงเอกสารสั่งซื้อที่อนุมัติแล้วเท่านั้น") },
+  "order-approve": {
+    what: "ผู้อนุมัติตรวจวงเงินและจำนวนสินค้า แล้วกดบันทึกอนุมัติ",
+    why: approval("ดึงใบสั่งขายไปเปิดบิล", "เปิดใช้ระบบอ้างอิงใบสั่งขายที่อนุมัติแล้วเท่านั้น"),
+  },
+};
+/** ฉากของเจ้าของในหน้ากรณีใช้งาน ใช้คำอธิบายขั้นอนุมัติของเรา ตัวเลขและภาพเหมือนเดิม */
+export const retell = (flow: Flow): Flow => ({ ...flow, steps: flow.steps.map((step) => ({ ...step, ...WORDS[step.id] })) });
 
 export const ownerFacts = ({ id, steps }: Flow): string[] => {
   const facts = OWNER_FACTS[id.split("-").slice(0, 2).join("-")] ?? {};
