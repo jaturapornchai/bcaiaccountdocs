@@ -1,0 +1,1990 @@
+[
+ {
+  "src_ids": [
+   "SML:CS-01"
+  ],
+  "title": "ตั้งวงเงินสดย่อย จ่ายค่าใช้จ่าย และคืนลดวงเงิน",
+  "story": "ร้านโอนเงินจากธนาคาร 5,000 บาทให้คุณแอนถือเป็นเงินสดย่อย คุณแอนจ่ายค่าส่งพัสดุ 500 บาท บวกภาษี 35 บาท แล้วเบิกเติม 535 บาทให้เต็มวง ปลายเดือนคืนเงินเข้าธนาคาร 1,000 บาทเพื่อลดวง",
+  "kind": "normal",
+  "measures": [
+   {
+    "key": "petty",
+    "label": "เงินสดย่อยคงเหลือ (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "bank",
+    "label": "เงินฝากธนาคาร (บาท)",
+    "opening": 20000
+   },
+   {
+    "key": "vp",
+    "label": "ภาษีซื้อ (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "2/1/70",
+    "doc_no": "PRM7001-001",
+    "doc_name": "รับ/เพิ่ม วงเงินสดย่อย",
+    "detail": "โอนจากธนาคารเข้าวงเงินสดย่อย 5,000",
+    "moves": {
+     "petty": {
+      "in": 5000,
+      "out": null,
+      "balance": 5000
+     },
+     "bank": {
+      "in": null,
+      "out": 5000,
+      "balance": 15000
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "8/1/70",
+    "doc_no": "EPO7001-001",
+    "doc_name": "ค่าใช้จ่ายอื่นๆ",
+    "detail": "ค่าส่งพัสดุ 500 + ภาษี 35 จ่ายจากเงินสดย่อย",
+    "moves": {
+     "petty": {
+      "in": null,
+      "out": 535,
+      "balance": 4465
+     },
+     "vp": {
+      "in": 35,
+      "out": null,
+      "balance": 35
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "15/1/70",
+    "doc_no": "PRM7001-002",
+    "doc_name": "รับ/เพิ่ม วงเงินสดย่อย",
+    "detail": "เติมชดเชยเท่ายอดที่จ่ายไป 535",
+    "moves": {
+     "petty": {
+      "in": 535,
+      "out": null,
+      "balance": 5000
+     },
+     "bank": {
+      "in": null,
+      "out": 535,
+      "balance": 14465
+     }
+    }
+   },
+   {
+    "no": 4,
+    "date": "31/1/70",
+    "doc_no": "PCD7001-001",
+    "doc_name": "คืน/ลด วงเงินสดย่อย",
+    "detail": "คืนเงินเข้าธนาคาร 1,000 ลดวงเหลือ 4,000",
+    "moves": {
+     "petty": {
+      "in": null,
+      "out": 1000,
+      "balance": 4000
+     },
+     "bank": {
+      "in": 1000,
+      "out": null,
+      "balance": 15465
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "PRM7001-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินสดย่อย",
+      "periodic_dr": 5000,
+      "periodic_cr": null,
+      "perpetual_dr": 5000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": null,
+      "periodic_cr": 5000,
+      "perpetual_dr": null,
+      "perpetual_cr": 5000
+     }
+    ]
+   },
+   {
+    "doc_no": "EPO7001-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "ค่าใช้จ่าย (ค่าส่งพัสดุ)",
+      "periodic_dr": 500,
+      "periodic_cr": null,
+      "perpetual_dr": 500,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 35,
+      "periodic_cr": null,
+      "perpetual_dr": 35,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินสดย่อย",
+      "periodic_dr": null,
+      "periodic_cr": 535,
+      "perpetual_dr": null,
+      "perpetual_cr": 535
+     }
+    ]
+   },
+   {
+    "doc_no": "PRM7001-002",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินสดย่อย",
+      "periodic_dr": 535,
+      "periodic_cr": null,
+      "perpetual_dr": 535,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": null,
+      "periodic_cr": 535,
+      "perpetual_dr": null,
+      "perpetual_cr": 535
+     }
+    ]
+   },
+   {
+    "doc_no": "PCD7001-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินสดย่อย",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "เงินสดย่อยคงเหลือ 4,000 บาท",
+   "เงินฝากธนาคารเหลือ 15,465 บาท",
+   "ภาษีซื้อ 35 บาท เกิดที่ใบค่าใช้จ่าย ไม่ใช่ที่ใบเติมหรือใบคืนวง",
+   "สต็อก ลูกหนี้ และเจ้าหนี้ไม่เปลี่ยน"
+  ],
+  "pitfalls": [
+   "รับ/เพิ่ม วง คือใส่เงินเข้าวง ส่วนคืน/ลด วง คือเอาเงินออกจากวง เลือกให้ตรงทิศ"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "SML:CS-02"
+  ],
+  "title": "ยกเลิกใบเพิ่มหรือใบลดวงเงินสดย่อยที่บันทึกผิด",
+  "story": "วงเงินสดย่อยมีเงิน 3,000 บาท คุณแอนเพิ่มวง 2,000 บาทผิดยอดและลดวง 500 บาทผิดใบ จึงยกเลิกทั้งสองใบ",
+  "kind": "cancel",
+  "measures": [
+   {
+    "key": "petty",
+    "label": "เงินสดย่อยคงเหลือ (บาท)",
+    "opening": 3000
+   },
+   {
+    "key": "bank",
+    "label": "เงินฝากธนาคาร (บาท)",
+    "opening": 10000
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "3/1/70",
+    "doc_no": "PRM7001-003",
+    "doc_name": "รับ/เพิ่ม วงเงินสดย่อย",
+    "detail": "โอนเข้าวง 2,000 (ผิดยอด)",
+    "moves": {
+     "petty": {
+      "in": 2000,
+      "out": null,
+      "balance": 5000
+     },
+     "bank": {
+      "in": null,
+      "out": 2000,
+      "balance": 8000
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "3/1/70",
+    "doc_no": "PRMC7001-001",
+    "doc_name": "ยกเลิกรับ/เพิ่ม วงเงินสดย่อย",
+    "detail": "อ้างอิงใบเพิ่มวงข้างต้น",
+    "moves": {
+     "petty": {
+      "in": null,
+      "out": 2000,
+      "balance": 3000
+     },
+     "bank": {
+      "in": 2000,
+      "out": null,
+      "balance": 10000
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "4/1/70",
+    "doc_no": "PCD7001-002",
+    "doc_name": "คืน/ลด วงเงินสดย่อย",
+    "detail": "คืนเข้าธนาคาร 500 (ผิดใบ)",
+    "moves": {
+     "petty": {
+      "in": null,
+      "out": 500,
+      "balance": 2500
+     },
+     "bank": {
+      "in": 500,
+      "out": null,
+      "balance": 10500
+     }
+    }
+   },
+   {
+    "no": 4,
+    "date": "4/1/70",
+    "doc_no": "PCDC7001-001",
+    "doc_name": "ยกเลิกคืน/ลด วงเงินสดย่อย",
+    "detail": "อ้างอิงใบลดวงข้างต้น",
+    "moves": {
+     "petty": {
+      "in": 500,
+      "out": null,
+      "balance": 3000
+     },
+     "bank": {
+      "in": null,
+      "out": 500,
+      "balance": 10000
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "PRM7001-003",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินสดย่อย",
+      "periodic_dr": 2000,
+      "periodic_cr": null,
+      "perpetual_dr": 2000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": null,
+      "periodic_cr": 2000,
+      "perpetual_dr": null,
+      "perpetual_cr": 2000
+     }
+    ]
+   },
+   {
+    "doc_no": "PRMC7001-001",
+    "note": "รายการกลับอ้างถึงใบเดิมและลงวันที่ยกเลิก ไม่แก้หรือลบรายการเดิม",
+    "lines": [
+     {
+      "account": "เงินสดย่อย",
+      "periodic_dr": null,
+      "periodic_cr": 2000,
+      "perpetual_dr": null,
+      "perpetual_cr": 2000
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 2000,
+      "periodic_cr": null,
+      "perpetual_dr": 2000,
+      "perpetual_cr": null
+     }
+    ]
+   },
+   {
+    "doc_no": "PCD7001-002",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 500,
+      "periodic_cr": null,
+      "perpetual_dr": 500,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินสดย่อย",
+      "periodic_dr": null,
+      "periodic_cr": 500,
+      "perpetual_dr": null,
+      "perpetual_cr": 500
+     }
+    ]
+   },
+   {
+    "doc_no": "PCDC7001-001",
+    "note": "รายการกลับอ้างถึงใบเดิมและลงวันที่ยกเลิก ไม่แก้หรือลบรายการเดิม",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": null,
+      "periodic_cr": 500,
+      "perpetual_dr": null,
+      "perpetual_cr": 500
+     },
+     {
+      "account": "เงินสดย่อย",
+      "periodic_dr": 500,
+      "periodic_cr": null,
+      "perpetual_dr": 500,
+      "perpetual_cr": null
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "เงินสดย่อยกลับเป็น 3,000 บาท และธนาคารกลับเป็น 10,000 บาท",
+   "สต็อก หนี้ และภาษีไม่เปลี่ยน",
+   "ใบที่ยกเลิกในวันเดียวกับวันที่เอกสาร ยอดสุทธิเป็นศูนย์ บัญชีที่ผ่านรายการแล้วมีรายการกลับในวันเดียวกัน ถ้ายกเลิกก่อนถึงวันที่เอกสาร รายการกลับลงวันที่เอกสารเดิม"
+  ],
+  "pitfalls": [
+   "ถ้าต้องการคืนเงินของบิลที่จ่ายด้วยเงินสดย่อย ให้ยกเลิกที่ใบค่าใช้จ่ายอื่นๆ หรือบิลซื้อสดใบนั้น ไม่ใช่ยกเลิกใบเพิ่มวง",
+   "ยกเลิกได้เมื่อวันที่เอกสารและวันที่ยกเลิกอยู่ในงวดที่ยังไม่ล็อกทั้งคู่ และไม่มีเอกสารที่ยังใช้งานอ้างถึง ถ้างวดล็อกแล้วให้คงใบเดิม แล้วออกเอกสารกลับทางหรือปรับปรุงในงวดที่เปิด ห้ามลบเอกสาร"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "SML:CS-03"
+  ],
+  "title": "บันทึกรายได้อื่นๆ และค่าใช้จ่ายอื่นๆ ที่ไม่เกี่ยวกับสินค้า",
+  "story": "ร้านรับค่าเช่าพื้นที่ 1,000 บาท บวกภาษี 70 ผู้เช่าหัก ณ ที่จ่าย 5% เป็นเงิน 50 และโอนมา 1,020 บาท จากนั้นบันทึกค่าออกแบบป้ายแบบเงินเชื่อ 500 บวกภาษี 35 แล้วจ่ายภายหลังโดยหัก 3% เป็นเงิน 15",
+  "kind": "normal",
+  "measures": [
+   {
+    "key": "bank",
+    "label": "เงินฝากธนาคาร (บาท)",
+    "opening": 10000
+   },
+   {
+    "key": "ar",
+    "label": "ลูกหนี้ค้างรับ (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "ap",
+    "label": "เจ้าหนี้ค้างจ่าย (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "vs",
+    "label": "ภาษีขาย (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "vp",
+    "label": "ภาษีซื้อ (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "whta",
+    "label": "ภาษีถูกหัก ณ ที่จ่าย (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "whtp",
+    "label": "ภาษีหัก ณ ที่จ่ายรอนำส่ง (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "OI7001-001",
+    "doc_name": "รายได้อื่นๆ (เงินสด)",
+    "detail": "ค่าเช่า 1,000 + ภาษี 70 ถูกหัก 50 โอนเข้าจริง 1,020",
+    "moves": {
+     "bank": {
+      "in": 1020,
+      "out": null,
+      "balance": 11020
+     },
+     "vs": {
+      "in": 70,
+      "out": null,
+      "balance": 70
+     },
+     "whta": {
+      "in": 50,
+      "out": null,
+      "balance": 50
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "6/1/70",
+    "doc_no": "EPO7001-002",
+    "doc_name": "ค่าใช้จ่ายอื่นๆ (เงินเชื่อ)",
+    "detail": "ค่าออกแบบป้าย 500 + ภาษี 35 ตั้งเจ้าหนี้ 535",
+    "moves": {
+     "ap": {
+      "in": 535,
+      "out": null,
+      "balance": 535
+     },
+     "vp": {
+      "in": 35,
+      "out": null,
+      "balance": 35
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "20/1/70",
+    "doc_no": "DE7001-001",
+    "doc_name": "จ่ายชำระหนี้",
+    "detail": "หัก ณ ที่จ่าย 15 โอนออก 520 ปิดหนี้ 535",
+    "moves": {
+     "ap": {
+      "in": null,
+      "out": 535,
+      "balance": 0
+     },
+     "bank": {
+      "in": null,
+      "out": 520,
+      "balance": 10500
+     },
+     "whtp": {
+      "in": 15,
+      "out": null,
+      "balance": 15
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "OI7001-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 1020,
+      "periodic_cr": null,
+      "perpetual_dr": 1020,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีถูกหัก ณ ที่จ่าย",
+      "periodic_dr": 50,
+      "periodic_cr": null,
+      "perpetual_dr": 50,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้ค่าเช่า",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 70,
+      "perpetual_dr": null,
+      "perpetual_cr": 70
+     }
+    ]
+   },
+   {
+    "doc_no": "EPO7001-002",
+    "note": "",
+    "lines": [
+     {
+      "account": "ค่าใช้จ่าย (ค่าออกแบบป้าย)",
+      "periodic_dr": 500,
+      "periodic_cr": null,
+      "perpetual_dr": 500,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 35,
+      "periodic_cr": null,
+      "perpetual_dr": 35,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้",
+      "periodic_dr": null,
+      "periodic_cr": 535,
+      "perpetual_dr": null,
+      "perpetual_cr": 535
+     }
+    ]
+   },
+   {
+    "doc_no": "DE7001-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "เจ้าหนี้",
+      "periodic_dr": 535,
+      "periodic_cr": null,
+      "perpetual_dr": 535,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีหัก ณ ที่จ่ายรอนำส่ง",
+      "periodic_dr": null,
+      "periodic_cr": 15,
+      "perpetual_dr": null,
+      "perpetual_cr": 15
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": null,
+      "periodic_cr": 520,
+      "perpetual_dr": null,
+      "perpetual_cr": 520
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "เงินฝากธนาคาร 10,500 บาท",
+   "เจ้าหนี้เหลือ 0",
+   "ภาษีขาย 70 ภาษีซื้อ 35 ถูกหัก 50 และรอนำส่ง 15",
+   "สต็อกไม่เปลี่ยน"
+  ],
+  "pitfalls": [
+   "บันทึกหัก ณ ที่จ่ายในเอกสารนี้แล้ว ห้ามคีย์ซ้ำในระบบบัญชีอีก",
+   "ตรวจว่าเงินที่จ่ายจริงรวมกับภาษีหัก ณ ที่จ่ายเท่ากับยอดหนี้ มิฉะนั้นจะจ่ายเกิน"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "SML:CS-04"
+  ],
+  "title": "ยกเลิกรายได้อื่นๆ เงินเชื่อที่วางบิลและรับเงินไปแล้ว",
+  "story": "ร้านตั้งรายได้ค่าบริการเงินเชื่อ 1,000 บาท บวกภาษี 70 (ออกใบกำกับภาษีทันทีตอนตั้งใบรายได้) วางบิลและรับโอน 1,070 บาทแล้ว จึงพบว่าใบรายได้ผิดลูกค้า ต้องยกเลิกย้อนจากปลายทางกลับมาต้นทาง",
+  "kind": "cancel",
+  "measures": [
+   {
+    "key": "bank",
+    "label": "เงินฝากธนาคาร (บาท)",
+    "opening": 5000
+   },
+   {
+    "key": "ar",
+    "label": "ลูกหนี้ค้างรับ (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "vs",
+    "label": "ภาษีขาย (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "OI7001-002",
+    "doc_name": "รายได้อื่นๆ (เงินเชื่อ)",
+    "detail": "ค่าบริการ 1,000 + ภาษี 70",
+    "moves": {
+     "ar": {
+      "in": 1070,
+      "out": null,
+      "balance": 1070
+     },
+     "vs": {
+      "in": 70,
+      "out": null,
+      "balance": 70
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "10/1/70",
+    "doc_no": "ED7001-001",
+    "doc_name": "ใบวางบิล",
+    "detail": "วางบิล 1,070 ยอดหนี้ไม่เปลี่ยน",
+    "moves": {}
+   },
+   {
+    "no": 3,
+    "date": "15/1/70",
+    "doc_no": "EE7001-001",
+    "doc_name": "รับชำระหนี้",
+    "detail": "รับโอน 1,070",
+    "moves": {
+     "ar": {
+      "in": null,
+      "out": 1070,
+      "balance": 0
+     },
+     "bank": {
+      "in": 1070,
+      "out": null,
+      "balance": 6070
+     }
+    }
+   },
+   {
+    "no": 4,
+    "date": "16/1/70",
+    "doc_no": "EEC7001-001",
+    "doc_name": "ยกเลิกรับชำระหนี้",
+    "detail": "ยกเลิกใบรับเงินก่อน",
+    "moves": {
+     "ar": {
+      "in": 1070,
+      "out": null,
+      "balance": 1070
+     },
+     "bank": {
+      "in": null,
+      "out": 1070,
+      "balance": 5000
+     }
+    }
+   },
+   {
+    "no": 5,
+    "date": "16/1/70",
+    "doc_no": "EDC7001-001",
+    "doc_name": "ยกเลิกใบวางบิล",
+    "detail": "ยกเลิกใบวางบิลต่อ",
+    "moves": {}
+   },
+   {
+    "no": 6,
+    "date": "16/1/70",
+    "doc_no": "OIC7001-001",
+    "doc_name": "ยกเลิกรายได้อื่นๆ",
+    "detail": "ยกเลิกใบรายได้เป็นใบสุดท้าย",
+    "moves": {
+     "ar": {
+      "in": null,
+      "out": 1070,
+      "balance": 0
+     },
+     "vs": {
+      "in": null,
+      "out": 70,
+      "balance": 0
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "OI7001-002",
+    "note": "",
+    "lines": [
+     {
+      "account": "ลูกหนี้",
+      "periodic_dr": 1070,
+      "periodic_cr": null,
+      "perpetual_dr": 1070,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้ค่าบริการ",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 70,
+      "perpetual_dr": null,
+      "perpetual_cr": 70
+     }
+    ]
+   },
+   {
+    "doc_no": "ED7001-001",
+    "note": "เอกสารนี้ไม่ลงบัญชี",
+    "lines": []
+   },
+   {
+    "doc_no": "EE7001-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 1070,
+      "periodic_cr": null,
+      "perpetual_dr": 1070,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ลูกหนี้",
+      "periodic_dr": null,
+      "periodic_cr": 1070,
+      "perpetual_dr": null,
+      "perpetual_cr": 1070
+     }
+    ]
+   },
+   {
+    "doc_no": "EEC7001-001",
+    "note": "รายการกลับอ้างถึงใบเดิมและลงวันที่ยกเลิก ไม่แก้หรือลบรายการเดิม",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": null,
+      "periodic_cr": 1070,
+      "perpetual_dr": null,
+      "perpetual_cr": 1070
+     },
+     {
+      "account": "ลูกหนี้",
+      "periodic_dr": 1070,
+      "periodic_cr": null,
+      "perpetual_dr": 1070,
+      "perpetual_cr": null
+     }
+    ]
+   },
+   {
+    "doc_no": "EDC7001-001",
+    "note": "เอกสารนี้ไม่ลงบัญชี",
+    "lines": []
+   },
+   {
+    "doc_no": "OIC7001-001",
+    "note": "รายการกลับอ้างถึงใบเดิมและลงวันที่ยกเลิก ไม่แก้หรือลบรายการเดิม",
+    "lines": [
+     {
+      "account": "ลูกหนี้",
+      "periodic_dr": null,
+      "periodic_cr": 1070,
+      "perpetual_dr": null,
+      "perpetual_cr": 1070
+     },
+     {
+      "account": "รายได้ค่าบริการ",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": 70,
+      "periodic_cr": null,
+      "perpetual_dr": 70,
+      "perpetual_cr": null
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ลูกหนี้ 0 ภาษีขาย 0 และธนาคารกลับเป็น 5,000 บาท",
+   "สต็อกไม่เปลี่ยน",
+   "ยกเลิกคนละวัน ใบเดิมยังมีผลจนถึงวันก่อนยกเลิก รายงานของวันก่อนหน้าไม่เปลี่ยน บัญชีที่ผ่านรายการแล้วมีรายการกลับลงวันที่ยกเลิก (ยกเลิกก่อนถึงวันที่เอกสาร ลงวันที่เอกสารเดิม)",
+   "ยกเลิกต่างวันในเดือนเดียวกัน รายงานภาษีเดือนนั้นแสดงทั้งใบเดิมและใบยกเลิก สุทธิเป็นศูนย์"
+  ],
+  "pitfalls": [
+   "ลำดับคือ ยกเลิกรับชำระ ยกเลิกวางบิล แล้วจึงยกเลิกใบรายได้",
+   "ค่าใช้จ่ายอื่นๆ เงินเชื่อใช้ลำดับเดียวกันฝั่งเจ้าหนี้",
+   "การลดหนี้และเพิ่มหนี้บางส่วนดูในกรณีใบลดหนี้/เพิ่มหนี้",
+   "ยกเลิกได้เมื่อวันที่เอกสารและวันที่ยกเลิกอยู่ในงวดที่ยังไม่ล็อกทั้งคู่ และไม่มีเอกสารที่ยังใช้งานอ้างถึง ถ้างวดล็อกแล้วให้คงใบเดิม แล้วออกเอกสารกลับทางหรือปรับปรุงในงวดที่เปิด ห้ามลบเอกสาร",
+   "ถ้ายกเลิกข้ามเดือน ภาษีของเดือนเดิมคงไว้ แล้วปรับด้วยใบลดหนี้ (ฝั่งขายในเดือนที่ออก ฝั่งซื้อในเดือนที่ได้รับ)"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "SML:CS-05"
+  ],
+  "title": "ใบลดหนี้และใบเพิ่มหนี้ของรายได้อื่นๆ และค่าใช้จ่ายอื่นๆ",
+  "story": "ร้านมีบิลค่าบริการเงินเชื่อ 5,000 บาท บวกภาษี 350 (ออกใบกำกับภาษีทันทีตอนตั้งบิล) แล้วลด 1,000 และคิดเพิ่ม 500 (ก่อนภาษี) ส่วนบิลค่าอินเทอร์เน็ตเงินเชื่อ 3,000 บวกภาษี 210 ถูกลด 500 และเรียกเพิ่ม 1,000 ปิดท้ายด้วยการลดหนี้รายได้แบบคืนเงินสด 100 บวกภาษี 7",
+  "kind": "return",
+  "measures": [
+   {
+    "key": "cash",
+    "label": "เงินสด (บาท)",
+    "opening": 2000
+   },
+   {
+    "key": "ar",
+    "label": "ลูกหนี้ค้างรับ (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "ap",
+    "label": "เจ้าหนี้ค้างจ่าย (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "vs",
+    "label": "ภาษีขาย (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "vp",
+    "label": "ภาษีซื้อ (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "OI7001-003",
+    "doc_name": "รายได้อื่นๆ (เงินเชื่อ)",
+    "detail": "ค่าบริการ 5,000 + ภาษี 350",
+    "moves": {
+     "ar": {
+      "in": 5350,
+      "out": null,
+      "balance": 5350
+     },
+     "vs": {
+      "in": 350,
+      "out": null,
+      "balance": 350
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "8/1/70",
+    "doc_no": "OCN7001-001",
+    "doc_name": "ลดหนี้รายได้อื่นๆ (เงินเชื่อ)",
+    "detail": "ลด 1,000 + ภาษี 70",
+    "moves": {
+     "ar": {
+      "in": null,
+      "out": 1070,
+      "balance": 4280
+     },
+     "vs": {
+      "in": null,
+      "out": 70,
+      "balance": 280
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "9/1/70",
+    "doc_no": "ODN7001-001",
+    "doc_name": "เพิ่มหนี้รายได้อื่นๆ (เงินเชื่อ)",
+    "detail": "เพิ่ม 500 + ภาษี 35",
+    "moves": {
+     "ar": {
+      "in": 535,
+      "out": null,
+      "balance": 4815
+     },
+     "vs": {
+      "in": 35,
+      "out": null,
+      "balance": 315
+     }
+    }
+   },
+   {
+    "no": 4,
+    "date": "10/1/70",
+    "doc_no": "EPO7001-003",
+    "doc_name": "ค่าใช้จ่ายอื่นๆ (เงินเชื่อ)",
+    "detail": "อินเทอร์เน็ต 3,000 + ภาษี 210",
+    "moves": {
+     "ap": {
+      "in": 3210,
+      "out": null,
+      "balance": 3210
+     },
+     "vp": {
+      "in": 210,
+      "out": null,
+      "balance": 210
+     }
+    }
+   },
+   {
+    "no": 5,
+    "date": "12/1/70",
+    "doc_no": "EPC7001-001",
+    "doc_name": "ลดหนี้ค่าใช้จ่ายอื่นๆ (เงินเชื่อ)",
+    "detail": "ลด 500 + ภาษี 35",
+    "moves": {
+     "ap": {
+      "in": null,
+      "out": 535,
+      "balance": 2675
+     },
+     "vp": {
+      "in": null,
+      "out": 35,
+      "balance": 175
+     }
+    }
+   },
+   {
+    "no": 6,
+    "date": "13/1/70",
+    "doc_no": "EPD7001-001",
+    "doc_name": "เพิ่มหนี้ค่าใช้จ่ายอื่นๆ (เงินเชื่อ)",
+    "detail": "เพิ่ม 1,000 + ภาษี 70",
+    "moves": {
+     "ap": {
+      "in": 1070,
+      "out": null,
+      "balance": 3745
+     },
+     "vp": {
+      "in": 70,
+      "out": null,
+      "balance": 245
+     }
+    }
+   },
+   {
+    "no": 7,
+    "date": "15/1/70",
+    "doc_no": "OCN7001-002",
+    "doc_name": "ลดหนี้รายได้อื่นๆ (เงินสด)",
+    "detail": "คืนเงินสด 100 + ภาษี 7",
+    "moves": {
+     "cash": {
+      "in": null,
+      "out": 107,
+      "balance": 1893
+     },
+     "vs": {
+      "in": null,
+      "out": 7,
+      "balance": 308
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "OI7001-003",
+    "note": "",
+    "lines": [
+     {
+      "account": "ลูกหนี้",
+      "periodic_dr": 5350,
+      "periodic_cr": null,
+      "perpetual_dr": 5350,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้ค่าบริการ",
+      "periodic_dr": null,
+      "periodic_cr": 5000,
+      "perpetual_dr": null,
+      "perpetual_cr": 5000
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 350,
+      "perpetual_dr": null,
+      "perpetual_cr": 350
+     }
+    ]
+   },
+   {
+    "doc_no": "OCN7001-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "รายได้ค่าบริการ",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": 70,
+      "periodic_cr": null,
+      "perpetual_dr": 70,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ลูกหนี้",
+      "periodic_dr": null,
+      "periodic_cr": 1070,
+      "perpetual_dr": null,
+      "perpetual_cr": 1070
+     }
+    ]
+   },
+   {
+    "doc_no": "ODN7001-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "ลูกหนี้",
+      "periodic_dr": 535,
+      "periodic_cr": null,
+      "perpetual_dr": 535,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้ค่าบริการ",
+      "periodic_dr": null,
+      "periodic_cr": 500,
+      "perpetual_dr": null,
+      "perpetual_cr": 500
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 35,
+      "perpetual_dr": null,
+      "perpetual_cr": 35
+     }
+    ]
+   },
+   {
+    "doc_no": "EPO7001-003",
+    "note": "",
+    "lines": [
+     {
+      "account": "ค่าใช้จ่าย (ค่าอินเทอร์เน็ต)",
+      "periodic_dr": 3000,
+      "periodic_cr": null,
+      "perpetual_dr": 3000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 210,
+      "periodic_cr": null,
+      "perpetual_dr": 210,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้",
+      "periodic_dr": null,
+      "periodic_cr": 3210,
+      "perpetual_dr": null,
+      "perpetual_cr": 3210
+     }
+    ]
+   },
+   {
+    "doc_no": "EPC7001-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "เจ้าหนี้",
+      "periodic_dr": 535,
+      "periodic_cr": null,
+      "perpetual_dr": 535,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ค่าใช้จ่าย (ค่าอินเทอร์เน็ต)",
+      "periodic_dr": null,
+      "periodic_cr": 500,
+      "perpetual_dr": null,
+      "perpetual_cr": 500
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": null,
+      "periodic_cr": 35,
+      "perpetual_dr": null,
+      "perpetual_cr": 35
+     }
+    ]
+   },
+   {
+    "doc_no": "EPD7001-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "ค่าใช้จ่าย (ค่าอินเทอร์เน็ต)",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 70,
+      "periodic_cr": null,
+      "perpetual_dr": 70,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้",
+      "periodic_dr": null,
+      "periodic_cr": 1070,
+      "perpetual_dr": null,
+      "perpetual_cr": 1070
+     }
+    ]
+   },
+   {
+    "doc_no": "OCN7001-002",
+    "note": "",
+    "lines": [
+     {
+      "account": "รายได้ค่าบริการ",
+      "periodic_dr": 100,
+      "periodic_cr": null,
+      "perpetual_dr": 100,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": 7,
+      "periodic_cr": null,
+      "perpetual_dr": 7,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินสด",
+      "periodic_dr": null,
+      "periodic_cr": 107,
+      "perpetual_dr": null,
+      "perpetual_cr": 107
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ลูกหนี้ 4,815 บาท",
+   "เจ้าหนี้ 3,745 บาท",
+   "ภาษีขาย 308 ภาษีซื้อ 245 และเงินสด 1,893 บาท",
+   "สต็อกไม่เปลี่ยน"
+  ],
+  "pitfalls": [
+   "เลือกประเภทเงินสดหรือเงินเชื่อให้ตรง: เงินเชื่อปรับยอดหนี้ เงินสดต้องกรอกช่องคืนเงินหรือรับเงินเพิ่ม"
+  ],
+  "unknown": [
+   "ภาษีหัก ณ ที่จ่ายบนใบลดหนี้/เพิ่มหนี้ไม่ได้รวมในตัวอย่างนี้"
+  ]
+ },
+ {
+  "src_ids": [
+   "SML:CS-06"
+  ],
+  "title": "ยกเลิกเอกสารรายได้อื่นๆ และค่าใช้จ่ายอื่นๆ ทั้งใบหลัก ใบลดหนี้ และใบเพิ่มหนี้",
+  "story": "รายได้ค่าบริการ 1,000 บาท ลด 200 เพิ่ม 100 และค่าใช้จ่าย 400 บาท ลด 100 เพิ่ม 200 (ก่อนภาษี 7% ทั้งหมด เงินเชื่อ ฝั่งรายได้ออกใบกำกับภาษีทันทีตอนตั้งเอกสาร) ทุกใบคีย์ผิดคู่ค้า จึงยกเลิกใบปรับก่อนแล้วยกเลิกใบหลัก",
+  "kind": "cancel",
+  "measures": [
+   {
+    "key": "ar",
+    "label": "ลูกหนี้ค้างรับ (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "ap",
+    "label": "เจ้าหนี้ค้างจ่าย (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "vs",
+    "label": "ภาษีขาย (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "vp",
+    "label": "ภาษีซื้อ (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "OI7001-004",
+    "doc_name": "รายได้อื่นๆ",
+    "detail": "1,000 + ภาษี 70",
+    "moves": {
+     "ar": {
+      "in": 1070,
+      "out": null,
+      "balance": 1070
+     },
+     "vs": {
+      "in": 70,
+      "out": null,
+      "balance": 70
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "6/1/70",
+    "doc_no": "OCN7001-003",
+    "doc_name": "ลดหนี้รายได้อื่นๆ",
+    "detail": "200 + ภาษี 14",
+    "moves": {
+     "ar": {
+      "in": null,
+      "out": 214,
+      "balance": 856
+     },
+     "vs": {
+      "in": null,
+      "out": 14,
+      "balance": 56
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "6/1/70",
+    "doc_no": "ODN7001-002",
+    "doc_name": "เพิ่มหนี้รายได้อื่นๆ",
+    "detail": "100 + ภาษี 7",
+    "moves": {
+     "ar": {
+      "in": 107,
+      "out": null,
+      "balance": 963
+     },
+     "vs": {
+      "in": 7,
+      "out": null,
+      "balance": 63
+     }
+    }
+   },
+   {
+    "no": 4,
+    "date": "7/1/70",
+    "doc_no": "EPO7001-004",
+    "doc_name": "ค่าใช้จ่ายอื่นๆ",
+    "detail": "400 + ภาษี 28",
+    "moves": {
+     "ap": {
+      "in": 428,
+      "out": null,
+      "balance": 428
+     },
+     "vp": {
+      "in": 28,
+      "out": null,
+      "balance": 28
+     }
+    }
+   },
+   {
+    "no": 5,
+    "date": "7/1/70",
+    "doc_no": "EPC7001-002",
+    "doc_name": "ลดหนี้ค่าใช้จ่ายอื่นๆ",
+    "detail": "100 + ภาษี 7",
+    "moves": {
+     "ap": {
+      "in": null,
+      "out": 107,
+      "balance": 321
+     },
+     "vp": {
+      "in": null,
+      "out": 7,
+      "balance": 21
+     }
+    }
+   },
+   {
+    "no": 6,
+    "date": "7/1/70",
+    "doc_no": "EPD7001-002",
+    "doc_name": "เพิ่มหนี้ค่าใช้จ่ายอื่นๆ",
+    "detail": "200 + ภาษี 14",
+    "moves": {
+     "ap": {
+      "in": 214,
+      "out": null,
+      "balance": 535
+     },
+     "vp": {
+      "in": 14,
+      "out": null,
+      "balance": 35
+     }
+    }
+   },
+   {
+    "no": 7,
+    "date": "8/1/70",
+    "doc_no": "ODNC7001-001",
+    "doc_name": "ยกเลิกเพิ่มหนี้รายได้อื่นๆ",
+    "detail": "อ้างใบเพิ่มหนี้",
+    "moves": {
+     "ar": {
+      "in": null,
+      "out": 107,
+      "balance": 856
+     },
+     "vs": {
+      "in": null,
+      "out": 7,
+      "balance": 56
+     }
+    }
+   },
+   {
+    "no": 8,
+    "date": "8/1/70",
+    "doc_no": "OCNC7001-001",
+    "doc_name": "ยกเลิกลดหนี้รายได้อื่นๆ",
+    "detail": "อ้างใบลดหนี้",
+    "moves": {
+     "ar": {
+      "in": 214,
+      "out": null,
+      "balance": 1070
+     },
+     "vs": {
+      "in": 14,
+      "out": null,
+      "balance": 70
+     }
+    }
+   },
+   {
+    "no": 9,
+    "date": "8/1/70",
+    "doc_no": "OIC7001-002",
+    "doc_name": "ยกเลิกรายได้อื่นๆ",
+    "detail": "อ้างใบรายได้",
+    "moves": {
+     "ar": {
+      "in": null,
+      "out": 1070,
+      "balance": 0
+     },
+     "vs": {
+      "in": null,
+      "out": 70,
+      "balance": 0
+     }
+    }
+   },
+   {
+    "no": 10,
+    "date": "9/1/70",
+    "doc_no": "EPDC7001-001",
+    "doc_name": "ยกเลิกเพิ่มหนี้ค่าใช้จ่ายอื่นๆ",
+    "detail": "อ้างใบเพิ่มหนี้",
+    "moves": {
+     "ap": {
+      "in": null,
+      "out": 214,
+      "balance": 321
+     },
+     "vp": {
+      "in": null,
+      "out": 14,
+      "balance": 21
+     }
+    }
+   },
+   {
+    "no": 11,
+    "date": "9/1/70",
+    "doc_no": "EPCC7001-001",
+    "doc_name": "ยกเลิกลดหนี้ค่าใช้จ่ายอื่นๆ",
+    "detail": "อ้างใบลดหนี้",
+    "moves": {
+     "ap": {
+      "in": 107,
+      "out": null,
+      "balance": 428
+     },
+     "vp": {
+      "in": 7,
+      "out": null,
+      "balance": 28
+     }
+    }
+   },
+   {
+    "no": 12,
+    "date": "9/1/70",
+    "doc_no": "EPOC7001-001",
+    "doc_name": "ยกเลิกค่าใช้จ่ายอื่นๆ",
+    "detail": "อ้างใบค่าใช้จ่าย",
+    "moves": {
+     "ap": {
+      "in": null,
+      "out": 428,
+      "balance": 0
+     },
+     "vp": {
+      "in": null,
+      "out": 28,
+      "balance": 0
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "OI7001-004",
+    "note": "",
+    "lines": [
+     {
+      "account": "ลูกหนี้",
+      "periodic_dr": 1070,
+      "periodic_cr": null,
+      "perpetual_dr": 1070,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้ค่าบริการ",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 70,
+      "perpetual_dr": null,
+      "perpetual_cr": 70
+     }
+    ]
+   },
+   {
+    "doc_no": "OCN7001-003",
+    "note": "",
+    "lines": [
+     {
+      "account": "รายได้ค่าบริการ",
+      "periodic_dr": 200,
+      "periodic_cr": null,
+      "perpetual_dr": 200,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": 14,
+      "periodic_cr": null,
+      "perpetual_dr": 14,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ลูกหนี้",
+      "periodic_dr": null,
+      "periodic_cr": 214,
+      "perpetual_dr": null,
+      "perpetual_cr": 214
+     }
+    ]
+   },
+   {
+    "doc_no": "ODN7001-002",
+    "note": "",
+    "lines": [
+     {
+      "account": "ลูกหนี้",
+      "periodic_dr": 107,
+      "periodic_cr": null,
+      "perpetual_dr": 107,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้ค่าบริการ",
+      "periodic_dr": null,
+      "periodic_cr": 100,
+      "perpetual_dr": null,
+      "perpetual_cr": 100
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 7,
+      "perpetual_dr": null,
+      "perpetual_cr": 7
+     }
+    ]
+   },
+   {
+    "doc_no": "EPO7001-004",
+    "note": "",
+    "lines": [
+     {
+      "account": "ค่าใช้จ่าย (ค่าบริการ)",
+      "periodic_dr": 400,
+      "periodic_cr": null,
+      "perpetual_dr": 400,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 28,
+      "periodic_cr": null,
+      "perpetual_dr": 28,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้",
+      "periodic_dr": null,
+      "periodic_cr": 428,
+      "perpetual_dr": null,
+      "perpetual_cr": 428
+     }
+    ]
+   },
+   {
+    "doc_no": "EPC7001-002",
+    "note": "",
+    "lines": [
+     {
+      "account": "เจ้าหนี้",
+      "periodic_dr": 107,
+      "periodic_cr": null,
+      "perpetual_dr": 107,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ค่าใช้จ่าย (ค่าบริการ)",
+      "periodic_dr": null,
+      "periodic_cr": 100,
+      "perpetual_dr": null,
+      "perpetual_cr": 100
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": null,
+      "periodic_cr": 7,
+      "perpetual_dr": null,
+      "perpetual_cr": 7
+     }
+    ]
+   },
+   {
+    "doc_no": "EPD7001-002",
+    "note": "",
+    "lines": [
+     {
+      "account": "ค่าใช้จ่าย (ค่าบริการ)",
+      "periodic_dr": 200,
+      "periodic_cr": null,
+      "perpetual_dr": 200,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 14,
+      "periodic_cr": null,
+      "perpetual_dr": 14,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้",
+      "periodic_dr": null,
+      "periodic_cr": 214,
+      "perpetual_dr": null,
+      "perpetual_cr": 214
+     }
+    ]
+   },
+   {
+    "doc_no": "ODNC7001-001",
+    "note": "รายการกลับอ้างถึงใบเดิมและลงวันที่ยกเลิก ไม่แก้หรือลบรายการเดิม",
+    "lines": [
+     {
+      "account": "ลูกหนี้",
+      "periodic_dr": null,
+      "periodic_cr": 107,
+      "perpetual_dr": null,
+      "perpetual_cr": 107
+     },
+     {
+      "account": "รายได้ค่าบริการ",
+      "periodic_dr": 100,
+      "periodic_cr": null,
+      "perpetual_dr": 100,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": 7,
+      "periodic_cr": null,
+      "perpetual_dr": 7,
+      "perpetual_cr": null
+     }
+    ]
+   },
+   {
+    "doc_no": "OCNC7001-001",
+    "note": "รายการกลับอ้างถึงใบเดิมและลงวันที่ยกเลิก ไม่แก้หรือลบรายการเดิม",
+    "lines": [
+     {
+      "account": "รายได้ค่าบริการ",
+      "periodic_dr": null,
+      "periodic_cr": 200,
+      "perpetual_dr": null,
+      "perpetual_cr": 200
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 14,
+      "perpetual_dr": null,
+      "perpetual_cr": 14
+     },
+     {
+      "account": "ลูกหนี้",
+      "periodic_dr": 214,
+      "periodic_cr": null,
+      "perpetual_dr": 214,
+      "perpetual_cr": null
+     }
+    ]
+   },
+   {
+    "doc_no": "OIC7001-002",
+    "note": "รายการกลับอ้างถึงใบเดิมและลงวันที่ยกเลิก ไม่แก้หรือลบรายการเดิม",
+    "lines": [
+     {
+      "account": "ลูกหนี้",
+      "periodic_dr": null,
+      "periodic_cr": 1070,
+      "perpetual_dr": null,
+      "perpetual_cr": 1070
+     },
+     {
+      "account": "รายได้ค่าบริการ",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": 70,
+      "periodic_cr": null,
+      "perpetual_dr": 70,
+      "perpetual_cr": null
+     }
+    ]
+   },
+   {
+    "doc_no": "EPDC7001-001",
+    "note": "รายการกลับอ้างถึงใบเดิมและลงวันที่ยกเลิก ไม่แก้หรือลบรายการเดิม",
+    "lines": [
+     {
+      "account": "ค่าใช้จ่าย (ค่าบริการ)",
+      "periodic_dr": null,
+      "periodic_cr": 200,
+      "perpetual_dr": null,
+      "perpetual_cr": 200
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": null,
+      "periodic_cr": 14,
+      "perpetual_dr": null,
+      "perpetual_cr": 14
+     },
+     {
+      "account": "เจ้าหนี้",
+      "periodic_dr": 214,
+      "periodic_cr": null,
+      "perpetual_dr": 214,
+      "perpetual_cr": null
+     }
+    ]
+   },
+   {
+    "doc_no": "EPCC7001-001",
+    "note": "รายการกลับอ้างถึงใบเดิมและลงวันที่ยกเลิก ไม่แก้หรือลบรายการเดิม",
+    "lines": [
+     {
+      "account": "เจ้าหนี้",
+      "periodic_dr": null,
+      "periodic_cr": 107,
+      "perpetual_dr": null,
+      "perpetual_cr": 107
+     },
+     {
+      "account": "ค่าใช้จ่าย (ค่าบริการ)",
+      "periodic_dr": 100,
+      "periodic_cr": null,
+      "perpetual_dr": 100,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 7,
+      "periodic_cr": null,
+      "perpetual_dr": 7,
+      "perpetual_cr": null
+     }
+    ]
+   },
+   {
+    "doc_no": "EPOC7001-001",
+    "note": "รายการกลับอ้างถึงใบเดิมและลงวันที่ยกเลิก ไม่แก้หรือลบรายการเดิม",
+    "lines": [
+     {
+      "account": "ค่าใช้จ่าย (ค่าบริการ)",
+      "periodic_dr": null,
+      "periodic_cr": 400,
+      "perpetual_dr": null,
+      "perpetual_cr": 400
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": null,
+      "periodic_cr": 28,
+      "perpetual_dr": null,
+      "perpetual_cr": 28
+     },
+     {
+      "account": "เจ้าหนี้",
+      "periodic_dr": 428,
+      "periodic_cr": null,
+      "perpetual_dr": 428,
+      "perpetual_cr": null
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ลูกหนี้ เจ้าหนี้ ภาษีขาย และภาษีซื้อกลับเป็น 0 ทั้งหมด",
+   "สต็อกไม่เปลี่ยน",
+   "หลังยกเลิกให้เปิดรายงานภาษีซื้อ ภาษีขาย และหัก ณ ที่จ่ายตรวจซ้ำ",
+   "ยกเลิกคนละวัน ใบเดิมยังมีผลจนถึงวันก่อนยกเลิก รายงานของวันก่อนหน้าไม่เปลี่ยน บัญชีที่ผ่านรายการแล้วมีรายการกลับลงวันที่ยกเลิก (ยกเลิกก่อนถึงวันที่เอกสาร ลงวันที่เอกสารเดิม)",
+   "ยกเลิกต่างวันในเดือนเดียวกัน รายงานภาษีเดือนนั้นแสดงทั้งใบเดิมและใบยกเลิก สุทธิเป็นศูนย์"
+  ],
+  "pitfalls": [
+   "ใบที่วางบิลหรือชำระแล้ว ต้องยกเลิกใบชำระและใบวางบิลก่อน",
+   "ถ้าจ่ายด้วยเช็คที่ผ่านธนาคารแล้ว ต้องยกเลิกเช็คจ่ายผ่านก่อน",
+   "ถ้าเป็นแบบเงินสด การยกเลิกจะกลับเงินสด เงินสดย่อย เงินโอน หรือเช็คตามช่องทางเดิม",
+   "ยกเลิกได้เมื่อวันที่เอกสารและวันที่ยกเลิกอยู่ในงวดที่ยังไม่ล็อกทั้งคู่ และไม่มีเอกสารที่ยังใช้งานอ้างถึง ถ้างวดล็อกแล้วให้คงใบเดิม แล้วออกเอกสารกลับทางหรือปรับปรุงในงวดที่เปิด ห้ามลบเอกสาร",
+   "ถ้ายกเลิกข้ามเดือน ภาษีของเดือนเดิมคงไว้ แล้วปรับด้วยใบลดหนี้ (ฝั่งขายในเดือนที่ออก ฝั่งซื้อในเดือนที่ได้รับ)"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "WEB:CS-01"
+  ],
+  "title": "ลูกค้าจ่ายบิลเดียวเป็นเงินสดบางส่วนและโอนบางส่วน",
+  "story": "ลูกค้ามีบิลขายสินค้าค้าง 1,070 บาท จ่ายเงินสด 500 บาท และโอนเข้าธนาคาร 570 บาทในครั้งเดียว",
+  "kind": "partial",
+  "measures": [
+   {
+    "key": "ar",
+    "label": "ลูกหนี้ค้างรับ (บาท)",
+    "opening": 1070
+   },
+   {
+    "key": "cash",
+    "label": "เงินสด (บาท)",
+    "opening": 1000
+   },
+   {
+    "key": "bank",
+    "label": "เงินฝากธนาคาร (บาท)",
+    "opening": 5000
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "EE7001-002",
+    "doc_name": "รับชำระหนี้หลายช่องทาง",
+    "detail": "เงินสด 500 + โอน 570",
+    "moves": {
+     "ar": {
+      "in": null,
+      "out": 1070,
+      "balance": 0
+     },
+     "cash": {
+      "in": 500,
+      "out": null,
+      "balance": 1500
+     },
+     "bank": {
+      "in": 570,
+      "out": null,
+      "balance": 5570
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "EE7001-002",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินสด",
+      "periodic_dr": 500,
+      "periodic_cr": null,
+      "perpetual_dr": 500,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 570,
+      "periodic_cr": null,
+      "perpetual_dr": 570,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ลูกหนี้",
+      "periodic_dr": null,
+      "periodic_cr": 1070,
+      "perpetual_dr": null,
+      "perpetual_cr": 1070
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ลูกหนี้เหลือ 0",
+   "เงินสด 1,500 บาท และธนาคาร 5,570 บาท",
+   "สต็อกไม่เปลี่ยน",
+   "ไม่เกิดภาษีขายใหม่ตอนรับเงิน เพราะภาษีของบิลขายสินค้าเกิดตั้งแต่วันขาย"
+  ],
+  "pitfalls": [
+   "อย่าบันทึกทั้งบิลเป็นเงินสดอย่างเดียวหรือโอนอย่างเดียว จะทำให้นับเงินสดและกระทบยอดธนาคารไม่ตรง",
+   "ถ้าเป็นบิลบริการที่ภาษีขายยังไม่ถึงกำหนด ต้องย้ายภาษีขายตามสัดส่วนเงินที่รับ"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "WEB:CS-02"
+  ],
+  "title": "ตรวจนับเงินสดตอนปิดวันแล้วเงินขาด",
+  "story": "ระบบแสดงเงินสด 5,000 บาท พนักงานนับจริงได้ 4,950 บาท ตรวจใบเสร็จและใบคืนเงินแล้วยังขาด 50 บาท จึงปรับปรุง",
+  "kind": "problem",
+  "measures": [
+   {
+    "key": "cash",
+    "label": "เงินสด (บาท)",
+    "opening": 5000
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "31/1/70",
+    "doc_no": "CHK7001-001",
+    "doc_name": "ตรวจนับเงินสด",
+    "detail": "นับได้ 4,950 เทียบกับรายงาน 5,000 ยังไม่ปรับยอด",
+    "moves": {}
+   },
+   {
+    "no": 2,
+    "date": "31/1/70",
+    "doc_no": "ADJ7001-001",
+    "doc_name": "ปรับปรุงเงินสดขาด",
+    "detail": "ปรับเงินสดในระบบให้ตรงเงินจริง",
+    "moves": {
+     "cash": {
+      "in": null,
+      "out": 50,
+      "balance": 4950
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "CHK7001-001",
+    "note": "ขั้นตรวจสอบ ยังไม่ลงบัญชี",
+    "lines": []
+   },
+   {
+    "doc_no": "ADJ7001-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินสดขาด/เกิน",
+      "periodic_dr": 50,
+      "periodic_cr": null,
+      "perpetual_dr": 50,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินสด",
+      "periodic_dr": null,
+      "periodic_cr": 50,
+      "perpetual_dr": null,
+      "perpetual_cr": 50
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "เงินสดในระบบ 4,950 บาท ตรงกับเงินจริง",
+   "สต็อกไม่เปลี่ยน"
+  ],
+  "pitfalls": [
+   "ก่อนปรับยอด ให้ไล่ดูการทอนเงิน การคืนเงินสด การเลือกช่องทางรับเงินผิด และการหยิบเงินไปซื้อของโดยไม่ได้บันทึก"
+  ],
+  "unknown": [
+   "แหล่งข้อมูลไม่ระบุเลขผังบัญชีของเงินสดขาด/เกิน และไม่ระบุผลทางภาษี",
+   "แหล่งข้อมูลไม่ระบุว่าใช้เอกสารชนิดใดปรับปรุง เลขที่ในตัวอย่างเป็นเลขสมมติ"
+  ]
+ }
+]

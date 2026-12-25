@@ -1,0 +1,2892 @@
+[
+ {
+  "src_ids": [
+   "SML:BK-01"
+  ],
+  "title": "ฝากเงินสด โอนระหว่างบัญชี ถอนเงิน และยกเลิกการโอน",
+  "story": "ร้านมีเงินสด 8,000 บาท บัญชีหลัก 10,000 บาท บัญชีที่สอง 2,000 บาท นำเงินสด 3,000 ฝาก โอน 2,000 ไปบัญชีที่สอง (ค่าธรรมเนียม 15) ถอน 500 แล้วพบว่าโอนผิดจึงยกเลิกใบโอน",
+  "kind": "normal",
+  "measures": [
+   {
+    "key": "cash",
+    "label": "เงินสด (บาท)",
+    "opening": 8000
+   },
+   {
+    "key": "bank",
+    "label": "บัญชีเงินฝากหลัก (บาท)",
+    "opening": 10000
+   },
+   {
+    "key": "bank2",
+    "label": "บัญชีเงินฝากที่สอง (บาท)",
+    "opening": 2000
+   },
+   {
+    "key": "fee",
+    "label": "ค่าธรรมเนียมธนาคาร (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "2/1/70",
+    "doc_no": "CPI7001-001",
+    "doc_name": "บันทึกฝากเงิน",
+    "detail": "นำเงินสด 3,000 เข้าบัญชีหลัก",
+    "moves": {
+     "cash": {
+      "in": null,
+      "out": 3000,
+      "balance": 5000
+     },
+     "bank": {
+      "in": 3000,
+      "out": null,
+      "balance": 13000
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "3/1/70",
+    "doc_no": "TM7001-001",
+    "doc_name": "บันทึกโอนเงินระหว่างธนาคาร",
+    "detail": "โอน 2,000 ค่าธรรมเนียม 15 หักจากบัญชีต้นทาง",
+    "moves": {
+     "bank": {
+      "in": null,
+      "out": 2015,
+      "balance": 10985
+     },
+     "bank2": {
+      "in": 2000,
+      "out": null,
+      "balance": 4000
+     },
+     "fee": {
+      "in": 15,
+      "out": null,
+      "balance": 15
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "4/1/70",
+    "doc_no": "CWD7001-001",
+    "doc_name": "บันทึกถอนเงิน",
+    "detail": "ถอน 500 เป็นเงินสด",
+    "moves": {
+     "bank": {
+      "in": null,
+      "out": 500,
+      "balance": 10485
+     },
+     "cash": {
+      "in": 500,
+      "out": null,
+      "balance": 5500
+     }
+    }
+   },
+   {
+    "no": 4,
+    "date": "5/1/70",
+    "doc_no": "TMC7001-001",
+    "doc_name": "บันทึกยกเลิกโอนเงินระหว่างธนาคาร",
+    "detail": "อ้างอิงใบโอนเดิม",
+    "moves": {
+     "bank": {
+      "in": 2015,
+      "out": null,
+      "balance": 12500
+     },
+     "bank2": {
+      "in": null,
+      "out": 2000,
+      "balance": 2000
+     },
+     "fee": {
+      "in": null,
+      "out": 15,
+      "balance": 0
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "CPI7001-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 3000,
+      "periodic_cr": null,
+      "perpetual_dr": 3000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินสด",
+      "periodic_dr": null,
+      "periodic_cr": 3000,
+      "perpetual_dr": null,
+      "perpetual_cr": 3000
+     }
+    ]
+   },
+   {
+    "doc_no": "TM7001-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร (บัญชีที่สอง)",
+      "periodic_dr": 2000,
+      "periodic_cr": null,
+      "perpetual_dr": 2000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ค่าธรรมเนียมธนาคาร",
+      "periodic_dr": 15,
+      "periodic_cr": null,
+      "perpetual_dr": 15,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": null,
+      "periodic_cr": 2015,
+      "perpetual_dr": null,
+      "perpetual_cr": 2015
+     }
+    ]
+   },
+   {
+    "doc_no": "CWD7001-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินสด",
+      "periodic_dr": 500,
+      "periodic_cr": null,
+      "perpetual_dr": 500,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": null,
+      "periodic_cr": 500,
+      "perpetual_dr": null,
+      "perpetual_cr": 500
+     }
+    ]
+   },
+   {
+    "doc_no": "TMC7001-001",
+    "note": "รายการกลับอ้างถึงใบเดิมและลงวันที่ยกเลิก ไม่แก้หรือลบรายการเดิม",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร (บัญชีที่สอง)",
+      "periodic_dr": null,
+      "periodic_cr": 2000,
+      "perpetual_dr": null,
+      "perpetual_cr": 2000
+     },
+     {
+      "account": "ค่าธรรมเนียมธนาคาร",
+      "periodic_dr": null,
+      "periodic_cr": 15,
+      "perpetual_dr": null,
+      "perpetual_cr": 15
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 2015,
+      "periodic_cr": null,
+      "perpetual_dr": 2015,
+      "perpetual_cr": null
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "เงินสด 5,500 บาท",
+   "บัญชีหลัก 12,500 บาท บัญชีที่สองกลับเป็น 2,000 บาท",
+   "ค่าธรรมเนียมกลับเป็น 0",
+   "สต็อก หนี้ และภาษีไม่เปลี่ยน",
+   "ยกเลิกคนละวัน ใบเดิมยังมีผลจนถึงวันก่อนยกเลิก รายงานของวันก่อนหน้าไม่เปลี่ยน บัญชีที่ผ่านรายการแล้วมีรายการกลับลงวันที่ยกเลิก (ยกเลิกก่อนถึงวันที่เอกสาร ลงวันที่เอกสารเดิม)"
+  ],
+  "pitfalls": [
+   "ห้ามใช้บันทึกฝากเงินนำฝากเช็คของลูกค้า เพราะสถานะเช็คในทะเบียนจะไม่เปลี่ยน",
+   "ลืมใส่ค่าธรรมเนียมโอน ยอดจะไม่ตรงกับรายการเดินบัญชี",
+   "ยกเลิกได้เมื่อวันที่เอกสารและวันที่ยกเลิกอยู่ในงวดที่ยังไม่ล็อกทั้งคู่ และไม่มีเอกสารที่ยังใช้งานอ้างถึง ถ้างวดล็อกแล้วให้คงใบเดิม แล้วออกเอกสารกลับทางหรือปรับปรุงในงวดที่เปิด ห้ามลบเอกสาร"
+  ],
+  "unknown": [
+   "บัญชีที่ลงเป็นไปตามผังที่ผูกกับแต่ละสมุดเงินฝาก ตัวอย่างใช้ผังเริ่มต้น"
+  ]
+ },
+ {
+  "src_ids": [
+   "SML:BK-02",
+   "WEB:BK-02"
+  ],
+  "title": "เช็คล่วงหน้า เงินในธนาคารเปลี่ยนเมื่อเช็คผ่านเท่านั้น",
+  "story": "ลูกค้าจ่ายหนี้ 2,000 บาทด้วยเช็คลงวันที่ล่วงหน้า และร้านออกเช็ค 1,000 บาทจ่ายผู้ขาย วันครบกำหนดร้านนำเช็คลูกค้าฝาก ธนาคารหักค่าเรียกเก็บ 30 บาท",
+  "kind": "normal",
+  "measures": [
+   {
+    "key": "bank",
+    "label": "เงินฝากธนาคาร (บาท)",
+    "opening": 10000
+   },
+   {
+    "key": "ar",
+    "label": "ลูกหนี้ค้างรับ (บาท)",
+    "opening": 2000
+   },
+   {
+    "key": "ap",
+    "label": "เจ้าหนี้ค้างจ่าย (บาท)",
+    "opening": 1000
+   },
+   {
+    "key": "chq",
+    "label": "เช็ครับในมือ (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "dep",
+    "label": "เช็คนำฝากรอเรียกเก็บ (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "cho",
+    "label": "เช็คจ่ายรอตัดบัญชี (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "fee",
+    "label": "ค่าธรรมเนียมธนาคาร (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "1/1/70",
+    "doc_no": "EE7001-101",
+    "doc_name": "รับชำระหนี้ด้วยเช็ค",
+    "detail": "รับเช็ค 2,000 หนี้ลูกค้าปิด เงินธนาคารยังไม่เพิ่ม",
+    "moves": {
+     "ar": {
+      "in": null,
+      "out": 2000,
+      "balance": 0
+     },
+     "chq": {
+      "in": 2000,
+      "out": null,
+      "balance": 2000
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "2/1/70",
+    "doc_no": "DE7001-101",
+    "doc_name": "จ่ายชำระหนี้ด้วยเช็ค",
+    "detail": "ออกเช็ค 1,000 หนี้ผู้ขายปิด เงินธนาคารยังไม่ลด",
+    "moves": {
+     "ap": {
+      "in": null,
+      "out": 1000,
+      "balance": 0
+     },
+     "cho": {
+      "in": 1000,
+      "out": null,
+      "balance": 1000
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "15/1/70",
+    "doc_no": "CHD7001-001",
+    "doc_name": "บันทึกนำฝาก (เช็ครับ)",
+    "detail": "นำเช็คเข้าธนาคาร เงินยังไม่เพิ่ม",
+    "moves": {
+     "chq": {
+      "in": null,
+      "out": 2000,
+      "balance": 0
+     },
+     "dep": {
+      "in": 2000,
+      "out": null,
+      "balance": 2000
+     }
+    }
+   },
+   {
+    "no": 4,
+    "date": "16/1/70",
+    "doc_no": "CHP7001-001",
+    "doc_name": "บันทึกเช็คผ่าน (เช็ครับ)",
+    "detail": "ผ่าน 2,000 หักค่าเรียกเก็บ 30 เข้าจริง 1,970",
+    "moves": {
+     "dep": {
+      "in": null,
+      "out": 2000,
+      "balance": 0
+     },
+     "bank": {
+      "in": 1970,
+      "out": null,
+      "balance": 11970
+     },
+     "fee": {
+      "in": 30,
+      "out": null,
+      "balance": 30
+     }
+    }
+   },
+   {
+    "no": 5,
+    "date": "20/1/70",
+    "doc_no": "CPP7001-001",
+    "doc_name": "บันทึกเช็คผ่าน (เช็คจ่าย)",
+    "detail": "ธนาคารตัดเช็คที่ร้านจ่าย",
+    "moves": {
+     "cho": {
+      "in": null,
+      "out": 1000,
+      "balance": 0
+     },
+     "bank": {
+      "in": null,
+      "out": 1000,
+      "balance": 10970
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "EE7001-101",
+    "note": "",
+    "lines": [
+     {
+      "account": "เช็ครับล่วงหน้า",
+      "periodic_dr": 2000,
+      "periodic_cr": null,
+      "perpetual_dr": 2000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ลูกหนี้",
+      "periodic_dr": null,
+      "periodic_cr": 2000,
+      "perpetual_dr": null,
+      "perpetual_cr": 2000
+     }
+    ]
+   },
+   {
+    "doc_no": "DE7001-101",
+    "note": "",
+    "lines": [
+     {
+      "account": "เจ้าหนี้",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เช็คจ่ายล่วงหน้า",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   },
+   {
+    "doc_no": "CHD7001-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "เช็คนำฝาก",
+      "periodic_dr": 2000,
+      "periodic_cr": null,
+      "perpetual_dr": 2000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เช็ครับล่วงหน้า",
+      "periodic_dr": null,
+      "periodic_cr": 2000,
+      "perpetual_dr": null,
+      "perpetual_cr": 2000
+     }
+    ]
+   },
+   {
+    "doc_no": "CHP7001-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 1970,
+      "periodic_cr": null,
+      "perpetual_dr": 1970,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ค่าธรรมเนียมธนาคาร",
+      "periodic_dr": 30,
+      "periodic_cr": null,
+      "perpetual_dr": 30,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เช็คนำฝาก",
+      "periodic_dr": null,
+      "periodic_cr": 2000,
+      "perpetual_dr": null,
+      "perpetual_cr": 2000
+     }
+    ]
+   },
+   {
+    "doc_no": "CPP7001-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "เช็คจ่ายล่วงหน้า",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "เงินฝากธนาคาร 10,970 บาท",
+   "ลูกหนี้และเจ้าหนี้เป็น 0 ตั้งแต่วันรับหรือออกเช็ค",
+   "เช็คค้างทุกช่องเป็น 0"
+  ],
+  "pitfalls": [
+   "อย่าลงบัญชีรับเช็คเป็นเงินสด หรือตัดเงินฝากทันทีที่ออกเช็ค",
+   "บันทึกเช็คผ่านได้เฉพาะเช็คที่นำฝากแล้ว",
+   "หาเช็คไม่พบ ให้ดูว่ารับเช็คไว้ภายใต้รหัสคู่ค้ารายอื่นหรือไม่ แล้วค้นโดยไม่จำกัดคู่ค้า",
+   "เช็คจ่ายไม่มีขั้นนำฝาก"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "SML:BK-03",
+   "WEB:BK-01"
+  ],
+  "title": "เช็คลูกค้าเด้ง และทางเลือกจัดการต่อสี่แบบ",
+  "story": "ลูกค้าจ่ายหนี้ 4,000 บาทด้วยเช็ค 4 ฉบับ ฉบับละ 1,000 บาท (ก ข ค ง) ธนาคารคืนทั้งหมด ร้านจัดการคนละแบบ: ฝากซ้ำ รับเงินโอนแทน ตั้งหนี้ใหม่ และตัดเป็นขาดสิทธิ์",
+  "kind": "problem",
+  "measures": [
+   {
+    "key": "bank",
+    "label": "เงินฝากธนาคาร (บาท)",
+    "opening": 5000
+   },
+   {
+    "key": "ar",
+    "label": "ลูกหนี้ค้างรับ (บาท)",
+    "opening": 4000
+   },
+   {
+    "key": "chq",
+    "label": "เช็ครับในมือ (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "dep",
+    "label": "เช็คนำฝากรอเรียกเก็บ (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "ret",
+    "label": "เช็ครับคืน (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "lost",
+    "label": "เช็ครับขาดสิทธิ์ (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "1/1/70",
+    "doc_no": "EE7001-102",
+    "doc_name": "รับชำระหนี้ด้วยเช็ค",
+    "detail": "เช็ค ก ข ค ง รวม 4,000",
+    "moves": {
+     "ar": {
+      "in": null,
+      "out": 4000,
+      "balance": 0
+     },
+     "chq": {
+      "in": 4000,
+      "out": null,
+      "balance": 4000
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "10/1/70",
+    "doc_no": "CHD7001-002",
+    "doc_name": "บันทึกนำฝาก (เช็ครับ)",
+    "detail": "นำฝากทั้ง 4 ฉบับ",
+    "moves": {
+     "chq": {
+      "in": null,
+      "out": 4000,
+      "balance": 0
+     },
+     "dep": {
+      "in": 4000,
+      "out": null,
+      "balance": 4000
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "12/1/70",
+    "doc_no": "CRT7001-001",
+    "doc_name": "บันทึกเช็คคืน (เช็ครับ)",
+    "detail": "ธนาคารคืนทั้ง 4 ฉบับ เงินไม่เข้าบัญชี",
+    "moves": {
+     "dep": {
+      "in": null,
+      "out": 4000,
+      "balance": 0
+     },
+     "ret": {
+      "in": 4000,
+      "out": null,
+      "balance": 4000
+     }
+    }
+   },
+   {
+    "no": 4,
+    "date": "13/1/70",
+    "doc_no": "CHD7001-003",
+    "doc_name": "บันทึกนำฝาก (เช็ครับ) ฝากซ้ำ",
+    "detail": "เช็ค ก ฝากใหม่",
+    "moves": {
+     "ret": {
+      "in": null,
+      "out": 1000,
+      "balance": 3000
+     },
+     "dep": {
+      "in": 1000,
+      "out": null,
+      "balance": 1000
+     }
+    }
+   },
+   {
+    "no": 5,
+    "date": "15/1/70",
+    "doc_no": "CHP7001-002",
+    "doc_name": "บันทึกเช็คผ่าน (เช็ครับ)",
+    "detail": "เช็ค ก ผ่าน",
+    "moves": {
+     "dep": {
+      "in": null,
+      "out": 1000,
+      "balance": 0
+     },
+     "bank": {
+      "in": 1000,
+      "out": null,
+      "balance": 6000
+     }
+    }
+   },
+   {
+    "no": 6,
+    "date": "15/1/70",
+    "doc_no": "CDE7001-001",
+    "doc_name": "บันทึกการเปลี่ยนเช็ค (เช็ครับ)",
+    "detail": "เช็ค ข ลูกค้าโอนเงินมาแทน",
+    "moves": {
+     "ret": {
+      "in": null,
+      "out": 1000,
+      "balance": 2000
+     },
+     "bank": {
+      "in": 1000,
+      "out": null,
+      "balance": 7000
+     }
+    }
+   },
+   {
+    "no": 7,
+    "date": "16/1/70",
+    "doc_no": "CND7001-001",
+    "doc_name": "บันทึกคืนเช็ค/ตั้งหนี้ใหม่",
+    "detail": "เช็ค ค คืนลูกค้าและตั้งหนี้กลับ",
+    "moves": {
+     "ret": {
+      "in": null,
+      "out": 1000,
+      "balance": 1000
+     },
+     "ar": {
+      "in": 1000,
+      "out": null,
+      "balance": 1000
+     }
+    }
+   },
+   {
+    "no": 8,
+    "date": "17/1/70",
+    "doc_no": "CRC7001-001",
+    "doc_name": "บันทึกเช็คขาดสิทธิ์ (เช็ครับ)",
+    "detail": "เช็ค ง ตัดออกจากการใช้งาน",
+    "moves": {
+     "ret": {
+      "in": null,
+      "out": 1000,
+      "balance": 0
+     },
+     "lost": {
+      "in": 1000,
+      "out": null,
+      "balance": 1000
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "EE7001-102",
+    "note": "",
+    "lines": [
+     {
+      "account": "เช็ครับล่วงหน้า",
+      "periodic_dr": 4000,
+      "periodic_cr": null,
+      "perpetual_dr": 4000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ลูกหนี้",
+      "periodic_dr": null,
+      "periodic_cr": 4000,
+      "perpetual_dr": null,
+      "perpetual_cr": 4000
+     }
+    ]
+   },
+   {
+    "doc_no": "CHD7001-002",
+    "note": "",
+    "lines": [
+     {
+      "account": "เช็คนำฝาก",
+      "periodic_dr": 4000,
+      "periodic_cr": null,
+      "perpetual_dr": 4000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เช็ครับล่วงหน้า",
+      "periodic_dr": null,
+      "periodic_cr": 4000,
+      "perpetual_dr": null,
+      "perpetual_cr": 4000
+     }
+    ]
+   },
+   {
+    "doc_no": "CRT7001-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "เช็คคืน",
+      "periodic_dr": 4000,
+      "periodic_cr": null,
+      "perpetual_dr": 4000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เช็คนำฝาก",
+      "periodic_dr": null,
+      "periodic_cr": 4000,
+      "perpetual_dr": null,
+      "perpetual_cr": 4000
+     }
+    ]
+   },
+   {
+    "doc_no": "CHD7001-003",
+    "note": "",
+    "lines": [
+     {
+      "account": "เช็คนำฝาก",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เช็ครับล่วงหน้า",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   },
+   {
+    "doc_no": "CHP7001-002",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เช็คนำฝาก",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   },
+   {
+    "doc_no": "CDE7001-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เช็คคืน",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   },
+   {
+    "doc_no": "CND7001-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "ลูกหนี้",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เช็คคืน",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   },
+   {
+    "doc_no": "CRC7001-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "เช็ครับขาดสิทธิ์",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เช็คคืน",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ธนาคาร 7,000 บาท",
+   "ลูกหนี้ 1,000 บาท เฉพาะเช็ค ค ที่ตั้งหนี้ใหม่ ต้องวางบิลและเก็บเงินอีกครั้ง",
+   "เช็คคืนคงค้างเป็น 0",
+   "สต็อกไม่เปลี่ยน และไม่เกิดภาษีมูลค่าเพิ่มใหม่"
+  ],
+  "pitfalls": [
+   "บันทึกเช็คคืนก่อน แล้วจึงเลือกทางจัดการ",
+   "ห้ามลบใบรับชำระเดิมเพื่อแก้เช็คเด้ง",
+   "ถ้าปล่อยใบรับเงินเดิมไว้โดยไม่จัดการเช็คคืน รายงานลูกหนี้จะไม่แสดงยอดที่ยังเก็บไม่ได้",
+   "ตรวจให้ดีก่อนบันทึกคืนเช็คและตั้งหนี้ใหม่ ถ้าผิดห้ามลบเอกสารทิ้ง",
+   "ภาษีขายของการขายเดิมยังต้องนำส่งตามปกติ (ข้อสังเกตไม่เป็นทางการสำหรับการขายสินค้า งานบริการให้สอบถามกรมสรรพากร)"
+  ],
+  "unknown": [
+   "เช็คขาดสิทธิ์: แหล่งข้อมูลไม่ระบุว่ายอดลูกหนี้กลับมาหรือไม่ ตัวอย่างจึงไม่เปลี่ยนยอดลูกหนี้",
+   "การฝากเช็คคืนซ้ำ: ผังเริ่มต้นเครดิตบัญชีเช็ครับล่วงหน้า แม้ยอดเดิมพักอยู่ในบัญชีเช็คคืน ควรให้นักบัญชีตรวจผังก่อนใช้"
+  ]
+ },
+ {
+  "src_ids": [
+   "SML:BK-04"
+  ],
+  "title": "บันทึกเช็คผ่านผิดใบ ต้องยกเลิกย้อนจากปลายทาง",
+  "story": "เช็ครับ 1,000 บาท ถูกนำฝากและบันทึกผ่านแล้ว แต่พบว่าบันทึกผิดใบ จึงยกเลิกเช็คผ่าน แล้วยกเลิกนำฝาก",
+  "kind": "cancel",
+  "measures": [
+   {
+    "key": "bank",
+    "label": "เงินฝากธนาคาร (บาท)",
+    "opening": 5000
+   },
+   {
+    "key": "chq",
+    "label": "เช็ครับในมือ (บาท)",
+    "opening": 1000
+   },
+   {
+    "key": "dep",
+    "label": "เช็คนำฝากรอเรียกเก็บ (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "10/1/70",
+    "doc_no": "CHD7001-004",
+    "doc_name": "บันทึกนำฝาก (เช็ครับ)",
+    "detail": "นำฝาก 1,000",
+    "moves": {
+     "chq": {
+      "in": null,
+      "out": 1000,
+      "balance": 0
+     },
+     "dep": {
+      "in": 1000,
+      "out": null,
+      "balance": 1000
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "16/1/70",
+    "doc_no": "CHP7001-003",
+    "doc_name": "บันทึกเช็คผ่าน (เช็ครับ)",
+    "detail": "บันทึกผ่านผิดใบ",
+    "moves": {
+     "dep": {
+      "in": null,
+      "out": 1000,
+      "balance": 0
+     },
+     "bank": {
+      "in": 1000,
+      "out": null,
+      "balance": 6000
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "16/1/70",
+    "doc_no": "CPC7001-001",
+    "doc_name": "บันทึกยกเลิกเช็คผ่าน",
+    "detail": "อ้างใบเช็คผ่าน",
+    "moves": {
+     "dep": {
+      "in": 1000,
+      "out": null,
+      "balance": 1000
+     },
+     "bank": {
+      "in": null,
+      "out": 1000,
+      "balance": 5000
+     }
+    }
+   },
+   {
+    "no": 4,
+    "date": "16/1/70",
+    "doc_no": "CDC7001-001",
+    "doc_name": "บันทึกยกเลิกนำฝากเช็ค",
+    "detail": "อ้างใบนำฝาก",
+    "moves": {
+     "dep": {
+      "in": null,
+      "out": 1000,
+      "balance": 0
+     },
+     "chq": {
+      "in": 1000,
+      "out": null,
+      "balance": 1000
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "CHD7001-004",
+    "note": "",
+    "lines": [
+     {
+      "account": "เช็คนำฝาก",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เช็ครับล่วงหน้า",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   },
+   {
+    "doc_no": "CHP7001-003",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เช็คนำฝาก",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   },
+   {
+    "doc_no": "CPC7001-001",
+    "note": "รายการกลับอ้างถึงใบเดิมและลงวันที่ยกเลิก ไม่แก้หรือลบรายการเดิม",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     },
+     {
+      "account": "เช็คนำฝาก",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     }
+    ]
+   },
+   {
+    "doc_no": "CDC7001-001",
+    "note": "รายการกลับอ้างถึงใบเดิมและลงวันที่ยกเลิก ไม่แก้หรือลบรายการเดิม",
+    "lines": [
+     {
+      "account": "เช็คนำฝาก",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     },
+     {
+      "account": "เช็ครับล่วงหน้า",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "เช็คกลับมาอยู่ในมือ 1,000 บาท",
+   "ธนาคารกลับเป็น 5,000 บาท",
+   "หนี้ลูกค้าไม่เปลี่ยน สต็อกไม่เปลี่ยน",
+   "ใบที่ยกเลิกในวันเดียวกับวันที่เอกสาร ยอดสุทธิเป็นศูนย์ บัญชีที่ผ่านรายการแล้วมีรายการกลับในวันเดียวกัน",
+   "ยกเลิกคนละวัน ใบเดิมยังมีผลจนถึงวันก่อนยกเลิก รายงานของวันก่อนหน้าไม่เปลี่ยน บัญชีที่ผ่านรายการแล้วมีรายการกลับลงวันที่ยกเลิก (ยกเลิกก่อนถึงวันที่เอกสาร ลงวันที่เอกสารเดิม)"
+  ],
+  "pitfalls": [
+   "ยกเลิกเช็คผ่านก่อนเสมอ แล้วจึงยกเลิกนำฝาก",
+   "ห้ามข้ามไปลบใบรับชำระหนี้",
+   "ยกเลิกได้เมื่อวันที่เอกสารและวันที่ยกเลิกอยู่ในงวดที่ยังไม่ล็อกทั้งคู่ และไม่มีเอกสารที่ยังใช้งานอ้างถึง ถ้างวดล็อกแล้วให้คงใบเดิม แล้วออกเอกสารกลับทางหรือปรับปรุงในงวดที่เปิด ห้ามลบเอกสาร"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "SML:BK-05"
+  ],
+  "title": "เช็คจ่าย: ผ่าน เปลี่ยนเช็ค ขาดสิทธิ์ และถูกคืนหลังผ่าน",
+  "story": "ร้านจ่ายผู้ขาย 3 ราย ด้วยเช็ค ก ข ง ฉบับละ 1,000 บาท เช็ค ก ผ่านธนาคาร เช็ค ข เปลี่ยนเป็นเช็ค ค ก่อนผ่าน เช็ค ง ขาดสิทธิ์ และเช็ค ก ถูกคืนภายหลัง",
+  "kind": "normal",
+  "measures": [
+   {
+    "key": "bank",
+    "label": "เงินฝากธนาคาร (บาท)",
+    "opening": 10000
+   },
+   {
+    "key": "ap",
+    "label": "เจ้าหนี้ค้างจ่าย (บาท)",
+    "opening": 3000
+   },
+   {
+    "key": "cho",
+    "label": "เช็คจ่ายรอตัดบัญชี (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "choret",
+    "label": "เช็คจ่ายคืน (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "DE7001-102",
+    "doc_name": "จ่ายชำระหนี้ด้วยเช็ค",
+    "detail": "ออกเช็ค ก ข ง รวม 3,000",
+    "moves": {
+     "ap": {
+      "in": null,
+      "out": 3000,
+      "balance": 0
+     },
+     "cho": {
+      "in": 3000,
+      "out": null,
+      "balance": 3000
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "20/1/70",
+    "doc_no": "CPP7001-002",
+    "doc_name": "บันทึกเช็คผ่าน (เช็คจ่าย)",
+    "detail": "เช็ค ก ธนาคารตัดเงิน",
+    "moves": {
+     "cho": {
+      "in": null,
+      "out": 1000,
+      "balance": 2000
+     },
+     "bank": {
+      "in": null,
+      "out": 1000,
+      "balance": 9000
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "21/1/70",
+    "doc_no": "CPN7001-001",
+    "doc_name": "บันทึกการเปลี่ยนเช็ค (เช็คจ่าย)",
+    "detail": "ปิดเช็ค ข ออกเช็ค ค แทน เงินธนาคารยังไม่ลด",
+    "moves": {
+     "cho": {
+      "in": null,
+      "out": null,
+      "balance": 2000
+     }
+    }
+   },
+   {
+    "no": 4,
+    "date": "25/1/70",
+    "doc_no": "CPP7001-003",
+    "doc_name": "บันทึกเช็คผ่าน (เช็คจ่าย)",
+    "detail": "เช็ค ค ธนาคารตัดเงิน",
+    "moves": {
+     "cho": {
+      "in": null,
+      "out": 1000,
+      "balance": 1000
+     },
+     "bank": {
+      "in": null,
+      "out": 1000,
+      "balance": 8000
+     }
+    }
+   },
+   {
+    "no": 5,
+    "date": "26/1/70",
+    "doc_no": "CHC7001-001",
+    "doc_name": "บันทึกเช็คขาดสิทธิ์ (เช็คจ่าย)",
+    "detail": "เช็ค ง ยังไม่ผ่าน ตัดเป็นขาดสิทธิ์",
+    "moves": {
+     "cho": {
+      "in": null,
+      "out": 1000,
+      "balance": 0
+     },
+     "ap": {
+      "in": "ไม่ระบุ",
+      "out": null,
+      "balance": "ไม่ระบุ"
+     }
+    }
+   },
+   {
+    "no": 6,
+    "date": "28/1/70",
+    "doc_no": "CPR7001-001",
+    "doc_name": "บันทึกเช็คคืน (เช็คจ่าย)",
+    "detail": "เช็ค ก ที่ผ่านแล้วถูกคืน",
+    "moves": {
+     "choret": {
+      "in": 1000,
+      "out": null,
+      "balance": 1000
+     },
+     "bank": {
+      "in": "ไม่ระบุ",
+      "out": null,
+      "balance": "ไม่ระบุ"
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "DE7001-102",
+    "note": "",
+    "lines": [
+     {
+      "account": "เจ้าหนี้",
+      "periodic_dr": 3000,
+      "periodic_cr": null,
+      "perpetual_dr": 3000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เช็คจ่ายล่วงหน้า",
+      "periodic_dr": null,
+      "periodic_cr": 3000,
+      "perpetual_dr": null,
+      "perpetual_cr": 3000
+     }
+    ]
+   },
+   {
+    "doc_no": "CPP7001-002",
+    "note": "",
+    "lines": [
+     {
+      "account": "เช็คจ่ายล่วงหน้า",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   },
+   {
+    "doc_no": "CPN7001-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "เช็คจ่ายล่วงหน้า",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เช็คจ่ายล่วงหน้า",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   },
+   {
+    "doc_no": "CPP7001-003",
+    "note": "",
+    "lines": [
+     {
+      "account": "เช็คจ่ายล่วงหน้า",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   },
+   {
+    "doc_no": "CHC7001-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "เช็คจ่ายล่วงหน้า",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เช็คจ่ายยกเลิก (ขาดสิทธิ์)",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   },
+   {
+    "doc_no": "CPR7001-001",
+    "note": "แหล่งข้อมูลขัดกัน จึงยังไม่ระบุการลงบัญชี",
+    "lines": [
+     {
+      "account": "ไม่ระบุ",
+      "periodic_dr": "ไม่ระบุ",
+      "periodic_cr": "ไม่ระบุ",
+      "perpetual_dr": "ไม่ระบุ",
+      "perpetual_cr": "ไม่ระบุ"
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "เช็ค ก ข ค ง ไม่มีใบใดรอตัดบัญชี",
+   "ก่อนถึงขั้นเช็คคืน ธนาคารเหลือ 8,000 บาท",
+   "สต็อกและภาษีไม่เปลี่ยน"
+  ],
+  "pitfalls": [
+   "เช็คที่ยังไม่ผ่าน เปลี่ยนเช็คหรือบันทึกขาดสิทธิ์ได้ทันที ไม่ต้องบันทึกเช็คคืนก่อน",
+   "บันทึกเช็คคืนได้เฉพาะเช็คที่ผ่านบัญชีแล้ว",
+   "ห้ามใช้บันทึกถอนเงินตัดเงินแทนการบันทึกเช็คผ่าน เงินจะถูกลดซ้ำ"
+  ],
+  "unknown": [
+   "เช็คจ่ายที่ผ่านแล้วถูกคืน ยอดเงินฝากต้องเปลี่ยนหรือไม่ แหล่งข้อมูลขัดกัน",
+   "การลงบัญชีเช็คจ่ายคืนมีสองแบบที่ขัดกัน: เดบิตเจ้าหนี้หรือเช็ครอเปลี่ยน เครดิตเช็คจ่ายล่วงหน้า หรือ เดบิตธนาคาร เครดิตเช็คจ่ายคืน",
+   "เช็คจ่ายขาดสิทธิ์ แหล่งหนึ่งระบุว่าคืนหนี้ให้เจ้าหนี้ แต่รูปแบบบัญชีลงบัญชีเช็คยกเลิก ไม่ได้ลงเจ้าหนี้",
+   "ค่าธรรมเนียมธนาคารบนเช็คจ่ายผ่านไม่รวมในตัวอย่าง เพราะยังไม่มีรูปแบบบัญชีของค่าธรรมเนียมที่สมดุล"
+  ]
+ },
+ {
+  "src_ids": [
+   "SML:BK-06"
+  ],
+  "title": "บันทึกเช็คจ่ายผ่านผิดวัน และยกเลิกการจ่ายหนี้ทั้งใบ",
+  "story": "ร้านออกเช็ค 1,000 บาทจ่ายผู้ขาย บันทึกเช็คผ่านผิดวันจึงยกเลิกแล้วบันทึกใหม่ ต่อมาต้องการยกเลิกการจ่ายทั้งใบเพื่อคืนหนี้",
+  "kind": "cancel",
+  "measures": [
+   {
+    "key": "bank",
+    "label": "เงินฝากธนาคาร (บาท)",
+    "opening": 5000
+   },
+   {
+    "key": "ap",
+    "label": "เจ้าหนี้ค้างจ่าย (บาท)",
+    "opening": 1000
+   },
+   {
+    "key": "cho",
+    "label": "เช็คจ่ายรอตัดบัญชี (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "DE7001-103",
+    "doc_name": "จ่ายชำระหนี้ด้วยเช็ค",
+    "detail": "ออกเช็ค 1,000",
+    "moves": {
+     "ap": {
+      "in": null,
+      "out": 1000,
+      "balance": 0
+     },
+     "cho": {
+      "in": 1000,
+      "out": null,
+      "balance": 1000
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "20/1/70",
+    "doc_no": "CPP7001-004",
+    "doc_name": "บันทึกเช็คผ่าน (เช็คจ่าย)",
+    "detail": "บันทึกผิดวัน",
+    "moves": {
+     "cho": {
+      "in": null,
+      "out": 1000,
+      "balance": 0
+     },
+     "bank": {
+      "in": null,
+      "out": 1000,
+      "balance": 4000
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "20/1/70",
+    "doc_no": "CPPC7001-001",
+    "doc_name": "บันทึกยกเลิกเช็คจ่ายผ่าน",
+    "detail": "อ้างใบเช็คผ่าน",
+    "moves": {
+     "cho": {
+      "in": 1000,
+      "out": null,
+      "balance": 1000
+     },
+     "bank": {
+      "in": 1000,
+      "out": null,
+      "balance": 5000
+     }
+    }
+   },
+   {
+    "no": 4,
+    "date": "21/1/70",
+    "doc_no": "CPP7001-005",
+    "doc_name": "บันทึกเช็คผ่าน (เช็คจ่าย)",
+    "detail": "บันทึกใหม่วันที่ถูกต้อง",
+    "moves": {
+     "cho": {
+      "in": null,
+      "out": 1000,
+      "balance": 0
+     },
+     "bank": {
+      "in": null,
+      "out": 1000,
+      "balance": 4000
+     }
+    }
+   },
+   {
+    "no": 5,
+    "date": "22/1/70",
+    "doc_no": "CPPC7001-002",
+    "doc_name": "บันทึกยกเลิกเช็คจ่ายผ่าน",
+    "detail": "ถอยเช็คก่อนยกเลิกการจ่าย",
+    "moves": {
+     "cho": {
+      "in": 1000,
+      "out": null,
+      "balance": 1000
+     },
+     "bank": {
+      "in": 1000,
+      "out": null,
+      "balance": 5000
+     }
+    }
+   },
+   {
+    "no": 6,
+    "date": "22/1/70",
+    "doc_no": "PVC7001-001",
+    "doc_name": "ยกเลิกจ่ายชำระหนี้",
+    "detail": "คืนหนี้ให้ผู้ขาย",
+    "moves": {
+     "cho": {
+      "in": null,
+      "out": 1000,
+      "balance": 0
+     },
+     "ap": {
+      "in": 1000,
+      "out": null,
+      "balance": 1000
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "DE7001-103",
+    "note": "",
+    "lines": [
+     {
+      "account": "เจ้าหนี้",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เช็คจ่ายล่วงหน้า",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   },
+   {
+    "doc_no": "CPP7001-004",
+    "note": "",
+    "lines": [
+     {
+      "account": "เช็คจ่ายล่วงหน้า",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   },
+   {
+    "doc_no": "CPPC7001-001",
+    "note": "รายการกลับอ้างถึงใบเดิมและลงวันที่ยกเลิก ไม่แก้หรือลบรายการเดิม",
+    "lines": [
+     {
+      "account": "เช็คจ่ายล่วงหน้า",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     }
+    ]
+   },
+   {
+    "doc_no": "CPP7001-005",
+    "note": "",
+    "lines": [
+     {
+      "account": "เช็คจ่ายล่วงหน้า",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   },
+   {
+    "doc_no": "CPPC7001-002",
+    "note": "รายการกลับอ้างถึงใบเดิมและลงวันที่ยกเลิก ไม่แก้หรือลบรายการเดิม",
+    "lines": [
+     {
+      "account": "เช็คจ่ายล่วงหน้า",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     }
+    ]
+   },
+   {
+    "doc_no": "PVC7001-001",
+    "note": "รายการกลับอ้างถึงใบเดิมและลงวันที่ยกเลิก ไม่แก้หรือลบรายการเดิม",
+    "lines": [
+     {
+      "account": "เจ้าหนี้",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     },
+     {
+      "account": "เช็คจ่ายล่วงหน้า",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ธนาคารกลับเป็น 5,000 บาท",
+   "เจ้าหนี้กลับเป็น 1,000 บาท",
+   "ไม่มีเช็คจ่ายรอตัด",
+   "ใบที่ยกเลิกในวันเดียวกับวันที่เอกสาร ยอดสุทธิเป็นศูนย์ บัญชีที่ผ่านรายการแล้วมีรายการกลับในวันเดียวกัน",
+   "ยกเลิกคนละวัน ใบเดิมยังมีผลจนถึงวันก่อนยกเลิก รายงานของวันก่อนหน้าไม่เปลี่ยน บัญชีที่ผ่านรายการแล้วมีรายการกลับลงวันที่ยกเลิก (ยกเลิกก่อนถึงวันที่เอกสาร ลงวันที่เอกสารเดิม)"
+  ],
+  "pitfalls": [
+   "ยกเลิกเช็คผ่านก่อน แล้วจึงยกเลิกใบจ่ายชำระหนี้",
+   "การยกเลิกเช็คจ่ายผ่านถอยสถานะเช็คเท่านั้น ไม่ได้คืนหนี้ให้เจ้าหนี้",
+   "ยกเลิกได้เมื่อวันที่เอกสารและวันที่ยกเลิกอยู่ในงวดที่ยังไม่ล็อกทั้งคู่ และไม่มีเอกสารที่ยังใช้งานอ้างถึง ถ้างวดล็อกแล้วให้คงใบเดิม แล้วออกเอกสารกลับทางหรือปรับปรุงในงวดที่เปิด ห้ามลบเอกสาร"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "SML:BK-07"
+  ],
+  "title": "ขึ้นเงินบัตรเครดิตและกระเป๋าเงินอิเล็กทรอนิกส์เข้าธนาคาร",
+  "story": "ร้านมียอดรูดบัตรรอขึ้นเงิน 1,000 บาท ธนาคารหักค่าธรรมเนียม 30 บาท กับภาษีของค่าธรรมเนียม 2.10 บาท และยอดสแกนจ่ายรอขึ้นเงิน 500 บาท ไม่มีค่าธรรมเนียม",
+  "kind": "normal",
+  "measures": [
+   {
+    "key": "bank",
+    "label": "เงินฝากธนาคาร (บาท)",
+    "opening": 2000
+   },
+   {
+    "key": "card",
+    "label": "บัตรเครดิตรอขึ้นเงิน (บาท)",
+    "opening": 1000
+   },
+   {
+    "key": "wal",
+    "label": "กระเป๋าเงินอิเล็กทรอนิกส์รอขึ้นเงิน (บาท)",
+    "opening": 500
+   },
+   {
+    "key": "fee",
+    "label": "ค่าธรรมเนียมธนาคาร (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "vp",
+    "label": "ภาษีซื้อ (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "3/1/70",
+    "doc_no": "CCP7001-001",
+    "doc_name": "บันทึกขึ้นเงินบัตรเครดิต",
+    "detail": "กรอกค่าใช้จ่าย 32.10 และใบกำกับภาษีของค่าธรรมเนียม เข้าจริง 967.90",
+    "moves": {
+     "card": {
+      "in": null,
+      "out": 1000,
+      "balance": 0
+     },
+     "bank": {
+      "in": 967.9,
+      "out": null,
+      "balance": 2967.9
+     },
+     "fee": {
+      "in": 30,
+      "out": null,
+      "balance": 30
+     },
+     "vp": {
+      "in": 2.1,
+      "out": null,
+      "balance": 2.1
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "3/1/70",
+    "doc_no": "WLP7001-001",
+    "doc_name": "บันทึกขึ้นเงินกระเป๋าเงินอิเล็กทรอนิกส์",
+    "detail": "ค่าธรรมเนียม 0",
+    "moves": {
+     "wal": {
+      "in": null,
+      "out": 500,
+      "balance": 0
+     },
+     "bank": {
+      "in": 500,
+      "out": null,
+      "balance": 3467.9
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "CCP7001-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 967.9,
+      "periodic_cr": null,
+      "perpetual_dr": 967.9,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ค่าธรรมเนียมธนาคาร",
+      "periodic_dr": 30,
+      "periodic_cr": null,
+      "perpetual_dr": 30,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 2.1,
+      "periodic_cr": null,
+      "perpetual_dr": 2.1,
+      "perpetual_cr": null
+     },
+     {
+      "account": "บัตรเครดิตในมือ",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   },
+   {
+    "doc_no": "WLP7001-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 500,
+      "periodic_cr": null,
+      "perpetual_dr": 500,
+      "perpetual_cr": null
+     },
+     {
+      "account": "พักกระเป๋าเงินอิเล็กทรอนิกส์",
+      "periodic_dr": null,
+      "periodic_cr": 500,
+      "perpetual_dr": null,
+      "perpetual_cr": 500
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ธนาคาร 3,467.90 บาท",
+   "ยอดรอขึ้นเงินทั้งสองเป็น 0",
+   "ค่าธรรมเนียม 30 และภาษีซื้อ 2.10",
+   "สต็อกและลูกหนี้ไม่เปลี่ยน"
+  ],
+  "pitfalls": [
+   "ยอดค่าใช้จ่ายคือยอดที่ธนาคารหักรวมภาษีแล้ว ไม่ต้องบวกภาษีเพิ่ม",
+   "ห้ามใช้บันทึกฝากเงินแทน เพราะรายการจะไม่ถูกล้างจากทะเบียนรอขึ้นเงิน",
+   "ถ้าขึ้นเงินผิด ห้ามลบเอกสาร ให้ยกเลิกในงวดที่เปิด ถ้าล็อกงวดแล้วให้ปรับปรุงในงวดที่เปิด"
+  ],
+  "unknown": [
+   "ยังไม่กำหนดบัญชีพักของเงินกระเป๋าเงินอิเล็กทรอนิกส์ที่รอเข้าธนาคาร ชื่อบัญชีในตัวอย่างเป็นชื่อทั่วไป"
+  ]
+ },
+ {
+  "src_ids": [
+   "SML:BK-08"
+  ],
+  "title": "รับและจ่ายหนี้สกุลต่างประเทศ เกิดกำไรและขาดทุนจากอัตราแลกเปลี่ยน",
+  "story": "ลูกค้าเป็นหนี้ 100 ดอลลาร์ และร้านเป็นหนี้ผู้ขาย 100 ดอลลาร์ ทั้งสองตั้งไว้ที่ 34 บาท วันรับและจ่ายอัตราเป็น 35 บาท โอนผ่านธนาคารเต็มจำนวน",
+  "kind": "normal",
+  "measures": [
+   {
+    "key": "bank",
+    "label": "เงินฝากธนาคาร (บาท)",
+    "opening": 10000
+   },
+   {
+    "key": "ar",
+    "label": "ลูกหนี้ค้างรับ (บาท)",
+    "opening": 3400
+   },
+   {
+    "key": "ap",
+    "label": "เจ้าหนี้ค้างจ่าย (บาท)",
+    "opening": 3400
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "20/1/70",
+    "doc_no": "EE7001-103",
+    "doc_name": "รับชำระหนี้ (ต่างประเทศ)",
+    "detail": "รับ 100 ดอลลาร์ = 3,500 บาท กำไร 100",
+    "moves": {
+     "ar": {
+      "in": null,
+      "out": 3400,
+      "balance": 0
+     },
+     "bank": {
+      "in": 3500,
+      "out": null,
+      "balance": 13500
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "21/1/70",
+    "doc_no": "DE7001-104",
+    "doc_name": "จ่ายชำระหนี้ (ต่างประเทศ)",
+    "detail": "จ่าย 100 ดอลลาร์ = 3,500 บาท ขาดทุน 100",
+    "moves": {
+     "ap": {
+      "in": null,
+      "out": 3400,
+      "balance": 0
+     },
+     "bank": {
+      "in": null,
+      "out": 3500,
+      "balance": 10000
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "EE7001-103",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 3500,
+      "periodic_cr": null,
+      "perpetual_dr": 3500,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ลูกหนี้",
+      "periodic_dr": null,
+      "periodic_cr": 3400,
+      "perpetual_dr": null,
+      "perpetual_cr": 3400
+     },
+     {
+      "account": "กำไรจากอัตราแลกเปลี่ยน",
+      "periodic_dr": null,
+      "periodic_cr": 100,
+      "perpetual_dr": null,
+      "perpetual_cr": 100
+     }
+    ]
+   },
+   {
+    "doc_no": "DE7001-104",
+    "note": "",
+    "lines": [
+     {
+      "account": "เจ้าหนี้",
+      "periodic_dr": 3400,
+      "periodic_cr": null,
+      "perpetual_dr": 3400,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ขาดทุนจากอัตราแลกเปลี่ยน",
+      "periodic_dr": 100,
+      "periodic_cr": null,
+      "perpetual_dr": 100,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": null,
+      "periodic_cr": 3500,
+      "perpetual_dr": null,
+      "perpetual_cr": 3500
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ลูกหนี้และเจ้าหนี้ปิดเป็น 0 พอดี",
+   "ธนาคารกลับเป็น 10,000 บาท",
+   "กำไร 100 และขาดทุน 100 บาท",
+   "สต็อกไม่เปลี่ยน ภาษีใช้ยอดบาทตามวันที่บิลเดิม"
+  ],
+  "pitfalls": [
+   "ต้องผูกบรรทัดกำไรและขาดทุนจากอัตราแลกเปลี่ยนไว้ในผังของใบรับและใบจ่าย มิฉะนั้นจะไม่ลงบัญชีหรือยอดไม่สมดุล"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "SML:BK-09"
+  ],
+  "title": "ยกเลิกเช็คคืน เช็คขาดสิทธิ์ และการเปลี่ยนเช็ครับ",
+  "story": "เช็ครับที่นำฝากไว้ 3 ฉบับ ฉบับละ 1,000 บาท ถูกบันทึกคืน จากนั้นฉบับหนึ่งถูกบันทึกเปลี่ยนเป็นเงินโอนผิดใบ อีกฉบับบันทึกขาดสิทธิ์ผิดใบ จึงยกเลิกย้อนกลับ",
+  "kind": "cancel",
+  "measures": [
+   {
+    "key": "bank",
+    "label": "เงินฝากธนาคาร (บาท)",
+    "opening": 5000
+   },
+   {
+    "key": "dep",
+    "label": "เช็คนำฝากรอเรียกเก็บ (บาท)",
+    "opening": 3000
+   },
+   {
+    "key": "ret",
+    "label": "เช็ครับคืน (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "lost",
+    "label": "เช็ครับขาดสิทธิ์ (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "12/1/70",
+    "doc_no": "CRT7001-002",
+    "doc_name": "บันทึกเช็คคืน (เช็ครับ)",
+    "detail": "บันทึกคืน 3 ฉบับ",
+    "moves": {
+     "dep": {
+      "in": null,
+      "out": 3000,
+      "balance": 0
+     },
+     "ret": {
+      "in": 3000,
+      "out": null,
+      "balance": 3000
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "13/1/70",
+    "doc_no": "CDE7001-002",
+    "doc_name": "บันทึกการเปลี่ยนเช็ค (เช็ครับ)",
+    "detail": "รับโอน 1,000 (ผิดใบ)",
+    "moves": {
+     "ret": {
+      "in": null,
+      "out": 1000,
+      "balance": 2000
+     },
+     "bank": {
+      "in": 1000,
+      "out": null,
+      "balance": 6000
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "13/1/70",
+    "doc_no": "CRC7001-002",
+    "doc_name": "บันทึกเช็คขาดสิทธิ์ (เช็ครับ)",
+    "detail": "ตัดอีกฉบับ (ผิดใบ)",
+    "moves": {
+     "ret": {
+      "in": null,
+      "out": 1000,
+      "balance": 1000
+     },
+     "lost": {
+      "in": 1000,
+      "out": null,
+      "balance": 1000
+     }
+    }
+   },
+   {
+    "no": 4,
+    "date": "14/1/70",
+    "doc_no": "CNC7001-001",
+    "doc_name": "บันทึกยกเลิกเปลี่ยนเช็ค",
+    "detail": "อ้างใบเปลี่ยนเช็ค",
+    "moves": {
+     "ret": {
+      "in": 1000,
+      "out": null,
+      "balance": 2000
+     },
+     "bank": {
+      "in": null,
+      "out": 1000,
+      "balance": 5000
+     }
+    }
+   },
+   {
+    "no": 5,
+    "date": "14/1/70",
+    "doc_no": "CCC7001-001",
+    "doc_name": "บันทึกยกเลิกเช็คขาดสิทธิ์",
+    "detail": "อ้างใบขาดสิทธิ์",
+    "moves": {
+     "ret": {
+      "in": 1000,
+      "out": null,
+      "balance": 3000
+     },
+     "lost": {
+      "in": null,
+      "out": 1000,
+      "balance": 0
+     }
+    }
+   },
+   {
+    "no": 6,
+    "date": "14/1/70",
+    "doc_no": "CTC7001-001",
+    "doc_name": "บันทึกยกเลิกเช็ครับคืน",
+    "detail": "อ้างใบเช็คคืน เช็คกลับเป็นนำฝาก",
+    "moves": {
+     "ret": {
+      "in": null,
+      "out": 3000,
+      "balance": 0
+     },
+     "dep": {
+      "in": 3000,
+      "out": null,
+      "balance": 3000
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "CRT7001-002",
+    "note": "",
+    "lines": [
+     {
+      "account": "เช็คคืน",
+      "periodic_dr": 3000,
+      "periodic_cr": null,
+      "perpetual_dr": 3000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เช็คนำฝาก",
+      "periodic_dr": null,
+      "periodic_cr": 3000,
+      "perpetual_dr": null,
+      "perpetual_cr": 3000
+     }
+    ]
+   },
+   {
+    "doc_no": "CDE7001-002",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เช็คคืน",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   },
+   {
+    "doc_no": "CRC7001-002",
+    "note": "",
+    "lines": [
+     {
+      "account": "เช็ครับขาดสิทธิ์",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เช็คคืน",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   },
+   {
+    "doc_no": "CNC7001-001",
+    "note": "รายการกลับอ้างถึงใบเดิมและลงวันที่ยกเลิก ไม่แก้หรือลบรายการเดิม",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     },
+     {
+      "account": "เช็คคืน",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     }
+    ]
+   },
+   {
+    "doc_no": "CCC7001-001",
+    "note": "รายการกลับอ้างถึงใบเดิมและลงวันที่ยกเลิก ไม่แก้หรือลบรายการเดิม",
+    "lines": [
+     {
+      "account": "เช็ครับขาดสิทธิ์",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     },
+     {
+      "account": "เช็คคืน",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     }
+    ]
+   },
+   {
+    "doc_no": "CTC7001-001",
+    "note": "รายการกลับอ้างถึงใบเดิมและลงวันที่ยกเลิก ไม่แก้หรือลบรายการเดิม",
+    "lines": [
+     {
+      "account": "เช็คคืน",
+      "periodic_dr": null,
+      "periodic_cr": 3000,
+      "perpetual_dr": null,
+      "perpetual_cr": 3000
+     },
+     {
+      "account": "เช็คนำฝาก",
+      "periodic_dr": 3000,
+      "periodic_cr": null,
+      "perpetual_dr": 3000,
+      "perpetual_cr": null
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "เช็คทั้ง 3 ฉบับกลับเป็นสถานะนำฝาก 3,000 บาท",
+   "ธนาคารกลับเป็น 5,000 บาท",
+   "สต็อกและภาษีไม่เปลี่ยน",
+   "ยกเลิกคนละวัน ใบเดิมยังมีผลจนถึงวันก่อนยกเลิก รายงานของวันก่อนหน้าไม่เปลี่ยน บัญชีที่ผ่านรายการแล้วมีรายการกลับลงวันที่ยกเลิก (ยกเลิกก่อนถึงวันที่เอกสาร ลงวันที่เอกสารเดิม)"
+  ],
+  "pitfalls": [
+   "เลือกใบยกเลิกให้ตรงชนิดเอกสารเดิม",
+   "ยกเลิกใบที่เกิดทีหลังก่อน",
+   "การยกเลิกเช็คผ่านและนำฝากดูในกรณีบันทึกผ่านผิดใบ",
+   "ยกเลิกได้เมื่อวันที่เอกสารและวันที่ยกเลิกอยู่ในงวดที่ยังไม่ล็อกทั้งคู่ และไม่มีเอกสารที่ยังใช้งานอ้างถึง ถ้างวดล็อกแล้วให้คงใบเดิม แล้วออกเอกสารกลับทางหรือปรับปรุงในงวดที่เปิด ห้ามลบเอกสาร"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "SML:BK-10"
+  ],
+  "title": "ยกเลิกรายการในวงจรเช็คจ่าย",
+  "story": "ร้านมีเช็คจ่าย 3 ฉบับ ฉบับละ 1,000 บาท บันทึกผ่าน เปลี่ยนเช็ค ขาดสิทธิ์ และเช็คคืนผิดใบ จึงยกเลิกทีละใบ",
+  "kind": "cancel",
+  "measures": [
+   {
+    "key": "bank",
+    "label": "เงินฝากธนาคาร (บาท)",
+    "opening": 10000
+   },
+   {
+    "key": "cho",
+    "label": "เช็คจ่ายรอตัดบัญชี (บาท)",
+    "opening": 3000
+   },
+   {
+    "key": "choret",
+    "label": "เช็คจ่ายคืน (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "20/1/70",
+    "doc_no": "CPP7001-006",
+    "doc_name": "บันทึกเช็คผ่าน (เช็คจ่าย)",
+    "detail": "ผ่านฉบับ ก",
+    "moves": {
+     "cho": {
+      "in": null,
+      "out": 1000,
+      "balance": 2000
+     },
+     "bank": {
+      "in": null,
+      "out": 1000,
+      "balance": 9000
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "20/1/70",
+    "doc_no": "CPPC7001-003",
+    "doc_name": "บันทึกยกเลิกเช็คจ่ายผ่าน",
+    "detail": "อ้างใบเช็คผ่าน",
+    "moves": {
+     "cho": {
+      "in": 1000,
+      "out": null,
+      "balance": 3000
+     },
+     "bank": {
+      "in": 1000,
+      "out": null,
+      "balance": 10000
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "21/1/70",
+    "doc_no": "CPN7001-002",
+    "doc_name": "บันทึกการเปลี่ยนเช็ค (เช็คจ่าย)",
+    "detail": "เปลี่ยนฉบับ ข เป็นเช็คใหม่",
+    "moves": {
+     "cho": {
+      "in": null,
+      "out": null,
+      "balance": 3000
+     }
+    }
+   },
+   {
+    "no": 4,
+    "date": "21/1/70",
+    "doc_no": "CPNC7001-001",
+    "doc_name": "บันทึกยกเลิกเปลี่ยนเช็คจ่าย",
+    "detail": "อ้างใบเปลี่ยนเช็ค",
+    "moves": {
+     "cho": {
+      "in": null,
+      "out": null,
+      "balance": 3000
+     }
+    }
+   },
+   {
+    "no": 5,
+    "date": "22/1/70",
+    "doc_no": "CHC7001-002",
+    "doc_name": "บันทึกเช็คขาดสิทธิ์ (เช็คจ่าย)",
+    "detail": "ตัดฉบับ ค",
+    "moves": {
+     "cho": {
+      "in": null,
+      "out": 1000,
+      "balance": 2000
+     }
+    }
+   },
+   {
+    "no": 6,
+    "date": "22/1/70",
+    "doc_no": "CHCC7001-001",
+    "doc_name": "บันทึกยกเลิกเช็คขาดสิทธิ์",
+    "detail": "อ้างใบขาดสิทธิ์",
+    "moves": {
+     "cho": {
+      "in": 1000,
+      "out": null,
+      "balance": 3000
+     }
+    }
+   },
+   {
+    "no": 7,
+    "date": "23/1/70",
+    "doc_no": "CPP7001-007",
+    "doc_name": "บันทึกเช็คผ่าน (เช็คจ่าย)",
+    "detail": "ผ่านฉบับ ก อีกครั้ง",
+    "moves": {
+     "cho": {
+      "in": null,
+      "out": 1000,
+      "balance": 2000
+     },
+     "bank": {
+      "in": null,
+      "out": 1000,
+      "balance": 9000
+     }
+    }
+   },
+   {
+    "no": 8,
+    "date": "24/1/70",
+    "doc_no": "CPR7001-002",
+    "doc_name": "บันทึกเช็คคืน (เช็คจ่าย)",
+    "detail": "บันทึกคืนฉบับ ก (ผิดใบ)",
+    "moves": {
+     "choret": {
+      "in": 1000,
+      "out": null,
+      "balance": 1000
+     },
+     "bank": {
+      "in": "ไม่ระบุ",
+      "out": null,
+      "balance": "ไม่ระบุ"
+     }
+    }
+   },
+   {
+    "no": 9,
+    "date": "24/1/70",
+    "doc_no": "CPRC7001-001",
+    "doc_name": "บันทึกยกเลิกเช็คคืน",
+    "detail": "อ้างใบเช็คคืน เช็คกลับเป็นผ่าน",
+    "moves": {
+     "choret": {
+      "in": null,
+      "out": 1000,
+      "balance": 0
+     },
+     "bank": {
+      "in": "ไม่ระบุ",
+      "out": null,
+      "balance": "ไม่ระบุ"
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "CPP7001-006",
+    "note": "",
+    "lines": [
+     {
+      "account": "เช็คจ่ายล่วงหน้า",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   },
+   {
+    "doc_no": "CPPC7001-003",
+    "note": "รายการกลับอ้างถึงใบเดิมและลงวันที่ยกเลิก ไม่แก้หรือลบรายการเดิม",
+    "lines": [
+     {
+      "account": "เช็คจ่ายล่วงหน้า",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     }
+    ]
+   },
+   {
+    "doc_no": "CPN7001-002",
+    "note": "",
+    "lines": [
+     {
+      "account": "เช็คจ่ายล่วงหน้า",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เช็คจ่ายล่วงหน้า",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   },
+   {
+    "doc_no": "CPNC7001-001",
+    "note": "รายการกลับอ้างถึงใบเดิมและลงวันที่ยกเลิก ไม่แก้หรือลบรายการเดิม",
+    "lines": [
+     {
+      "account": "เช็คจ่ายล่วงหน้า",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     },
+     {
+      "account": "เช็คจ่ายล่วงหน้า",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     }
+    ]
+   },
+   {
+    "doc_no": "CHC7001-002",
+    "note": "",
+    "lines": [
+     {
+      "account": "เช็คจ่ายล่วงหน้า",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เช็คจ่ายยกเลิก (ขาดสิทธิ์)",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   },
+   {
+    "doc_no": "CHCC7001-001",
+    "note": "รายการกลับอ้างถึงใบเดิมและลงวันที่ยกเลิก ไม่แก้หรือลบรายการเดิม",
+    "lines": [
+     {
+      "account": "เช็คจ่ายล่วงหน้า",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     },
+     {
+      "account": "เช็คจ่ายยกเลิก (ขาดสิทธิ์)",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     }
+    ]
+   },
+   {
+    "doc_no": "CPP7001-007",
+    "note": "",
+    "lines": [
+     {
+      "account": "เช็คจ่ายล่วงหน้า",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   },
+   {
+    "doc_no": "CPR7001-002",
+    "note": "แหล่งข้อมูลขัดกัน จึงยังไม่ระบุการลงบัญชี",
+    "lines": [
+     {
+      "account": "ไม่ระบุ",
+      "periodic_dr": "ไม่ระบุ",
+      "periodic_cr": "ไม่ระบุ",
+      "perpetual_dr": "ไม่ระบุ",
+      "perpetual_cr": "ไม่ระบุ"
+     }
+    ]
+   },
+   {
+    "doc_no": "CPRC7001-001",
+    "note": "กลับรายการตามที่ใบเช็คคืนลงไว้ ลงวันที่ยกเลิก คู่บัญชีของใบเช็คคืนยังไม่กำหนด",
+    "lines": [
+     {
+      "account": "ไม่ระบุ",
+      "periodic_dr": "ไม่ระบุ",
+      "periodic_cr": "ไม่ระบุ",
+      "perpetual_dr": "ไม่ระบุ",
+      "perpetual_cr": "ไม่ระบุ"
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "เช็คจ่ายรอตัด 2,000 บาท (ฉบับ ข และ ค)",
+   "ฉบับ ก มีสถานะผ่าน",
+   "สต็อกและภาษีไม่เปลี่ยน",
+   "ใบที่ยกเลิกในวันเดียวกับวันที่เอกสาร ยอดสุทธิเป็นศูนย์ บัญชีที่ผ่านรายการแล้วมีรายการกลับในวันเดียวกัน"
+  ],
+  "pitfalls": [
+   "การยกเลิกเหล่านี้ถอยสถานะเช็ค ไม่ใช่ยกเลิกใบจ่ายชำระหนี้",
+   "เลือกใบยกเลิกให้ตรงชนิดเอกสารเดิม",
+   "ยกเลิกได้เมื่อวันที่เอกสารและวันที่ยกเลิกอยู่ในงวดที่ยังไม่ล็อกทั้งคู่ และไม่มีเอกสารที่ยังใช้งานอ้างถึง ถ้างวดล็อกแล้วให้คงใบเดิม แล้วออกเอกสารกลับทางหรือปรับปรุงในงวดที่เปิด ห้ามลบเอกสาร"
+  ],
+  "unknown": [
+   "เช็คจ่ายคืนและการยกเลิก: ยอดเงินฝากและคู่บัญชียังไม่กำหนด เพราะแหล่งข้อมูลขัดกัน (ดูกรณีเช็คจ่ายถูกคืน)",
+   "ยอดเจ้าหนี้เมื่อบันทึกขาดสิทธิ์ยังไม่ชัดเจน ตัวอย่างจึงไม่แสดงยอดเจ้าหนี้"
+  ]
+ },
+ {
+  "src_ids": [
+   "SML:BK-11"
+  ],
+  "title": "ยกเลิกรายการบัตรเครดิตที่ขึ้นเงินผิดสลิป",
+  "story": "ร้านมีสลิปบัตร 2 ใบ ใบละ 1,000 บาท บันทึกขึ้นเงินผิดสลิป จึงบันทึกยกเลิกบัตรเครดิตของสลิปนั้น",
+  "kind": "cancel",
+  "measures": [
+   {
+    "key": "bank",
+    "label": "เงินฝากธนาคาร (บาท)",
+    "opening": 2000
+   },
+   {
+    "key": "card",
+    "label": "บัตรเครดิตรอขึ้นเงิน (บาท)",
+    "opening": 2000
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "3/1/70",
+    "doc_no": "CCP7001-002",
+    "doc_name": "บันทึกขึ้นเงินบัตรเครดิต",
+    "detail": "ขึ้นเงินผิดสลิป 1,000",
+    "moves": {
+     "card": {
+      "in": null,
+      "out": 1000,
+      "balance": 1000
+     },
+     "bank": {
+      "in": 1000,
+      "out": null,
+      "balance": 3000
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "4/1/70",
+    "doc_no": "CCC7001-002",
+    "doc_name": "บันทึกยกเลิกบัตรเครดิต",
+    "detail": "เลือกสลิปที่ขึ้นเงินผิด",
+    "moves": {
+     "card": {
+      "in": 1000,
+      "out": null,
+      "balance": 2000
+     },
+     "bank": {
+      "in": null,
+      "out": 1000,
+      "balance": 2000
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "CCP7001-002",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "บัตรเครดิตในมือ",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   },
+   {
+    "doc_no": "CCC7001-002",
+    "note": "รายการกลับอ้างถึงใบเดิมและลงวันที่ยกเลิก ไม่แก้หรือลบรายการเดิม",
+    "lines": [
+     {
+      "account": "บัตรเครดิตในมือ",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "สลิปที่ขึ้นเงินผิดกลับมารอขึ้นเงิน ยอดรอขึ้นเงินเป็น 2,000 บาท และเงินฝากกลับเป็น 2,000 บาท",
+   "ทะเบียนบัตรเครดิตแสดงประวัติการยกเลิกของสลิปนั้น",
+   "ตรวจยอดธนาคารเทียบรายการเดินบัญชีหลังยกเลิกทุกครั้ง",
+   "สต็อกไม่เปลี่ยน",
+   "ยกเลิกคนละวัน ใบเดิมยังมีผลจนถึงวันก่อนยกเลิก รายงานของวันก่อนหน้าไม่เปลี่ยน บัญชีที่ผ่านรายการแล้วมีรายการกลับลงวันที่ยกเลิก (ยกเลิกก่อนถึงวันที่เอกสาร ลงวันที่เอกสารเดิม)"
+  ],
+  "pitfalls": [
+   "ห้ามลบเอกสารขึ้นเงินเพื่อแก้ความผิด ให้ใช้การยกเลิก",
+   "ยกเลิกได้เมื่อวันที่เอกสารและวันที่ยกเลิกอยู่ในงวดที่ยังไม่ล็อกทั้งคู่ และไม่มีเอกสารที่ยังใช้งานอ้างถึง ถ้างวดล็อกแล้วให้คงใบเดิม แล้วออกเอกสารกลับทางหรือปรับปรุงในงวดที่เปิด ห้ามลบเอกสาร"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "WEB:BK-03"
+  ],
+  "title": "แก้เลขที่หรือวันที่เช็คที่กรอกผิดก่อนขึ้นเงิน",
+  "story": "ฝ่ายการเงินรับเช็ค 1,000 บาท แต่พิมพ์วันที่หน้าเช็คเป็น 15/1/70 ที่ถูกคือ 25/1/70 จึงแก้ข้อมูลขณะที่เช็คยังไม่ขึ้นเงิน",
+  "kind": "return",
+  "measures": [
+   {
+    "key": "bank",
+    "label": "เงินฝากธนาคาร (บาท)",
+    "opening": 5000
+   },
+   {
+    "key": "chq",
+    "label": "เช็ครับในมือ (บาท)",
+    "opening": 1000
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "EDIT7001-001",
+    "doc_name": "แก้ไขข้อมูลเช็ครับ",
+    "detail": "แก้วันที่หน้าเช็คจาก 15/1/70 เป็น 25/1/70 ยอดเงินเท่าเดิม",
+    "moves": {
+     "chq": {
+      "in": null,
+      "out": null,
+      "balance": 1000
+     },
+     "bank": {
+      "in": null,
+      "out": null,
+      "balance": 5000
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "EDIT7001-001",
+    "note": "ยังไม่ระบุการลงบัญชี",
+    "lines": []
+   }
+  ],
+  "expect": [
+   "เช็คยังรอขึ้นเงิน 1,000 บาท แสดงวันที่ถูกต้อง",
+   "ธนาคาร ลูกหนี้ และสต็อกไม่เปลี่ยน"
+  ],
+  "pitfalls": [
+   "แก้ก่อนกดขึ้นเงินหรือตัดเงิน เช็คที่เคลื่อนไหวแล้วมักถูกล็อก",
+   "ถ้าที่ผิดคือยอดเงินหรือรายการที่ผ่านบัญชีแล้ว ห้ามแก้หรือลบรายการเดิม ให้กลับรายการหรือปรับปรุงในงวดที่เปิด"
+  ],
+  "unknown": [
+   "แหล่งข้อมูลไม่ระบุการลงบัญชีและภาษี",
+   "เป็นแนวทางจากข้อมูลบนเว็บ เลขที่ในตัวอย่างเป็นเลขสมมติ"
+  ]
+ },
+ {
+  "src_ids": [
+   "WEB:BK-04"
+  ],
+  "title": "กระทบยอดธนาคารสิ้นเดือนกับรายการเดินบัญชี",
+  "story": "สิ้นเดือนยอดในระบบ 10,000 บาท แต่รายการเดินบัญชีของธนาคารแสดง 9,950 บาท จับคู่แล้วพบว่าลืมบันทึกค่าธรรมเนียมธนาคาร 50 บาท",
+  "kind": "normal",
+  "measures": [
+   {
+    "key": "bank",
+    "label": "เงินฝากธนาคาร (บาท)",
+    "opening": 10000
+   },
+   {
+    "key": "stmt",
+    "label": "ยอดตามรายการเดินบัญชีของธนาคาร (บาท)",
+    "opening": 9950
+   },
+   {
+    "key": "diff",
+    "label": "ผลต่างที่ยังหาไม่พบ (บาท)",
+    "opening": 50
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "31/1/70",
+    "doc_no": "REC7001-001",
+    "doc_name": "กระทบยอดธนาคาร",
+    "detail": "จับคู่รายการ พบค่าธรรมเนียม 50 ที่ยังไม่ได้บันทึก",
+    "moves": {}
+   },
+   {
+    "no": 2,
+    "date": "31/1/70",
+    "doc_no": "FEE7001-001",
+    "doc_name": "บันทึกรายการที่ตกหล่น",
+    "detail": "บันทึกค่าธรรมเนียม 50",
+    "moves": {
+     "bank": {
+      "in": null,
+      "out": 50,
+      "balance": 9950
+     },
+     "diff": {
+      "in": null,
+      "out": 50,
+      "balance": 0
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "REC7001-001",
+    "note": "ขั้นตรวจสอบ ยังไม่ลงบัญชี",
+    "lines": []
+   },
+   {
+    "doc_no": "FEE7001-001",
+    "note": "ยังไม่ระบุการลงบัญชี",
+    "lines": []
+   }
+  ],
+  "expect": [
+   "ยอดในระบบ 9,950 บาท ตรงกับธนาคาร ผลต่างเป็น 0",
+   "ลูกหนี้ เจ้าหนี้ และสต็อกไม่เปลี่ยน"
+  ],
+  "pitfalls": [
+   "กระทบยอดทุกเดือน ถ้ารอสิ้นปีจะจำรายการโอนที่ไม่ทราบที่มาไม่ได้",
+   "รายการค้างระหว่างทาง เช่น เช็คที่ยังไม่ขึ้นเงิน ไม่ต้องบันทึกซ้ำ"
+  ],
+  "unknown": [
+   "แหล่งข้อมูลเป็นแนวทางทั่วไป ไม่ระบุการลงบัญชีและภาษี",
+   "คู่มือของระบบยังไม่กล่าวถึงหน้าจอกระทบยอดธนาคาร เลขที่ในตัวอย่างเป็นเลขสมมติ"
+  ]
+ },
+ {
+  "src_ids": [
+   "WEB:BK-05"
+  ],
+  "title": "เงินเข้าธนาคารน้อยกว่าบิลเพราะค่าธรรมเนียม",
+  "story": "ลูกค้ามีบิลค้าง 1,070 บาท โอนมาแล้วเงินเข้าจริง 1,060 บาท ส่วนต่าง 10 บาทเป็นค่าธรรมเนียมธนาคาร",
+  "kind": "partial",
+  "measures": [
+   {
+    "key": "bank",
+    "label": "เงินฝากธนาคาร (บาท)",
+    "opening": 5000
+   },
+   {
+    "key": "ar",
+    "label": "ลูกหนี้ค้างรับ (บาท)",
+    "opening": 1070
+   },
+   {
+    "key": "fee",
+    "label": "ค่าธรรมเนียมธนาคาร (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "10/1/70",
+    "doc_no": "EE7001-104",
+    "doc_name": "รับชำระหนี้พร้อมส่วนต่าง",
+    "detail": "รับเข้าจริง 1,060 ค่าธรรมเนียม 10 ปิดบิล 1,070",
+    "moves": {
+     "ar": {
+      "in": null,
+      "out": 1070,
+      "balance": 0
+     },
+     "bank": {
+      "in": 1060,
+      "out": null,
+      "balance": 6060
+     },
+     "fee": {
+      "in": 10,
+      "out": null,
+      "balance": 10
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "EE7001-104",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 1060,
+      "periodic_cr": null,
+      "perpetual_dr": 1060,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ค่าธรรมเนียมธนาคาร",
+      "periodic_dr": 10,
+      "periodic_cr": null,
+      "perpetual_dr": 10,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ลูกหนี้",
+      "periodic_dr": null,
+      "periodic_cr": 1070,
+      "perpetual_dr": null,
+      "perpetual_cr": 1070
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ลูกหนี้ปิดเป็น 0",
+   "ธนาคาร 6,060 บาท ตรงกับรายการเดินบัญชี",
+   "สต็อกไม่เปลี่ยน"
+  ],
+  "pitfalls": [
+   "อย่าปล่อยส่วนต่างเล็กน้อยค้างไว้ ยอดเงินฝากจะไม่ตรงกับธนาคารทุกเดือน"
+  ],
+  "unknown": [
+   "ผลต่างจากการปัดเศษอาจลงเป็นรายได้หรือค่าใช้จ่ายอื่น ตัวอย่างนี้แสดงเฉพาะค่าธรรมเนียม",
+   "แหล่งข้อมูลไม่ระบุผลทางภาษี"
+  ]
+ }
+]

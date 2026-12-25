@@ -1,0 +1,1801 @@
+[
+ {
+  "src_ids": [
+   "SML:TX-01"
+  ],
+  "title": "สรุปภาษีขายและภาษีซื้อประจำเดือนเพื่อยื่น ภ.พ.30",
+  "story": "ร้านของคุณสมชายขายสินค้า 10 ชิ้น ชิ้นละ 1,000 บาท (ต้นทุนชิ้นละ 600) ให้บริษัทลูกค้า แล้วรับคืน 1 ชิ้น ซื้อสินค้า 10 ชิ้น ชิ้นละ 500 บาท จ่ายค่าออกแบบ 2,000 บาทให้บริษัทผู้รับจ้าง และออกใบแจ้งหนี้ค่าบริการ 3,000 บาทที่ลูกค้ายังไม่จ่าย ทุกยอดบวก VAT 7%",
+  "kind": "normal",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อก (ชิ้น)",
+    "opening": 20
+   },
+   {
+    "key": "ar",
+    "label": "ลูกหนี้",
+    "opening": 0
+   },
+   {
+    "key": "ap",
+    "label": "เจ้าหนี้",
+    "opening": 0
+   },
+   {
+    "key": "bank",
+    "label": "เงินฝากธนาคาร",
+    "opening": 10000
+   },
+   {
+    "key": "vout",
+    "label": "ภาษีขายเข้า ภ.พ.30",
+    "opening": 0
+   },
+   {
+    "key": "vin",
+    "label": "ภาษีซื้อเข้า ภ.พ.30",
+    "opening": 0
+   },
+   {
+    "key": "vdue",
+    "label": "ภาษีขายยังไม่ถึงกำหนด",
+    "opening": 0
+   },
+   {
+    "key": "wht",
+    "label": "ภาษีหัก ณ ที่จ่ายรอนำส่ง",
+    "opening": 0
+   },
+   {
+    "key": "rd",
+    "label": "ภาษีที่ต้องนำส่งในบัญชี",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "3/7/70",
+    "doc_no": "SI7007-001",
+    "doc_name": "ขายสินค้าเงินเชื่อ",
+    "detail": "ขาย 10 ชิ้น 10,000 + VAT 700",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 10,
+      "balance": 10
+     },
+     "ar": {
+      "in": 10700,
+      "out": null,
+      "balance": 10700
+     },
+     "vout": {
+      "in": 700,
+      "out": null,
+      "balance": 700
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "8/7/70",
+    "doc_no": "ST7007-001",
+    "doc_name": "รับคืนสินค้าและลดหนี้",
+    "detail": "ลูกค้าคืน 1 ชิ้น 1,000 + VAT 70",
+    "moves": {
+     "stock": {
+      "in": 1,
+      "out": null,
+      "balance": 11
+     },
+     "ar": {
+      "in": null,
+      "out": 1070,
+      "balance": 9630
+     },
+     "vout": {
+      "in": null,
+      "out": 70,
+      "balance": 630
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "12/7/70",
+    "doc_no": "PU7007-001",
+    "doc_name": "ซื้อสินค้าเงินเชื่อ",
+    "detail": "ซื้อ 10 ชิ้น 5,000 + VAT 350",
+    "moves": {
+     "stock": {
+      "in": 10,
+      "out": null,
+      "balance": 21
+     },
+     "ap": {
+      "in": 5350,
+      "out": null,
+      "balance": 5350
+     },
+     "vin": {
+      "in": 350,
+      "out": null,
+      "balance": 350
+     }
+    }
+   },
+   {
+    "no": 4,
+    "date": "18/7/70",
+    "doc_no": "PU7007-002",
+    "doc_name": "จ่ายค่าบริการออกแบบ",
+    "detail": "ค่าบริการ 2,000 + VAT 140 หัก ณ ที่จ่าย 3% = 60 โอนสุทธิ 2,080",
+    "moves": {
+     "bank": {
+      "in": null,
+      "out": 2080,
+      "balance": 7920
+     },
+     "vin": {
+      "in": 140,
+      "out": null,
+      "balance": 490
+     },
+     "wht": {
+      "in": 60,
+      "out": null,
+      "balance": 60
+     }
+    }
+   },
+   {
+    "no": 5,
+    "date": "25/7/70",
+    "doc_no": "SI7007-002",
+    "doc_name": "ขายบริการเงินเชื่อ",
+    "detail": "ค่าบริการ 3,000 + VAT 210 ตั้งเป็นภาษียังไม่ถึงกำหนด",
+    "moves": {
+     "ar": {
+      "in": 3210,
+      "out": null,
+      "balance": 12840
+     },
+     "vdue": {
+      "in": 210,
+      "out": null,
+      "balance": 210
+     }
+    }
+   },
+   {
+    "no": 6,
+    "date": "31/7/70",
+    "doc_no": "RPT-0770",
+    "doc_name": "เปิดรายงานภาษีซื้อและภาษีขาย",
+    "detail": "ภาษีขาย 630 ภาษีซื้อ 490 ต้องชำระ 140 ส่วน 210 ยังไม่เข้าแบบ",
+    "moves": {}
+   },
+   {
+    "no": 7,
+    "date": "31/7/70",
+    "doc_no": "JV7007-001",
+    "doc_name": "ปิดภาษีซื้อและภาษีขาย",
+    "detail": "ล้างภาษีขาย 630 กับภาษีซื้อ 490 ตั้งยอดต้องนำส่ง 140",
+    "moves": {
+     "rd": {
+      "in": 140,
+      "out": null,
+      "balance": 140
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "SI7007-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": 10700,
+      "periodic_cr": null,
+      "perpetual_dr": 10700,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขาย",
+      "periodic_dr": null,
+      "periodic_cr": 10000,
+      "perpetual_dr": null,
+      "perpetual_cr": 10000
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 700,
+      "perpetual_dr": null,
+      "perpetual_cr": 700
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 6000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 6000
+     }
+    ]
+   },
+   {
+    "doc_no": "ST7007-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "รับคืนสินค้าจากการขาย",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": 70,
+      "periodic_cr": null,
+      "perpetual_dr": 70,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 1070,
+      "perpetual_dr": null,
+      "perpetual_cr": 1070
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 600,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 600
+     }
+    ]
+   },
+   {
+    "doc_no": "PU7007-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": 5000,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 5000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 350,
+      "periodic_cr": null,
+      "perpetual_dr": 350,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 5350,
+      "perpetual_dr": null,
+      "perpetual_cr": 5350
+     }
+    ]
+   },
+   {
+    "doc_no": "PU7007-002",
+    "note": "",
+    "lines": [
+     {
+      "account": "ค่าบริการ",
+      "periodic_dr": 2000,
+      "periodic_cr": null,
+      "perpetual_dr": 2000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 140,
+      "periodic_cr": null,
+      "perpetual_dr": 140,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": null,
+      "periodic_cr": 2080,
+      "perpetual_dr": null,
+      "perpetual_cr": 2080
+     },
+     {
+      "account": "ภาษีหัก ณ ที่จ่ายรอนำส่ง (ภ.ง.ด.53)",
+      "periodic_dr": null,
+      "periodic_cr": 60,
+      "perpetual_dr": null,
+      "perpetual_cr": 60
+     }
+    ]
+   },
+   {
+    "doc_no": "SI7007-002",
+    "note": "",
+    "lines": [
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": 3210,
+      "periodic_cr": null,
+      "perpetual_dr": 3210,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้ค่าบริการ",
+      "periodic_dr": null,
+      "periodic_cr": 3000,
+      "perpetual_dr": null,
+      "perpetual_cr": 3000
+     },
+     {
+      "account": "ภาษีขายยังไม่ถึงกำหนด",
+      "periodic_dr": null,
+      "periodic_cr": 210,
+      "perpetual_dr": null,
+      "perpetual_cr": 210
+     }
+    ]
+   },
+   {
+    "doc_no": "RPT-0770",
+    "note": "ภาษีและรายงานอ่านจากข้อมูลภาษีที่บันทึกไว้ในเอกสาร การเปิดรายงานไม่สร้างรายการบัญชี",
+    "lines": []
+   },
+   {
+    "doc_no": "JV7007-001",
+    "note": "ไม่กลับรายการ จ่ายจริงจึงล้างยอดนี้กับเงินฝาก",
+    "lines": [
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": 630,
+      "periodic_cr": null,
+      "perpetual_dr": 630,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": null,
+      "periodic_cr": 490,
+      "perpetual_dr": null,
+      "perpetual_cr": 490
+     },
+     {
+      "account": "เจ้าหนี้กรมสรรพากร",
+      "periodic_dr": null,
+      "periodic_cr": 140,
+      "perpetual_dr": null,
+      "perpetual_cr": 140
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "รายงานภาษีขาย = 700 − 70 = 630 บาท",
+   "รายงานภาษีซื้อ = 350 + 140 = 490 บาท",
+   "ภาษีที่ต้องชำระ = 140 บาท",
+   "ภาษีขาย 210 บาทของค่าบริการที่ยังไม่รับเงินยังไม่อยู่ในรายงาน",
+   "ภ.ง.ด.53 แสดง 60 บาท"
+  ],
+  "pitfalls": [
+   "เทียบยอดรายงานกับบัญชีภาษีหลังผ่านรายการครบ",
+   "เอกสารที่ยกเลิกวันเดียวกันไม่แสดงในรายงาน ยกเลิกข้ามเดือนคงยอดเดือนเดิมและปรับลดในเดือนที่ออกใบลดหนี้",
+   "ค่าบริการที่ตั้งภาษียังไม่ถึงกำหนดจะเข้าแบบเมื่อรับหรือจ่ายเงินจริง ตามสัดส่วนเงินที่รับ"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "SML:TX-02",
+   "WEB:TX-01"
+  ],
+  "title": "ใบกำกับภาษีซื้อมาช้า และภาษีซื้อที่ขอคืนไม่ได้",
+  "story": "คุณอ้อยรับสินค้า 10,000 บาท + VAT 700 วันที่ 28/9/70 แต่ใบกำกับภาษีของผู้ขาย (ลงวันที่ 28/9/70) มาถึงเดือนตุลาคม และจ่ายค่ารับรองลูกค้า 1,000 บาท + VAT 70 ด้วยเงินสด ซึ่งเป็นภาษีซื้อขอคืนไม่ได้",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "ap",
+    "label": "เจ้าหนี้",
+    "opening": 0
+   },
+   {
+    "key": "cash",
+    "label": "เงินสด",
+    "opening": 5000
+   },
+   {
+    "key": "park",
+    "label": "ภาษีซื้อยังไม่ถึงกำหนด",
+    "opening": 0
+   },
+   {
+    "key": "v9",
+    "label": "ภาษีซื้อใน ภ.พ.30 เดือน 9",
+    "opening": 0
+   },
+   {
+    "key": "v10",
+    "label": "ภาษีซื้อใน ภ.พ.30 เดือน 10",
+    "opening": 0
+   },
+   {
+    "key": "vno",
+    "label": "ภาษีซื้อขอคืนไม่ได้",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "28/9/70",
+    "doc_no": "PU7009-001",
+    "doc_name": "ซื้อสินค้าเงินเชื่อ ใบกำกับยังไม่มา",
+    "detail": "เว้นเลขใบกำกับ ภาษีพักไว้ ยังไม่เข้ารายงาน",
+    "moves": {
+     "ap": {
+      "in": 10700,
+      "out": null,
+      "balance": 10700
+     },
+     "park": {
+      "in": 700,
+      "out": null,
+      "balance": 700
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "5/10/70",
+    "doc_no": "PU7009-001 (กรอกใบกำกับ)",
+    "doc_name": "กรอกเลขที่และวันที่ใบกำกับ",
+    "detail": "ใช้สิทธิในเดือน 10 ภาษีย้ายจากบัญชีพัก",
+    "moves": {
+     "park": {
+      "in": null,
+      "out": 700,
+      "balance": 0
+     },
+     "v10": {
+      "in": 700,
+      "out": null,
+      "balance": 700
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "5/10/70",
+    "doc_no": "EX7010-001",
+    "doc_name": "จ่ายค่ารับรองลูกค้า",
+    "detail": "ภาษีซื้อขอคืนไม่ได้ จ่ายเงินสด 1,070",
+    "moves": {
+     "cash": {
+      "in": null,
+      "out": 1070,
+      "balance": 3930
+     },
+     "vno": {
+      "in": 70,
+      "out": null,
+      "balance": 70
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "PU7009-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": 10000,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 10000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อยังไม่ถึงกำหนด",
+      "periodic_dr": 700,
+      "periodic_cr": null,
+      "perpetual_dr": 700,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 10700,
+      "perpetual_dr": null,
+      "perpetual_cr": 10700
+     }
+    ]
+   },
+   {
+    "doc_no": "PU7009-001 (กรอกใบกำกับ)",
+    "note": "",
+    "lines": [
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 700,
+      "periodic_cr": null,
+      "perpetual_dr": 700,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อยังไม่ถึงกำหนด",
+      "periodic_dr": null,
+      "periodic_cr": 700,
+      "perpetual_dr": null,
+      "perpetual_cr": 700
+     }
+    ]
+   },
+   {
+    "doc_no": "EX7010-001",
+    "note": "ภาษีที่ขอคืนไม่ได้รวมเป็นค่าใช้จ่าย",
+    "lines": [
+     {
+      "account": "ค่ารับรอง",
+      "periodic_dr": 1070,
+      "periodic_cr": null,
+      "perpetual_dr": 1070,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินสด",
+      "periodic_dr": null,
+      "periodic_cr": 1070,
+      "perpetual_dr": null,
+      "perpetual_cr": 1070
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ภาษีซื้อ 700 บาทอยู่ในรายงานเดือน 10 ไม่อยู่ในเดือน 9",
+   "ค่ารับรองบันทึกเป็นค่าใช้จ่ายเต็ม 1,070 บาท และไม่เข้ารายงานภาษีซื้อ",
+   "วันที่ใบกำกับยังเป็น 28/9/70"
+  ],
+  "pitfalls": [
+   "ใช้สิทธิได้ไม่เกิน 6 เดือนนับแต่เดือนถัดจากเดือนที่ออกใบกำกับภาษี และระบุข้อความว่าถือเป็นภาษีซื้อในเดือนภาษีใด",
+   "ห้ามใช้เลขที่เอกสารภายในแทนเลขใบกำกับของผู้ขายระหว่างรอ",
+   "ลืมกรอกเลขใบกำกับ ภาษีจะค้างในบัญชีพัก"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "SML:TX-03",
+   "WEB:TX-04"
+  ],
+  "title": "สรุปภาษีหัก ณ ที่จ่าย แยก ภ.ง.ด.3 ภ.ง.ด.53 และรายการที่เราถูกหัก",
+  "story": "ร้านจ่ายค่าบริการ 10,000 บาท + VAT ให้บริษัทขนส่ง จ่ายค่าจ้าง 4,000 บาท (ไม่มี VAT) ให้ช่างซึ่งเป็นบุคคลธรรมดา และรับค่าบริการ 5,000 บาท + VAT จากลูกค้าที่หักไว้ 3%",
+  "kind": "normal",
+  "measures": [
+   {
+    "key": "bank",
+    "label": "เงินฝากธนาคาร",
+    "opening": 20000
+   },
+   {
+    "key": "p53",
+    "label": "ยอดนำส่ง ภ.ง.ด.53",
+    "opening": 0
+   },
+   {
+    "key": "p3",
+    "label": "ยอดนำส่ง ภ.ง.ด.3",
+    "opening": 0
+   },
+   {
+    "key": "wr",
+    "label": "ภาษีถูกหัก ณ ที่จ่าย",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/8/70",
+    "doc_no": "PU7008-001",
+    "doc_name": "จ่ายค่าขนส่ง (ผู้รับเป็นนิติบุคคล)",
+    "detail": "10,000 + VAT 700 หัก 3% = 300 โอน 10,400",
+    "moves": {
+     "bank": {
+      "in": null,
+      "out": 10400,
+      "balance": 9600
+     },
+     "p53": {
+      "in": 300,
+      "out": null,
+      "balance": 300
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "10/8/70",
+    "doc_no": "EX7008-001",
+    "doc_name": "จ่ายค่าจ้างช่าง (บุคคลธรรมดา)",
+    "detail": "4,000 หัก 3% = 120 โอน 3,880",
+    "moves": {
+     "bank": {
+      "in": null,
+      "out": 3880,
+      "balance": 5720
+     },
+     "p3": {
+      "in": 120,
+      "out": null,
+      "balance": 120
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "20/8/70",
+    "doc_no": "SI7008-001",
+    "doc_name": "รับเงินค่าบริการจากลูกค้า",
+    "detail": "5,000 + VAT 350 ลูกค้าหัก 150 รับโอน 5,200",
+    "moves": {
+     "bank": {
+      "in": 5200,
+      "out": null,
+      "balance": 10920
+     },
+     "wr": {
+      "in": 150,
+      "out": null,
+      "balance": 150
+     }
+    }
+   },
+   {
+    "no": 4,
+    "date": "31/8/70",
+    "doc_no": "RPT-0870",
+    "doc_name": "เปิดรายงานและส่งออกไฟล์ยื่น",
+    "detail": "ภ.ง.ด.53 = 300 ภ.ง.ด.3 = 120 รายงานถูกหัก = 150",
+    "moves": {}
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "PU7008-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "ค่าขนส่ง",
+      "periodic_dr": 10000,
+      "periodic_cr": null,
+      "perpetual_dr": 10000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 700,
+      "periodic_cr": null,
+      "perpetual_dr": 700,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": null,
+      "periodic_cr": 10400,
+      "perpetual_dr": null,
+      "perpetual_cr": 10400
+     },
+     {
+      "account": "ภาษีหัก ณ ที่จ่ายรอนำส่ง (ภ.ง.ด.53)",
+      "periodic_dr": null,
+      "periodic_cr": 300,
+      "perpetual_dr": null,
+      "perpetual_cr": 300
+     }
+    ]
+   },
+   {
+    "doc_no": "EX7008-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "ค่าจ้าง",
+      "periodic_dr": 4000,
+      "periodic_cr": null,
+      "perpetual_dr": 4000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": null,
+      "periodic_cr": 3880,
+      "perpetual_dr": null,
+      "perpetual_cr": 3880
+     },
+     {
+      "account": "ภาษีหัก ณ ที่จ่ายรอนำส่ง (ภ.ง.ด.3)",
+      "periodic_dr": null,
+      "periodic_cr": 120,
+      "perpetual_dr": null,
+      "perpetual_cr": 120
+     }
+    ]
+   },
+   {
+    "doc_no": "SI7008-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 5200,
+      "periodic_cr": null,
+      "perpetual_dr": 5200,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีถูกหัก ณ ที่จ่าย",
+      "periodic_dr": 150,
+      "periodic_cr": null,
+      "perpetual_dr": 150,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้ค่าบริการ",
+      "periodic_dr": null,
+      "periodic_cr": 5000,
+      "perpetual_dr": null,
+      "perpetual_cr": 5000
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 350,
+      "perpetual_dr": null,
+      "perpetual_cr": 350
+     }
+    ]
+   },
+   {
+    "doc_no": "RPT-0870",
+    "note": "การส่งออกไฟล์ไม่แก้ฐานข้อมูลและไม่สร้างรายการบัญชี",
+    "lines": []
+   }
+  ],
+  "expect": [
+   "ผู้รับเป็นนิติบุคคลอยู่ใน ภ.ง.ด.53 บุคคลธรรมดาอยู่ใน ภ.ง.ด.3",
+   "รายงานถูกหัก ณ ที่จ่ายแสดง 150 บาท",
+   "เงินฝากเหลือ 20,000 − 10,400 − 3,880 + 5,200 = 10,920 บาท"
+  ],
+  "pitfalls": [
+   "รายงานเลือกงวดตามวันที่หัก ณ ที่จ่าย ไม่ใช่วันที่เอกสาร",
+   "ห้ามบันทึกภาษีหักซ้ำในงานบัญชีถ้าบันทึกในเอกสารจ่ายหรือรับเงินแล้ว",
+   "ซื้อบริการเงินเชื่อให้บันทึกภาษีหักตอนจ่ายชำระหนี้ ไม่ใช่ตอนรับบิล",
+   "เทียบยอดไฟล์ยื่นกับรายงานก่อนยื่น",
+   "ความเห็นไม่เป็นทางการ: กำหนดเวลายื่นควรตรวจกับกรมสรรพากรล่าสุด"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "SML:TX-04"
+  ],
+  "title": "ภาษีตามใบกำกับต่างจากสูตร 1 สตางค์",
+  "story": "ผู้ขายส่งของ 10 ชิ้น ชิ้นละ 100 บาท แต่ใบกำกับระบุ VAT 70.01 บาท ต่างจากสูตร 7% (70.00) อยู่ 1 สตางค์",
+  "kind": "problem",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อก (ชิ้น)",
+    "opening": 0
+   },
+   {
+    "key": "ap",
+    "label": "เจ้าหนี้",
+    "opening": 0
+   },
+   {
+    "key": "vin",
+    "label": "ภาษีซื้อ",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "4/6/70",
+    "doc_no": "PU7006-001",
+    "doc_name": "ซื้อสินค้าเงินเชื่อ",
+    "detail": "กรอก VAT 70.01 ตามใบกำกับจริง ระบบเตือนให้ตรวจยอด แต่บันทึกได้",
+    "moves": {
+     "stock": {
+      "in": 10,
+      "out": null,
+      "balance": 10
+     },
+     "ap": {
+      "in": 1070.01,
+      "out": null,
+      "balance": 1070.01
+     },
+     "vin": {
+      "in": 70.01,
+      "out": null,
+      "balance": 70.01
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "PU7006-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 70.01,
+      "periodic_cr": null,
+      "perpetual_dr": 70.01,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 1070.01,
+      "perpetual_dr": null,
+      "perpetual_cr": 1070.01
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "เอกสารบันทึกสำเร็จ สต็อกและเจ้าหนี้เกิดตามปกติ",
+   "ภาษีซื้อ 70.01 บาทตรงกับใบกำกับของผู้ขาย"
+  ],
+  "pitfalls": [
+   "คำเตือนมีไว้ให้ตรวจยอด ไม่ได้แปลว่าเอกสารถูกยกเลิก อย่าคีย์บิลซ้ำ",
+   "อย่าแก้ยอดภาษีให้ต่างจากใบกำกับจริงเพื่อให้คำเตือนหาย"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "SML:TX-05"
+  ],
+  "title": "ใช้เลขใบกำกับภาษีของผู้ขาย ห้ามใช้เลขเอกสารภายในแทน",
+  "story": "ร้านซื้อของ 1,000 บาท + VAT 70 สองครั้ง ครั้งแรกใบกำกับเลข AB-0150 ยังไม่มาพร้อมของ ครั้งที่สองใบกำกับเลข AB-0188 มาพร้อมของ (บริษัทไม่ได้บังคับกรอกเลขใบกำกับทุกครั้ง)",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "ap",
+    "label": "เจ้าหนี้",
+    "opening": 0
+   },
+   {
+    "key": "park",
+    "label": "ภาษีซื้อยังไม่ถึงกำหนด",
+    "opening": 0
+   },
+   {
+    "key": "vin",
+    "label": "ภาษีซื้อในรายงาน",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "2/5/70",
+    "doc_no": "PU7005-001",
+    "doc_name": "ซื้อสินค้า ใบกำกับยังไม่มา",
+    "detail": "เว้นเลขใบกำกับว่าง ภาษีพักไว้",
+    "moves": {
+     "ap": {
+      "in": 1070,
+      "out": null,
+      "balance": 1070
+     },
+     "park": {
+      "in": 70,
+      "out": null,
+      "balance": 70
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "6/5/70",
+    "doc_no": "PU7005-001 (กรอกใบกำกับ)",
+    "doc_name": "กรอกเลข AB-0150",
+    "detail": "ใช้เลขจริงของผู้ขาย ภาษีเข้ารายงาน",
+    "moves": {
+     "park": {
+      "in": null,
+      "out": 70,
+      "balance": 0
+     },
+     "vin": {
+      "in": 70,
+      "out": null,
+      "balance": 70
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "9/5/70",
+    "doc_no": "PU7005-002",
+    "doc_name": "ซื้อสินค้าพร้อมใบกำกับ",
+    "detail": "กรอก AB-0188 ตอนบันทึก",
+    "moves": {
+     "ap": {
+      "in": 1070,
+      "out": null,
+      "balance": 2140
+     },
+     "vin": {
+      "in": 70,
+      "out": null,
+      "balance": 140
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "PU7005-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อยังไม่ถึงกำหนด",
+      "periodic_dr": 70,
+      "periodic_cr": null,
+      "perpetual_dr": 70,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 1070,
+      "perpetual_dr": null,
+      "perpetual_cr": 1070
+     }
+    ]
+   },
+   {
+    "doc_no": "PU7005-001 (กรอกใบกำกับ)",
+    "note": "",
+    "lines": [
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 70,
+      "periodic_cr": null,
+      "perpetual_dr": 70,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อยังไม่ถึงกำหนด",
+      "periodic_dr": null,
+      "periodic_cr": 70,
+      "perpetual_dr": null,
+      "perpetual_cr": 70
+     }
+    ]
+   },
+   {
+    "doc_no": "PU7005-002",
+    "note": "",
+    "lines": [
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 70,
+      "periodic_cr": null,
+      "perpetual_dr": 70,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 1070,
+      "perpetual_dr": null,
+      "perpetual_cr": 1070
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "รายงานภาษีซื้อแสดงเลข AB-0150 และ AB-0188 ของผู้ขาย",
+   "เจ้าหนี้รวม 2,140 ภาษีซื้อรวม 140"
+  ],
+  "pitfalls": [
+   "ระหว่างรอใบกำกับ ห้ามนำเลขเอกสารภายในมาใส่เป็นเลขใบกำกับของผู้ขาย",
+   "ถ้าบริษัทเปิดตัวเลือกบังคับกรอกเลขใบกำกับทุกครั้ง จะเว้นว่างไม่ได้",
+   "ฝั่งขายใช้เลขที่เอกสารเป็นเลขใบกำกับภาษีได้ แต่ฝั่งซื้อไม่ได้"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "SML:TX-06",
+   "WEB:TX-02"
+  ],
+  "title": "พบใบกำกับภาษีขายผิดหลังผ่านบัญชีและยื่นแบบแล้ว ออกใบลดหนี้",
+  "story": "ร้านขายสินค้าเงินเชื่อ 10 ชิ้น บันทึกไว้ชิ้นละ 1,000 บาท + VAT ผ่านบัญชีและยื่นแบบเดือน 4 แล้ว เดือน 5 จึงพบว่าราคาที่ตกลงคือชิ้นละ 900 บาท (ต้นทุนชิ้นละ 600) จึงออกใบลดหนี้ปรับราคาโดยไม่แก้ใบเดิม",
+  "kind": "cancel",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อก (ชิ้น)",
+    "opening": 30
+   },
+   {
+    "key": "ar",
+    "label": "ลูกหนี้",
+    "opening": 0
+   },
+   {
+    "key": "v4",
+    "label": "ภาษีขายของเดือน 4",
+    "opening": 0
+   },
+   {
+    "key": "v5",
+    "label": "ภาษีขายของเดือน 5",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "10/4/70",
+    "doc_no": "SI7004-001",
+    "doc_name": "ขายสินค้าเงินเชื่อ",
+    "detail": "บันทึก 10,000 + VAT 700 ผ่านบัญชี และยื่น ภ.พ.30 เดือน 4",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 10,
+      "balance": 20
+     },
+     "ar": {
+      "in": 10700,
+      "out": null,
+      "balance": 10700
+     },
+     "v4": {
+      "in": 700,
+      "out": null,
+      "balance": 700
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "20/5/70",
+    "doc_no": "ST7005-001",
+    "doc_name": "ใบลดหนี้ปรับราคา",
+    "detail": "อ้างบิลเดิม ลด 1,000 + VAT 70 ไม่เปลี่ยนสต็อก ลดภาษีขายในเดือนที่ออก",
+    "moves": {
+     "ar": {
+      "in": null,
+      "out": 1070,
+      "balance": 9630
+     },
+     "v5": {
+      "in": null,
+      "out": 70,
+      "balance": -70
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "SI7004-001",
+    "note": "ใบเดิมคงอยู่ ไม่แก้ไม่ลบ",
+    "lines": [
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": 10700,
+      "periodic_cr": null,
+      "perpetual_dr": 10700,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขาย",
+      "periodic_dr": null,
+      "periodic_cr": 10000,
+      "perpetual_dr": null,
+      "perpetual_cr": 10000
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 700,
+      "perpetual_dr": null,
+      "perpetual_cr": 700
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 6000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 6000
+     }
+    ]
+   },
+   {
+    "doc_no": "ST7005-001",
+    "note": "ปรับเฉพาะราคา ไม่มีคู่ต้นทุน",
+    "lines": [
+     {
+      "account": "รับคืนและลดหนี้ขาย",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": 70,
+      "periodic_cr": null,
+      "perpetual_dr": 70,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 1070,
+      "perpetual_dr": null,
+      "perpetual_cr": 1070
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ลูกหนี้เหลือ 9,630",
+   "รายงานภาษีขายเดือน 4 คง 700 เดือน 5 แสดง -70",
+   "สต็อกไม่เปลี่ยนเพราะปรับเฉพาะราคา"
+  ],
+  "pitfalls": [
+   "ห้ามแก้ใบขายหรือใบสำคัญที่ผ่านรายการและยื่นแบบแล้ว",
+   "สาเหตุของใบลดหนี้ต้องตรงกับที่กฎหมายกำหนด ถ้าไม่ตรงให้สอบถามผู้ทำบัญชีหรือกรมสรรพากรก่อน",
+   "ถ้ารายการสาระสำคัญของใบกำกับผิด อีกทางคือยกเลิกแล้วออกใบแทนเลขใหม่ลงวันที่เดิม เรียกคืนต้นฉบับ และหมายเหตุในรายงานภาษีขายเดือนที่ออกใบแทน ทั้งนี้งวดต้องยังไม่ล็อกและไม่มีใบรับเงินอ้างถึง",
+   "ใช้ใบลดหนี้หรือการยกเลิกได้ทางเดียว ห้ามทำทั้งสองอย่างจนยอดกลับซ้ำ"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "SML:TX-07"
+  ],
+  "title": "ตรวจยอดไฟล์ยื่นภาษีหัก ณ ที่จ่ายเมื่อจ่ายหลายประเภทเงินได้ในเอกสารเดียว",
+  "story": "ร้านจ่ายบริษัทเดียวกันในเอกสารเดียวเป็นค่าเช่า 10,000 (หัก 5%) ค่าบริการ 5,000 (หัก 3%) และค่าขนส่ง 2,000 (หัก 1%) ก่อนยื่นจึงเทียบยอดไฟล์กับรายงาน",
+  "kind": "normal",
+  "measures": [
+   {
+    "key": "bank",
+    "label": "เงินฝากธนาคาร",
+    "opening": 50000
+   },
+   {
+    "key": "rep",
+    "label": "ยอดในรายงาน ภ.ง.ด.53",
+    "opening": 0
+   },
+   {
+    "key": "file",
+    "label": "ยอดในไฟล์ยื่น",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "15/2/70",
+    "doc_no": "EX7002-001",
+    "doc_name": "จ่าย 3 รายการ",
+    "detail": "หัก 500 + 150 + 20 = 670 โอนสุทธิ 16,330",
+    "moves": {
+     "bank": {
+      "in": null,
+      "out": 16330,
+      "balance": 33670
+     },
+     "rep": {
+      "in": 670,
+      "out": null,
+      "balance": 670
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "28/2/70",
+    "doc_no": "",
+    "doc_name": "ส่งออกไฟล์และเทียบรายงาน",
+    "detail": "ยอดในไฟล์ต้องครบ 670 เท่ากับรายงาน",
+    "moves": {
+     "file": {
+      "in": 670,
+      "out": null,
+      "balance": 670
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "EX7002-001",
+    "note": "",
+    "lines": [
+     {
+      "account": "ค่าเช่า",
+      "periodic_dr": 10000,
+      "periodic_cr": null,
+      "perpetual_dr": 10000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ค่าบริการ",
+      "periodic_dr": 5000,
+      "periodic_cr": null,
+      "perpetual_dr": 5000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ค่าขนส่ง",
+      "periodic_dr": 2000,
+      "periodic_cr": null,
+      "perpetual_dr": 2000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": null,
+      "periodic_cr": 16330,
+      "perpetual_dr": null,
+      "perpetual_cr": 16330
+     },
+     {
+      "account": "ภาษีหัก ณ ที่จ่ายรอนำส่ง (ภ.ง.ด.53)",
+      "periodic_dr": null,
+      "periodic_cr": 670,
+      "perpetual_dr": null,
+      "perpetual_cr": 670
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "รายงานและไฟล์ตรงกันที่ 670 บาท ครบทั้ง 3 ประเภทเงินได้"
+  ],
+  "pitfalls": [
+   "อย่ายื่นโดยไม่เทียบยอดไฟล์กับรายงาน แถวอาจตกหล่น"
+  ],
+  "unknown": [
+   "ตัวอย่างไม่คิด VAT เพื่อให้เห็นยอดภาษีหักชัดเจน",
+   "ไฟล์ยื่นรองรับกี่ประเภทเงินได้ต่อหนึ่งเลขที่เอกสาร ไม่ระบุ"
+  ]
+ },
+ {
+  "src_ids": [
+   "WEB:TX-03"
+  ],
+  "title": "ยื่น ภ.พ.30 เกินกำหนดของเดือนนั้น",
+  "story": "เดือนมกราคมร้านมีภาษีขาย 700 บาท (ขาย 10,000) และภาษีซื้อ 280 บาท (ซื้อ 4,000) แต่ลืมยื่นตามกำหนด",
+  "kind": "problem",
+  "measures": [
+   {
+    "key": "due",
+    "label": "ภาษีมูลค่าเพิ่มค้างนำส่งเดือน 1",
+    "opening": 0
+   },
+   {
+    "key": "cash",
+    "label": "เงินฝากธนาคาร (ยังไม่รวมเบี้ยปรับ)",
+    "opening": 2000
+   },
+   {
+    "key": "pen",
+    "label": "เบี้ยปรับ/เงินเพิ่มที่จ่าย",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "31/1/70",
+    "doc_no": "JV7001-070",
+    "doc_name": "ปิดภาษีซื้อและภาษีขาย",
+    "detail": "700 − 280 = 420 บาท ตั้งเป็นภาษีต้องนำส่ง",
+    "moves": {
+     "due": {
+      "in": 420,
+      "out": null,
+      "balance": 420
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "หลังพ้นกำหนด",
+    "doc_no": "VAT-LATE-01",
+    "doc_name": "ยื่นแบบของเดือน 1 และชำระ",
+    "detail": "จ่ายภาษี 420 บาท พร้อมเบี้ยปรับหรือเงินเพิ่มตามที่สรรพากรคำนวณ",
+    "moves": {
+     "due": {
+      "in": null,
+      "out": 420,
+      "balance": 0
+     },
+     "cash": {
+      "in": null,
+      "out": 420,
+      "balance": 1580
+     },
+     "pen": {
+      "in": "ไม่ระบุ",
+      "out": null,
+      "balance": "ไม่ระบุ"
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "JV7001-070",
+    "note": "",
+    "lines": [
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": 700,
+      "periodic_cr": null,
+      "perpetual_dr": 700,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": null,
+      "periodic_cr": 280,
+      "perpetual_dr": null,
+      "perpetual_cr": 280
+     },
+     {
+      "account": "เจ้าหนี้กรมสรรพากร",
+      "periodic_dr": null,
+      "periodic_cr": 420,
+      "perpetual_dr": null,
+      "perpetual_cr": 420
+     }
+    ]
+   },
+   {
+    "doc_no": "VAT-LATE-01",
+    "note": "แสดงเฉพาะตัวภาษี เบี้ยปรับและเงินเพิ่มยังไม่ระบุการลงบัญชี",
+    "lines": [
+     {
+      "account": "เจ้าหนี้กรมสรรพากร",
+      "periodic_dr": 420,
+      "periodic_cr": null,
+      "perpetual_dr": 420,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": null,
+      "periodic_cr": 420,
+      "perpetual_dr": null,
+      "perpetual_cr": 420
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "งวดเดือน 1 ยื่นเป็นงวดของตัวเอง ไม่นำไปรวมกับเดือนถัดไป",
+   "เงินที่จ่ายจริง = 420 บาท บวกเบี้ยปรับ/เงินเพิ่มที่สรรพากรคำนวณ"
+  ],
+  "pitfalls": [
+   "สร้างแบบเป็นรอบถัดไปแทนการยื่นงวดที่ตกหล่น",
+   "ความเห็นไม่เป็นทางการ: อัตราเบี้ยปรับและเงินเพิ่มต้องตรวจกับกรมสรรพากรล่าสุด"
+  ],
+  "unknown": [
+   "อัตราและยอดเบี้ยปรับ/เงินเพิ่ม และการลงบัญชี ไม่ระบุ"
+  ]
+ },
+ {
+  "src_ids": [
+   "WEB:TX-05"
+  ],
+  "title": "หักภาษี ณ ที่จ่ายแบบปกติ เทียบกับผู้จ่ายออกภาษีให้",
+  "story": "ร้านจ้างฟรีแลนซ์ค่าจ้าง 10,000 บาท อัตราหัก 3% เทียบสามข้อตกลง: หักจากเงินที่จ่าย ออกให้ครั้งเดียว และออกให้ตลอดไป",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "cash",
+    "label": "เงินสด",
+    "opening": 40000
+   },
+   {
+    "key": "wht",
+    "label": "ภาษีหัก ณ ที่จ่ายรอนำส่ง",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/3/70",
+    "doc_no": "EX7003-011",
+    "doc_name": "หักแบบปกติ",
+    "detail": "หัก 300 จ่ายผู้รับ 9,700",
+    "moves": {
+     "cash": {
+      "in": null,
+      "out": 9700,
+      "balance": 30300
+     },
+     "wht": {
+      "in": 300,
+      "out": null,
+      "balance": 300
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "6/3/70",
+    "doc_no": "EX7003-012",
+    "doc_name": "ออกภาษีให้ครั้งเดียว",
+    "detail": "ผู้รับได้ครบ 10,000 ฐานภาษีและภาษีสูงกว่าแบบปกติ",
+    "moves": {
+     "cash": {
+      "in": null,
+      "out": 10000,
+      "balance": 20300
+     },
+     "wht": {
+      "in": "ไม่ระบุ",
+      "out": null,
+      "balance": "ไม่ระบุ"
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "7/3/70",
+    "doc_no": "EX7003-013",
+    "doc_name": "ออกภาษีให้ตลอดไป",
+    "detail": "ผู้รับได้ครบ 10,000 ฐานภาษีต้องคำนวณใหม่",
+    "moves": {
+     "cash": {
+      "in": null,
+      "out": 10000,
+      "balance": 10300
+     },
+     "wht": {
+      "in": "ไม่ระบุ",
+      "out": null,
+      "balance": "ไม่ระบุ"
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "EX7003-011",
+    "note": "",
+    "lines": [
+     {
+      "account": "ค่าจ้าง",
+      "periodic_dr": 10000,
+      "periodic_cr": null,
+      "perpetual_dr": 10000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินสด",
+      "periodic_dr": null,
+      "periodic_cr": 9700,
+      "perpetual_dr": null,
+      "perpetual_cr": 9700
+     },
+     {
+      "account": "ภาษีหัก ณ ที่จ่ายรอนำส่ง (ภ.ง.ด.3)",
+      "periodic_dr": null,
+      "periodic_cr": 300,
+      "perpetual_dr": null,
+      "perpetual_cr": 300
+     }
+    ]
+   },
+   {
+    "doc_no": "EX7003-012",
+    "note": "ยังไม่ระบุการลงบัญชี",
+    "lines": []
+   },
+   {
+    "doc_no": "EX7003-013",
+    "note": "ยังไม่ระบุการลงบัญชี",
+    "lines": []
+   }
+  ],
+  "expect": [
+   "แบบออกให้ ผู้รับได้เงินเต็ม 10,000 บาท และภาษีที่นำส่งสูงกว่า 300 บาท"
+  ],
+  "pitfalls": [
+   "อย่าคิด 3% จากยอดสุทธิตรง ๆ โดยไม่บวกกลับฐานภาษี จะทำให้ภาษีนำส่งขาด",
+   "ความเห็นไม่เป็นทางการ: วิธีคำนวณต้องตรวจกับคำสั่งกรมสรรพากรล่าสุด"
+  ],
+  "unknown": [
+   "สูตรและยอดภาษีของแบบออกให้ครั้งเดียวและตลอดไป ไม่ระบุ",
+   "บัญชีที่ใช้รับรู้ภาษีที่ออกแทน ไม่ระบุ"
+  ]
+ },
+ {
+  "src_ids": [
+   "WEB:TX-06"
+  ],
+  "title": "แก้ใบ 50 ทวิที่ผิด หรือผู้รับทำหาย",
+  "story": "ร้านหักภาษี 300 บาท จากค่าบริการ 10,000 บาท ออกใบ 50 ทวิเลขผิด สร้างแบบ ภ.ง.ด. แล้วจึงแก้ ต่อมาผู้รับทำใบหาย",
+  "kind": "problem",
+  "measures": [
+   {
+    "key": "wht",
+    "label": "ภาษีหักตามใบ 50 ทวิ",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "8/4/70",
+    "doc_no": "WT7004-001",
+    "doc_name": "ออกใบ 50 ทวิ (เลขผิด)",
+    "detail": "ภาษีหัก 300 และจัดทำแบบ ภ.ง.ด. แล้ว",
+    "moves": {
+     "wht": {
+      "in": 300,
+      "out": null,
+      "balance": 300
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "12/4/70",
+    "doc_no": "WT7004-FIX",
+    "doc_name": "ยกเลิกแบบเดิม แล้วแก้เลขที่หนังสือ",
+    "detail": "ยอดเงินและภาษีคงเดิม จัดทำแบบใหม่ให้เลขตรงกัน",
+    "moves": {}
+   },
+   {
+    "no": 3,
+    "date": "20/5/70",
+    "doc_no": "WT7004-COPY",
+    "doc_name": "ผู้รับขอใบแทน",
+    "detail": "ผู้จ่ายเงินออกใบแทนให้ ยอดไม่เปลี่ยน",
+    "moves": {}
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "WT7004-001",
+    "note": "รายการบัญชีเกิดจากเอกสารจ่ายเงิน กรณีนี้ติดตามเฉพาะหนังสือรับรอง ยังไม่ระบุการลงบัญชี",
+    "lines": []
+   },
+   {
+    "doc_no": "WT7004-FIX",
+    "note": "ยังไม่ระบุการลงบัญชี (บัญชีคงเดิมเมื่อแก้เฉพาะเลขที่)",
+    "lines": []
+   },
+   {
+    "doc_no": "WT7004-COPY",
+    "note": "ยังไม่ระบุการลงบัญชี",
+    "lines": []
+   }
+  ],
+  "expect": [
+   "เลขที่และยอดบนใบ 50 ทวิ ตรงกับใบแนบ ภ.ง.ด. ที่ยื่น",
+   "เงินสดไม่เปลี่ยน ยอดภาษีหักยังเป็น 300 บาท"
+  ],
+  "pitfalls": [
+   "อย่าแก้ใบในระบบโดยไม่ตรวจก่อนว่าจัดทำแบบ ภ.ง.ด. ไปแล้วหรือยัง",
+   "ผู้รับต้องขอใบแทนจากผู้จ่ายเงิน ไม่ใช่จากกรมสรรพากร",
+   "เป็นความเห็นไม่เป็นทางการ"
+  ],
+  "unknown": [
+   "ถ้ายื่นแบบกับกรมสรรพากรแล้วต้องยื่นเพิ่มเติมหรือไม่ ไม่ระบุ"
+  ]
+ },
+ {
+  "src_ids": [
+   "WEB:TX-07"
+  ],
+  "title": "ออกใบลดหนี้คืนเงินค่าบริการ หลังลูกค้าหักภาษี ณ ที่จ่ายไปแล้ว",
+  "story": "ร้านรับค่าบริการ 10,000 บาท + VAT 700 เดือน 6 ลูกค้าหัก 3% = 300 จ่ายจริง 10,400 ต่อมาในเดือนเดียวกันยกเลิกงานบางส่วน 2,000 บาท + VAT 140 ตกลงคืนเงินสุทธิ 2,080",
+  "kind": "return",
+  "measures": [
+   {
+    "key": "cash",
+    "label": "เงินฝากธนาคาร",
+    "opening": 10400
+   },
+   {
+    "key": "vout",
+    "label": "ภาษีขายของเดือน 6",
+    "opening": 700
+   },
+   {
+    "key": "wht",
+    "label": "ภาษีถูกหัก ณ ที่จ่าย",
+    "opening": 300
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "15/6/70",
+    "doc_no": "CN7006-001",
+    "doc_name": "ใบลดหนี้ค่าบริการและคืนเงิน",
+    "detail": "ลดค่าบริการ 2,000 + VAT 140 โอนคืน 2,080",
+    "moves": {
+     "cash": {
+      "in": null,
+      "out": 2080,
+      "balance": 8320
+     },
+     "vout": {
+      "in": null,
+      "out": 140,
+      "balance": 560
+     },
+     "wht": {
+      "in": "ไม่ระบุ",
+      "out": null,
+      "balance": "ไม่ระบุ"
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "CN7006-001",
+    "note": "ลดรายได้และภาษีขายในเดือนที่ออกใบลดหนี้ ส่วนคู่ของผลต่าง 60 บาทยังไม่ระบุ",
+    "lines": [
+     {
+      "account": "รับคืนและลดหนี้ขาย",
+      "periodic_dr": 2000,
+      "periodic_cr": null,
+      "perpetual_dr": 2000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": 140,
+      "periodic_cr": null,
+      "perpetual_dr": 140,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": null,
+      "periodic_cr": 2080,
+      "perpetual_dr": null,
+      "perpetual_cr": 2080
+     },
+     {
+      "account": "ผลต่างภาษีถูกหัก (ยังไม่กำหนดบัญชี)",
+      "periodic_dr": null,
+      "periodic_cr": "ไม่ระบุ",
+      "perpetual_dr": null,
+      "perpetual_cr": "ไม่ระบุ"
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "เงินฝากเหลือ 8,320 บาท",
+   "ภาษีขายของเดือนเหลือ 560",
+   "ยอดภาษีหัก ณ ที่จ่ายต้องตรงกับเงินที่คืนจริง โดยตรวจกับใบ 50 ทวิที่ออกไปแล้ว"
+  ],
+  "pitfalls": [
+   "อย่าคืนเงินเต็มยอดก่อนหัก (2,140) และอย่าลืมจัดการใบ 50 ทวิเดิม",
+   "ต้องมีหลักฐานการจ่ายคืน ใบลดหนี้อย่างเดียวยังยืนยันไม่ได้ว่าคืนเงินแล้ว",
+   "ความเห็นไม่เป็นทางการ: ควรตรวจประกาศกรมสรรพากรล่าสุด"
+  ],
+  "unknown": [
+   "วิธีปรับยอดภาษีถูกหักและใบ 50 ทวิ และบัญชีของผลต่าง 60 บาท ไม่ระบุ"
+  ]
+ }
+]

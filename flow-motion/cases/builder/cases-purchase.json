@@ -1,0 +1,4610 @@
+[
+  {
+    "src_ids": [
+      "SML:PU-01"
+    ],
+    "title": "ซื้อเชื่อครบวงจรตั้งแต่ขอซื้อจนถึงจ่ายชำระหนี้",
+    "story": "ร้านมีสินค้า A ยกมา 20 ชิ้น ต้นทุนเฉลี่ยชิ้นละ 180 บาท (มูลค่า 3,600 บาท) ฝ่ายคลังขอซื้อเพิ่ม 100 ชิ้น และฝ่ายจัดซื้อสั่งซื้อจากบริษัท เอ บี ซี จำกัด ในราคาชิ้นละ 200 บาท ภาษีมูลค่าเพิ่มแยกนอก 7% เครดิต 30 วัน เมื่อรับของและใบกำกับภาษีจึงตั้งหนี้เจ้าหนี้ รับวางบิล และโอนเงินจ่ายชำระเต็มจำนวน 21,400 บาท",
+    "opening": {
+      "stock_qty": 20,
+      "stock_value": 3600,
+      "payable": 0,
+      "money": 50000,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-02",
+        "doc_no": "PR-001",
+        "doc_name": "ใบเสนอซื้อ",
+        "detail": "ขอซื้อสินค้า A จำนวน 100 ชิ้น (ไม่ระบุผู้ขายได้)",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 20,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 2,
+        "date": "2026-01-03",
+        "doc_no": "APR-001",
+        "doc_name": "อนุมัติใบเสนอซื้อ",
+        "detail": "อนุมัติคำขอซื้อสินค้า A จำนวน 100 ชิ้น",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 20,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 3,
+        "date": "2026-01-04",
+        "doc_no": "PO-001",
+        "doc_name": "ใบสั่งซื้อ",
+        "detail": "สั่งซื้อสินค้า A จำนวน 100 ชิ้น @ 200 บาท (ก่อนภาษี 20,000 + ภาษี 1,400)",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 20,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 100
+      },
+      {
+        "no": 4,
+        "date": "2026-01-04",
+        "doc_no": "APO-001",
+        "doc_name": "อนุมัติใบสั่งซื้อ",
+        "detail": "อนุมัติใบสั่งซื้อ PO-001 ก่อนรับสินค้า",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 20,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 100
+      },
+      {
+        "no": 5,
+        "date": "2026-01-06",
+        "doc_no": "PU-001",
+        "doc_name": "ซื้อสินค้า/ตั้งหนี้ (ซื้อเชื่อ)",
+        "detail": "รับสินค้า A 100 ชิ้น @ 200 บาท ตั้งหนี้เจ้าหนี้ และบันทึกใบกำกับภาษีซื้อ",
+        "stock_in": 100,
+        "stock_out": null,
+        "stock_balance": 120,
+        "debt_add": 21400,
+        "debt_less": null,
+        "debt_balance": 21400,
+        "money_in": null,
+        "money_out": null,
+        "vat": 1400,
+        "on_order_balance": 0
+      },
+      {
+        "no": 6,
+        "date": "2026-01-25",
+        "doc_no": "DD-001",
+        "doc_name": "ใบรับวางบิล (เจ้าหนี้)",
+        "detail": "รวมบิล PU-001 รอจ่ายชำระ (ยอดหนี้รวมยังไม่ลด)",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 120,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 21400,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 7,
+        "date": "2026-02-05",
+        "doc_no": "DE-001",
+        "doc_name": "จ่ายชำระหนี้ (เจ้าหนี้)",
+        "detail": "โอนเงินจากธนาคารชำระหนี้ตามใบรับวางบิล DD-001",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 120,
+        "debt_add": null,
+        "debt_less": 21400,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": 21400,
+        "vat": null,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PR-001",
+        "note": "ไม่ลงบัญชี (เป็นเอกสารขอซื้อภายใน)",
+        "lines": []
+      },
+      {
+        "doc_no": "APR-001",
+        "note": "ไม่ลงบัญชี (เป็นเอกสารอนุมัติคำขอซื้อ)",
+        "lines": []
+      },
+      {
+        "doc_no": "PO-001",
+        "note": "ไม่ลงบัญชี (เพิ่มเฉพาะยอดค้างรับสินค้า)",
+        "lines": []
+      },
+      {
+        "doc_no": "APO-001",
+        "note": "ไม่ลงบัญชี (เป็นเอกสารอนุมัติใบสั่งซื้อ)",
+        "lines": []
+      },
+      {
+        "doc_no": "PU-001",
+        "note": "บันทึกซื้อเชื่อและภาษีซื้อ (ต่างกันที่ชื่อบัญชีฝั่งเดบิตระหว่างวิธีสิ้นงวดกับวิธีต่อเนื่อง)",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า",
+            "periodic_dr": 20000,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 20000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 1400,
+            "periodic_cr": 0,
+            "perpetual_dr": 1400,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 21400,
+            "perpetual_dr": 0,
+            "perpetual_cr": 21400
+          }
+        ]
+      },
+      {
+        "doc_no": "DD-001",
+        "note": "ไม่ลงบัญชี (เป็นการจัดชุดเอกสารรอจ่ายชำระ)",
+        "lines": []
+      },
+      {
+        "doc_no": "DE-001",
+        "note": "ล้างยอดเจ้าหนี้การค้าและตัดเงินฝากธนาคาร",
+        "lines": [
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 21400,
+            "periodic_cr": 0,
+            "perpetual_dr": 21400,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เงินฝากธนาคาร",
+            "periodic_dr": 0,
+            "periodic_cr": 21400,
+            "perpetual_dr": 0,
+            "perpetual_cr": 21400
+          }
+        ]
+      }
+    ],
+    "expect": [
+      "สต็อกคงเหลือสินค้า A เป็น 120 ชิ้น ต้นทุนเฉลี่ย 196.67 บาท/ชิ้น (มูลค่ารวม 23,600 บาท)",
+      "ยอดค้างรับตามใบสั่งซื้อเป็น 0 ชิ้น และใบสั่งซื้อปิดสถานะเรียบร้อย",
+      "หนี้เจ้าหนี้บริษัท เอ บี ซี จำกัด เหลือ 0 บาท และยอดเงินฝากธนาคารลดลง 21,400 บาท (เหลือ 28,600 บาท)",
+      "รายงานภาษีซื้อแสดงรายการภาษีซื้อ 1,400 บาท"
+    ],
+    "pitfalls": [
+      "หากเปิดบังคับอนุมัติใบเสนอซื้อหรือใบสั่งซื้อ ต้องอนุมัติให้เสร็จก่อนจึงจะดึงไปทำขั้นถัดไปได้",
+      "ต้องกรอกเลขที่และวันที่ใบกำกับภาษีซื้อของผู้ขาย รายการจึงขึ้นรายงานภาษีซื้อ ถ้ายังไม่ได้ใบกำกับ ภาษีจะพักไว้ที่ภาษีซื้อยังไม่ถึงกำหนด และห้ามใช้เลขที่เอกสารภายในแทนเลขใบกำกับของผู้ขาย",
+      "หากเปิดบังคับให้จ่ายชำระหนี้อ้างอิงใบรับวางบิลทุกครั้ง ต้องออกใบรับวางบิลก่อนจ่ายชำระ",
+      "ยอดค้างรับคิดจากจำนวนสินค้า ใบสั่งซื้อที่รับครบแล้วจะไม่ขึ้นให้ดึงซ้ำ (ปิดด้วยยอดเงินได้เฉพาะใบที่ไม่มีสินค้าคุมสต็อกเลย)",
+      "ผู้อนุมัติต้องอยู่ในกลุ่มผู้อนุมัติของเอกสารนั้น และอนุมัติรายการที่ตัวเองเป็นผู้ขอไม่ได้",
+      "เมื่อเปิดใช้การโอนบัญชี รายการที่สร้างจะรอตรวจ ยอดมีผลในบัญชีแยกประเภทเมื่อผู้มีสิทธิ์ผ่านรายการแล้ว"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "SML:PU-02"
+    ],
+    "title": "อนุมัติใบเสนอซื้อทีละบางส่วนหลายรอบ",
+    "story": "แผนกคลังส่งใบเสนอซื้อสินค้ารวม 10 ชิ้น แต่หัวหน้าต้องการอนุมัติรอบแรกเพียง 4 ชิ้น และรออนุมัติอีก 6 ชิ้นในวันถัดไป ตัวอย่างนี้เทียบผลระหว่างปิดตัวเลือกอนุมัติได้มากกว่า 1 ครั้ง กับเปิดตัวเลือกดังกล่าว",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 0,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-05",
+        "doc_no": "PR-002",
+        "doc_name": "ใบเสนอซื้อ",
+        "detail": "ขอซื้อสินค้า B จำนวน 10 ชิ้น",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 2,
+        "date": "2026-01-05",
+        "doc_no": "APR-002A (ปิดตัวเลือก)",
+        "doc_name": "อนุมัติใบเสนอซื้อ รอบ 1",
+        "detail": "อนุมัติ 4 ชิ้น เมื่อปิดตัวเลือก: ใบเสนอซื้อถูกปิดจบ 6 ชิ้นที่เหลือไม่สามารถดึงอนุมัติต่อได้",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 3,
+        "date": "2026-01-05",
+        "doc_no": "APR-002B1 (เปิดตัวเลือก)",
+        "doc_name": "อนุมัติใบเสนอซื้อ รอบ 1",
+        "detail": "อนุมัติ 4 ชิ้น เมื่อเปิดตัวเลือก: ใบเสนอซื้อยังเปิดอยู่ ค้างรออนุมัติ 6 ชิ้น",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 4,
+        "date": "2026-01-06",
+        "doc_no": "APR-002B2 (เปิดตัวเลือก)",
+        "doc_name": "อนุมัติใบเสนอซื้อ รอบ 2",
+        "detail": "อนุมัติส่วนที่เหลืออีก 6 ชิ้น รวมครบ 10 ชิ้น จึงปิดสถานะใบเสนอซื้อ",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 5,
+        "date": "2026-01-07",
+        "doc_no": "PO-002",
+        "doc_name": "ใบสั่งซื้อ",
+        "detail": "ดึงใบอนุมัติทั้ง 2 รอบออกใบสั่งซื้อรวม 10 ชิ้น @ 100 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 10
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PR-002",
+        "note": "ไม่ลงบัญชี (เป็นเอกสารขอซื้อภายใน)",
+        "lines": []
+      },
+      {
+        "doc_no": "APR-002A (ปิดตัวเลือก)",
+        "note": "ไม่ลงบัญชี",
+        "lines": []
+      },
+      {
+        "doc_no": "APR-002B1 (เปิดตัวเลือก)",
+        "note": "ไม่ลงบัญชี",
+        "lines": []
+      },
+      {
+        "doc_no": "APR-002B2 (เปิดตัวเลือก)",
+        "note": "ไม่ลงบัญชี",
+        "lines": []
+      },
+      {
+        "doc_no": "PO-002",
+        "note": "ไม่ลงบัญชี (เพิ่มเฉพาะยอดค้างรับสินค้า)",
+        "lines": []
+      }
+    ],
+    "expect": [
+      "เมื่อเปิดตัวเลือกอนุญาตให้อนุมัติได้มากกว่า 1 ครั้ง ใบเสนอซื้อจะไม่ปิดจนกว่ายอดอนุมัติสะสมจะครบ 10 ชิ้น",
+      "เมื่อปิดตัวเลือก (ค่าเริ่มต้น) การอนุมัติแค่ 4 ชิ้นในครั้งแรกจะปิดใบเสนอซื้อทันที ทำให้ 6 ชิ้นที่เหลือหายไปจากหน้าดึงอนุมัติ",
+      "ขั้นใบเสนอซื้อและใบอนุมัติไม่กระทบสต็อก หนี้ เงิน หรือภาษี"
+    ],
+    "pitfalls": [
+      "ผู้ใช้มักคิดว่าใบเสนอซื้อหายทั้งที่สาเหตุคือยังไม่ได้เปิดตัวเลือกอนุญาตให้อนุมัติใบเสนอซื้อได้มากกว่า 1 ครั้ง",
+      "ผู้อนุมัติต้องอยู่ในกลุ่มผู้อนุมัติของเอกสารนั้น และอนุมัติรายการที่ตัวเองเป็นผู้ขอไม่ได้"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "SML:PU-03"
+    ],
+    "title": "ซื้อเชื่อตรงโดยไม่ออกใบเสนอซื้อและใบสั่งซื้อ",
+    "story": "ร้านมีสินค้า C ยกมา 10 ชิ้น ต้นทุนเฉลี่ยชิ้นละ 340 บาท (มูลค่า 3,400 บาท) ผู้ขายประจำส่งสินค้ามาพร้อมบิลเงินเชื่อ 50 ชิ้น ชิ้นละ 400 บาท (ภาษีแยกนอก 7%) โดยไม่ได้ออกใบสั่งซื้อล่วงหน้า จากนั้นรับวางบิลและโอนเงินจ่ายชำระหนี้ 21,400 บาท",
+    "opening": {
+      "stock_qty": 10,
+      "stock_value": 3400,
+      "payable": 0,
+      "money": 30000,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-10",
+        "doc_no": "PU-003",
+        "doc_name": "ซื้อสินค้า/ตั้งหนี้ (ซื้อเชื่อ)",
+        "detail": "ซื้อสินค้า C จำนวน 50 ชิ้น @ 400 บาท (ก่อนภาษี 20,000 + ภาษี 1,400)",
+        "stock_in": 50,
+        "stock_out": null,
+        "stock_balance": 60,
+        "debt_add": 21400,
+        "debt_less": null,
+        "debt_balance": 21400,
+        "money_in": null,
+        "money_out": null,
+        "vat": 1400,
+        "on_order_balance": 0
+      },
+      {
+        "no": 2,
+        "date": "2026-01-25",
+        "doc_no": "DD-003",
+        "doc_name": "ใบรับวางบิล (เจ้าหนี้)",
+        "detail": "รวมบิล PU-003 รอจ่ายชำระ",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 60,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 21400,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 3,
+        "date": "2026-02-09",
+        "doc_no": "DE-003",
+        "doc_name": "จ่ายชำระหนี้ (เจ้าหนี้)",
+        "detail": "โอนเงินชำระหนี้เจ้าหนี้เต็มจำนวน",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 60,
+        "debt_add": null,
+        "debt_less": 21400,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": 21400,
+        "vat": null,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PU-003",
+        "note": "บันทึกซื้อเชื่อตรงและภาษีซื้อ",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า",
+            "periodic_dr": 20000,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 20000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 1400,
+            "periodic_cr": 0,
+            "perpetual_dr": 1400,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 21400,
+            "perpetual_dr": 0,
+            "perpetual_cr": 21400
+          }
+        ]
+      },
+      {
+        "doc_no": "DD-003",
+        "note": "ไม่ลงบัญชี (จัดชุดรอจ่ายชำระ)",
+        "lines": []
+      },
+      {
+        "doc_no": "DE-003",
+        "note": "ล้างหนี้เจ้าหนี้และตัดเงินฝากธนาคาร",
+        "lines": [
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 21400,
+            "periodic_cr": 0,
+            "perpetual_dr": 21400,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เงินฝากธนาคาร",
+            "periodic_dr": 0,
+            "periodic_cr": 21400,
+            "perpetual_dr": 0,
+            "perpetual_cr": 21400
+          }
+        ]
+      }
+    ],
+    "expect": [
+      "สต็อกคงเหลือสินค้า C เพิ่มเป็น 60 ชิ้น ต้นทุนเฉลี่ยใหม่ 390.00 บาท/ชิ้น (23,400 ÷ 60)",
+      "หนี้เจ้าหนี้เหลือ 0 บาท หลังจ่ายชำระ และเงินฝากธนาคารเหลือ 8,600 บาท",
+      "รายงานภาษีซื้อแสดงรายการภาษีซื้อ 1,400 บาท"
+    ],
+    "pitfalls": [
+      "ระวังเลือกประเภทบิลสลับกันระหว่างซื้อเชื่อกับซื้อสด หากจ่ายเงินไปแล้วแต่เลือกซื้อเชื่อจะเกิดหนี้ค้างจ่าย"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "SML:PU-04"
+    ],
+    "title": "ซื้อสดโดยจ่ายเงินโอนทันทีจบในใบเดียว",
+    "story": "พนักงานไปซื้อสินค้า D จำนวน 10 ชิ้น ชิ้นละ 500 บาท (ภาษีแยกนอก 7%) จากร้านเจริญการค้าและโอนเงินจ่ายทันที 5,350 บาท พร้อมรับสินค้าและใบกำกับภาษี จึงบันทึกเป็นบิลซื้อสดใบเดียวจบโดยไม่ตั้งหนี้เจ้าหนี้",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 10000,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-12",
+        "doc_no": "PU-004",
+        "doc_name": "ซื้อสินค้า/ตั้งหนี้ (ซื้อสด)",
+        "detail": "ซื้อสินค้า D จำนวน 10 ชิ้น @ 500 บาท โอนจ่ายทันที 5,350 บาท (ก่อนภาษี 5,000 + ภาษี 350)",
+        "stock_in": 10,
+        "stock_out": null,
+        "stock_balance": 10,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": 5350,
+        "vat": 350,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PU-004",
+        "note": "บันทึกซื้อสดตัดเงินฝากธนาคารทันทีโดยไม่ผ่านบัญชีเจ้าหนี้",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า",
+            "periodic_dr": 5000,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 5000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 350,
+            "periodic_cr": 0,
+            "perpetual_dr": 350,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เงินฝากธนาคาร",
+            "periodic_dr": 0,
+            "periodic_cr": 5350,
+            "perpetual_dr": 0,
+            "perpetual_cr": 5350
+          }
+        ]
+      }
+    ],
+    "expect": [
+      "สต็อกสินค้า D เพิ่มเป็น 10 ชิ้น ต้นทุนชิ้นละ 500 บาท (มูลค่า 5,000 บาท)",
+      "ไม่เกิดหนี้เจ้าหนี้ค้างจ่าย (ยอดหนี้เป็น 0) และเงินฝากธนาคารลดลงเหลือ 4,650 บาท",
+      "รายงานภาษีซื้อแสดงภาษีซื้อ 350 บาท"
+    ],
+    "pitfalls": [
+      "บิลซื้อสดจะไม่ไปปรากฏในหน้าใบรับวางบิลหรือหน้าจ่ายชำระหนี้",
+      "ต้องระบุช่องทางจ่ายเงินให้ครบเท่ากับยอดสุทธิ มิฉะนั้นระบบจะไม่ให้บันทึก"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "SML:PU-05",
+      "WEB:PU-01"
+    ],
+    "title": "สั่งซื้อครั้งเดียวแต่ทยอยรับของหลายงวดก่อนรวมตั้งหนี้ภายหลัง (ของมาก่อนใบกำกับภาษี)",
+    "story": "บริษัทออกใบสั่งซื้อสินค้า E จากห้างหุ้นส่วน ดวงดี 100 ชิ้น ชิ้นละ 100 บาท ผู้ขายทยอยส่งของ 2 งวด คือ 40 ชิ้น และ 60 ชิ้น โดยยังไม่ออกใบกำกับภาษี คลังจึงรับของเข้าสต็อกทันทีแต่ละงวด แล้วฝ่ายบัญชีค่อยรวมใบรับทั้ง 2 ใบมาตั้งหนี้และบันทึกภาษีซื้อเมื่อได้รับใบกำกับภาษีรวม",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 20000,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-05",
+        "doc_no": "PO-010",
+        "doc_name": "ใบสั่งซื้อ",
+        "detail": "สั่งซื้อสินค้า E จำนวน 100 ชิ้น @ 100 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 100
+      },
+      {
+        "no": 2,
+        "date": "2026-01-08",
+        "doc_no": "PI-001",
+        "doc_name": "ทะยอยรับ: รับสินค้า งวดที่ 1",
+        "detail": "รับสินค้าเข้าคลัง 40 ชิ้น @ 100 บาท (ยังไม่ได้ใบกำกับภาษี) พักยอดรวมภาษี 4,280 บาทไว้ที่เจ้าหนี้ยังไม่ถึงกำหนดตั้งหนี้",
+        "stock_in": 40,
+        "stock_out": null,
+        "stock_balance": 40,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 60
+      },
+      {
+        "no": 3,
+        "date": "2026-01-12",
+        "doc_no": "PI-002",
+        "doc_name": "ทะยอยรับ: รับสินค้า งวดที่ 2",
+        "detail": "รับสินค้าส่วนที่เหลือ 60 ชิ้น @ 100 บาท (ปิดยอดค้างรับใบสั่งซื้อ) พักยอดรวมภาษี 6,420 บาทไว้ที่เจ้าหนี้ยังไม่ถึงกำหนดตั้งหนี้",
+        "stock_in": 60,
+        "stock_out": null,
+        "stock_balance": 100,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 4,
+        "date": "2026-01-20",
+        "doc_no": "PIU-001",
+        "doc_name": "ทะยอยรับ: ตั้งหนี้จากการรับสินค้า",
+        "detail": "ดึง PI-001 และ PI-002 รวมตั้งหนี้ 10,000 + ภาษี 700 (ไม่นับสต็อกซ้ำ)",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 100,
+        "debt_add": 10700,
+        "debt_less": null,
+        "debt_balance": 10700,
+        "money_in": null,
+        "money_out": null,
+        "vat": 700,
+        "on_order_balance": 0
+      },
+      {
+        "no": 5,
+        "date": "2026-02-05",
+        "doc_no": "DE-010",
+        "doc_name": "จ่ายชำระหนี้ (เจ้าหนี้)",
+        "detail": "โอนเงินจ่ายชำระหนี้ตามใบตั้งหนี้ PIU-001",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 100,
+        "debt_add": null,
+        "debt_less": 10700,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": 10700,
+        "vat": null,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PO-010",
+        "note": "ไม่ลงบัญชี (เพิ่มเฉพาะยอดค้างรับ)",
+        "lines": []
+      },
+      {
+        "doc_no": "PI-001",
+        "note": "รับของเข้าคลัง พักหนี้และภาษีไว้ก่อนจนกว่าจะตั้งหนี้",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า",
+            "periodic_dr": 4000,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 4000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อยังไม่ถึงกำหนด",
+            "periodic_dr": 280,
+            "periodic_cr": 0,
+            "perpetual_dr": 280,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้ยังไม่ถึงกำหนดตั้งหนี้",
+            "periodic_dr": 0,
+            "periodic_cr": 4280,
+            "perpetual_dr": 0,
+            "perpetual_cr": 4280
+          }
+        ]
+      },
+      {
+        "doc_no": "PI-002",
+        "note": "รับของเข้าคลัง พักหนี้และภาษีไว้ก่อนจนกว่าจะตั้งหนี้",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า",
+            "periodic_dr": 6000,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 6000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อยังไม่ถึงกำหนด",
+            "periodic_dr": 420,
+            "periodic_cr": 0,
+            "perpetual_dr": 420,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้ยังไม่ถึงกำหนดตั้งหนี้",
+            "periodic_dr": 0,
+            "periodic_cr": 6420,
+            "perpetual_dr": 0,
+            "perpetual_cr": 6420
+          }
+        ]
+      },
+      {
+        "doc_no": "PIU-001",
+        "note": "ย้ายหนี้และภาษีที่พักไว้มาเป็นหนี้จริง ไม่แตะบัญชีสินค้าหรือบัญชีซื้อ",
+        "lines": [
+          {
+            "account": "เจ้าหนี้ยังไม่ถึงกำหนดตั้งหนี้",
+            "periodic_dr": 10700,
+            "periodic_cr": 0,
+            "perpetual_dr": 10700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 700,
+            "periodic_cr": 0,
+            "perpetual_dr": 700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 10700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 10700
+          },
+          {
+            "account": "ภาษีซื้อยังไม่ถึงกำหนด",
+            "periodic_dr": 0,
+            "periodic_cr": 700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 700
+          }
+        ]
+      },
+      {
+        "doc_no": "DE-010",
+        "note": "ล้างหนี้เจ้าหนี้และตัดเงินฝากธนาคาร",
+        "lines": [
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 10700,
+            "periodic_cr": 0,
+            "perpetual_dr": 10700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เงินฝากธนาคาร",
+            "periodic_dr": 0,
+            "periodic_cr": 10700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 10700
+          }
+        ]
+      }
+    ],
+    "expect": [
+      "สต็อกสินค้า E เข้าคลังรวม 100 ชิ้น (40 + 60) ไม่เบิ้ลเป็น 200 ชิ้น",
+      "ใบรับสินค้ายังไม่สร้างภาษีซื้อและยังไม่ตั้งหนี้เจ้าหนี้ จนกว่าจะบันทึกใบตั้งหนี้จากการรับสินค้า",
+      "หลังจ่ายชำระหนี้ เจ้าหนี้คงค้างเป็น 0 บาท และภาษีซื้อรวม 700 บาท",
+      "ก่อนตั้งหนี้ ยอดรวม 10,700 บาทอยู่ที่บัญชีเจ้าหนี้ยังไม่ถึงกำหนดตั้งหนี้ และเป็นศูนย์เมื่อตั้งหนี้แล้ว"
+    ],
+    "pitfalls": [
+      "ห้ามนำใบรับสินค้าไปคีย์ซ้ำในหน้าซื้อสินค้า/ตั้งหนี้ปกติ เพราะจะทำให้สต็อกเพิ่มเป็นสองเท่า",
+      "อย่ารีบบันทึกภาษีซื้อก่อนได้รับใบกำกับภาษีตัวจริง",
+      "ถ้าตอนตั้งหนี้ยังไม่ได้เลขที่ใบกำกับภาษี ให้คงภาษีไว้ที่ภาษีซื้อยังไม่ถึงกำหนด ยังไม่ย้ายเป็นภาษีซื้อ"
+    ],
+    "unknown": [
+      "ถ้าของมาก่อนใบกำกับภาษี รายงานอายุเจ้าหนี้จะแสดงยอดที่ยังไม่ถึงกำหนดตั้งหนี้นี้อย่างไร"
+    ]
+  },
+  {
+    "src_ids": [
+      "SML:PU-06"
+    ],
+    "title": "ส่งคืนสินค้าหรือปรับราคาผิดก่อนตั้งหนี้ในสายทยอยรับ",
+    "story": "คลังรับสินค้า F เข้ามาในสายทยอยรับ 40 ชิ้น ชิ้นละ 100 บาท (มูลค่า 4,000 บาท ภาษี 7% 280 บาท) แต่ยังไม่ได้รับใบกำกับภาษีและยังไม่ตั้งหนี้ พบว่าชำรุด 5 ชิ้นจึงทำใบส่งคืนสินค้าก่อนตั้งหนี้ และอีกกรณีหนึ่งพบว่าราคาผิดลดลงชิ้นละ 10 บาท จึงทำใบปรับราคาผิดโดยไม่ลดจำนวนสต็อก เอกสารทั้งสองลดยอดที่พักไว้รอตั้งหนี้พร้อมภาษีซื้อยังไม่ถึงกำหนด",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 0,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-10",
+        "doc_no": "PI-006",
+        "doc_name": "ทะยอยรับ: รับสินค้า",
+        "detail": "รับสินค้า F 40 ชิ้น @ 100 บาท ยังไม่ตั้งหนี้ พักยอดรวมภาษี 4,280 บาทไว้ที่เจ้าหนี้ยังไม่ถึงกำหนดตั้งหนี้ (ภาษียังไม่เข้ารายงานภาษีซื้อ)",
+        "stock_in": 40,
+        "stock_out": null,
+        "stock_balance": 40,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 2,
+        "date": "2026-01-11",
+        "doc_no": "PIA-006A",
+        "doc_name": "ทะยอยรับ: ส่งคืนสินค้า (คืนของจริง)",
+        "detail": "ส่งคืนของชำรุด 5 ชิ้น @ 100 บาท ตัดสต็อกออก ยอดที่พักไว้ลด 535 บาท เหลือ 3,745 บาท",
+        "stock_in": null,
+        "stock_out": 5,
+        "stock_balance": 35,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 3,
+        "date": "2026-01-12",
+        "doc_no": "PIA-006B",
+        "doc_name": "ทะยอยรับ: ราคาผิด (ไม่คืนของ)",
+        "detail": "ปรับลดราคาชิ้นละ 10 บาท สำหรับ 35 ชิ้น (350 + ภาษี 24.50 = 374.50 บาท) จำนวนคงเดิม ยอดที่พักไว้เหลือ 3,370.50 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 35,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PI-006",
+        "note": "รับของเข้าคลัง พักหนี้และภาษีไว้ก่อน",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า",
+            "periodic_dr": 4000,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 4000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อยังไม่ถึงกำหนด",
+            "periodic_dr": 280,
+            "periodic_cr": 0,
+            "perpetual_dr": 280,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้ยังไม่ถึงกำหนดตั้งหนี้",
+            "periodic_dr": 0,
+            "periodic_cr": 4280,
+            "perpetual_dr": 0,
+            "perpetual_cr": 4280
+          }
+        ]
+      },
+      {
+        "doc_no": "PIA-006A",
+        "note": "ลดยอดที่พักรอตั้งหนี้ พร้อมกลับภาษีที่พักไว้",
+        "lines": [
+          {
+            "account": "เจ้าหนี้ยังไม่ถึงกำหนดตั้งหนี้",
+            "periodic_dr": 535,
+            "periodic_cr": 0,
+            "perpetual_dr": 535,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ส่งคืนสินค้า / ลดมูลค่า",
+            "periodic_dr": 0,
+            "periodic_cr": 500,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 500
+          },
+          {
+            "account": "ภาษีซื้อยังไม่ถึงกำหนด",
+            "periodic_dr": 0,
+            "periodic_cr": 35,
+            "perpetual_dr": 0,
+            "perpetual_cr": 35
+          }
+        ]
+      },
+      {
+        "doc_no": "PIA-006B",
+        "note": "ปรับเฉพาะมูลค่า จำนวนไม่เปลี่ยน",
+        "lines": [
+          {
+            "account": "เจ้าหนี้ยังไม่ถึงกำหนดตั้งหนี้",
+            "periodic_dr": 374.5,
+            "periodic_cr": 0,
+            "perpetual_dr": 374.5,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ส่งคืนสินค้า / ลดมูลค่า",
+            "periodic_dr": 0,
+            "periodic_cr": 350,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 350
+          },
+          {
+            "account": "ภาษีซื้อยังไม่ถึงกำหนด",
+            "periodic_dr": 0,
+            "periodic_cr": 24.5,
+            "perpetual_dr": 0,
+            "perpetual_cr": 24.5
+          }
+        ]
+      }
+    ],
+    "expect": [
+      "กรณีส่งคืนของจริง: สต็อกลดจาก 40 เหลือ 35 ชิ้น มูลค่า 3,500 บาท",
+      "กรณีราคาผิด: จำนวนคงเดิม 35 ชิ้น มูลค่าลดเหลือ 3,150 บาท (เฉลี่ย 90 บาท/ชิ้น)",
+      "ยังไม่เกิดหนี้เจ้าหนี้การค้า ยอดที่พักรอตั้งหนี้เหลือ 3,370.50 บาท (ภาษีซื้อยังไม่ถึงกำหนด 220.50 บาท) เมื่อตั้งหนี้ต้องตั้งเท่ายอดหลังหักใบส่งคืนนี้"
+    ],
+    "pitfalls": [
+      "ต้องเลือกประเภทการส่งคืนให้ตรงความจริงระหว่าง 'ส่งคืนสินค้า' (ตัดสต็อก) กับ 'ราคาผิด' (ไม่ตัดสต็อก)",
+      "ของที่ยังไม่ตั้งหนี้ต้องทำใบส่งคืนของสายทยอยรับ โดยอ้างใบรับสินค้า",
+      "ใบส่งคืนที่หักยอดตอนตั้งหนี้แล้ว ห้ามนำมาลดหนี้อีกรอบ"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "SML:PU-07"
+    ],
+    "title": "เพิ่มหนี้หรือลดหนี้จากการตั้งหนี้ในสายทยอยรับ",
+    "story": "หลังรวมใบรับสินค้า 100 ชิ้น ชิ้นละ 100 บาท มาเปิดใบตั้งหนี้ 10,700 บาท (ก่อนภาษี 10,000 + ภาษี 700) ผู้ขายลดราคา 1,000 บาท (+ภาษี 70) จึงบันทึกใบปรับราคาผิดอ้างใบรับก่อน แล้วออกใบลดหนี้อ้างใบปรับนั้นเพื่อลดหนี้และภาษี ต่อมาผู้ขายเรียกเก็บเพิ่ม 500 บาท (+ภาษี 35) จึงออกใบเพิ่มหนี้อ้างใบตั้งหนี้ ซึ่งเพิ่มต้นทุนสินค้าโดยจำนวนเท่าเดิม",
+    "opening": {
+      "stock_qty": 100,
+      "stock_value": 10000,
+      "payable": 0,
+      "money": 0,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-15",
+        "doc_no": "PIU-007",
+        "doc_name": "ทะยอยรับ: ตั้งหนี้จากการรับสินค้า",
+        "detail": "ตั้งหนี้จากใบรับ 100 ชิ้น @ 100 บาท (ไม่นับสต็อกซ้ำ)",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 100,
+        "debt_add": 10700,
+        "debt_less": null,
+        "debt_balance": 10700,
+        "money_in": null,
+        "money_out": null,
+        "vat": 700,
+        "on_order_balance": 0
+      },
+      {
+        "no": 2,
+        "date": "2026-01-18",
+        "doc_no": "PIA-007",
+        "doc_name": "ทะยอยรับ: ส่งคืนสินค้า/ราคาผิด (ราคาผิด)",
+        "detail": "ปรับลดราคา 1,000 + ภาษี 70 อ้างใบรับ จำนวนไม่เปลี่ยน มูลค่าสต็อกเหลือ 9,000 บาท (ยังไม่ลดหนี้เจ้าหนี้การค้า)",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 100,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 10700,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 3,
+        "date": "2026-01-18",
+        "doc_no": "PICN-007",
+        "doc_name": "ทะยอยรับ: ลดหนี้จากใบตั้งหนี้",
+        "detail": "ลดหนี้ 1,070 บาท อ้างใบส่งคืน PIA-007 กลับเฉพาะหนี้และภาษี ไม่ปรับสินค้าซ้ำ",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 100,
+        "debt_add": null,
+        "debt_less": 1070,
+        "debt_balance": 9630,
+        "money_in": null,
+        "money_out": null,
+        "vat": -70,
+        "on_order_balance": 0
+      },
+      {
+        "no": 4,
+        "date": "2026-01-20",
+        "doc_no": "PIDN-007",
+        "doc_name": "ทะยอยรับ: เพิ่มหนี้จากใบตั้งหนี้",
+        "detail": "เพิ่มหนี้ 500 + ภาษี 35 = 535 บาท เพิ่มต้นทุนสินค้า จำนวนไม่เปลี่ยน มูลค่าสต็อกเป็น 9,500 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 100,
+        "debt_add": 535,
+        "debt_less": null,
+        "debt_balance": 10165,
+        "money_in": null,
+        "money_out": null,
+        "vat": 35,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PIU-007",
+        "note": "ย้ายหนี้และภาษีที่พักไว้มาเป็นหนี้จริง",
+        "lines": [
+          {
+            "account": "เจ้าหนี้ยังไม่ถึงกำหนดตั้งหนี้",
+            "periodic_dr": 10700,
+            "periodic_cr": 0,
+            "perpetual_dr": 10700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 700,
+            "periodic_cr": 0,
+            "perpetual_dr": 700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 10700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 10700
+          },
+          {
+            "account": "ภาษีซื้อยังไม่ถึงกำหนด",
+            "periodic_dr": 0,
+            "periodic_cr": 700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 700
+          }
+        ]
+      },
+      {
+        "doc_no": "PIA-007",
+        "note": "ปรับเฉพาะมูลค่า จำนวนไม่เปลี่ยน ลดยอดที่พักรอตั้งหนี้",
+        "lines": [
+          {
+            "account": "เจ้าหนี้ยังไม่ถึงกำหนดตั้งหนี้",
+            "periodic_dr": 1070,
+            "periodic_cr": 0,
+            "perpetual_dr": 1070,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ส่งคืนสินค้า / ลดมูลค่า",
+            "periodic_dr": 0,
+            "periodic_cr": 1000,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 1000
+          },
+          {
+            "account": "ภาษีซื้อยังไม่ถึงกำหนด",
+            "periodic_dr": 0,
+            "periodic_cr": 70,
+            "perpetual_dr": 0,
+            "perpetual_cr": 70
+          }
+        ]
+      },
+      {
+        "doc_no": "PICN-007",
+        "note": "ลดหนี้และภาษีซื้อ ล้างยอดพักที่ใบส่งคืนสร้างไว้",
+        "lines": [
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 1070,
+            "periodic_cr": 0,
+            "perpetual_dr": 1070,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อยังไม่ถึงกำหนด",
+            "periodic_dr": 70,
+            "periodic_cr": 0,
+            "perpetual_dr": 70,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้ยังไม่ถึงกำหนดตั้งหนี้",
+            "periodic_dr": 0,
+            "periodic_cr": 1070,
+            "perpetual_dr": 0,
+            "perpetual_cr": 1070
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 0,
+            "periodic_cr": 70,
+            "perpetual_dr": 0,
+            "perpetual_cr": 70
+          }
+        ]
+      },
+      {
+        "doc_no": "PIDN-007",
+        "note": "เพิ่มต้นทุนสินค้า หนี้ และภาษีซื้อ",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า / เพิ่มหนี้ซื้อ",
+            "periodic_dr": 500,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 500,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 35,
+            "periodic_cr": 0,
+            "perpetual_dr": 35,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 535,
+            "perpetual_dr": 0,
+            "perpetual_cr": 535
+          }
+        ]
+      }
+    ],
+    "expect": [
+      "จำนวนสต็อกคงเดิม 100 ชิ้นตลอดทั้งสามเอกสาร",
+      "หนี้เจ้าหนี้สุทธิเป็น 10,165 บาท (10,700 - 1,070 + 535)",
+      "ภาษีซื้อสุทธิเป็น 665 บาท (700 - 70 + 35)",
+      "มูลค่าสต็อกสุดท้าย 9,500 บาท (เฉลี่ย 95 บาท/ชิ้น)"
+    ],
+    "pitfalls": [
+      "ใบลดหนี้หลังตั้งหนี้แล้วต้องอ้างใบส่งคืนของสายทยอยรับ ถ้าจะคืนของจริง ให้ตัดของที่ใบส่งคืน ใบลดหนี้กลับเฉพาะหนี้และภาษี",
+      "ใบส่งคืนที่หักไปแล้วตอนตั้งหนี้ ห้ามนำมาลดหนี้อีก",
+      "ใบเพิ่มหนี้ไม่รับสินค้าเข้าและไม่หักยอดใบสั่งซื้อซ้ำ ถ้าสินค้าคงเหลือเป็นศูนย์หรือติดลบ มูลค่าที่ปรับจะถูกพักไว้ก่อน",
+      "ถ้าจะยกเลิกใบตั้งหนี้ ต้องยกเลิกใบเพิ่มหนี้หรือใบลดหนี้ที่อ้างอยู่ก่อน"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "SML:PU-08"
+    ],
+    "title": "จ่ายเงินมัดจำให้ผู้ขายที่มีใบกำกับภาษีแล้วนำมาหักในบิลซื้อ",
+    "story": "บริษัทสั่งซื้อเครื่องพิมพ์ 5 เครื่อง เครื่องละ 10,000 บาท (รวม 50,000 + ภาษี 3,500 = 53,500 บาท) จ่ายเงินมัดจำก่อนรับของ 15,000 บาท (+ภาษี 1,050 = 16,050 บาท) พร้อมรับใบกำกับภาษีมัดจำ เมื่อรับของจึงนำมัดจำมาหักในบิลซื้อ ระบบถอดภาษีของมัดจำออกก่อนจึงคิดภาษีซื้อเพิ่มเพียง 2,450 บาท แล้วจ่ายส่วนที่เหลือ 37,450 บาท",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 60000,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-05",
+        "doc_no": "PO-008",
+        "doc_name": "ใบสั่งซื้อ",
+        "detail": "สั่งซื้อเครื่องพิมพ์ 5 เครื่อง @ 10,000 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 5
+      },
+      {
+        "no": 2,
+        "date": "2026-01-06",
+        "doc_no": "PC-008",
+        "doc_name": "จ่ายเงินมัดจำ",
+        "detail": "โอนเงินมัดจำ 15,000 + ภาษีซื้อ 1,050 = 16,050 บาท (ยังไม่ตั้งเจ้าหนี้)",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": 16050,
+        "vat": 1050,
+        "on_order_balance": 5
+      },
+      {
+        "no": 3,
+        "date": "2026-01-15",
+        "doc_no": "PU-008",
+        "doc_name": "ซื้อสินค้า/ตั้งหนี้ (หักมัดจำ)",
+        "detail": "รับเครื่องพิมพ์ 5 เครื่อง @ 10,000 บาท หักมัดจำ 16,050 บาท เหลือหนี้ 37,450 บาท และภาษีส่วนเพิ่ม 2,450 บาท",
+        "stock_in": 5,
+        "stock_out": null,
+        "stock_balance": 5,
+        "debt_add": 37450,
+        "debt_less": null,
+        "debt_balance": 37450,
+        "money_in": null,
+        "money_out": null,
+        "vat": 2450,
+        "on_order_balance": 0
+      },
+      {
+        "no": 4,
+        "date": "2026-01-30",
+        "doc_no": "DE-008",
+        "doc_name": "จ่ายชำระหนี้ (เจ้าหนี้)",
+        "detail": "โอนจ่ายหนี้สุทธิที่เหลือ 37,450 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 5,
+        "debt_add": null,
+        "debt_less": 37450,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": 37450,
+        "vat": null,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PO-008",
+        "note": "ไม่ลงบัญชี",
+        "lines": []
+      },
+      {
+        "doc_no": "PC-008",
+        "note": "ตั้งเงินมัดจำจ่ายล่วงหน้าและภาษีซื้อตามใบกำกับภาษีมัดจำ",
+        "lines": [
+          {
+            "account": "เงินมัดจำจ่ายล่วงหน้า",
+            "periodic_dr": 15000,
+            "periodic_cr": 0,
+            "perpetual_dr": 15000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 1050,
+            "periodic_cr": 0,
+            "perpetual_dr": 1050,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เงินฝากธนาคาร",
+            "periodic_dr": 0,
+            "periodic_cr": 16050,
+            "perpetual_dr": 0,
+            "perpetual_cr": 16050
+          }
+        ]
+      },
+      {
+        "doc_no": "PU-008",
+        "note": "รับสินค้าเต็มจำนวน ล้างมัดจำจ่ายยอดก่อนภาษี คิดภาษีซื้อเฉพาะส่วนที่เหลือ และตั้งเจ้าหนี้เฉพาะยอดสุทธิ",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า",
+            "periodic_dr": 50000,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 50000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 2450,
+            "periodic_cr": 0,
+            "perpetual_dr": 2450,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เงินมัดจำจ่ายล่วงหน้า",
+            "periodic_dr": 0,
+            "periodic_cr": 15000,
+            "perpetual_dr": 0,
+            "perpetual_cr": 15000
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 37450,
+            "perpetual_dr": 0,
+            "perpetual_cr": 37450
+          }
+        ]
+      },
+      {
+        "doc_no": "DE-008",
+        "note": "ล้างหนี้เจ้าหนี้และตัดเงินฝากธนาคาร",
+        "lines": [
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 37450,
+            "periodic_cr": 0,
+            "perpetual_dr": 37450,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เงินฝากธนาคาร",
+            "periodic_dr": 0,
+            "periodic_cr": 37450,
+            "perpetual_dr": 0,
+            "perpetual_cr": 37450
+          }
+        ]
+      }
+    ],
+    "expect": [
+      "สต็อกเครื่องพิมพ์เป็น 5 เครื่อง มูลค่าต้นทุนเต็ม 50,000 บาท (10,000 บาท/เครื่อง)",
+      "ภาษีซื้อสะสมรวม 3,500 บาท (1,050 + 2,450) ไม่เกิดภาษีซื้อซ้ำ",
+      "เงินฝากธนาคารจ่ายออกรวม 53,500 บาท (16,050 + 37,450) เหลือ 6,500 บาท และหนี้เจ้าหนี้เป็น 0 บาท"
+    ],
+    "pitfalls": [
+      "ใบจ่ายเงินมัดจำ 1 ใบสามารถทยอยหักได้หลายบิลซื้อจนกว่ายอดคงเหลือจะเป็นศูนย์",
+      "ห้ามยกเลิกใบจ่ายเงินมัดจำขณะที่ถูกดึงไปหักในบิลซื้อแล้ว ต้องยกเลิกบิลซื้อก่อน"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "SML:PU-09"
+    ],
+    "title": "จ่ายเงินล่วงหน้าให้ผู้ขายแบบไม่มีภาษีมูลค่าเพิ่ม",
+    "story": "กิจการโอนเงินสำรองจ่ายล่วงหน้า 5,000 บาท ให้ผู้ขายก่อนรับสินค้า โดยยังไม่มีใบกำกับภาษีมัดจำ ต่อมาซื้อสินค้า 10 ชิ้น ชิ้นละ 1,000 บาท (10,000 บาท) แล้วดึงเงินล่วงหน้า 5,000 บาทมาตัดในบิล ยอดก่อนภาษีของบิลจึงเป็นยอดหลังหักเงินล่วงหน้า 5,000 บาท ภาษี 350 บาท เหลือหนี้ 5,350 บาท ส่วนต้นทุนสินค้ายังเป็นเต็ม 10,000 บาท",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 15000,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-05",
+        "doc_no": "PA-009",
+        "doc_name": "จ่ายเงินล่วงหน้า",
+        "detail": "โอนเงินจ่ายล่วงหน้า 5,000 บาท (ไม่มีภาษีซื้อ ไม่มีเจ้าหนี้)",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": 5000,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 2,
+        "date": "2026-01-10",
+        "doc_no": "PU-009",
+        "doc_name": "ซื้อสินค้า/ตั้งหนี้ (หักล่วงหน้า)",
+        "detail": "รับสินค้า 10 ชิ้น @ 1,000 บาท ตัดเงินล่วงหน้า 5,000 บาท ยอดก่อนภาษี 5,000 ภาษีซื้อ 350 เหลือเจ้าหนี้ 5,350 บาท",
+        "stock_in": 10,
+        "stock_out": null,
+        "stock_balance": 10,
+        "debt_add": 5350,
+        "debt_less": null,
+        "debt_balance": 5350,
+        "money_in": null,
+        "money_out": null,
+        "vat": 350,
+        "on_order_balance": 0
+      },
+      {
+        "no": 3,
+        "date": "2026-01-25",
+        "doc_no": "DE-009",
+        "doc_name": "จ่ายชำระหนี้ (เจ้าหนี้)",
+        "detail": "โอนจ่ายหนี้ส่วนที่เหลือ 5,350 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 10,
+        "debt_add": null,
+        "debt_less": 5350,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": 5350,
+        "vat": null,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PA-009",
+        "note": "บันทึกเงินจ่ายล่วงหน้าโดยไม่มีภาษีซื้อ",
+        "lines": [
+          {
+            "account": "เงินจ่ายล่วงหน้า",
+            "periodic_dr": 5000,
+            "periodic_cr": 0,
+            "perpetual_dr": 5000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เงินฝากธนาคาร",
+            "periodic_dr": 0,
+            "periodic_cr": 5000,
+            "perpetual_dr": 0,
+            "perpetual_cr": 5000
+          }
+        ]
+      },
+      {
+        "doc_no": "PU-009",
+        "note": "สินค้าลงเต็มจำนวน ตัดเงินล่วงหน้าแยกบรรทัด ภาษีคิดจากยอดหลังหัก",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า",
+            "periodic_dr": 10000,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 10000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 350,
+            "periodic_cr": 0,
+            "perpetual_dr": 350,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เงินจ่ายล่วงหน้า",
+            "periodic_dr": 0,
+            "periodic_cr": 5000,
+            "perpetual_dr": 0,
+            "perpetual_cr": 5000
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 5350,
+            "perpetual_dr": 0,
+            "perpetual_cr": 5350
+          }
+        ]
+      },
+      {
+        "doc_no": "DE-009",
+        "note": "ล้างหนี้เจ้าหนี้และตัดเงินฝากธนาคาร",
+        "lines": [
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 5350,
+            "periodic_cr": 0,
+            "perpetual_dr": 5350,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เงินฝากธนาคาร",
+            "periodic_dr": 0,
+            "periodic_cr": 5350,
+            "perpetual_dr": 0,
+            "perpetual_cr": 5350
+          }
+        ]
+      }
+    ],
+    "expect": [
+      "ในวันจ่ายเงินล่วงหน้าไม่มีรายการภาษีซื้อและไม่มีหนี้เจ้าหนี้",
+      "สต็อกเพิ่ม 10 ชิ้น ต้นทุน 10,000 บาท ภาษีซื้อในบิลนี้ 350 บาท",
+      "เงินฝากธนาคารจ่ายออกรวม 10,350 บาท เหลือ 4,650 บาท และหนี้เจ้าหนี้เป็น 0 บาท"
+    ],
+    "pitfalls": [
+      "ผู้ใช้มักสับสนระหว่างเมนูจ่ายเงินมัดจำ (มีภาษีซื้อ) กับจ่ายเงินล่วงหน้า (ไม่มีภาษีซื้อ) ต้องเลือกให้ตรงกับเอกสารภาษีจริง"
+    ],
+    "unknown": [
+      "คู่มือกำหนดว่ายอดก่อนภาษีของบิลซื้อคือยอดหลังหักเงินล่วงหน้า ถ้าใบกำกับภาษีของผู้ขายคิดภาษีจากยอดเต็ม (เพราะตอนรับเงินล่วงหน้ายังไม่ได้ออกใบกำกับ) จะบันทึกภาษีส่วนนั้นอย่างไร"
+    ]
+  },
+  {
+    "src_ids": [
+      "SML:PU-10"
+    ],
+    "title": "รับคืนเงินมัดจำหรือเงินล่วงหน้าที่เหลือจากผู้ขาย",
+    "story": "บริษัทจ่ายเงินมัดจำ 5,000 บาท (+ภาษีซื้อ 350 = 5,350 บาท) ต่อมาลดจำนวนสั่งซื้อและผู้ขายโอนคืนเงินมัดจำทั้งก้อน 5,350 บาท จึงบันทึกรับคืนจ่ายเงินมัดจำเพื่อลดยอดมัดจำคงเหลือและกลับรายการภาษีซื้อ (หากเป็นเงินล่วงหน้าจะไม่กระทบภาษีซื้อ)",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 10000,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-05",
+        "doc_no": "PC-010",
+        "doc_name": "จ่ายเงินมัดจำ",
+        "detail": "โอนเงินมัดจำ 5,000 + ภาษีซื้อ 350 = 5,350 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": 5350,
+        "vat": 350,
+        "on_order_balance": 0
+      },
+      {
+        "no": 2,
+        "date": "2026-01-12",
+        "doc_no": "PCR-010",
+        "doc_name": "รับคืนจ่ายเงินมัดจำ",
+        "detail": "ผู้ขายโอนคืนเงินมัดจำเต็มจำนวน 5,350 บาท (ปรับลดภาษีซื้อ 350 บาท)",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": 5350,
+        "money_out": null,
+        "vat": -350,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PC-010",
+        "note": "บันทึกจ่ายเงินมัดจำและภาษีซื้อ",
+        "lines": [
+          {
+            "account": "เงินมัดจำจ่ายล่วงหน้า",
+            "periodic_dr": 5000,
+            "periodic_cr": 0,
+            "perpetual_dr": 5000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 350,
+            "periodic_cr": 0,
+            "perpetual_dr": 350,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เงินฝากธนาคาร",
+            "periodic_dr": 0,
+            "periodic_cr": 5350,
+            "perpetual_dr": 0,
+            "perpetual_cr": 5350
+          }
+        ]
+      },
+      {
+        "doc_no": "PCR-010",
+        "note": "รับเงินคืน ล้างมัดจำจ่าย และปรับลดภาษีซื้อ",
+        "lines": [
+          {
+            "account": "เงินฝากธนาคาร",
+            "periodic_dr": 5350,
+            "periodic_cr": 0,
+            "perpetual_dr": 5350,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เงินมัดจำจ่ายล่วงหน้า",
+            "periodic_dr": 0,
+            "periodic_cr": 5000,
+            "perpetual_dr": 0,
+            "perpetual_cr": 5000
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 0,
+            "periodic_cr": 350,
+            "perpetual_dr": 0,
+            "perpetual_cr": 350
+          }
+        ]
+      }
+    ],
+    "expect": [
+      "ยอดมัดจำจ่ายคงเหลือลดลงเป็น 0 บาท",
+      "เงินฝากธนาคารกลับมาเป็น 10,000 บาท และภาษีซื้อสุทธิเป็น 0 บาท",
+      "สต็อกสินค้าไม่เปลี่ยนแปลง"
+    ],
+    "pitfalls": [
+      "ห้ามบันทึกรับคืนเกินยอดมัดจำคงเหลือจริง และห้ามยกเลิกใบจ่ายเงินมัดจำต้นทางขณะที่ถูกอ้างอิงรับคืนแล้ว",
+      "หากเป็นกรณีเงินล่วงหน้าให้ใช้เมนูรับคืนจ่ายเงินล่วงหน้าซึ่งไม่ปรับภาษีซื้อ",
+      "ภาษีซื้อลดในเดือนที่ได้รับใบลดหนี้จากผู้ขาย ให้บันทึกเลขที่และวันที่ของใบนั้น"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "SML:PU-11"
+    ],
+    "title": "จ่ายค่าบริการพร้อมหักภาษี ณ ที่จ่าย 3% แบบเงินสดเทียบกับเงินเชื่อ",
+    "story": "บริษัทจ้างบริษัทขนส่ง (นิติบุคคล) ค่าบริการ 10,000 บาท + ภาษีมูลค่าเพิ่ม 7% (700 บาท) หัก ณ ที่จ่าย 3% (300 บาท) จ่ายสุทธิ 10,400 บาท ตัวอย่างแสดงทั้งกรณีจ่ายเงินสดทันทีจบในใบเดียว และกรณีซื้อเชื่อที่ต้องไปหัก ณ ที่จ่ายตอนจ่ายชำระหนี้",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 30000,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-10",
+        "doc_no": "PU-011A",
+        "doc_name": "ซื้อสินค้า/ตั้งหนี้ (ซื้อสด-บริการ)",
+        "detail": "กรณีเงินสด: ค่าบริการ 10,000 + ภาษี 700 หัก ณ ที่จ่าย 300 โอนจ่ายสุทธิ 10,400 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": 10400,
+        "vat": 700,
+        "on_order_balance": 0
+      },
+      {
+        "no": 2,
+        "date": "2026-01-15",
+        "doc_no": "PU-011B",
+        "doc_name": "ซื้อสินค้า/ตั้งหนี้ (ซื้อเชื่อ-บริการ)",
+        "detail": "กรณีเงินเชื่อ: ตั้งหนี้ 10,700 บาท ยังไม่หัก ณ ที่จ่ายในบิล พักภาษีไว้ที่ภาษีซื้อยังไม่ถึงกำหนด 700 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": 10700,
+        "debt_less": null,
+        "debt_balance": 10700,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 3,
+        "date": "2026-01-30",
+        "doc_no": "DE-011B",
+        "doc_name": "จ่ายชำระหนี้ (เจ้าหนี้)",
+        "detail": "จ่ายชำระบิลเชื่อ: หัก ณ ที่จ่าย 300 บาท โอนสุทธิ 10,400 บาท และกลับภาษีซื้อยังไม่ถึงกำหนดเป็นภาษีซื้อปกติ",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": 10700,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": 10400,
+        "vat": 700,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PU-011A",
+        "note": "ค่าบริการเงินสด บันทึกค่าใช้จ่าย ภาษีซื้อ เงินโอนสุทธิ และภาษีหัก ณ ที่จ่ายรอนำส่งพร้อมกัน",
+        "lines": [
+          {
+            "account": "ค่าบริการ",
+            "periodic_dr": 10000,
+            "periodic_cr": 0,
+            "perpetual_dr": 10000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 700,
+            "periodic_cr": 0,
+            "perpetual_dr": 700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เงินฝากธนาคาร",
+            "periodic_dr": 0,
+            "periodic_cr": 10400,
+            "perpetual_dr": 0,
+            "perpetual_cr": 10400
+          },
+          {
+            "account": "ภาษีหัก ณ ที่จ่ายรอนำส่ง",
+            "periodic_dr": 0,
+            "periodic_cr": 300,
+            "perpetual_dr": 0,
+            "perpetual_cr": 300
+          }
+        ]
+      },
+      {
+        "doc_no": "PU-011B",
+        "note": "ค่าบริการเงินเชื่อ (เกณฑ์เงินสด) บันทึกภาษีซื้อยังไม่ถึงกำหนดไว้ก่อน",
+        "lines": [
+          {
+            "account": "ค่าบริการ",
+            "periodic_dr": 10000,
+            "periodic_cr": 0,
+            "perpetual_dr": 10000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อยังไม่ถึงกำหนด",
+            "periodic_dr": 700,
+            "periodic_cr": 0,
+            "perpetual_dr": 700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 10700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 10700
+          }
+        ]
+      },
+      {
+        "doc_no": "DE-011B",
+        "note": "ล้างหนี้เจ้าหนี้ หัก ณ ที่จ่าย จ่ายสุทธิ และโอนภาษีซื้อยังไม่ถึงกำหนดเป็นภาษีซื้อปกติ",
+        "lines": [
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 10700,
+            "periodic_cr": 0,
+            "perpetual_dr": 10700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 700,
+            "periodic_cr": 0,
+            "perpetual_dr": 700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เงินฝากธนาคาร",
+            "periodic_dr": 0,
+            "periodic_cr": 10400,
+            "perpetual_dr": 0,
+            "perpetual_cr": 10400
+          },
+          {
+            "account": "ภาษีหัก ณ ที่จ่ายรอนำส่ง",
+            "periodic_dr": 0,
+            "periodic_cr": 300,
+            "perpetual_dr": 0,
+            "perpetual_cr": 300
+          },
+          {
+            "account": "ภาษีซื้อยังไม่ถึงกำหนด",
+            "periodic_dr": 0,
+            "periodic_cr": 700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 700
+          }
+        ]
+      }
+    ],
+    "expect": [
+      "สต็อกสินค้าไม่เปลี่ยนแปลงทั้งสองกรณี",
+      "ทั้งกรณีเงินสดและเงินเชื่อ เงินฝากธนาคารลดลงกรณีละ 10,400 บาท (รวมลด 20,800 เหลือ 9,200 บาท)",
+      "รายงานภาษีหัก ณ ที่จ่าย (ภ.ง.ด. 53) แสดงรายการกรณีละ 300 บาท อย่างละ 1 รายการไม่เบิ้ล"
+    ],
+    "pitfalls": [
+      "ซื้อบริการเงินเชื่อ ภาษีหัก ณ ที่จ่ายบันทึกตอนจ่ายชำระหนี้ ไม่ใช่ตอนตั้งบิล",
+      "ห้ามไปคีย์ใบหัก ณ ที่จ่ายซ้ำในระบบบัญชี มิฉะนั้นรายงาน ภ.ง.ด. 3 หรือ ภ.ง.ด. 53 จะเบิ้ลสองเท่า"
+    ],
+    "unknown": [
+      "บิลค่าบริการลงบัญชีค่าใช้จ่ายค่าบริการ หรือบัญชีซื้อสินค้า/สินค้าคงเหลือ (กฎคู่บัญชีซื้อระบุเฉพาะสองบัญชีหลัง แม้ครอบคลุมค่าบริการด้วย)"
+    ]
+  },
+  {
+    "src_ids": [
+      "SML:PU-12",
+      "WEB:PU-02"
+    ],
+    "title": "ส่งคืนสินค้าให้ผู้ขายพร้อมรับใบลดหนี้ (ลดหนี้เชื่อและรับเงินคืน)",
+    "story": "บริษัทซื้อเชื่อสินค้า G จำนวน 20 ชิ้น ชิ้นละ 500 บาท (10,000 + ภาษี 700 = 10,700 บาท) ต่อมาพบสินค้าชำรุด 4 ชิ้น จึงส่งคืนให้ผู้ขายพร้อมรับใบลดหนี้ 2,000 บาท (+ภาษี 140 = 2,140 บาท) แล้วจ่ายชำระส่วนที่เหลือ 8,560 บาท (กรณีซื้อสดจะเลือกประเภทส่งคืนเงินสดเพื่อรับเงินคืนแทน)",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 20000,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-10",
+        "doc_no": "PU-012",
+        "doc_name": "ซื้อสินค้า/ตั้งหนี้ (ซื้อเชื่อ)",
+        "detail": "ซื้อสินค้า G 20 ชิ้น @ 500 บาท (ก่อนภาษี 10,000 + ภาษี 700)",
+        "stock_in": 20,
+        "stock_out": null,
+        "stock_balance": 20,
+        "debt_add": 10700,
+        "debt_less": null,
+        "debt_balance": 10700,
+        "money_in": null,
+        "money_out": null,
+        "vat": 700,
+        "on_order_balance": 0
+      },
+      {
+        "no": 2,
+        "date": "2026-01-12",
+        "doc_no": "CN-012",
+        "doc_name": "ส่งคืนสินค้า/ราคาผิด (ลดสินค้า)",
+        "detail": "ส่งคืนของชำรุด 4 ชิ้น @ 500 บาท (ตัดสต็อกออก ลดหนี้ 2,140 ลดภาษีซื้อ 140)",
+        "stock_in": null,
+        "stock_out": 4,
+        "stock_balance": 16,
+        "debt_add": null,
+        "debt_less": 2140,
+        "debt_balance": 8560,
+        "money_in": null,
+        "money_out": null,
+        "vat": -140,
+        "on_order_balance": 0
+      },
+      {
+        "no": 3,
+        "date": "2026-01-25",
+        "doc_no": "DE-012",
+        "doc_name": "จ่ายชำระหนี้ (เจ้าหนี้)",
+        "detail": "โอนจ่ายหนี้สุทธิที่เหลือ 8,560 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 16,
+        "debt_add": null,
+        "debt_less": 8560,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": 8560,
+        "vat": null,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PU-012",
+        "note": "บันทึกซื้อเชื่อและภาษีซื้อ",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า",
+            "periodic_dr": 10000,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 10000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 700,
+            "periodic_cr": 0,
+            "perpetual_dr": 700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 10700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 10700
+          }
+        ]
+      },
+      {
+        "doc_no": "CN-012",
+        "note": "ลดหนี้เจ้าหนี้ ตัดสินค้าที่ส่งคืน และลดภาษีซื้อ (บิลซื้อสดที่รับเงินคืนให้เดบิตเงินสดหรือเงินฝากธนาคารแทนเจ้าหนี้)",
+        "lines": [
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 2140,
+            "periodic_cr": 0,
+            "perpetual_dr": 2140,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ส่งคืนสินค้า / ลดหนี้ซื้อ",
+            "periodic_dr": 0,
+            "periodic_cr": 2000,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 2000
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 0,
+            "periodic_cr": 140,
+            "perpetual_dr": 0,
+            "perpetual_cr": 140
+          }
+        ]
+      },
+      {
+        "doc_no": "DE-012",
+        "note": "ล้างหนี้เจ้าหนี้และตัดเงินฝากธนาคาร",
+        "lines": [
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 8560,
+            "periodic_cr": 0,
+            "perpetual_dr": 8560,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เงินฝากธนาคาร",
+            "periodic_dr": 0,
+            "periodic_cr": 8560,
+            "perpetual_dr": 0,
+            "perpetual_cr": 8560
+          }
+        ]
+      }
+    ],
+    "expect": [
+      "สต็อกสินค้า G เหลือ 16 ชิ้น มูลค่าต้นทุน 8,000 บาท (500 บาท/ชิ้น)",
+      "ภาษีซื้อสุทธิเหลือ 560 บาท (700 - 140)",
+      "ยอดจ่ายชำระสุทธิเป็น 8,560 บาท หนี้เจ้าหนี้เหลือ 0 บาท"
+    ],
+    "pitfalls": [
+      "ต้องเลือกประเภทการส่งคืนเป็นแบบลดสินค้าให้ถูกต้อง มิฉะนั้นยอดเงินถูกแต่สต็อกไม่ลดออกจากคลัง",
+      "ต้องกรอกเลขที่และวันที่ใบลดหนี้เพื่อให้รายการหักลบในรายงานภาษีซื้อ",
+      "ภาษีซื้อลดในเดือนที่ได้รับใบลดหนี้"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "SML:PU-13"
+    ],
+    "title": "ผู้ขายออกใบลดหนี้เพราะคิดราคาแพงไปโดยไม่คืนสินค้า",
+    "story": "บริษัทซื้อเชื่อสินค้า H จำนวน 20 ชิ้น ชิ้นละ 500 บาท (10,000 + ภาษี 700 = 10,700 บาท) เก็บสินค้าไว้ครบทั้งหมด แต่ผู้ขายออกใบลดหนี้ส่วนต่างราคาให้ชิ้นละ 50 บาท (รวม 1,000 + ภาษี 70 = 1,070 บาท) จึงเลือกประเภทราคาผิด (ไม่มีผลกับจำนวนสต็อก) แล้วจ่ายชำระสุทธิ 9,630 บาท",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 20000,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-10",
+        "doc_no": "PU-013",
+        "doc_name": "ซื้อสินค้า/ตั้งหนี้ (ซื้อเชื่อ)",
+        "detail": "ซื้อสินค้า H 20 ชิ้น @ 500 บาท",
+        "stock_in": 20,
+        "stock_out": null,
+        "stock_balance": 20,
+        "debt_add": 10700,
+        "debt_less": null,
+        "debt_balance": 10700,
+        "money_in": null,
+        "money_out": null,
+        "vat": 700,
+        "on_order_balance": 0
+      },
+      {
+        "no": 2,
+        "date": "2026-01-13",
+        "doc_no": "CN-013",
+        "doc_name": "ส่งคืนสินค้า/ราคาผิด (ราคาผิด)",
+        "detail": "ลดหนี้ราคาผิด 1,000 + ภาษี 70 = 1,070 บาท (ไม่ตัดจำนวนสต็อก)",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 20,
+        "debt_add": null,
+        "debt_less": 1070,
+        "debt_balance": 9630,
+        "money_in": null,
+        "money_out": null,
+        "vat": -70,
+        "on_order_balance": 0
+      },
+      {
+        "no": 3,
+        "date": "2026-01-25",
+        "doc_no": "DE-013",
+        "doc_name": "จ่ายชำระหนี้ (เจ้าหนี้)",
+        "detail": "โอนจ่ายหนี้สุทธิที่เหลือ 9,630 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 20,
+        "debt_add": null,
+        "debt_less": 9630,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": 9630,
+        "vat": null,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PU-013",
+        "note": "บันทึกซื้อเชื่อและภาษีซื้อ",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า",
+            "periodic_dr": 10000,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 10000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 700,
+            "periodic_cr": 0,
+            "perpetual_dr": 700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 10700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 10700
+          }
+        ]
+      },
+      {
+        "doc_no": "CN-013",
+        "note": "ปรับเฉพาะมูลค่า จำนวนไม่เปลี่ยน ลดเจ้าหนี้และภาษีซื้อ",
+        "lines": [
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 1070,
+            "periodic_cr": 0,
+            "perpetual_dr": 1070,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ส่งคืนสินค้า / ลดหนี้ซื้อ",
+            "periodic_dr": 0,
+            "periodic_cr": 1000,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 1000
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 0,
+            "periodic_cr": 70,
+            "perpetual_dr": 0,
+            "perpetual_cr": 70
+          }
+        ]
+      },
+      {
+        "doc_no": "DE-013",
+        "note": "ล้างหนี้เจ้าหนี้และตัดเงินฝากธนาคาร",
+        "lines": [
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 9630,
+            "periodic_cr": 0,
+            "perpetual_dr": 9630,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เงินฝากธนาคาร",
+            "periodic_dr": 0,
+            "periodic_cr": 9630,
+            "perpetual_dr": 0,
+            "perpetual_cr": 9630
+          }
+        ]
+      }
+    ],
+    "expect": [
+      "จำนวนสต็อกสินค้า H ยังคงเป็น 20 ชิ้นเท่าเดิม (ไม่ถูกตัดออก)",
+      "มูลค่าต้นทุนลดลงเหลือ 9,000 บาท (เฉลี่ย 450 บาท/ชิ้น)",
+      "หนี้เจ้าหนี้สุทธิก่อนจ่ายเป็น 9,630 บาท ภาษีซื้อสุทธิเหลือ 630 บาท"
+    ],
+    "pitfalls": [
+      "หากเผลอเลือกประเภทเป็นส่งคืนสินค้าแทนราคาผิด สต็อกจะหายทั้งที่ไม่ได้ส่งของคืน ต้องยกเลิกแล้วคีย์ใหม่",
+      "ถ้ามีการขายคั่นก่อนได้ใบลดหนี้ ใบลดหนี้ปรับเฉพาะมูลค่าโดยไม่เปลี่ยนจำนวน ถ้าสินค้าคงเหลือเป็นศูนย์หรือติดลบ ยอดปรับจะถูกพักไว้ก่อน"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "SML:PU-14"
+    ],
+    "title": "ผู้ขายออกใบเพิ่มหนี้เพราะส่งของเกินหรือคิดราคาบิลเดิมต่ำไป",
+    "story": "บริษัทซื้อเชื่อสินค้า I จำนวน 50 ชิ้น ชิ้นละ 200 บาท (10,000 + ภาษี 700 = 10,700 บาท) ตัวอย่างแสดงสองกรณี คือ ผู้ขายส่งของเพิ่มมาอีก 5 ชิ้น (เพิ่มหนี้ 1,000 + ภาษี 70) กับกรณีไม่ได้ส่งของเพิ่มแต่ราคาเดิมต่ำไปชิ้นละ 20 บาท (เพิ่มหนี้ 1,000 + ภาษี 70)",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 0,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-10",
+        "doc_no": "PU-014",
+        "doc_name": "ซื้อสินค้า/ตั้งหนี้ (ซื้อเชื่อ)",
+        "detail": "ซื้อสินค้า I 50 ชิ้น @ 200 บาท",
+        "stock_in": 50,
+        "stock_out": null,
+        "stock_balance": 50,
+        "debt_add": 10700,
+        "debt_less": null,
+        "debt_balance": 10700,
+        "money_in": null,
+        "money_out": null,
+        "vat": 700,
+        "on_order_balance": 0
+      },
+      {
+        "no": 2,
+        "date": "2026-01-12",
+        "doc_no": "DN-014A",
+        "doc_name": "เพิ่มหนี้/ราคาผิด (เพิ่มสินค้า)",
+        "detail": "รับของเกินเพิ่ม 5 ชิ้น @ 200 บาท (+1,000 + ภาษี 70)",
+        "stock_in": 5,
+        "stock_out": null,
+        "stock_balance": 55,
+        "debt_add": 1070,
+        "debt_less": null,
+        "debt_balance": 11770,
+        "money_in": null,
+        "money_out": null,
+        "vat": 70,
+        "on_order_balance": 0
+      },
+      {
+        "no": 3,
+        "date": "2026-01-14",
+        "doc_no": "DN-014B",
+        "doc_name": "เพิ่มหนี้/ราคาผิด (ราคาผิด)",
+        "detail": "ปรับราคาเพิ่มอีก 1,000 + ภาษี 70 (ไม่เพิ่มจำนวนสต็อก)",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 55,
+        "debt_add": 1070,
+        "debt_less": null,
+        "debt_balance": 12840,
+        "money_in": null,
+        "money_out": null,
+        "vat": 70,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PU-014",
+        "note": "บันทึกซื้อเชื่อและภาษีซื้อ",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า",
+            "periodic_dr": 10000,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 10000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 700,
+            "periodic_cr": 0,
+            "perpetual_dr": 700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 10700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 10700
+          }
+        ]
+      },
+      {
+        "doc_no": "DN-014A",
+        "note": "เพิ่มหนี้กรณีรับสินค้าเพิ่ม",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า / เพิ่มหนี้ซื้อ",
+            "periodic_dr": 1000,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 1000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 70,
+            "periodic_cr": 0,
+            "perpetual_dr": 70,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 1070,
+            "perpetual_dr": 0,
+            "perpetual_cr": 1070
+          }
+        ]
+      },
+      {
+        "doc_no": "DN-014B",
+        "note": "เพิ่มหนี้กรณีราคาผิด ปรับเฉพาะมูลค่า จำนวนไม่เปลี่ยน",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า / เพิ่มหนี้ซื้อ",
+            "periodic_dr": 1000,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 1000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 70,
+            "periodic_cr": 0,
+            "perpetual_dr": 70,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 1070,
+            "perpetual_dr": 0,
+            "perpetual_cr": 1070
+          }
+        ]
+      }
+    ],
+    "expect": [
+      "หลังรับของเพิ่ม 5 ชิ้น สต็อกเป็น 55 ชิ้น (มูลค่า 11,000 บาท เฉลี่ย 200 บาท/ชิ้น)",
+      "หลังเพิ่มหนี้ราคาผิด 1,000 บาท จำนวนสต็อกยังคงเป็น 55 ชิ้น แต่มูลค่ารวมเพิ่มเป็น 12,000 บาท (เฉลี่ย 218.18 บาท/ชิ้น)",
+      "หนี้เจ้าหนี้สะสม 12,840 บาท และภาษีซื้อสะสม 840 บาท"
+    ],
+    "pitfalls": [
+      "ต้องเลือกประเภทให้ตรงความจริงระหว่างเพิ่มสินค้ากับราคาผิด เพื่อป้องกันจำนวนสต็อกเกินจริง",
+      "ใบเพิ่มหนี้ราคาผิดปรับเฉพาะมูลค่า แม้มีการขายคั่นแล้ว ถ้าสินค้าคงเหลือเป็นศูนย์หรือติดลบ ยอดปรับจะถูกพักไว้ก่อน"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "SML:PU-15"
+    ],
+    "title": "ปันส่วนค่าขนส่งเป็นต้นทุนแฝง (ต้นทุนชุดที่สอง) ของสินค้าที่ซื้อ",
+    "story": "บริษัทซื้อสินค้า A มูลค่า 1,000 บาท สินค้า B มูลค่า 3,000 บาท และสินค้า C มูลค่า 6,000 บาท (รวม 10,000 บาท) จากนั้นได้รับบิลค่าขนส่งแยกต่างหาก 1,000 บาท (ก่อนภาษี) จึงประมวลผลเฉลี่ยต้นทุนแฝงตามมูลค่าสินค้า ยอดนี้เก็บเป็นต้นทุนชุดที่สองไว้ดูภายใน ต้นทุนปกติและบัญชีของสินค้าไม่เปลี่ยน",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 0,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-10",
+        "doc_no": "PU-015",
+        "doc_name": "ซื้อสินค้า/ตั้งหนี้ (ซื้อเชื่อ)",
+        "detail": "ซื้อสินค้า A (1,000) + B (3,000) + C (6,000) รวม 10 ชิ้น มูลค่า 10,000 + ภาษี 700",
+        "stock_in": 10,
+        "stock_out": null,
+        "stock_balance": 10,
+        "debt_add": 10700,
+        "debt_less": null,
+        "debt_balance": 10700,
+        "money_in": null,
+        "money_out": null,
+        "vat": 700,
+        "on_order_balance": 0
+      },
+      {
+        "no": 2,
+        "date": "2026-01-11",
+        "doc_no": "EXP-015",
+        "doc_name": "บิลค่าขนส่ง/ค่าใช้จ่าย",
+        "detail": "บันทึกบิลค่าขนส่ง 1,000 + ภาษี 70 = 1,070 บาท (ตั้งหนี้และภาษีซื้อไว้ที่นี่)",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 10,
+        "debt_add": 1070,
+        "debt_less": null,
+        "debt_balance": 11770,
+        "money_in": null,
+        "money_out": null,
+        "vat": 70,
+        "on_order_balance": 0
+      },
+      {
+        "no": 3,
+        "date": "2026-01-12",
+        "doc_no": "HC-015",
+        "doc_name": "คำนวณต้นทุนแฝง (ต้นทุนชุดที่สอง)",
+        "detail": "ปันส่วน 1,000 บาทเข้าต้นทุนชุดที่สอง จำนวน 0 (A +100, B +300, C +600) ต้นทุนปกติคงเดิม",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 10,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 11770,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PU-015",
+        "note": "บันทึกซื้อสินค้าเชื่อ",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า",
+            "periodic_dr": 10000,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 10000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 700,
+            "periodic_cr": 0,
+            "perpetual_dr": 700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 10700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 10700
+          }
+        ]
+      },
+      {
+        "doc_no": "EXP-015",
+        "note": "บันทึกค่าขนส่งและภาษีซื้อที่บิลค่าใช้จ่ายต้นทาง",
+        "lines": [
+          {
+            "account": "ค่าขนส่งเข้า",
+            "periodic_dr": 1000,
+            "periodic_cr": 0,
+            "perpetual_dr": 1000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 70,
+            "periodic_cr": 0,
+            "perpetual_dr": 70,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 1070,
+            "perpetual_dr": 0,
+            "perpetual_cr": 1070
+          }
+        ]
+      },
+      {
+        "doc_no": "HC-015",
+        "note": "ไม่ลงบัญชี ต้นทุนแฝงเก็บในต้นทุนชุดที่สองเท่านั้น ทั้งสองวิธี",
+        "lines": []
+      }
+    ],
+    "expect": [
+      "จำนวนสต็อกคงเดิม 10 ชิ้น",
+      "ต้นทุนปกติคงเดิม 10,000 บาท ส่วนต้นทุนชุดที่รวมต้นทุนแฝงเป็น 11,000 บาท (A 1,100, B 3,300, C 6,600)",
+      "การปันส่วนไม่สร้างเจ้าหนี้ ภาษีซื้อ หรือรายการบัญชีใหม่ (หนี้ 11,770 และภาษีซื้อ 770 มาจากบิลซื้อกับบิลค่าขนส่ง)",
+      "หากปันส่วนแล้วมีเศษทศนิยมไม่ลงตัว เศษจะทบที่รายการที่มีมูลค่าหรือจำนวนมากที่สุด"
+    ],
+    "pitfalls": [
+      "ต้นทุนแฝงใช้ดูภายในเพื่อคำนวณกำไร ไม่เพิ่มยอดซื้อหรือยอดบัญชีสินค้า",
+      "ถ้าต้องการให้ค่าขนส่งเข้าเป็นต้นทุนในบัญชีจริง ต้องใช้การดึงค่าใช้จ่ายมาเฉลี่ยตามสินค้า ซึ่งเป็นคนละเรื่องกับต้นทุนแฝง และห้ามนับค่าใช้จ่ายเดียวกันซ้ำ",
+      "เอกสารปรับที่ระบบสร้างจากการปันส่วนแก้ไขตรงๆ ไม่ได้"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "SML:PU-16"
+    ],
+    "title": "ซื้อสินค้าที่มีของแถมราคาศูนย์บาทจากผู้ขาย",
+    "story": "บริษัทซื้อสินค้า J จำนวน 10 ชิ้น ชิ้นละ 60 บาท (รวม 600 บาท + ภาษี 7% = 42 บาท) และผู้ขายแถมสินค้ารหัสเดียวกันให้อีก 3 ชิ้นในราคาศูนย์บาทในบิลเดียวกัน ทำให้จำนวนเข้าคลังเป็น 13 ชิ้น และต้นทุนเฉลี่ยลดลงเหลือชิ้นละ 46.15 บาท",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 0,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-10",
+        "doc_no": "PU-016",
+        "doc_name": "ซื้อสินค้า/ตั้งหนี้ (มีของแถม)",
+        "detail": "บรรทัดที่ 1: ซื้อ 10 ชิ้น @ 60 บาท (600 บาท) / บรรทัดที่ 2: ของแถม 3 ชิ้น @ 0 บาท (0 บาท) / ภาษีซื้อ 42 บาท",
+        "stock_in": 13,
+        "stock_out": null,
+        "stock_balance": 13,
+        "debt_add": 642,
+        "debt_less": null,
+        "debt_balance": 642,
+        "money_in": null,
+        "money_out": null,
+        "vat": 42,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PU-016",
+        "note": "บันทึกมูลค่าซื้อและภาษีซื้อตามยอดเงินที่ชำระจริง (ของแถมราคาศูนย์ไม่เพิ่มยอดเงิน)",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า",
+            "periodic_dr": 600,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 600,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 42,
+            "periodic_cr": 0,
+            "perpetual_dr": 42,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 642,
+            "perpetual_dr": 0,
+            "perpetual_cr": 642
+          }
+        ]
+      }
+    ],
+    "expect": [
+      "สต็อกเพิ่ม 13 ชิ้น (10 + 3) มูลค่าคลังรวม 600 บาท",
+      "ต้นทุนเฉลี่ยต่อหน่วยลดลงเป็น 46.15 บาท/ชิ้น (600 ÷ 13)",
+      "ภาษีซื้อคิดจากมูลค่าจริง 600 บาท เท่ากับ 42 บาท และหนี้เจ้าหนี้เป็น 642 บาท"
+    ],
+    "pitfalls": [
+      "ผู้ใช้มักตกใจที่ต้นทุนเฉลี่ยลดลงหลังรับของแถมราคาศูนย์ ซึ่งเป็นผลจากการนำจำนวนของแถมมารวมเป็นตัวหารต้นทุนเฉลี่ย"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "SML:PU-17"
+    ],
+    "title": "ยกเลิกเอกสารสายจัดซื้อกลางสายย้อนกลับจากปลายทาง",
+    "story": "บริษัทซื้อเชื่อสินค้า K จำนวน 100 ชิ้น ชิ้นละ 100 บาท (10,000 + ภาษี 700 = 10,700 บาท) ผ่านใบสั่งซื้อ ใบรับวางบิล และโอนจ่ายชำระหนี้เรียบร้อยแล้ว ต่อมาพบว่าลงคลังผิด จึงต้องยกเลิกย้อนกลับจากปลายทาง คือ ยกเลิกจ่ายชำระหนี้ ยกเลิกใบรับวางบิล ยกเลิกบิลซื้อ และยกเลิกใบสั่งซื้อ",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 20000,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-05",
+        "doc_no": "PO-017",
+        "doc_name": "ใบสั่งซื้อ",
+        "detail": "สั่งซื้อสินค้า K 100 ชิ้น @ 100 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 100
+      },
+      {
+        "no": 2,
+        "date": "2026-01-06",
+        "doc_no": "PU-017",
+        "doc_name": "ซื้อสินค้า/ตั้งหนี้ (ซื้อเชื่อ)",
+        "detail": "รับสินค้า K 100 ชิ้น @ 100 บาท ตั้งหนี้ 10,700 และภาษีซื้อ 700",
+        "stock_in": 100,
+        "stock_out": null,
+        "stock_balance": 100,
+        "debt_add": 10700,
+        "debt_less": null,
+        "debt_balance": 10700,
+        "money_in": null,
+        "money_out": null,
+        "vat": 700,
+        "on_order_balance": 0
+      },
+      {
+        "no": 3,
+        "date": "2026-01-07",
+        "doc_no": "DD-017",
+        "doc_name": "ใบรับวางบิล (เจ้าหนี้)",
+        "detail": "รวมบิล PU-017 รอจ่ายชำระ",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 100,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 10700,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 4,
+        "date": "2026-01-08",
+        "doc_no": "DE-017",
+        "doc_name": "จ่ายชำระหนี้ (เจ้าหนี้)",
+        "detail": "โอนจ่ายชำระหนี้ 10,700 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 100,
+        "debt_add": null,
+        "debt_less": 10700,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": 10700,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 5,
+        "date": "2026-01-09",
+        "doc_no": "APYC-017",
+        "doc_name": "ยกเลิกจ่ายชำระหนี้",
+        "detail": "ขั้นที่ 1: คืนหนี้เจ้าหนี้ 10,700 และกลับเงินฝากธนาคาร +10,700",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 100,
+        "debt_add": 10700,
+        "debt_less": null,
+        "debt_balance": 10700,
+        "money_in": 10700,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 6,
+        "date": "2026-01-09",
+        "doc_no": "APBC-017",
+        "doc_name": "ยกเลิกใบรับวางบิล",
+        "detail": "ขั้นที่ 2: บิลซื้อ PU-017 ไม่ถูกอ้างอิงแล้ว จึงยกเลิกได้",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 100,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 10700,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 7,
+        "date": "2026-01-09",
+        "doc_no": "PUC-017",
+        "doc_name": "ยกเลิกซื้อสินค้า",
+        "detail": "ขั้นที่ 3: ลดสต็อกกลับ 100 ชิ้น ลดเจ้าหนี้ 10,700 ลดภาษีซื้อ 700 และคืนค้างรับใบสั่งซื้อ",
+        "stock_in": null,
+        "stock_out": 100,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": 10700,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": -700,
+        "on_order_balance": 100
+      },
+      {
+        "no": 8,
+        "date": "2026-01-09",
+        "doc_no": "POC-017",
+        "doc_name": "ยกเลิกใบสั่งซื้อ",
+        "detail": "ขั้นที่ 4: ปิดใบสั่งซื้อและล้างยอดค้างรับเป็น 0",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PO-017",
+        "note": "ไม่ลงบัญชี",
+        "lines": []
+      },
+      {
+        "doc_no": "PU-017",
+        "note": "บันทึกซื้อเชื่อและภาษีซื้อ",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า",
+            "periodic_dr": 10000,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 10000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 700,
+            "periodic_cr": 0,
+            "perpetual_dr": 700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 10700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 10700
+          }
+        ]
+      },
+      {
+        "doc_no": "DD-017",
+        "note": "ไม่ลงบัญชี",
+        "lines": []
+      },
+      {
+        "doc_no": "DE-017",
+        "note": "ล้างหนี้เจ้าหนี้และตัดเงินฝากธนาคาร",
+        "lines": [
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 10700,
+            "periodic_cr": 0,
+            "perpetual_dr": 10700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เงินฝากธนาคาร",
+            "periodic_dr": 0,
+            "periodic_cr": 10700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 10700
+          }
+        ]
+      },
+      {
+        "doc_no": "APYC-017",
+        "note": "รายการกลับของ DE-017 ลงวันที่ยกเลิก",
+        "lines": [
+          {
+            "account": "เงินฝากธนาคาร",
+            "periodic_dr": 10700,
+            "periodic_cr": 0,
+            "perpetual_dr": 10700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 10700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 10700
+          }
+        ]
+      },
+      {
+        "doc_no": "APBC-017",
+        "note": "ไม่ลงบัญชี",
+        "lines": []
+      },
+      {
+        "doc_no": "PUC-017",
+        "note": "รายการกลับของ PU-017 ลงวันที่ยกเลิก",
+        "lines": [
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 10700,
+            "periodic_cr": 0,
+            "perpetual_dr": 10700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ซื้อสินค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 10000,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 10000
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 0,
+            "periodic_cr": 700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 700
+          }
+        ]
+      },
+      {
+        "doc_no": "POC-017",
+        "note": "ไม่ลงบัญชี",
+        "lines": []
+      }
+    ],
+    "expect": [
+      "หลังยกเลิกครบทุกขั้น ยอดสต็อก เจ้าหนี้ ค้างรับใบสั่งซื้อ และภาษีซื้อสุทธิกลับมาเป็น 0 ทั้งหมด",
+      "เงินฝากธนาคารกลับมาเป็น 20,000 บาท",
+      "บัญชีมีทั้งรายการเดิมและรายการกลับที่ลงวันที่ยกเลิก สุทธิเป็นศูนย์ รายงานของวันก่อนยกเลิกไม่เปลี่ยน"
+    ],
+    "pitfalls": [
+      "ห้ามแก้ไขหรือยกเลิกเอกสารต้นทางขณะที่ยังมีเอกสารปลายทางอ้างอิงอยู่ ต้องย้อนกลับทีละขั้น",
+      "ถ้าบิลซื้อที่ยกเลิกเคยตัดเงินมัดจำ ให้ตรวจว่ายอดมัดจำคงเหลือกลับมาแล้ว",
+      "ก่อนยกเลิกต้องตรวจว่า วันที่เอกสารเดิมและวันที่ยกเลิกยังไม่ถูกปิดงวดทั้งคู่ ไม่มีใบอื่นที่ยังใช้งานอ้างถึง และยกเลิกแล้วสต็อกทุกวันต้องไม่ติดลบหรือติดลบมากขึ้น ถ้างวดปิดแล้วให้คงใบเดิม แล้วออกเอกสารกลับทางลงวันที่ทำจริงในงวดที่ยังเปิด",
+      "ห้ามแก้หรือลบรายการที่ผ่านรายการแล้ว ให้ลงรายการกลับที่อ้างถึงใบเดิม ลงวันที่ยกเลิก (ยกเลิกก่อนถึงวันที่เอกสาร ลงวันที่เอกสารเดิม)",
+      "ถ้ายกเลิกบิลซื้อข้ามเดือน ภาษีซื้อของเดือนเดิมคงไว้ แล้วลดในเดือนที่ได้รับใบลดหนี้จากผู้ขาย"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "SML:PU-18"
+    ],
+    "title": "ปิดยอดค้างรับในใบสั่งซื้อบางส่วนเมื่อผู้ขายไม่ส่งของส่วนที่เหลือแล้ว",
+    "story": "บริษัทออกใบสั่งซื้อสินค้า L จำนวน 100 ชิ้น ชิ้นละ 100 บาท รับของมาแล้ว 60 ชิ้น แต่ผู้ขายแจ้งว่าไม่สามารถส่งอีก 40 ชิ้นที่เหลือได้ จึงยกเลิกใบสั่งซื้อแบบรายสินค้า เพื่อปิดยอดค้างรับ 40 ชิ้นให้เป็นศูนย์โดยไม่กระทบของที่รับไปแล้ว",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 0,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-05",
+        "doc_no": "PO-018",
+        "doc_name": "ใบสั่งซื้อ",
+        "detail": "สั่งซื้อสินค้า L 100 ชิ้น @ 100 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 100
+      },
+      {
+        "no": 2,
+        "date": "2026-01-10",
+        "doc_no": "PU-018",
+        "doc_name": "ซื้อสินค้า/ตั้งหนี้ (ซื้อเชื่อ)",
+        "detail": "รับของจริง 60 ชิ้น @ 100 บาท (ก่อนภาษี 6,000 + ภาษี 420)",
+        "stock_in": 60,
+        "stock_out": null,
+        "stock_balance": 60,
+        "debt_add": 6420,
+        "debt_less": null,
+        "debt_balance": 6420,
+        "money_in": null,
+        "money_out": null,
+        "vat": 420,
+        "on_order_balance": 40
+      },
+      {
+        "no": 3,
+        "date": "2026-01-15",
+        "doc_no": "POC-018",
+        "doc_name": "ยกเลิกใบสั่งซื้อ (รายสินค้า)",
+        "detail": "ยกเลิกส่วนที่ยังไม่ได้รับ 40 ชิ้น เพื่อปิดยอดค้างรับและปิดใบสั่งซื้อ",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 60,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 6420,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PO-018",
+        "note": "ไม่ลงบัญชี",
+        "lines": []
+      },
+      {
+        "doc_no": "PU-018",
+        "note": "บันทึกซื้อเชื่อเฉพาะ 60 ชิ้นที่รับจริง",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า",
+            "periodic_dr": 6000,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 6000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 420,
+            "periodic_cr": 0,
+            "perpetual_dr": 420,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 6420,
+            "perpetual_dr": 0,
+            "perpetual_cr": 6420
+          }
+        ]
+      },
+      {
+        "doc_no": "POC-018",
+        "note": "ไม่ลงบัญชี (ตัดเฉพาะยอดค้างรับ)",
+        "lines": []
+      }
+    ],
+    "expect": [
+      "ยอดค้างรับตามใบสั่งซื้อลดจาก 40 เหลือ 0 ชิ้น และใบสั่งซื้อปิดสถานะเรียบร้อย",
+      "สต็อกสินค้าคงเหลือ 60 ชิ้น หนี้เจ้าหนี้ 6,420 บาท และภาษีซื้อ 420 บาท ไม่เปลี่ยนแปลง"
+    ],
+    "pitfalls": [
+      "หากรับของมาบางส่วนแล้วต้องเลือกประเภทการยกเลิกเป็น 'ยกเลิกรายสินค้า' ไม่ใช่ยกเลิกทั้งหมด"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "SML:PU-19"
+    ],
+    "title": "ดึงราคาซื้อมาตรฐานหรือราคาซื้อล่าสุดมาใส่อัตโนมัติในใบสั่งซื้อและบิลซื้อ",
+    "story": "ตัวอย่างนี้แสดงการทำงานของตัวเลือกใช้ระบบดึงราคาซื้อ 3 ชั้น คือ (1) ราคาตามเจ้าหนี้ (2) ราคาซื้อทั่วไป และ (3) ราคาจากบิลซื้อล่าสุดที่หน่วยนับและสกุลเงินตรงกัน โดยเปรียบเทียบสินค้า 3 รายการที่เข้าเงื่อนไขคนละชั้น",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 0,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-10",
+        "doc_no": "PO-019A",
+        "doc_name": "ใบสั่งซื้อ (ชั้น 1: ตามเจ้าหนี้)",
+        "detail": "สินค้า M1 ตั้งราคาตามผู้ขาย V1 ไว้ 95 บาท (ทั่วไป 100 บาท) → ระบบดึง 95 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 10
+      },
+      {
+        "no": 2,
+        "date": "2026-01-10",
+        "doc_no": "PO-019B",
+        "doc_name": "ใบสั่งซื้อ (ชั้น 2: ราคาทั่วไป)",
+        "detail": "สินค้า M2 ไม่ได้ตั้งราคาเฉพาะผู้ขาย V1 แต่ตั้งราคาทั่วไป 100 บาท → ระบบดึง 100 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 20
+      },
+      {
+        "no": 3,
+        "date": "2026-01-10",
+        "doc_no": "PO-019C",
+        "doc_name": "ใบสั่งซื้อ (ชั้น 3: บิลซื้อล่าสุด)",
+        "detail": "สินค้า M3 ไม่ได้ตั้งในตารางราคา เคยออกใบสั่งซื้อ 45 บาท และเคยมีบิลซื้อจริง 50 บาท → ระบบดึง 50 บาท (ไม่ดึงจากใบสั่งซื้อเก่า)",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 30
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PO-019A",
+        "note": "ไม่ลงบัญชี (เป็นขั้นใบสั่งซื้อ)",
+        "lines": []
+      },
+      {
+        "doc_no": "PO-019B",
+        "note": "ไม่ลงบัญชี (เป็นขั้นใบสั่งซื้อ)",
+        "lines": []
+      },
+      {
+        "doc_no": "PO-019C",
+        "note": "ไม่ลงบัญชี (เป็นขั้นใบสั่งซื้อ)",
+        "lines": []
+      }
+    ],
+    "expect": [
+      "ระบบเรียงลำดับค้นหาราคาจาก ชั้น 1 (ตามเจ้าหนี้) → ชั้น 2 (ทั่วไป) → ชั้น 3 (บิลซื้อจริงล่าสุด)",
+      "ไม่ดึงราคาจากใบสั่งซื้อเก่าหรือใบทยอยรับสินค้าที่ยังไม่ตั้งหนี้",
+      "ไม่กระทบสต็อก หนี้ เงิน หรือภาษี จนกว่าจะบันทึกบิลซื้อจริง"
+    ],
+    "pitfalls": [
+      "หากปิดตัวเลือกใช้ระบบดึงราคาซื้อ ระบบจะไม่เติมราคาให้อัตโนมัติ",
+      "ราคาซื้อล่าสุดต้องตรงทั้งผู้ขาย หน่วยนับ และสกุลเงิน"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "SML:PU-20"
+    ],
+    "title": "ซื้อสินค้าแบบภาษีรวมในแล้วให้ระบบถอดภาษีออกจากต้นทุนสต็อก",
+    "story": "บริษัทซื้อเชื่อสินค้า 2 บรรทัดในบิลภาษีรวมใน (ภาษี 7%) ได้แก่ สินค้ามีภาษี N1 คีย์ยอด 1,070 บาท และสินค้ายกเว้นภาษี N2 คีย์ยอด 500 บาท ระบบถอดภาษีออกจากต้นทุนเฉพาะบรรทัดที่มีภาษี ทำให้ต้นทุนรวมในสต็อกเป็น 1,500 บาท (1,000 + 500) และภาษีซื้อ 70 บาท",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 0,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-10",
+        "doc_no": "PU-020",
+        "doc_name": "ซื้อสินค้า/ตั้งหนี้ (ภาษีรวมใน)",
+        "detail": "บรรทัด N1 มีภาษี 1 ชิ้น @ 1,070 (ถอดภาษีเป็นต้นทุน 1,000, ภาษี 70) + บรรทัด N2 ยกเว้นภาษี 1 ชิ้น @ 500 (ต้นทุน 500)",
+        "stock_in": 2,
+        "stock_out": null,
+        "stock_balance": 2,
+        "debt_add": 1570,
+        "debt_less": null,
+        "debt_balance": 1570,
+        "money_in": null,
+        "money_out": null,
+        "vat": 70,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PU-020",
+        "note": "บันทึกต้นทุนก่อนภาษีสำหรับสินค้ามีภาษี และมูลค่าเต็มสำหรับสินค้ายกเว้นภาษี",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า",
+            "periodic_dr": 1500,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 1500,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 70,
+            "periodic_cr": 0,
+            "perpetual_dr": 70,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 1570,
+            "perpetual_dr": 0,
+            "perpetual_cr": 1570
+          }
+        ]
+      }
+    ],
+    "expect": [
+      "ต้นทุนสินค้า N1 เท่ากับ 1,000 บาท (1,070 × 100 ÷ 107) และ N2 เท่ากับ 500 บาท (ไม่ถอดภาษี)",
+      "ยอดหนี้เจ้าหนี้เป็น 1,570 บาท และภาษีซื้อ 70 บาท",
+      "หากบิลเดียวกันเปลี่ยนเป็นประเภทภาษีแยกนอก ต้นทุนของ N1 จะเป็น 1,070 บาท และภาษีซื้อคิดเพิ่มแยกต่างหาก"
+    ],
+    "pitfalls": [
+      "ส่วนลดท้ายบิลไม่ถูกเฉลี่ยลงต้นทุนรายบรรทัด ดังนั้นผลรวมต้นทุนรายบรรทัดอาจไม่เท่ายอดก่อนภาษีท้ายบิล",
+      "เอกสารสต็อกที่ไม่มีประเภทภาษี (เช่น ปรับปรุงสต็อก ยอดยกมา รับสินค้าสำเร็จรูป) ไม่ถอดภาษีให้ ต้องบันทึกยอดก่อนภาษีเอง"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "SML:PU-21"
+    ],
+    "title": "ยกเลิกใบเสนอซื้อทั้งใบ หรือยกเลิกเฉพาะบางรายการที่ยังไม่สั่งซื้อ",
+    "story": "แผนกคลังขอซื้อสินค้า P จำนวน 10 ชิ้น และสินค้า Q จำนวน 5 ชิ้น ต่อมาตัดสินใจไม่ซื้อสินค้า Q จึงยกเลิกเฉพาะรายการ Q และในกรณีที่เปลี่ยนใจไม่ซื้อเลยทั้งใบ จะเลือกยกเลิกทั้งหมดเพื่อปิดใบเสนอซื้อไม่ให้ค้างในรายงาน",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 0,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-05",
+        "doc_no": "PR-021",
+        "doc_name": "ใบเสนอซื้อ",
+        "detail": "ขอซื้อสินค้า P 10 ชิ้น และ Q 5 ชิ้น",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 2,
+        "date": "2026-01-06",
+        "doc_no": "PRC-021A",
+        "doc_name": "ยกเลิกใบเสนอซื้อ (รายสินค้า)",
+        "detail": "ยกเลิกเฉพาะสินค้า Q 5 ชิ้น คงเหลือสินค้า P 10 ชิ้นไว้สั่งซื้อ",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 3,
+        "date": "2026-01-07",
+        "doc_no": "PRC-021B",
+        "doc_name": "ยกเลิกใบเสนอซื้อ (ทั้งหมด)",
+        "detail": "ยกเลิกส่วนที่เหลือทั้งหมดเพื่อปิดใบเสนอซื้อ PR-021",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PR-021",
+        "note": "ไม่ลงบัญชี",
+        "lines": []
+      },
+      {
+        "doc_no": "PRC-021A",
+        "note": "ไม่ลงบัญชี",
+        "lines": []
+      },
+      {
+        "doc_no": "PRC-021B",
+        "note": "ไม่ลงบัญชี",
+        "lines": []
+      }
+    ],
+    "expect": [
+      "สต็อก ยอดค้างรับ หนี้ เงิน และภาษี ไม่เปลี่ยนแปลงทุกขั้นตอน",
+      "ใบเสนอซื้อปิดสถานะทั้งหมดหรือไม่มียอดค้างในรายการที่ยกเลิก"
+    ],
+    "pitfalls": [
+      "หากใบเสนอซื้อถูกดึงไปออกใบสั่งซื้อแล้ว จะยกเลิกทั้งหมดไม่ได้ ต้องยกเลิกใบสั่งซื้อก่อนหรือเลือกยกเลิกเฉพาะรายการที่เหลือ"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "SML:PU-22"
+    ],
+    "title": "ยกเลิกการจ่ายเงินมัดจำที่คีย์ผิดใบ",
+    "story": "พนักงานบันทึกจ่ายเงินมัดจำผิดใบ 10,000 บาท (+ภาษีซื้อ 700 = 10,700 บาท) จึงต้องทำเอกสารยกเลิกทั้งใบเพื่อกลับยอดมัดจำคงเหลือ เงินฝากธนาคาร และภาษีซื้อ และหากเคยบันทึกรับคืนเงินมัดจำผิดใบก็ต้องยกเลิกใบรับคืนนั้นก่อน",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 20000,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-10",
+        "doc_no": "PC-022",
+        "doc_name": "จ่ายเงินมัดจำ",
+        "detail": "โอนเงินมัดจำผิดใบ 10,000 + ภาษีซื้อ 700 = 10,700 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": 10700,
+        "vat": 700,
+        "on_order_balance": 0
+      },
+      {
+        "no": 2,
+        "date": "2026-01-11",
+        "doc_no": "PCC-022",
+        "doc_name": "ยกเลิกจ่ายเงินมัดจำ",
+        "detail": "ยกเลิกทั้งใบเพื่อกลับเงินฝากธนาคาร +10,700 และกลับภาษีซื้อ -700",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": 10700,
+        "money_out": null,
+        "vat": -700,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PC-022",
+        "note": "บันทึกจ่ายเงินมัดจำและภาษีซื้อ",
+        "lines": [
+          {
+            "account": "เงินมัดจำจ่ายล่วงหน้า",
+            "periodic_dr": 10000,
+            "periodic_cr": 0,
+            "perpetual_dr": 10000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 700,
+            "periodic_cr": 0,
+            "perpetual_dr": 700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เงินฝากธนาคาร",
+            "periodic_dr": 0,
+            "periodic_cr": 10700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 10700
+          }
+        ]
+      },
+      {
+        "doc_no": "PCC-022",
+        "note": "รายการกลับของ PC-022 ลงวันที่ยกเลิก",
+        "lines": [
+          {
+            "account": "เงินฝากธนาคาร",
+            "periodic_dr": 10700,
+            "periodic_cr": 0,
+            "perpetual_dr": 10700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เงินมัดจำจ่ายล่วงหน้า",
+            "periodic_dr": 0,
+            "periodic_cr": 10000,
+            "perpetual_dr": 0,
+            "perpetual_cr": 10000
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 0,
+            "periodic_cr": 700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 700
+          }
+        ]
+      }
+    ],
+    "expect": [
+      "ยอดมัดจำจ่ายคงเหลือและภาษีซื้อสุทธิกลับมาเป็น 0 บาท",
+      "เงินฝากธนาคารกลับมาเป็น 20,000 บาท",
+      "กรณีเป็นเงินล่วงหน้าจะไม่เกิดและไม่กลับภาษีซื้อ",
+      "ยกเลิกคนละวัน ยอดมัดจำและเงินยังแสดงถึงวันก่อนยกเลิก แล้วกลับในวันที่ยกเลิก"
+    ],
+    "pitfalls": [
+      "ยกเลิกใบจ่ายมัดจำหรือล่วงหน้าไม่ได้หากถูกนำไปหักในบิลซื้อหรือทำใบรับคืนแล้ว ต้องยกเลิกเอกสารปลายทางก่อน",
+      "ยอดมัดจำหรือเงินล่วงหน้ายกมาไม่ใช่เอกสารจ่ายเงิน จึงไม่ใช้เอกสารยกเลิกนี้",
+      "ก่อนยกเลิกต้องตรวจว่า วันที่เอกสารเดิมและวันที่ยกเลิกยังไม่ถูกปิดงวดทั้งคู่ ไม่มีใบอื่นที่ยังใช้งานอ้างถึง และยกเลิกแล้วสต็อกทุกวันต้องไม่ติดลบหรือติดลบมากขึ้น ถ้างวดปิดแล้วให้คงใบเดิม แล้วออกเอกสารกลับทางลงวันที่ทำจริงในงวดที่ยังเปิด",
+      "ห้ามแก้หรือลบรายการที่ผ่านรายการแล้ว ให้ลงรายการกลับที่อ้างถึงใบเดิม ลงวันที่ยกเลิก (ยกเลิกก่อนถึงวันที่เอกสาร ลงวันที่เอกสารเดิม)"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "SML:PU-23"
+    ],
+    "title": "ยกเลิกเอกสารสายจัดซื้อแบบทยอยรับย้อนกลับจากปลายทาง",
+    "story": "บริษัทออกใบสั่งซื้อ 100 ชิ้น ชิ้นละ 100 บาท รับสินค้าเข้าคลัง 100 ชิ้น และตั้งหนี้ 10,700 บาท (ภาษี 700) แล้วโอนจ่ายชำระหนี้ ต่อมาพบว่าลงคลังผิด จึงยกเลิกย้อนกลับจากใบจ่ายชำระหนี้ ใบตั้งหนี้จากการรับสินค้า และใบรับสินค้าตามลำดับ",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 20000,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-05",
+        "doc_no": "PO-023",
+        "doc_name": "ใบสั่งซื้อ",
+        "detail": "สั่งซื้อ 100 ชิ้น @ 100 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 100
+      },
+      {
+        "no": 2,
+        "date": "2026-01-06",
+        "doc_no": "PI-023",
+        "doc_name": "ทะยอยรับ: รับสินค้า",
+        "detail": "รับเข้าคลัง 100 ชิ้น @ 100 บาท",
+        "stock_in": 100,
+        "stock_out": null,
+        "stock_balance": 100,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 3,
+        "date": "2026-01-07",
+        "doc_no": "PIU-023",
+        "doc_name": "ทะยอยรับ: ตั้งหนี้จากการรับสินค้า",
+        "detail": "ตั้งหนี้ 10,700 และภาษีซื้อ 700 (ไม่นับสต็อกซ้ำ)",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 100,
+        "debt_add": 10700,
+        "debt_less": null,
+        "debt_balance": 10700,
+        "money_in": null,
+        "money_out": null,
+        "vat": 700,
+        "on_order_balance": 0
+      },
+      {
+        "no": 4,
+        "date": "2026-01-08",
+        "doc_no": "DE-023",
+        "doc_name": "จ่ายชำระหนี้ (เจ้าหนี้)",
+        "detail": "โอนจ่ายชำระหนี้ 10,700 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 100,
+        "debt_add": null,
+        "debt_less": 10700,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": 10700,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 5,
+        "date": "2026-01-09",
+        "doc_no": "APYC-023",
+        "doc_name": "ยกเลิกจ่ายชำระหนี้",
+        "detail": "ขั้นที่ 1: คืนหนี้ 10,700 และกลับเงินฝากธนาคาร +10,700",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 100,
+        "debt_add": 10700,
+        "debt_less": null,
+        "debt_balance": 10700,
+        "money_in": 10700,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 6,
+        "date": "2026-01-09",
+        "doc_no": "PIUC-023",
+        "doc_name": "ยกเลิกตั้งหนี้จากการรับสินค้า",
+        "detail": "ขั้นที่ 2: ล้างหนี้ 10,700 และภาษีซื้อ -700 (สต็อกคงเดิม 100)",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 100,
+        "debt_add": null,
+        "debt_less": 10700,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": -700,
+        "on_order_balance": 0
+      },
+      {
+        "no": 7,
+        "date": "2026-01-09",
+        "doc_no": "PIC-023",
+        "doc_name": "ยกเลิกรับสินค้า",
+        "detail": "ขั้นที่ 3: ลดสต็อกกลับ 100 ชิ้น และคืนยอดค้างรับใบสั่งซื้อเป็น 100",
+        "stock_in": null,
+        "stock_out": 100,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 100
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PO-023",
+        "note": "ไม่ลงบัญชี",
+        "lines": []
+      },
+      {
+        "doc_no": "PI-023",
+        "note": "รับของเข้าคลัง พักหนี้และภาษีไว้ก่อน",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า",
+            "periodic_dr": 10000,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 10000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อยังไม่ถึงกำหนด",
+            "periodic_dr": 700,
+            "periodic_cr": 0,
+            "perpetual_dr": 700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้ยังไม่ถึงกำหนดตั้งหนี้",
+            "periodic_dr": 0,
+            "periodic_cr": 10700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 10700
+          }
+        ]
+      },
+      {
+        "doc_no": "PIU-023",
+        "note": "ย้ายหนี้และภาษีที่พักไว้มาเป็นหนี้จริง",
+        "lines": [
+          {
+            "account": "เจ้าหนี้ยังไม่ถึงกำหนดตั้งหนี้",
+            "periodic_dr": 10700,
+            "periodic_cr": 0,
+            "perpetual_dr": 10700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 700,
+            "periodic_cr": 0,
+            "perpetual_dr": 700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 10700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 10700
+          },
+          {
+            "account": "ภาษีซื้อยังไม่ถึงกำหนด",
+            "periodic_dr": 0,
+            "periodic_cr": 700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 700
+          }
+        ]
+      },
+      {
+        "doc_no": "DE-023",
+        "note": "ล้างหนี้เจ้าหนี้และตัดเงินฝากธนาคาร",
+        "lines": [
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 10700,
+            "periodic_cr": 0,
+            "perpetual_dr": 10700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เงินฝากธนาคาร",
+            "periodic_dr": 0,
+            "periodic_cr": 10700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 10700
+          }
+        ]
+      },
+      {
+        "doc_no": "APYC-023",
+        "note": "รายการกลับของ DE-023 ลงวันที่ยกเลิก",
+        "lines": [
+          {
+            "account": "เงินฝากธนาคาร",
+            "periodic_dr": 10700,
+            "periodic_cr": 0,
+            "perpetual_dr": 10700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 10700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 10700
+          }
+        ]
+      },
+      {
+        "doc_no": "PIUC-023",
+        "note": "รายการกลับของ PIU-023 ลงวันที่ยกเลิก",
+        "lines": [
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 10700,
+            "periodic_cr": 0,
+            "perpetual_dr": 10700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อยังไม่ถึงกำหนด",
+            "periodic_dr": 700,
+            "periodic_cr": 0,
+            "perpetual_dr": 700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้ยังไม่ถึงกำหนดตั้งหนี้",
+            "periodic_dr": 0,
+            "periodic_cr": 10700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 10700
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 0,
+            "periodic_cr": 700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 700
+          }
+        ]
+      },
+      {
+        "doc_no": "PIC-023",
+        "note": "รายการกลับของ PI-023 ลงวันที่ยกเลิก",
+        "lines": [
+          {
+            "account": "เจ้าหนี้ยังไม่ถึงกำหนดตั้งหนี้",
+            "periodic_dr": 10700,
+            "periodic_cr": 0,
+            "perpetual_dr": 10700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ซื้อสินค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 10000,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 10000
+          },
+          {
+            "account": "ภาษีซื้อยังไม่ถึงกำหนด",
+            "periodic_dr": 0,
+            "periodic_cr": 700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 700
+          }
+        ]
+      }
+    ],
+    "expect": [
+      "หลังยกเลิกครบ 3 ขั้น สต็อก หนี้เจ้าหนี้ และภาษีซื้อสุทธิกลับมาเป็น 0",
+      "ยอดค้างรับในใบสั่งซื้อ PO-023 กลับคืนมาเป็น 100 ชิ้น พร้อมให้รับสินค้าเข้าคลังใหม่ได้",
+      "เงินฝากธนาคารกลับมาเป็น 20,000 บาท"
+    ],
+    "pitfalls": [
+      "หากใบรับสินค้าถูกตั้งหนี้ไปแล้วจะยกเลิกใบรับสินค้าไม่ได้ ต้องยกเลิกใบตั้งหนี้ก่อน",
+      "ถ้าใบรับสินค้าถูกต้องแล้วผิดเฉพาะใบตั้งหนี้ ให้ยกเลิกเฉพาะใบตั้งหนี้แล้วดึงใบรับสินค้าเดิมมาตั้งหนี้ใหม่ได้เลย",
+      "ก่อนยกเลิกต้องตรวจว่า วันที่เอกสารเดิมและวันที่ยกเลิกยังไม่ถูกปิดงวดทั้งคู่ ไม่มีใบอื่นที่ยังใช้งานอ้างถึง และยกเลิกแล้วสต็อกทุกวันต้องไม่ติดลบหรือติดลบมากขึ้น ถ้างวดปิดแล้วให้คงใบเดิม แล้วออกเอกสารกลับทางลงวันที่ทำจริงในงวดที่ยังเปิด",
+      "ห้ามแก้หรือลบรายการที่ผ่านรายการแล้ว ให้ลงรายการกลับที่อ้างถึงใบเดิม ลงวันที่ยกเลิก (ยกเลิกก่อนถึงวันที่เอกสาร ลงวันที่เอกสารเดิม)"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "SML:PU-24"
+    ],
+    "title": "ยกเลิกใบส่งคืนลดหนี้ซื้อที่เลือกประเภทผิด",
+    "story": "หลังซื้อเชื่อสินค้า 20 ชิ้น ชิ้นละ 500 บาท (10,700 บาท) มีการคีย์ใบส่งคืนสินค้า 4 ชิ้น (2,000 + ภาษี 140 = 2,140 บาท) แต่พบว่าที่จริงเป็นแค่การลดราคาไม่ได้ส่งของคืน จึงต้องยกเลิกใบส่งคืนทั้งใบเพื่อคืนสต็อก 4 ชิ้น หนี้เจ้าหนี้ และภาษีซื้อกลับมาก่อนคีย์ใหม่",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 0,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-10",
+        "doc_no": "PU-024",
+        "doc_name": "ซื้อสินค้า/ตั้งหนี้ (ซื้อเชื่อ)",
+        "detail": "ซื้อสินค้า 20 ชิ้น @ 500 บาท (10,000 + ภาษี 700)",
+        "stock_in": 20,
+        "stock_out": null,
+        "stock_balance": 20,
+        "debt_add": 10700,
+        "debt_less": null,
+        "debt_balance": 10700,
+        "money_in": null,
+        "money_out": null,
+        "vat": 700,
+        "on_order_balance": 0
+      },
+      {
+        "no": 2,
+        "date": "2026-01-11",
+        "doc_no": "CN-024",
+        "doc_name": "ส่งคืนสินค้า/ราคาผิด (เลือกผิดเป็นลดสินค้า)",
+        "detail": "ตัดสต็อกออก 4 ชิ้น ลดหนี้ 2,140 และลดภาษีซื้อ 140",
+        "stock_in": null,
+        "stock_out": 4,
+        "stock_balance": 16,
+        "debt_add": null,
+        "debt_less": 2140,
+        "debt_balance": 8560,
+        "money_in": null,
+        "money_out": null,
+        "vat": -140,
+        "on_order_balance": 0
+      },
+      {
+        "no": 3,
+        "date": "2026-01-12",
+        "doc_no": "CNC-024",
+        "doc_name": "ยกเลิกส่งคืนสินค้า/ลดหนี้",
+        "detail": "ยกเลิกทั้งใบ: คืนสต็อก +4 ชิ้น คืนหนี้ +2,140 และคืนภาษีซื้อ +140",
+        "stock_in": 4,
+        "stock_out": null,
+        "stock_balance": 20,
+        "debt_add": 2140,
+        "debt_less": null,
+        "debt_balance": 10700,
+        "money_in": null,
+        "money_out": null,
+        "vat": 140,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PU-024",
+        "note": "บันทึกซื้อเชื่อและภาษีซื้อ",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า",
+            "periodic_dr": 10000,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 10000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 700,
+            "periodic_cr": 0,
+            "perpetual_dr": 700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 10700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 10700
+          }
+        ]
+      },
+      {
+        "doc_no": "CN-024",
+        "note": "บันทึกส่งคืนลดหนี้ซื้อ",
+        "lines": [
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 2140,
+            "periodic_cr": 0,
+            "perpetual_dr": 2140,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ส่งคืนสินค้า / ลดหนี้ซื้อ",
+            "periodic_dr": 0,
+            "periodic_cr": 2000,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 2000
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 0,
+            "periodic_cr": 140,
+            "perpetual_dr": 0,
+            "perpetual_cr": 140
+          }
+        ]
+      },
+      {
+        "doc_no": "CNC-024",
+        "note": "รายการกลับของ CN-024 ลงวันที่ยกเลิก",
+        "lines": [
+          {
+            "account": "ส่งคืนสินค้า / ลดหนี้ซื้อ",
+            "periodic_dr": 2000,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 2000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 140,
+            "periodic_cr": 0,
+            "perpetual_dr": 140,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 2140,
+            "perpetual_dr": 0,
+            "perpetual_cr": 2140
+          }
+        ]
+      }
+    ],
+    "expect": [
+      "สต็อกกลับมาเป็น 20 ชิ้น หนี้เจ้าหนี้กลับมาเป็น 10,700 บาท และภาษีซื้อสุทธิกลับมาเป็น 700 บาท",
+      "พร้อมให้คีย์ใบลดหนี้ราคาผิดใบใหม่ที่ถูกต้อง",
+      "ยกเลิกคนละวัน สต็อกยังเป็น 16 ชิ้นถึงวันก่อนยกเลิก แล้วกลับเป็น 20 ชิ้นในวันที่ยกเลิก"
+    ],
+    "pitfalls": [
+      "ใบยกเลิกมีผลทั้งใบ แก้เฉพาะบางบรรทัดไม่ได้",
+      "ต้องยกเลิกใบรับวางบิลหรือใบจ่ายชำระหนี้ก่อนหากเอกสารถูกนำไปใช้แล้ว",
+      "ก่อนยกเลิกต้องตรวจว่า วันที่เอกสารเดิมและวันที่ยกเลิกยังไม่ถูกปิดงวดทั้งคู่ ไม่มีใบอื่นที่ยังใช้งานอ้างถึง และยกเลิกแล้วสต็อกทุกวันต้องไม่ติดลบหรือติดลบมากขึ้น ถ้างวดปิดแล้วให้คงใบเดิม แล้วออกเอกสารกลับทางลงวันที่ทำจริงในงวดที่ยังเปิด",
+      "ห้ามแก้หรือลบรายการที่ผ่านรายการแล้ว ให้ลงรายการกลับที่อ้างถึงใบเดิม ลงวันที่ยกเลิก (ยกเลิกก่อนถึงวันที่เอกสาร ลงวันที่เอกสารเดิม)"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "SML:PU-25"
+    ],
+    "title": "รับสินค้าเกินจำนวนที่สั่งไว้ในใบสั่งซื้อเมื่อเปิดอนุญาต",
+    "story": "บริษัทออกใบสั่งซื้อ 10 ชิ้น ชิ้นละ 100 บาท แต่ผู้ขายส่งของมาจริง 12 ชิ้น ตัวอย่างเทียบผลระหว่างปิดตัวเลือกอนุญาตให้รับเกิน (ค่าเริ่มต้น ระบบไม่ให้บันทึก) กับเปิดตัวเลือกให้รับจริงได้ 12 ชิ้น",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 0,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-05",
+        "doc_no": "PO-025",
+        "doc_name": "ใบสั่งซื้อ",
+        "detail": "สั่งซื้อ 10 ชิ้น @ 100 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 10
+      },
+      {
+        "no": 2,
+        "date": "2026-01-08",
+        "doc_no": "PU-025A (ปิดอนุญาต)",
+        "doc_name": "ซื้อสินค้า/ตั้งหนี้ (ถูกบล็อก)",
+        "detail": "พยายามรับ 12 ชิ้น ระบบแจ้งจำนวนเกินรายการสั่งซื้อ บันทึกไม่ได้",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 10
+      },
+      {
+        "no": 3,
+        "date": "2026-01-08",
+        "doc_no": "PU-025B (เปิดอนุญาต)",
+        "doc_name": "ซื้อสินค้า/ตั้งหนี้ (ซื้อเชื่อ)",
+        "detail": "รับจริง 12 ชิ้น @ 100 บาท (1,200 + ภาษี 84) ใบสั่งซื้อครบแล้ว ยอดค้างรับในรายงานสรุปแสดงติดลบ 2",
+        "stock_in": 12,
+        "stock_out": null,
+        "stock_balance": 12,
+        "debt_add": 1284,
+        "debt_less": null,
+        "debt_balance": 1284,
+        "money_in": null,
+        "money_out": null,
+        "vat": 84,
+        "on_order_balance": -2
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PO-025",
+        "note": "ไม่ลงบัญชี",
+        "lines": []
+      },
+      {
+        "doc_no": "PU-025A (ปิดอนุญาต)",
+        "note": "ไม่ลงบัญชี (เอกสารถูกบล็อกไม่บันทึก)",
+        "lines": []
+      },
+      {
+        "doc_no": "PU-025B (เปิดอนุญาต)",
+        "note": "บันทึกซื้อเชื่อตามจำนวนที่รับจริง 12 ชิ้น",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า",
+            "periodic_dr": 1200,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 1200,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 84,
+            "periodic_cr": 0,
+            "perpetual_dr": 84,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 1284,
+            "perpetual_dr": 0,
+            "perpetual_cr": 1284
+          }
+        ]
+      }
+    ],
+    "expect": [
+      "เมื่อปิดตัวเลือก รับได้ไม่เกินยอดที่เหลือของบรรทัดใบสั่งซื้อ (จำนวนสั่ง หักที่รับแล้วและที่ยกเลิกบางส่วน)",
+      "เมื่อเปิดตัวเลือกรับได้ 12 ชิ้น สต็อกเพิ่ม 12 ชิ้น หนี้เจ้าหนี้ 1,284 บาท ภาษีซื้อ 84 บาท ใบสั่งซื้อไม่ขึ้นให้ดึงซ้ำ แต่ยอดค้างรับสรุปเป็น -2"
+    ],
+    "pitfalls": [
+      "การตรวจจำนวนเกินคิดสะสมจากทุกใบรับหรือบิลซื้อที่ยังไม่ยกเลิกในหน่วยฐานเดียวกัน"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "SML:PU-26"
+    ],
+    "title": "ตั้งค่าราคาซื้อแยกภาษีสำหรับสินค้าภาษีศูนย์ และเปรียบเทียบซ่อนราคากับล็อกราคาในใบเสนอซื้อ",
+    "story": "สินค้า R ตั้งราคาซื้อไว้ 2 ช่อง คือ ราคาแยกภาษี 100 บาท และราคารวมภาษี 107 บาท เมื่อออกเอกสารซื้อแบบภาษีอัตราศูนย์ ตัวเลือกฝั่งราคาแยกภาษีจะสลับจาก 107 บาทมาดึง 100 บาท นอกจากนี้ยังเทียบผลของใบเสนอซื้อแบบซ่อนราคา (ใบสั่งซื้อดึงราคาใหม่เอง) กับแบบล็อกราคา (ใบสั่งซื้อดึงราคาเดิมจากใบเสนอซื้อ)",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 0,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-10",
+        "doc_no": "PR-026A",
+        "doc_name": "ใบเสนอซื้อ (ปิดช่องราคา)",
+        "detail": "ซ่อนช่องราคาและส่วนลดในใบเสนอซื้อ 5 ชิ้น",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 2,
+        "date": "2026-01-11",
+        "doc_no": "PO-026A (ปิดตัวเลือกภาษีศูนย์)",
+        "doc_name": "ใบสั่งซื้อ (ภาษีอัตราศูนย์)",
+        "detail": "ดึง PR-026A: ระบบปลดล็อกดึงราคาซื้อใหม่จากช่องราคารวมภาษี = 107 บาท/ชิ้น (รวม 535 บาท)",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 5
+      },
+      {
+        "no": 3,
+        "date": "2026-01-11",
+        "doc_no": "PO-026B (เปิดตัวเลือกภาษีศูนย์)",
+        "doc_name": "ใบสั่งซื้อ (ภาษีอัตราศูนย์)",
+        "detail": "ดึง PR-026A: ระบบสลับไปดึงช่องราคาแยกภาษี = 100 บาท/ชิ้น (รวม 500 บาท)",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 10
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PR-026A",
+        "note": "ไม่ลงบัญชี",
+        "lines": []
+      },
+      {
+        "doc_no": "PO-026A (ปิดตัวเลือกภาษีศูนย์)",
+        "note": "ไม่ลงบัญชี",
+        "lines": []
+      },
+      {
+        "doc_no": "PO-026B (เปิดตัวเลือกภาษีศูนย์)",
+        "note": "ไม่ลงบัญชี",
+        "lines": []
+      }
+    ],
+    "expect": [
+      "เมื่อปิดตัวเลือก เอกสารภาษีอัตราศูนย์จะดึงราคารวมภาษี (107 บาท) เมื่อเปิดจะดึงราคาแยกภาษี (100 บาท)",
+      "เมื่อซ่อนราคาในใบเสนอซื้อ ใบสั่งซื้อจะดึงราคาซื้อ 3 ชั้นมาเติมใหม่ให้อัตโนมัติ",
+      "หากตั้งเพียงล็อกไม่ให้แก้ราคาในใบเสนอซื้อ ใบสั่งซื้อจะคงราคาตามที่ดึงไว้ในใบเสนอซื้อเดิม"
+    ],
+    "pitfalls": [
+      "ต้องเปิดใช้ระบบดึงราคาซื้อควบคู่กัน ตัวเลือกสลับราคาฝั่งแยกภาษีสำหรับภาษีศูนย์จึงจะมีผล"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "WEB:PU-03"
+    ],
+    "title": "ได้รับใบลดหนี้จากผู้ขายแบบไม่รับเงินสดคืน (เก็บไว้หักบิลรอบหน้า)",
+    "story": "บริษัทซื้อเชื่อสินค้า S 10 ชิ้น 10,000 บาท (+ภาษี 700 = 10,700 บาท) ต่อมาผู้ขายลดราคาโดยไม่ต้องคืนของ ออกใบลดหนี้ 1,000 บาท (+ภาษี 70 = 1,070 บาท) และตกลงเก็บเป็นเครดิตไว้หักบิลรอบหน้า เมื่อซื้อเชื่อรอบสองอีก 5 ชิ้น 5,000 บาท (+ภาษี 350 = 5,350 บาท) จึงนำใบลดหนี้มาหักตอนจ่ายชำระหนี้",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 20000,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-05",
+        "doc_no": "PU-W03A",
+        "doc_name": "ซื้อสินค้า/ตั้งหนี้ (บิลแรก)",
+        "detail": "ซื้อเชื่อ 10 ชิ้น @ 1,000 บาท (10,000 + ภาษี 700)",
+        "stock_in": 10,
+        "stock_out": null,
+        "stock_balance": 10,
+        "debt_add": 10700,
+        "debt_less": null,
+        "debt_balance": 10700,
+        "money_in": null,
+        "money_out": null,
+        "vat": 700,
+        "on_order_balance": 0
+      },
+      {
+        "no": 2,
+        "date": "2026-01-10",
+        "doc_no": "CN-W03",
+        "doc_name": "ใบลดหนี้ซื้อ (เก็บไว้หักรอบหน้า)",
+        "detail": "ลดราคา 1,000 + ภาษี 70 = 1,070 บาท ไม่รับเงินคืน จำนวนไม่เปลี่ยน มูลค่าสต็อกเหลือ 9,000 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 10,
+        "debt_add": null,
+        "debt_less": 1070,
+        "debt_balance": 9630,
+        "money_in": null,
+        "money_out": null,
+        "vat": -70,
+        "on_order_balance": 0
+      },
+      {
+        "no": 3,
+        "date": "2026-01-20",
+        "doc_no": "PU-W03B",
+        "doc_name": "ซื้อสินค้า/ตั้งหนี้ (บิลรอบสอง)",
+        "detail": "ซื้อเชื่อ 5 ชิ้น @ 1,000 บาท (5,000 + ภาษี 350)",
+        "stock_in": 5,
+        "stock_out": null,
+        "stock_balance": 15,
+        "debt_add": 5350,
+        "debt_less": null,
+        "debt_balance": 14980,
+        "money_in": null,
+        "money_out": null,
+        "vat": 350,
+        "on_order_balance": 0
+      },
+      {
+        "no": 4,
+        "date": "2026-01-30",
+        "doc_no": "APY-W03",
+        "doc_name": "จ่ายชำระหนี้ (หักใบลดหนี้)",
+        "detail": "จ่ายชำระรวมบิลแรก 10,700 + บิลสอง 5,350 - ใบลดหนี้ 1,070 = 14,980 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 15,
+        "debt_add": null,
+        "debt_less": 14980,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": 14980,
+        "vat": null,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PU-W03A",
+        "note": "บันทึกซื้อเชื่อบิลแรก",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า",
+            "periodic_dr": 10000,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 10000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 700,
+            "periodic_cr": 0,
+            "perpetual_dr": 700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 10700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 10700
+          }
+        ]
+      },
+      {
+        "doc_no": "CN-W03",
+        "note": "ปรับเฉพาะมูลค่า ลดเจ้าหนี้และภาษีซื้อ",
+        "lines": [
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 1070,
+            "periodic_cr": 0,
+            "perpetual_dr": 1070,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ส่งคืนสินค้า / ลดหนี้ซื้อ",
+            "periodic_dr": 0,
+            "periodic_cr": 1000,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 1000
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 0,
+            "periodic_cr": 70,
+            "perpetual_dr": 0,
+            "perpetual_cr": 70
+          }
+        ]
+      },
+      {
+        "doc_no": "PU-W03B",
+        "note": "บันทึกซื้อเชื่อบิลรอบสอง",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า",
+            "periodic_dr": 5000,
+            "periodic_cr": 0,
+            "perpetual_dr": 0,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": 0,
+            "periodic_cr": 0,
+            "perpetual_dr": 5000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 350,
+            "periodic_cr": 0,
+            "perpetual_dr": 350,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 5350,
+            "perpetual_dr": 0,
+            "perpetual_cr": 5350
+          }
+        ]
+      },
+      {
+        "doc_no": "APY-W03",
+        "note": "ล้างหนี้สุทธิและตัดเงินฝากธนาคาร",
+        "lines": [
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 14980,
+            "periodic_cr": 0,
+            "perpetual_dr": 14980,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เงินฝากธนาคาร",
+            "periodic_dr": 0,
+            "periodic_cr": 14980,
+            "perpetual_dr": 0,
+            "perpetual_cr": 14980
+          }
+        ]
+      }
+    ],
+    "expect": [
+      "เงินสดยังไม่เคลื่อนไหวในวันได้รับใบลดหนี้ จนกว่าจะนำไปหักตอนจ่ายชำระหนี้จริง",
+      "ยอดจ่ายชำระสุทธิรวมเป็น 14,980 บาท และเจ้าหนี้คงค้างเหลือ 0 บาท",
+      "ภาษีซื้อสุทธิรวมเป็น 980 บาท (700 - 70 + 350)",
+      "สต็อกสุดท้าย 15 ชิ้น มูลค่า 14,000 บาท (เฉลี่ย 933.33 บาท/ชิ้น)"
+    ],
+    "pitfalls": [
+      "เมื่อตกลงเก็บเป็นเครดิตหักรอบหน้า อย่าบันทึกเป็นรับเงินคืน ไม่อย่างนั้นยอดธนาคารจะไม่ตรงกับรายการเดินบัญชี",
+      "ตอนดึงใบลดหนี้มาหักในหน้าจ่ายชำระหนี้ ต้องใส่เครื่องหมายลบให้ถูกต้อง",
+      "ภาษีซื้อลดในเดือนที่ได้รับใบลดหนี้"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "WEB:PU-04"
+    ],
+    "title": "ได้รับใบลดหนี้จากการซื้อสินทรัพย์ถาวร",
+    "story": "บริษัทซื้อเชื่ออุปกรณ์สำนักงานเป็นสินทรัพย์ถาวร 20,000 บาท (+ภาษีซื้อ 1,400 = 21,400 บาท) ต่อมาผู้ขายลดราคาและออกใบลดหนี้ให้ 2,000 บาท (+ภาษีซื้อ 140 = 2,140 บาท) จึงบันทึกลดราคาทุนสินทรัพย์และเจ้าหนี้แทนการลดยอดสินค้าหรือค่าใช้จ่ายทั่วไป",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 0,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-10",
+        "doc_no": "FA-W04",
+        "doc_name": "บันทึกซื้อสินทรัพย์ถาวร",
+        "detail": "ซื้อเชื่ออุปกรณ์สำนักงาน 20,000 + ภาษีซื้อ 1,400 = 21,400 บาท (ไม่เข้าสต็อกสินค้า)",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": 21400,
+        "debt_less": null,
+        "debt_balance": 21400,
+        "money_in": null,
+        "money_out": null,
+        "vat": 1400,
+        "on_order_balance": 0
+      },
+      {
+        "no": 2,
+        "date": "2026-01-15",
+        "doc_no": "CN-W04",
+        "doc_name": "ใบลดหนี้ซื้อ (หมวดสินทรัพย์)",
+        "detail": "ลดราคาทุนอุปกรณ์สำนักงาน 2,000 + ภาษีซื้อ 140 = 2,140 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": 2140,
+        "debt_balance": 19260,
+        "money_in": null,
+        "money_out": null,
+        "vat": -140,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "FA-W04",
+        "note": "บันทึกสินทรัพย์ถาวร ภาษีซื้อ และเจ้าหนี้การค้า",
+        "lines": [
+          {
+            "account": "อุปกรณ์สำนักงาน (สินทรัพย์ถาวร)",
+            "periodic_dr": 20000,
+            "periodic_cr": 0,
+            "perpetual_dr": 20000,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 1400,
+            "periodic_cr": 0,
+            "perpetual_dr": 1400,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 0,
+            "periodic_cr": 21400,
+            "perpetual_dr": 0,
+            "perpetual_cr": 21400
+          }
+        ]
+      },
+      {
+        "doc_no": "CN-W04",
+        "note": "ลดยอดเจ้าหนี้การค้า ลดราคาทุนสินทรัพย์ และปรับลดภาษีซื้อ",
+        "lines": [
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 2140,
+            "periodic_cr": 0,
+            "perpetual_dr": 2140,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "อุปกรณ์สำนักงาน (สินทรัพย์ถาวร)",
+            "periodic_dr": 0,
+            "periodic_cr": 2000,
+            "perpetual_dr": 0,
+            "perpetual_cr": 2000
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 0,
+            "periodic_cr": 140,
+            "perpetual_dr": 0,
+            "perpetual_cr": 140
+          }
+        ]
+      }
+    ],
+    "expect": [
+      "สต็อกสินค้าไม่เปลี่ยนแปลง (เป็น 0)",
+      "ราคาทุนอุปกรณ์สำนักงานสุทธิเป็น 18,000 บาท (ใช้เป็นฐานคิดค่าเสื่อมราคา)",
+      "เจ้าหนี้คงค้างเหลือ 19,260 บาท และภาษีซื้อสุทธิเหลือ 1,260 บาท"
+    ],
+    "pitfalls": [
+      "ห้ามลงใบลดหนี้ซื้อสินทรัพย์เป็นรายได้หรือลดค่าใช้จ่ายทั่วไป เพราะจะทำให้มูลค่าสินทรัพย์และค่าเสื่อมราคาสูงเกินจริง",
+      "ภาษีซื้อลดในเดือนที่ได้รับใบลดหนี้ ให้บันทึกเลขที่และวันที่ของใบนั้น"
+    ],
+    "unknown": [
+      "ถ้าจ่ายเต็มจำนวนไปแล้ว จะรับเงินส่วนที่ลดคืนอย่างไร (ควรตรวจประกาศกรมสรรพากรล่าสุด)"
+    ]
+  },
+  {
+    "src_ids": [
+      "WEB:PU-05"
+    ],
+    "title": "ยกเลิกการลงทะเบียนใบกำกับภาษีซื้อที่บันทึกผิด",
+    "story": "กิจการบันทึกบิลซื้อ 10,000 บาทไว้โดยภาษีซื้อ 700 บาทพักอยู่ที่ภาษีซื้อยังไม่ถึงกำหนด ต่อมาฝ่ายบัญชีลงทะเบียนใบกำกับภาษีซื้อผิดเดือนหรือผิดเลขที่ จึงยกเลิกการลงทะเบียนด้วยรายการกลับ ให้ภาษีกลับไปพักไว้ แล้วลงทะเบียนใหม่ให้ถูกต้อง",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 10700,
+      "money": 0,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-15",
+        "doc_no": "TAX-W05",
+        "doc_name": "ลงทะเบียนใบกำกับภาษีซื้อ (ผิดงวด)",
+        "detail": "ลงทะเบียนภาษีซื้อ 700 บาทจากบิล 10,000 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 10700,
+        "money_in": null,
+        "money_out": null,
+        "vat": 700,
+        "on_order_balance": 0
+      },
+      {
+        "no": 2,
+        "date": "2026-01-20",
+        "doc_no": "TAXC-W05",
+        "doc_name": "ยกเลิกการลงทะเบียนใบกำกับภาษีซื้อ",
+        "detail": "ยกเลิกรายการภาษีซื้อ 700 บาทเพื่อนำไปแก้ไขและลงทะเบียนใหม่",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 10700,
+        "money_in": null,
+        "money_out": null,
+        "vat": -700,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "TAX-W05",
+        "note": "ย้ายภาษีที่พักไว้เป็นภาษีซื้อ",
+        "lines": [
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 700,
+            "periodic_cr": 0,
+            "perpetual_dr": 700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อยังไม่ถึงกำหนด",
+            "periodic_dr": 0,
+            "periodic_cr": 700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 700
+          }
+        ]
+      },
+      {
+        "doc_no": "TAXC-W05",
+        "note": "รายการกลับ ย้ายภาษีกลับไปพักไว้ ไม่แก้หรือลบรายการเดิม",
+        "lines": [
+          {
+            "account": "ภาษีซื้อยังไม่ถึงกำหนด",
+            "periodic_dr": 700,
+            "periodic_cr": 0,
+            "perpetual_dr": 700,
+            "perpetual_cr": 0
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 0,
+            "periodic_cr": 700,
+            "perpetual_dr": 0,
+            "perpetual_cr": 700
+          }
+        ]
+      }
+    ],
+    "expect": [
+      "ภาษีซื้อในงวดที่ยกเลิกลดลง 700 บาท (สุทธิเป็น 0 บาท)",
+      "ต้องสร้างแบบ ภ.พ. 30 ใหม่หากยังไม่ยื่น หรือยื่นเพิ่มเติมหากยื่นแบบไปแล้ว"
+    ],
+    "pitfalls": [
+      "ห้ามแก้หรือลบรายการที่ผ่านรายการแล้ว และก่อนยกเลิกให้ตรวจว่าใบกำกับนี้ถูกนำไปยื่นแบบ ภ.พ. 30 แล้วหรือยัง",
+      "ห้ามใช้เลขที่เอกสารภายในแทนเลขใบกำกับภาษีของผู้ขาย",
+      "ใช้สิทธิภาษีซื้อในเดือนถัดไปได้ไม่เกิน 6 เดือนนับแต่เดือนถัดจากเดือนที่ออกใบกำกับ"
+    ],
+    "unknown": [
+      "จะมีคำสั่งยกเลิกการลงทะเบียนใบกำกับภาษีซื้อแยกต่างหากหรือไม่ หรือให้แก้ด้วยการกลับรายการอย่างเดียว (คู่มือไม่กล่าวถึงคำสั่งนี้)"
+    ]
+  }
+]
