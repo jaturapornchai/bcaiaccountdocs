@@ -1,7 +1,7 @@
 import { showOnScreen, stationsUsed } from "../flows/shared.ts";
 import type { Calc, Flow, GlLine, Move, PropDef, Stamp, StationId, Step, Tile } from "../flows/types.ts";
 import { calc, evaluate, running } from "../lib/calc.ts";
-import { baht, formatBaht } from "../lib/money.ts";
+import { baht, formatBaht, formatFine } from "../lib/money.ts";
 import { actFor } from "./acts.ts";
 import type { Act } from "./acts.ts";
 import { purchaseAct } from "./documents.ts";
@@ -14,19 +14,31 @@ import type { SystemId } from "./systems.ts";
 import { asTile, describeTile, isBank, isCash, isStock } from "./tiles.ts";
 import type { TilePlan } from "./tiles.ts";
 
+/** ยอดที่มีเฉพาะเมื่อลงต้นทุนทุกบิล */
+export const PERPETUAL_ONLY = /เฉพาะแบบต่อเนื่อง/;
 /** ช่องยอดหนึ่งช่องพร้อมยอดตั้งแต่ก่อนเริ่มจนจบทุกขั้น */
 interface Column { key: string; page: string; plan: TilePlan; values: bigint[] }
 
 const toBaht = (text: string) => baht(/\./.test(text) ? text.replace(/\.(\d)$/, ".$10") : `${text}.00`);
+const fine = (text: string, places: number) => {
+  const [whole, part = ""] = text.split(".");
+  return BigInt(whole + part.padEnd(places, "0"));
+};
+/** ยอดเงินละเอียดกว่าสตางค์ แสดง 4 ตำแหน่ง */
+const FINE = 4;
 const rise = (values: bigint[], index: number) => values[index + 1] - values[index];
 const history = (example: Example, index: number): Value[] => [example.opening[index], ...example.steps.map((step) => step.values[index])];
 
-function readColumns(example: Example): Column[] {
+function readColumns(example: Example, mode: Mode): Column[] {
   return example.tiles.flatMap((tile, index) => {
+    if (mode === "periodic" && PERPETUAL_ONLY.test(tile.label)) return [];
     const values = history(example, index).map((value) => ("balance" in value ? value.balance : null));
     if (values.some((value) => value === null)) return [];
     const texts = values as string[];
     const plan = describeTile(tile, texts.every((text) => /^-?\d+$/.test(text)));
+    if (plan.money && texts.some((text) => /\.\d{3,}$/.test(text))) {
+      return [{ key: `t${index}`, page: tile.label, plan: { ...plan, places: FINE }, values: texts.map((text) => fine(text, FINE)) }];
+    }
     return [{ key: `t${index}`, page: tile.label, plan, values: texts.map((text) => (plan.money ? toBaht(text) : BigInt(text))) }];
   });
 }
@@ -51,8 +63,22 @@ function priceLine(step: CaseStep, lines: Line[]): Calc[] {
   if (lines.length && !lines.some((item) => baht(item.amount) === line.result)) return [];
   const formula = `${formatBaht(line.result)} × 7%`;
   const [top, bottom] = evaluate(formula);
-  const taxed = lines.some((item) => item.account.startsWith("ภาษีซื้อ") && baht(item.amount) * bottom === top * 100n);
-  return [line, ...(taxed ? [calc("ภาษี 7%", formula, "บาท")] : [])];
+  const taxed = lines.some((item) => /^ภาษี(ซื้อ|ขาย)/.test(item.account) && baht(item.amount) * bottom === top * 100n);
+  if (taxed) return [line, calc("ภาษี 7%", formula, "บาท")];
+  return /รวมใน/.test(step.detail) ? [line, ...taxInside(line.result, lines)] : [line];
+}
+
+/** ภาษีรวมใน: ภาษี = ยอดรวม × 7 ÷ 107 ปัดครั้งเดียว ที่เหลือคือยอดก่อนภาษี จึงบวกกลับได้เท่ายอดรวมเสมอ */
+function taxInside(total: bigint, lines: Line[]): Calc[] {
+  const formula = `${formatBaht(total)} × 7 ÷ 107`;
+  const [top, bottom] = evaluate(formula);
+  const tax = (top * 200n + bottom) / (bottom * 2n);
+  if (!lines.some((item) => /^ภาษี(ซื้อ|ขาย)/.test(item.account) && baht(item.amount) === tax)) return [];
+  const exact = (top * 100n) % bottom === 0n;
+  return [
+    { label: "ภาษีที่อยู่ในราคา", formula, result: tax, unit: "บาท", ...(exact ? {} : { before: `${formatFine((top * 10000n) / bottom, 4)}…` }) },
+    calc("ยอดก่อนภาษี", `${formatBaht(total)} − ${formatBaht(tax)}`, "บาท"),
+  ];
 }
 
 interface Papers { props: PropDef[]; latest: Map<string, string>; visits: Map<string, Set<StationId>> }
@@ -121,7 +147,7 @@ function mergeParties(plans: Planned[], separate: boolean): Partial<Record<Stati
 const pageOf = (system: SystemId, id: string) => `../flow/cases-${SYSTEMS[system].page}.html#${id}`;
 
 export function buildFlow(system: SystemId, source: UseCase, example: Example, mode: Mode): Flow {
-  const columns = readColumns(example);
+  const columns = readColumns(example, mode);
   const said = example.steps.map((_, index) => spokenValues(example, index));
   const changed = example.steps.map((_, index) => said[index].length > 0 || columns.some(({ values }) => rise(values, index) !== 0n));
   const names = shortNames(example.steps.map((step) => step.name));
@@ -214,7 +240,7 @@ export function buildFlow(system: SystemId, source: UseCase, example: Example, m
     ]);
     const calcs = [...priceLine(step, lines), ...tiles.flatMap(({ tile, values }): Calc[] => {
       const by = rise(values, index);
-      return by && values[index] >= 0n ? [running(tile.label, values[index], by, tile.unit)] : [];
+      return by && values[index] >= 0n && !tile.places ? [running(tile.label, values[index], by, tile.unit)] : [];
     })];
     return {
       id: `s${index + 1}`, title, menu: [step.doc === "ตั้งค่า / ตรวจสอบ" ? "" : step.doc, step.date].filter(Boolean).join(" · "),
@@ -297,18 +323,20 @@ function notes(lots: { quantity: number; trips: unknown[] }[], goods: { boxes: n
 /** ช่องยอดของงานซื้อที่รวมจากคู่บัญชี ให้เห็นภาษีและหนี้ที่พักรอ */
 const FROM_ENTRIES: [label: string, column: string, hint: string, accounts: string[], outsider?: boolean][] = [
   ["มูลค่าสินค้า", "สินค้า", "สินค้าคงเหลือในบัญชี", ["สินค้าคงเหลือ"]],
+  ["ซื้อสินค้าสุทธิ", "ซื้อสุทธิ", "ยอดซื้อสะสม รอคิดต้นทุนขายตอนปิดงวด", ["ซื้อสินค้า", "ซื้อสินค้า / เพิ่มหนี้ซื้อ", "ส่งคืนสินค้า / ลดมูลค่า", "ส่งคืนสินค้า / ลดหนี้ซื้อ"]],
   ["เงินมัดจำ / ล่วงหน้า", "มัดจำ", "จ่ายไว้ก่อน รอหักกับบิล", ["เงินมัดจำจ่ายล่วงหน้า", "เงินจ่ายล่วงหน้า"]],
   ["ภาษีซื้อรอใช้สิทธิ", "ภาษีรอ", "ยังใช้สิทธิไม่ได้จนกว่าจะครบเงื่อนไข", ["ภาษีซื้อยังไม่ถึงกำหนด"]],
   ["ภาษีซื้อ", "ภาษีซื้อ", "ใช้หักภาษีขายได้ นับเฉพาะกรณีนี้", ["ภาษีซื้อ"]],
   ["เจ้าหนี้รอบิล", "หนี้รอบิล", "ได้ของแล้ว แต่ยังไม่ได้ตั้งหนี้", ["เจ้าหนี้ยังไม่ถึงกำหนดตั้งหนี้"], true],
   ["ภาษีหัก ณ ที่จ่าย", "หัก ณ ที่จ่าย", "หักไว้แล้ว ต้องนำส่งสรรพากร", ["ภาษีหัก ณ ที่จ่ายรอนำส่ง"], true],
 ];
-const ORDER = ["ค้างรับจากใบสั่งซื้อ", "สต็อก", "มูลค่าสินค้า", "เงินมัดจำ / ล่วงหน้า", "ภาษีซื้อรอใช้สิทธิ", "ภาษีซื้อ", "เงินสด / ธนาคาร",
+const ORDER = ["ค้างรับจากใบสั่งซื้อ", "สต็อก", "มูลค่าสินค้า", "ซื้อสินค้าสุทธิ", "เงินมัดจำ / ล่วงหน้า", "ภาษีซื้อรอใช้สิทธิ", "ภาษีซื้อ", "ฐานภาษีซื้อ", "เงินสด / ธนาคาร",
   "เจ้าหนี้รอบิล", "เจ้าหนี้", "ภาษีหัก ณ ที่จ่าย"];
 
 function purchaseTiles(example: Example, mode: Mode, columns: Column[]): { tile: Tile; values: bigint[] }[] {
   const stock = columns.find(({ page }) => page === "สต็อก");
   return FROM_ENTRIES.flatMap(([label, column, hint, accounts, outsider]) => {
+    if (columns.some(({ plan }) => plan.label === label)) return [];
     if (label === "มูลค่าสินค้า" && stock && stock.values[0] !== 0n) return [];
     const lines = example.steps.map((step) => (step.lines[mode] ?? []).filter((line) => accounts.includes(line.account)));
     if (lines.every((list) => list.length === 0)) return [];

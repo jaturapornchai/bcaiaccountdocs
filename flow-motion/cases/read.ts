@@ -27,13 +27,18 @@ export interface Example {
   opening: Value[];
   steps: CaseStep[];
   expect: string[];
+  /** ชื่อบนปุ่มสลับ เช่น รวมใน มีเฉพาะกรณีที่ตัวอย่างคือค่าต่างๆ ของตัวเลือกเดียวกัน */
+  option?: string;
+  /** สิ่งที่ทำในแต่ละขั้น ใช้ข้อความเดียวกันทุกตัวเลือก ช่องแรกคือเรื่องย่อ */
+  acts?: string[];
   /** ใช้ฉากมีเสียงของเจ้าของคู่มือ เช่น purchase/cash ฉากนั้นมีขั้นและตัวเลขของตัวเอง */
   scene?: string;
 }
-export interface UseCase { id: string; title: string; when: string; care: string[]; examples: Example[] }
+/** choice = ชื่อตัวเลือกที่สลับดูได้ เช่น ประเภทภาษี */
+export interface UseCase { id: string; title: string; when: string; care: string[]; choice?: string; examples: Example[] }
 
 interface RawTile { v: string; n: string | null }
-interface RawStep { meta: string; plain: string; says: string; detail: string; post: string; t: RawTile[] }
+interface RawStep { meta: string; plain: string; says: string; detail: string; post: string; t: RawTile[]; act?: string }
 interface RawCase { tiles: { label: string; unit: string }[]; steps: RawStep[] }
 
 const NAMED: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', nbsp: " ", "#39": "'", "#x27": "'" };
@@ -100,6 +105,7 @@ function readExample(html: string, id: string, raw: RawCase): Example {
       };
     }),
     expect: items(html, "fc-see"),
+    ...(first.act ? { acts: raw.steps.map(({ act }) => text(must(act, `${id} กิจกรรม`))) } : {}),
   };
 }
 
@@ -111,10 +117,12 @@ export function readCases(html: string): UseCase[] {
       const own = /^<div class="fc-ex" id="([^"]+)"/.exec(part)?.[1] ?? id;
       const scene = /^<div class="fc-ex fc-owner" data-scene="([^"]+)"/.exec(part)?.[1];
       const name = parts.length > 1 ? `${id}-${index + 1}` : id;
-      return scene ? { ...readTexts(part, name), scene } : readExample(part, name, must(data[own], `ข้อมูลของ ${own}`));
+      const option = /^<div class="fc-ex"[^>]* data-option="([^"]+)"/.exec(part)?.[1];
+      return scene ? { ...readTexts(part, name), scene } : { ...readExample(part, name, must(data[own], `ข้อมูลของ ${own}`)), ...(option ? { option } : {}) };
     };
+    const choice = /^<article[^>]* data-choice="([^"]+)"/.exec(article)?.[1];
     return {
-      id,
+      id, ...(choice ? { choice } : {}),
       title: text(must(/<h2 class="fc-title"[^>]*>(.*?)<\/h2>/s.exec(head), `${id} ชื่อ`)[1]).slice(id.length).trim(),
       when: text(must(/<p class="fc-when">(.*?)<\/p>/s.exec(head), `${id} ใช้เมื่อ`)[1]).replace(/^ใช้เมื่อ\s*/, ""),
       care: items(article, "fc-care"),

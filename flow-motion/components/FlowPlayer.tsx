@@ -12,6 +12,7 @@ import { CalcSheet } from "./CalcSheet.tsx";
 import { useFlowChoice } from "./FlowChoice.tsx";
 import type { FixedScene } from "./FlowChoice.tsx";
 import { ResultPanel } from "./ResultPanel.tsx";
+import type { Method } from "./ResultPanel.tsx";
 import type { ViewControl } from "./scene/CameraRig.tsx";
 import type { ScreenSpots } from "./scene/Scene.tsx";
 import { SceneBoundary } from "./SceneBoundary.tsx";
@@ -22,6 +23,7 @@ import type { LabelMap } from "./SceneLabels.tsx";
 import { useDocsTheme } from "./useDocsTheme.ts";
 import { useSound } from "./useSound.ts";
 import { useSavedSwitch, useSpeaker } from "./useSpeaker.ts";
+import { useKeptStep } from "./useKeptStep.ts";
 import { useStepPlayer } from "./useStepPlayer.ts";
 import { useVoice } from "./useVoice.ts";
 import { ValueFlight } from "./ValueFlight.tsx";
@@ -133,7 +135,7 @@ const TURN = Math.PI / 5;
 const NO_FILES = "ยังไม่มีไฟล์เสียง สร้างได้ด้วยคำสั่ง npm run sounds";
 
 /** เปิดเป็นหน้าของกรณีใช้งานหนึ่งกรณี: ฉากกำหนดไว้แล้ว ใช้หัวข้อ เรื่องย่อ และตัวเลือกของกรณีนั้น */
-interface CaseView extends FixedScene { brand: ReactNode; picker: ReactNode; story: string; after: ReactNode; facts: (flow: Flow) => string[]; retell: (flow: Flow) => Flow }
+interface CaseView extends FixedScene { brand: ReactNode; picker: ReactNode; story: string; after: ReactNode; facts: (flow: Flow) => string[]; retell: (flow: Flow) => Flow; method: (flow: Flow) => Method | undefined }
 
 export function FlowPlayer({ sounds, voices, view: caseView }: { sounds: SoundName[]; voices: string[]; view?: CaseView }) {
   const [voiceOn, setVoiceOn] = useSavedSwitch("bc-flow-voice");
@@ -176,11 +178,12 @@ export function FlowPlayer({ sounds, voices, view: caseView }: { sounds: SoundNa
     go(0, false);
   };
   // เปิดหน้าหรือเปลี่ยนเคส เล่นต่อเนื่องตั้งแต่ต้นทันทีที่ฉากพร้อม
+  const kept = useKeptStep(flow, position);
   useEffect(() => {
-    show(0, false);
+    show(inCase ? kept() : 0, false, { quiet: true });
     // หน้าของกรณีให้อ่านเรื่องย่อก่อน แล้วค่อยกดเดินหน้า
     setAuto(ready && !inCase && !prefersStill());
-  }, [flow, ready, inCase, setAuto, show]);
+  }, [flow, ready, inCase, kept, setAuto, show]);
   const toggleAuto = () => {
     say([auto ? BUTTONS.pause : BUTTONS.play]);
     if (!auto && position === last) show(0, false);
@@ -242,7 +245,7 @@ export function FlowPlayer({ sounds, voices, view: caseView }: { sounds: SoundNa
         </section>
         <CalcSheet step={flow.steps[position - 1]} reveal={reveal} hidden={phase === "moving"} />
         <ResultPanel flow={flow} reveal={reveal} onPick={(tile) => say([tileLine(tile)])}
-          documents={caseView && { position, facts: caseView.facts(flow), story: caseView.story }} />
+          documents={caseView && { position, facts: caseView.facts(flow), story: caseView.story, method: caseView.method(chosen) }} />
         <ValueFlight flow={flow} reveal={reveal} spots={spots} />
       </div>
     </main>

@@ -6,6 +6,11 @@ const MEANING: [pattern: RegExp, hint: string, from: StationId][] = [
   [/^ค้างรับ/, "สั่งแล้วแต่ของยังไม่มา", "purchasing"],
   [/ค้างส่ง \(|^ยอดค้างส่ง|^ค้างส่ง/, "สั่งแล้วแต่ยังไม่ได้ส่งของ", "sales"],
   [/^ยอดจอง/, "กันไว้ให้ลูกค้าแล้ว", "sales"],
+  [/^บัญชีสินค้าคงเหลือ เฉพาะแบบต่อเนื่อง/, "ยอดในบัญชีแยกประเภท มี 2 ตำแหน่งเสมอ", "accounting"],
+  [/^ฐานภาษี(ซื้อ|ขาย)/, "ยอดก่อนภาษีที่เข้ารายงานภาษี", "accounting"],
+  [/^ยอดขายก่อนภาษี/, "รายได้ที่ใช้คิดกำไร", "accounting"],
+  [/^ทุนของที่ขาย/, "ทุนที่ตัดออกจากสต็อกการ์ด", "warehouse"],
+  [/^ต้นทุนเฉลี่ยต่อชิ้น/, "มูลค่าสต็อกหารด้วยจำนวนที่เหลือ", "warehouse"],
   [/^มูลค่า(สต็อก|สินค้า|ล็อต|ค้าง|แบบ|คลัง|หน้าร้าน|ชิ้นส่วน|ใน| [กขค])/, "มูลค่าของที่มีในบัญชี", "warehouse"],
   [/^(สต็อก|สินค้า [กขค]|คลังใหญ่|หน้าร้าน|ล็อต|ของจริง|ของฝากขาย|พัดลม|รวมทั้งกิจการ)/, "จำนวนของที่มี", "warehouse"],
   [/^เงินสดย่อย/, "เงินที่เหลือในกล่องเงินสดย่อย", "finance"],
@@ -26,11 +31,11 @@ const MEANING: [pattern: RegExp, hint: string, from: StationId][] = [
 const OUTSIDER = /^(ลูกหนี้|เจ้าหนี้|ภาษีหัก ณ ที่จ่ายรอนำส่ง|หนี้รวม)/;
 /** ชื่อหัวคอลัมน์สั้นๆ ในตารางยอดทุกขั้น */
 const shorten = (label: string) => label
-  .replace(/\(.*?\)/g, "").replace(/ (เมื่อ|ตาม|ในรายงาน).*$/, "")
-  .replace(/(ตามต้นทุน|ในบัญชีแยกประเภท|ในงบทดลอง|ค้างชำระ|ค้างรับ|ค้างจ่าย|รอเรียกเก็บ|รอตัดบัญชี|รอนำส่ง|คงเหลือ|สะสม|ธนาคาร|จากใบสั่งซื้อ)$/, "")
+  .replace(/\(.*?\)/g, "").replace(/ (เมื่อ|ตาม|ในรายงาน|เฉพาะแบบ).*$/, "")
+  .replace(/(ตามต้นทุน|ในบัญชีแยกประเภท|ในงบทดลอง|ค้างชำระ|ค้างรับ|ค้างจ่าย|รอเรียกเก็บ|รอตัดบัญชี|รอนำส่ง|คงเหลือ|สะสม|ธนาคาร|จากใบสั่งซื้อ)$/, "").replace(/ ?\/ ?$/, "")
   .replace(/^(สต็อก|มูลค่า|ยอดใน|ยอด)(?=.{8,})/, "").trim() || label;
 
-export interface TilePlan { label: string; unit: string; money: boolean; hint: string; column: string; from: StationId; outsider: boolean }
+export interface TilePlan { label: string; unit: string; money: boolean; hint: string; column: string; from: StationId; outsider: boolean; places?: number }
 export function describeTile({ label, unit }: CaseTile, whole: boolean): TilePlan {
   const [, hint, from] = MEANING.find(([pattern]) => pattern.test(label)) ?? [null, "ดูว่าเปลี่ยนที่ขั้นไหน", "accounting" as const];
   // บางช่องของคู่มือไม่ได้ใส่หน่วยบาทไว้ แต่ชื่อบอกว่าเป็นยอดเงิน
@@ -41,8 +46,8 @@ export function describeTile({ label, unit }: CaseTile, whole: boolean): TilePla
     column: shorten(label), outsider: OUTSIDER.test(label),
   };
 }
-export const asTile = ({ label, unit, hint, column, from, outsider }: TilePlan, key: string, stations: Set<StationId>): Tile => ({
-  label, unit, hint, column, outsider: outsider || undefined, from: stations.has(from) ? from : "accounting", source: { quantity: key },
+export const asTile = ({ label, unit, hint, column, from, outsider, places }: TilePlan, key: string, stations: Set<StationId>): Tile => ({
+  label, unit, hint, column, places, outsider: outsider || undefined, from: stations.has(from) ? from : "accounting", source: { quantity: key },
 });
 
 /** ช่องยอดที่เป็นจำนวนของจริงในคลัง */

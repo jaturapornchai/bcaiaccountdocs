@@ -2942,5 +2942,1546 @@
    "ถ้าตอนนั้นของหมดหรือติดลบ ระบบพักยอดเงินไว้ก่อน ไม่ใส่ให้จำนวนศูนย์ แล้วรวมเข้าต้นทุนเมื่อรับของเข้า"
   ],
   "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:IC-19A"
+  ],
+  "title": "แยกนอก: ราคาที่พิมพ์ยังไม่รวมภาษี",
+  "story": "ซื้อเชื่อสินค้า 10 ชิ้น พิมพ์ราคา 100 บาท เลือกประเภทภาษีเป็นแยกนอก ทุนเข้าสต็อก 1,000 บาท แล้วขายเชื่อ 4 ชิ้น ชิ้นละ 200 บาท บวกภาษี 7% ทุนของที่ขาย 400 บาท กำไรขั้นต้น 400 บาท ร้านแบบสิ้นงวดลงต้นทุนขายยอดเดียวกันนี้ตอนปิดงวด",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อก (ชิ้น)",
+    "opening": 0
+   },
+   {
+    "key": "value",
+    "label": "มูลค่าสต็อก (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "avg",
+    "label": "ต้นทุนเฉลี่ยต่อชิ้น (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "sold",
+    "label": "ทุนของที่ขาย (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "vin",
+    "label": "ภาษีซื้อ (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "PU7001-041",
+    "doc_name": "ซื้อสินค้า (ซื้อเชื่อ)",
+    "detail": "รับของ 10 ชิ้น @ 100 บาท (แยกนอก) ทุน 1,000 + ภาษี 70 รวม 1,070 บาท",
+    "moves": {
+     "stock": {
+      "in": 10,
+      "out": null,
+      "balance": 10
+     },
+     "value": {
+      "in": 1000,
+      "out": null,
+      "balance": 1000
+     },
+     "avg": {
+      "in": 100,
+      "out": null,
+      "balance": 100
+     },
+     "vin": {
+      "in": 70,
+      "out": null,
+      "balance": 70
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "12/1/70",
+    "doc_no": "SI7001-041",
+    "doc_name": "ขายสินค้า (ขายเชื่อ)",
+    "detail": "ขาย 4 ชิ้น @ 200 บาท ยอดขาย 800 + ภาษี 56 บาท ตัดทุน 1,000 × 4 ÷ 10 = 400 บาท",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 4,
+      "balance": 6
+     },
+     "value": {
+      "in": null,
+      "out": 400,
+      "balance": 600
+     },
+     "sold": {
+      "in": 400,
+      "out": null,
+      "balance": 400
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "31/12/70",
+    "doc_no": "JV-COGS-041",
+    "doc_name": "ปิดต้นทุนขายสิ้นปี (เฉพาะแบบสิ้นงวด)",
+    "detail": "ซื้อ 1,000 ลบของปลายงวดตามสต็อกการ์ด 600 เหลือเป็นต้นทุนขาย 400 บาท",
+    "moves": {}
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "PU7001-041",
+    "note": "",
+    "lines": [
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 70,
+      "periodic_cr": null,
+      "perpetual_dr": 70,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 1070,
+      "perpetual_dr": null,
+      "perpetual_cr": 1070
+     }
+    ]
+   },
+   {
+    "doc_no": "SI7001-041",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": 856,
+      "periodic_cr": null,
+      "perpetual_dr": 856,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขายสินค้า",
+      "periodic_dr": null,
+      "periodic_cr": 800,
+      "perpetual_dr": null,
+      "perpetual_cr": 800
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 56,
+      "perpetual_dr": null,
+      "perpetual_cr": 56
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 400,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 400
+     }
+    ]
+   },
+   {
+    "doc_no": "JV-COGS-041",
+    "note": "เฉพาะการบันทึกแบบสิ้นงวด กิจการที่ลงต้นทุนทุกบิลไม่ต้องทำ",
+    "lines": [
+     {
+      "account": "สินค้าคงเหลือ (ปลายงวด)",
+      "periodic_dr": 600,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": 400,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ต้นทุนขาย 400 บาท กำไรขั้นต้น 800 − 400 = 400 บาท",
+   "ของเหลือ 6 ชิ้น มูลค่า 600 บาท",
+   "สองวิธีได้ต้นทุนขายเท่ากัน แบบต่อเนื่องลงตอนขาย แบบสิ้นงวดลงตอนปิดงวด"
+  ],
+  "pitfalls": [
+   "ราคาที่พิมพ์เท่ากัน แต่เลือกประเภทภาษีผิด ต้นทุนขายและกำไรจะผิดไปทุกบิลที่ขายของชุดนั้น",
+   "ถ้าพบว่าเลือกผิดหลังขายไปแล้ว ให้แก้ที่บิลซื้อต้นทาง แล้วคำนวณต้นทุนใหม่ อย่าแก้ที่บิลขาย",
+   "ปัดเศษครั้งเดียวจากค่าเต็ม แบบครึ่งขึ้น อย่าปัดทุนต่อชิ้นก่อนแล้วค่อยคูณจำนวน"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:IC-19B"
+  ],
+  "title": "รวมใน: ราคาที่พิมพ์รวมภาษีแล้ว",
+  "story": "ซื้อเชื่อสินค้า 10 ชิ้น พิมพ์ราคา 100 บาท เลือกประเภทภาษีเป็นรวมใน ทุนเข้าสต็อก 934.58 บาท แล้วขายเชื่อ 4 ชิ้น ชิ้นละ 200 บาท บวกภาษี 7% ทุนของที่ขาย 373.83 บาท กำไรขั้นต้น 426.17 บาท ร้านแบบสิ้นงวดลงต้นทุนขายยอดเดียวกันนี้ตอนปิดงวด",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อก (ชิ้น)",
+    "opening": 0
+   },
+   {
+    "key": "value",
+    "label": "มูลค่าสต็อก (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "avg",
+    "label": "ต้นทุนเฉลี่ยต่อชิ้น (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "sold",
+    "label": "ทุนของที่ขาย (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "vin",
+    "label": "ภาษีซื้อ (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "PU7001-042",
+    "doc_name": "ซื้อสินค้า (ซื้อเชื่อ)",
+    "detail": "รับของ 10 ชิ้น @ 100 บาท (รวมใน) ยอดรวม 1,000 มีภาษีอยู่ในราคา 65.42 ทุนจึงเป็น 934.58 บาท ภาษีถอดได้ 65.4205… ปัดครึ่งขึ้นเป็น 65.42",
+    "moves": {
+     "stock": {
+      "in": 10,
+      "out": null,
+      "balance": 10
+     },
+     "value": {
+      "in": 934.58,
+      "out": null,
+      "balance": 934.58
+     },
+     "avg": {
+      "in": 93.458,
+      "out": null,
+      "balance": 93.458
+     },
+     "vin": {
+      "in": 65.42,
+      "out": null,
+      "balance": 65.42
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "12/1/70",
+    "doc_no": "SI7001-042",
+    "doc_name": "ขายสินค้า (ขายเชื่อ)",
+    "detail": "ขาย 4 ชิ้น @ 200 บาท ยอดขาย 800 + ภาษี 56 บาท ตัดทุน 934.58 × 4 ÷ 10 = 373.83 บาท",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 4,
+      "balance": 6
+     },
+     "value": {
+      "in": null,
+      "out": 373.83,
+      "balance": 560.75
+     },
+     "avg": {
+      "in": 0.0003,
+      "out": null,
+      "balance": 93.4583
+     },
+     "sold": {
+      "in": 373.83,
+      "out": null,
+      "balance": 373.83
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "31/12/70",
+    "doc_no": "JV-COGS-042",
+    "doc_name": "ปิดต้นทุนขายสิ้นปี (เฉพาะแบบสิ้นงวด)",
+    "detail": "ซื้อ 934.58 ลบของปลายงวดตามสต็อกการ์ด 560.75 เหลือเป็นต้นทุนขาย 373.83 บาท",
+    "moves": {}
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "PU7001-042",
+    "note": "",
+    "lines": [
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": 934.58,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 934.58,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 65.42,
+      "periodic_cr": null,
+      "perpetual_dr": 65.42,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   },
+   {
+    "doc_no": "SI7001-042",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": 856,
+      "periodic_cr": null,
+      "perpetual_dr": 856,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขายสินค้า",
+      "periodic_dr": null,
+      "periodic_cr": 800,
+      "perpetual_dr": null,
+      "perpetual_cr": 800
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 56,
+      "perpetual_dr": null,
+      "perpetual_cr": 56
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 373.83,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 373.83
+     }
+    ]
+   },
+   {
+    "doc_no": "JV-COGS-042",
+    "note": "เฉพาะการบันทึกแบบสิ้นงวด กิจการที่ลงต้นทุนทุกบิลไม่ต้องทำ",
+    "lines": [
+     {
+      "account": "สินค้าคงเหลือ (ปลายงวด)",
+      "periodic_dr": 560.75,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": 373.83,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": null,
+      "periodic_cr": 934.58,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ต้นทุนขาย 373.83 บาท กำไรขั้นต้น 800 − 373.83 = 426.17 บาท",
+   "ของเหลือ 6 ชิ้น มูลค่า 560.75 บาท",
+   "สองวิธีได้ต้นทุนขายเท่ากัน แบบต่อเนื่องลงตอนขาย แบบสิ้นงวดลงตอนปิดงวด"
+  ],
+  "pitfalls": [
+   "ราคาที่พิมพ์เท่ากัน แต่เลือกประเภทภาษีผิด ต้นทุนขายและกำไรจะผิดไปทุกบิลที่ขายของชุดนั้น",
+   "ถ้าพบว่าเลือกผิดหลังขายไปแล้ว ให้แก้ที่บิลซื้อต้นทาง แล้วคำนวณต้นทุนใหม่ อย่าแก้ที่บิลขาย",
+   "ปัดเศษครั้งเดียวจากค่าเต็ม แบบครึ่งขึ้น อย่าปัดทุนต่อชิ้นก่อนแล้วค่อยคูณจำนวน"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:IC-19C"
+  ],
+  "title": "ภาษีศูนย์: อัตราร้อยละ 0 แต่ยังเข้ารายงานภาษี",
+  "story": "ซื้อเชื่อสินค้า 10 ชิ้น พิมพ์ราคา 100 บาท เลือกประเภทภาษีเป็นภาษีศูนย์ ทุนเข้าสต็อก 1,000 บาท แล้วขายเชื่อ 4 ชิ้น ชิ้นละ 200 บาท บวกภาษี 7% ทุนของที่ขาย 400 บาท กำไรขั้นต้น 400 บาท ร้านแบบสิ้นงวดลงต้นทุนขายยอดเดียวกันนี้ตอนปิดงวด",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อก (ชิ้น)",
+    "opening": 0
+   },
+   {
+    "key": "value",
+    "label": "มูลค่าสต็อก (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "avg",
+    "label": "ต้นทุนเฉลี่ยต่อชิ้น (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "sold",
+    "label": "ทุนของที่ขาย (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "vin",
+    "label": "ภาษีซื้อ (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "PU7001-043",
+    "doc_name": "ซื้อสินค้า (ซื้อเชื่อ)",
+    "detail": "รับของ 10 ชิ้น @ 100 บาท (ภาษีศูนย์) ทุน 1,000 ภาษี 0 บาท ฐานภาษียังเข้ารายงานภาษี แต่ภาษีเป็น 0",
+    "moves": {
+     "stock": {
+      "in": 10,
+      "out": null,
+      "balance": 10
+     },
+     "value": {
+      "in": 1000,
+      "out": null,
+      "balance": 1000
+     },
+     "avg": {
+      "in": 100,
+      "out": null,
+      "balance": 100
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "12/1/70",
+    "doc_no": "SI7001-043",
+    "doc_name": "ขายสินค้า (ขายเชื่อ)",
+    "detail": "ขาย 4 ชิ้น @ 200 บาท ยอดขาย 800 + ภาษี 56 บาท ตัดทุน 1,000 × 4 ÷ 10 = 400 บาท",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 4,
+      "balance": 6
+     },
+     "value": {
+      "in": null,
+      "out": 400,
+      "balance": 600
+     },
+     "sold": {
+      "in": 400,
+      "out": null,
+      "balance": 400
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "31/12/70",
+    "doc_no": "JV-COGS-043",
+    "doc_name": "ปิดต้นทุนขายสิ้นปี (เฉพาะแบบสิ้นงวด)",
+    "detail": "ซื้อ 1,000 ลบของปลายงวดตามสต็อกการ์ด 600 เหลือเป็นต้นทุนขาย 400 บาท",
+    "moves": {}
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "PU7001-043",
+    "note": "",
+    "lines": [
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   },
+   {
+    "doc_no": "SI7001-043",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": 856,
+      "periodic_cr": null,
+      "perpetual_dr": 856,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขายสินค้า",
+      "periodic_dr": null,
+      "periodic_cr": 800,
+      "perpetual_dr": null,
+      "perpetual_cr": 800
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 56,
+      "perpetual_dr": null,
+      "perpetual_cr": 56
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 400,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 400
+     }
+    ]
+   },
+   {
+    "doc_no": "JV-COGS-043",
+    "note": "เฉพาะการบันทึกแบบสิ้นงวด กิจการที่ลงต้นทุนทุกบิลไม่ต้องทำ",
+    "lines": [
+     {
+      "account": "สินค้าคงเหลือ (ปลายงวด)",
+      "periodic_dr": 600,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": 400,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ต้นทุนขาย 400 บาท กำไรขั้นต้น 800 − 400 = 400 บาท",
+   "ของเหลือ 6 ชิ้น มูลค่า 600 บาท",
+   "สองวิธีได้ต้นทุนขายเท่ากัน แบบต่อเนื่องลงตอนขาย แบบสิ้นงวดลงตอนปิดงวด"
+  ],
+  "pitfalls": [
+   "ราคาที่พิมพ์เท่ากัน แต่เลือกประเภทภาษีผิด ต้นทุนขายและกำไรจะผิดไปทุกบิลที่ขายของชุดนั้น",
+   "ถ้าพบว่าเลือกผิดหลังขายไปแล้ว ให้แก้ที่บิลซื้อต้นทาง แล้วคำนวณต้นทุนใหม่ อย่าแก้ที่บิลขาย",
+   "ปัดเศษครั้งเดียวจากค่าเต็ม แบบครึ่งขึ้น อย่าปัดทุนต่อชิ้นก่อนแล้วค่อยคูณจำนวน"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:IC-19D"
+  ],
+  "title": "ไม่กระทบภาษี: ไม่คิดภาษีและไม่เข้ารายงานภาษี",
+  "story": "ซื้อเชื่อสินค้า 10 ชิ้น พิมพ์ราคา 100 บาท เลือกประเภทภาษีเป็นไม่กระทบภาษี ทุนเข้าสต็อก 1,000 บาท แล้วขายเชื่อ 4 ชิ้น ชิ้นละ 200 บาท บวกภาษี 7% ทุนของที่ขาย 400 บาท กำไรขั้นต้น 400 บาท ร้านแบบสิ้นงวดลงต้นทุนขายยอดเดียวกันนี้ตอนปิดงวด",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อก (ชิ้น)",
+    "opening": 0
+   },
+   {
+    "key": "value",
+    "label": "มูลค่าสต็อก (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "avg",
+    "label": "ต้นทุนเฉลี่ยต่อชิ้น (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "sold",
+    "label": "ทุนของที่ขาย (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "vin",
+    "label": "ภาษีซื้อ (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "PU7001-044",
+    "doc_name": "ซื้อสินค้า (ซื้อเชื่อ)",
+    "detail": "รับของ 10 ชิ้น @ 100 บาท (ไม่กระทบภาษี) ทุน 1,000 ไม่คิดภาษี บาท บิลไม่เข้ารายงานภาษี",
+    "moves": {
+     "stock": {
+      "in": 10,
+      "out": null,
+      "balance": 10
+     },
+     "value": {
+      "in": 1000,
+      "out": null,
+      "balance": 1000
+     },
+     "avg": {
+      "in": 100,
+      "out": null,
+      "balance": 100
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "12/1/70",
+    "doc_no": "SI7001-044",
+    "doc_name": "ขายสินค้า (ขายเชื่อ)",
+    "detail": "ขาย 4 ชิ้น @ 200 บาท ยอดขาย 800 + ภาษี 56 บาท ตัดทุน 1,000 × 4 ÷ 10 = 400 บาท",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 4,
+      "balance": 6
+     },
+     "value": {
+      "in": null,
+      "out": 400,
+      "balance": 600
+     },
+     "sold": {
+      "in": 400,
+      "out": null,
+      "balance": 400
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "31/12/70",
+    "doc_no": "JV-COGS-044",
+    "doc_name": "ปิดต้นทุนขายสิ้นปี (เฉพาะแบบสิ้นงวด)",
+    "detail": "ซื้อ 1,000 ลบของปลายงวดตามสต็อกการ์ด 600 เหลือเป็นต้นทุนขาย 400 บาท",
+    "moves": {}
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "PU7001-044",
+    "note": "",
+    "lines": [
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     }
+    ]
+   },
+   {
+    "doc_no": "SI7001-044",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": 856,
+      "periodic_cr": null,
+      "perpetual_dr": 856,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขายสินค้า",
+      "periodic_dr": null,
+      "periodic_cr": 800,
+      "perpetual_dr": null,
+      "perpetual_cr": 800
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 56,
+      "perpetual_dr": null,
+      "perpetual_cr": 56
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 400,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 400
+     }
+    ]
+   },
+   {
+    "doc_no": "JV-COGS-044",
+    "note": "เฉพาะการบันทึกแบบสิ้นงวด กิจการที่ลงต้นทุนทุกบิลไม่ต้องทำ",
+    "lines": [
+     {
+      "account": "สินค้าคงเหลือ (ปลายงวด)",
+      "periodic_dr": 600,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": 400,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ต้นทุนขาย 400 บาท กำไรขั้นต้น 800 − 400 = 400 บาท",
+   "ของเหลือ 6 ชิ้น มูลค่า 600 บาท",
+   "สองวิธีได้ต้นทุนขายเท่ากัน แบบต่อเนื่องลงตอนขาย แบบสิ้นงวดลงตอนปิดงวด"
+  ],
+  "pitfalls": [
+   "ราคาที่พิมพ์เท่ากัน แต่เลือกประเภทภาษีผิด ต้นทุนขายและกำไรจะผิดไปทุกบิลที่ขายของชุดนั้น",
+   "ถ้าพบว่าเลือกผิดหลังขายไปแล้ว ให้แก้ที่บิลซื้อต้นทาง แล้วคำนวณต้นทุนใหม่ อย่าแก้ที่บิลขาย",
+   "ปัดเศษครั้งเดียวจากค่าเต็ม แบบครึ่งขึ้น อย่าปัดทุนต่อชิ้นก่อนแล้วค่อยคูณจำนวน"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:IC-20A"
+  ],
+  "title": "มูลค่าสินค้า 2 ตำแหน่ง: เท่ากับบัญชี ไม่มีเศษค้าง",
+  "story": "ซื้อสินค้า 3 ชิ้น รวม 100 บาท ภาษี 7 บาท ทุนชิ้นละ 33.3333… หารไม่ลงตัว บริษัทตั้งทศนิยมมูลค่าสินค้าไว้ 2 ตำแหน่ง แล้วขายสดทีละชิ้น ชิ้นละ 50 บาท บวกภาษี 7% จนหมด สุดท้ายเทียบสต็อกการ์ดกับบัญชีแยกประเภท ผลคือตรงกันพอดี",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อก (ชิ้น)",
+    "opening": 0
+   },
+   {
+    "key": "value",
+    "label": "มูลค่าสต็อก (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "avg",
+    "label": "ต้นทุนเฉลี่ยต่อชิ้น (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "gl",
+    "label": "บัญชีสินค้าคงเหลือ เฉพาะแบบต่อเนื่อง (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "1/2/70",
+    "doc_no": "PU7002-051",
+    "doc_name": "ซื้อสินค้า (ซื้อเชื่อ)",
+    "detail": "รับของ 3 ชิ้น รวม 100 บาท + ภาษี 7 บาท",
+    "moves": {
+     "stock": {
+      "in": 3,
+      "out": null,
+      "balance": 3
+     },
+     "value": {
+      "in": 100,
+      "out": null,
+      "balance": 100
+     },
+     "avg": {
+      "in": 33.3333,
+      "out": null,
+      "balance": 33.3333
+     },
+     "gl": {
+      "in": 100,
+      "out": null,
+      "balance": 100
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "3/2/70",
+    "doc_no": "SI7002-511",
+    "doc_name": "ขายสินค้า (ชิ้นที่ 1)",
+    "detail": "ขายสด 50 + ภาษี 3.50 บาท ตัดทุน 100 ÷ 3 = 33.33 บาท",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 1,
+      "balance": 2
+     },
+     "value": {
+      "in": null,
+      "out": 33.33,
+      "balance": 66.67
+     },
+     "avg": {
+      "in": 0.0017,
+      "out": null,
+      "balance": 33.335
+     },
+     "gl": {
+      "in": null,
+      "out": 33.33,
+      "balance": 66.67
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "5/2/70",
+    "doc_no": "SI7002-512",
+    "doc_name": "ขายสินค้า (ชิ้นที่ 2)",
+    "detail": "ขายสด 50 + ภาษี 3.50 บาท ตัดทุน 66.67 ÷ 2 = 33.34 บาท",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 1,
+      "balance": 1
+     },
+     "value": {
+      "in": null,
+      "out": 33.34,
+      "balance": 33.33
+     },
+     "avg": {
+      "in": null,
+      "out": 0.005,
+      "balance": 33.33
+     },
+     "gl": {
+      "in": null,
+      "out": 33.34,
+      "balance": 33.33
+     }
+    }
+   },
+   {
+    "no": 4,
+    "date": "7/2/70",
+    "doc_no": "SI7002-513",
+    "doc_name": "ขายสินค้า (ชิ้นที่ 3)",
+    "detail": "ขายสด 50 + ภาษี 3.50 บาท ตัดทุน 33.33 ÷ 1 = 33.33 บาท",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 1,
+      "balance": 0
+     },
+     "value": {
+      "in": null,
+      "out": 33.33,
+      "balance": 0
+     },
+     "avg": {
+      "in": null,
+      "out": 33.33,
+      "balance": 0
+     },
+     "gl": {
+      "in": null,
+      "out": 33.33,
+      "balance": 0
+     }
+    }
+   },
+   {
+    "no": 5,
+    "date": "31/12/70",
+    "doc_no": "JV-COGS-051",
+    "doc_name": "ปิดต้นทุนขายสิ้นปี (เฉพาะแบบสิ้นงวด)",
+    "detail": "ซื้อ 100 บาท ของปลายงวด 0 บาท จึงเป็นต้นทุนขายทั้ง 100 บาท",
+    "moves": {}
+   },
+   {
+    "no": 6,
+    "date": "31/12/70",
+    "doc_no": "",
+    "doc_name": "เปรียบเทียบสต็อกการ์ดกับบัญชี",
+    "detail": "สต็อกการ์ดเหลือ 0 บาท บัญชีสินค้าคงเหลือเหลือ 0 บาท ตรงกันทั้งสองวิธี",
+    "moves": {}
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "PU7002-051",
+    "note": "",
+    "lines": [
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": 100,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 100,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 7,
+      "periodic_cr": null,
+      "perpetual_dr": 7,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 107,
+      "perpetual_dr": null,
+      "perpetual_cr": 107
+     }
+    ]
+   },
+   {
+    "doc_no": "SI7002-511",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "เงินสด",
+      "periodic_dr": 53.5,
+      "periodic_cr": null,
+      "perpetual_dr": 53.5,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขายสินค้า",
+      "periodic_dr": null,
+      "periodic_cr": 50,
+      "perpetual_dr": null,
+      "perpetual_cr": 50
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 3.5,
+      "perpetual_dr": null,
+      "perpetual_cr": 3.5
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 33.33,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 33.33
+     }
+    ]
+   },
+   {
+    "doc_no": "SI7002-512",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "เงินสด",
+      "periodic_dr": 53.5,
+      "periodic_cr": null,
+      "perpetual_dr": 53.5,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขายสินค้า",
+      "periodic_dr": null,
+      "periodic_cr": 50,
+      "perpetual_dr": null,
+      "perpetual_cr": 50
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 3.5,
+      "perpetual_dr": null,
+      "perpetual_cr": 3.5
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 33.34,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 33.34
+     }
+    ]
+   },
+   {
+    "doc_no": "SI7002-513",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "เงินสด",
+      "periodic_dr": 53.5,
+      "periodic_cr": null,
+      "perpetual_dr": 53.5,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขายสินค้า",
+      "periodic_dr": null,
+      "periodic_cr": 50,
+      "perpetual_dr": null,
+      "perpetual_cr": 50
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 3.5,
+      "perpetual_dr": null,
+      "perpetual_cr": 3.5
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 33.33,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 33.33
+     }
+    ]
+   },
+   {
+    "doc_no": "JV-COGS-051",
+    "note": "เฉพาะการบันทึกแบบสิ้นงวด กิจการที่ลงต้นทุนทุกบิลไม่ต้องทำ",
+    "lines": [
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": 100,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": null,
+      "periodic_cr": 100,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ตัดทุน 33.33 + 33.34 + 33.33 = 100 บาทพอดี",
+   "ชิ้นสุดท้ายตัดมูลค่าที่เหลือทั้งหมด เศษจึงไม่ค้าง",
+   "สต็อกการ์ดกับบัญชีสินค้าคงเหลือตรงกัน"
+  ],
+  "pitfalls": [
+   "ปกติให้ตั้งทศนิยมมูลค่าสินค้าเป็น 2 ตำแหน่งเท่ากับบัญชี ใช้มากกว่านี้เมื่อจำเป็นจริงเท่านั้น",
+   "ทศนิยมราคาต่อหน่วยตั้งละเอียดได้ ไม่ทำให้บัญชีมีเศษค้าง เพราะยอดที่ลงบัญชีมาจากมูลค่า ไม่ใช่ราคาต่อหน่วย",
+   "เศษจากการปัดไม่ใช่ของหาย อย่าแก้ด้วยใบปรับจำนวนสต็อก"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:IC-20B"
+  ],
+  "title": "มูลค่าสินค้า 4 ตำแหน่ง: ละเอียดกว่าบัญชี มีเศษค้าง 1 สตางค์",
+  "story": "ซื้อสินค้า 3 ชิ้น รวม 100 บาท ภาษี 7 บาท ทุนชิ้นละ 33.3333… หารไม่ลงตัว บริษัทตั้งทศนิยมมูลค่าสินค้าไว้ 4 ตำแหน่ง แล้วขายสดทีละชิ้น ชิ้นละ 50 บาท บวกภาษี 7% จนหมด สุดท้ายเทียบสต็อกการ์ดกับบัญชีแยกประเภท ผลคือต่างกัน 0.01 บาทในแบบต่อเนื่อง",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อก (ชิ้น)",
+    "opening": 0
+   },
+   {
+    "key": "value",
+    "label": "มูลค่าสต็อก (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "avg",
+    "label": "ต้นทุนเฉลี่ยต่อชิ้น (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "gl",
+    "label": "บัญชีสินค้าคงเหลือ เฉพาะแบบต่อเนื่อง (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "1/2/70",
+    "doc_no": "PU7002-052",
+    "doc_name": "ซื้อสินค้า (ซื้อเชื่อ)",
+    "detail": "รับของ 3 ชิ้น รวม 100 บาท + ภาษี 7 บาท",
+    "moves": {
+     "stock": {
+      "in": 3,
+      "out": null,
+      "balance": 3
+     },
+     "value": {
+      "in": 100,
+      "out": null,
+      "balance": 100
+     },
+     "avg": {
+      "in": 33.3333,
+      "out": null,
+      "balance": 33.3333
+     },
+     "gl": {
+      "in": 100,
+      "out": null,
+      "balance": 100
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "3/2/70",
+    "doc_no": "SI7002-521",
+    "doc_name": "ขายสินค้า (ชิ้นที่ 1)",
+    "detail": "ขายสด 50 + ภาษี 3.50 บาท ตัดทุน 100 ÷ 3 = 33.3333 บาท บัญชีลงได้ 2 ตำแหน่ง คือ 33.33 บาท",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 1,
+      "balance": 2
+     },
+     "value": {
+      "in": null,
+      "out": 33.3333,
+      "balance": 66.6667
+     },
+     "avg": {
+      "in": 0.0001,
+      "out": null,
+      "balance": 33.3334
+     },
+     "gl": {
+      "in": null,
+      "out": 33.33,
+      "balance": 66.67
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "5/2/70",
+    "doc_no": "SI7002-522",
+    "doc_name": "ขายสินค้า (ชิ้นที่ 2)",
+    "detail": "ขายสด 50 + ภาษี 3.50 บาท ตัดทุน 66.6667 ÷ 2 = 33.3334 บาท บัญชีลงได้ 2 ตำแหน่ง คือ 33.33 บาท",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 1,
+      "balance": 1
+     },
+     "value": {
+      "in": null,
+      "out": 33.3334,
+      "balance": 33.3333
+     },
+     "avg": {
+      "in": null,
+      "out": 0.0001,
+      "balance": 33.3333
+     },
+     "gl": {
+      "in": null,
+      "out": 33.33,
+      "balance": 33.34
+     }
+    }
+   },
+   {
+    "no": 4,
+    "date": "7/2/70",
+    "doc_no": "SI7002-523",
+    "doc_name": "ขายสินค้า (ชิ้นที่ 3)",
+    "detail": "ขายสด 50 + ภาษี 3.50 บาท ตัดทุน 33.3333 ÷ 1 = 33.3333 บาท บัญชีลงได้ 2 ตำแหน่ง คือ 33.33 บาท",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 1,
+      "balance": 0
+     },
+     "value": {
+      "in": null,
+      "out": 33.3333,
+      "balance": 0
+     },
+     "avg": {
+      "in": null,
+      "out": 33.3333,
+      "balance": 0
+     },
+     "gl": {
+      "in": null,
+      "out": 33.33,
+      "balance": 0.01
+     }
+    }
+   },
+   {
+    "no": 5,
+    "date": "31/12/70",
+    "doc_no": "JV-COGS-052",
+    "doc_name": "ปิดต้นทุนขายสิ้นปี (เฉพาะแบบสิ้นงวด)",
+    "detail": "ซื้อ 100 บาท ของปลายงวด 0 บาท จึงเป็นต้นทุนขายทั้ง 100 บาท",
+    "moves": {}
+   },
+   {
+    "no": 6,
+    "date": "31/12/70",
+    "doc_no": "",
+    "doc_name": "เปรียบเทียบสต็อกการ์ดกับบัญชี",
+    "detail": "สต็อกการ์ดเหลือ 0 บาท แบบต่อเนื่องบัญชีสินค้าคงเหลือยังค้าง 0.01 บาท เพราะลงต้นทุนรวม 99.99 บาท ส่วนแบบสิ้นงวดไม่มีเศษนี้",
+    "moves": {}
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "PU7002-052",
+    "note": "",
+    "lines": [
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": 100,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 100,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 7,
+      "periodic_cr": null,
+      "perpetual_dr": 7,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 107,
+      "perpetual_dr": null,
+      "perpetual_cr": 107
+     }
+    ]
+   },
+   {
+    "doc_no": "SI7002-521",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "เงินสด",
+      "periodic_dr": 53.5,
+      "periodic_cr": null,
+      "perpetual_dr": 53.5,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขายสินค้า",
+      "periodic_dr": null,
+      "periodic_cr": 50,
+      "perpetual_dr": null,
+      "perpetual_cr": 50
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 3.5,
+      "perpetual_dr": null,
+      "perpetual_cr": 3.5
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 33.33,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 33.33
+     }
+    ]
+   },
+   {
+    "doc_no": "SI7002-522",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "เงินสด",
+      "periodic_dr": 53.5,
+      "periodic_cr": null,
+      "perpetual_dr": 53.5,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขายสินค้า",
+      "periodic_dr": null,
+      "periodic_cr": 50,
+      "perpetual_dr": null,
+      "perpetual_cr": 50
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 3.5,
+      "perpetual_dr": null,
+      "perpetual_cr": 3.5
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 33.33,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 33.33
+     }
+    ]
+   },
+   {
+    "doc_no": "SI7002-523",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "เงินสด",
+      "periodic_dr": 53.5,
+      "periodic_cr": null,
+      "perpetual_dr": 53.5,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขายสินค้า",
+      "periodic_dr": null,
+      "periodic_cr": 50,
+      "perpetual_dr": null,
+      "perpetual_cr": 50
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 3.5,
+      "perpetual_dr": null,
+      "perpetual_cr": 3.5
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 33.33,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 33.33
+     }
+    ]
+   },
+   {
+    "doc_no": "JV-COGS-052",
+    "note": "เฉพาะการบันทึกแบบสิ้นงวด กิจการที่ลงต้นทุนทุกบิลไม่ต้องทำ",
+    "lines": [
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": 100,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": null,
+      "periodic_cr": 100,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "สต็อกการ์ดตัดทุน 33.3333 + 33.3334 + 33.3333 = 100 บาทพอดี",
+   "แบบต่อเนื่องลงบัญชี 33.33 สามครั้ง รวม 99.99 บาท จึงค้าง 0.01 บาท",
+   "แบบสิ้นงวดลงต้นทุนขายครั้งเดียว 100 บาท ไม่มีเศษค้าง"
+  ],
+  "pitfalls": [
+   "ปกติให้ตั้งทศนิยมมูลค่าสินค้าเป็น 2 ตำแหน่งเท่ากับบัญชี ใช้มากกว่านี้เมื่อจำเป็นจริงเท่านั้น",
+   "ทศนิยมราคาต่อหน่วยตั้งละเอียดได้ ไม่ทำให้บัญชีมีเศษค้าง เพราะยอดที่ลงบัญชีมาจากมูลค่า ไม่ใช่ราคาต่อหน่วย",
+   "เศษจากการปัดไม่ใช่ของหาย อย่าแก้ด้วยใบปรับจำนวนสต็อก"
+  ],
+  "unknown": []
  }
 ]

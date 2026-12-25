@@ -81,14 +81,14 @@
 .this-doc .why b { color: var(--text); }
 .this-doc .story { font-size: 1rem; }
 .case-view .board[data-look="scene"] .results { opacity: 1; }
-.case-view .board[data-look="scene"] .results > :not(.this-doc) { opacity: .5; }
-.case-view .results[data-spot] > .this-doc { opacity: 1; }
+.case-view .board[data-look="scene"] .results > :not(.this-doc, .this-choice) { opacity: .5; }
+.case-view .results[data-spot] > :is(.this-doc, .this-choice) { opacity: 1; }
 /* ใจความใต้ชื่อขั้นในตาราง และแสดงทุกขั้นแม้ยอดไม่เปลี่ยน */
 .history tbody th small { display: block; font-size: .92em; font-weight: 500; color: var(--muted); line-height: 1.3; }
 .case-view .history [data-quiet="true"]:not([data-state="now"]) { display: table-row; }
 /* จอกว้าง: การ์ดติดอยู่บนสุดเสมอ เลื่อนดูรายการบัญชีก็ยังเห็นว่าเป็นเอกสารอะไร */
 @media (min-width: 1101px) {
-  .this-doc { position: sticky; top: 0; z-index: 3; box-shadow: 0 6px 14px -10px rgb(0 0 0 / .35); }
+  .this-doc { position: sticky; top: 0; z-index: 3; box-shadow: 0 -14px 0 var(--card), 0 6px 14px -10px rgb(0 0 0 / .35); }
   .results:has(.this-doc) { scroll-padding-top: 160px; }
 }
 /* จอกว้าง: คำอธิบายอยู่ที่การ์ดฝั่งขวาที่เดียว ภาพจึงได้พื้นที่เพิ่ม ส่วนจอแคบอ่านใต้ภาพเหมือนเดิม */
@@ -112,3 +112,18 @@
 /* ช่องที่เปลี่ยนใช้ที่ของลูกศรกับหน่วยไปบอกส่วนต่าง ความสูงจึงเท่าเดิมทุกขั้น ไม่กระโดด */
 .case-view .tile[data-changed="true"] .tile-value :is(i, small) { display: none; }
 .case-view .tile-delta { display: inline-block; margin-left: 4px; font-size: .74rem; font-style: normal; font-weight: 700; color: var(--gold); white-space: nowrap; }
+/* เลือกวิธีลงบัญชีตรงหัวรายการบัญชี พร้อมบอกว่าขั้นนี้อีกวิธีลงต่างกันตรงไหน */
+.case-view .method { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 4px 0 8px; }
+.case-view .method p { margin: 0; font-size: .86rem; color: var(--muted); }
+/* กรณีที่สลับตัวเลือกได้: กล่องบอกสิ่งที่ทำ ปุ่มอยู่ใต้กล่อง แล้วตามด้วยผลของตัวเลือกนั้น */
+.this-choice { display: grid; gap: 8px; }
+.this-choice .fact { margin: 0; }
+.outcome { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.outcome .fact { flex: 1 1 100%; font-size: 1.2rem; font-weight: 700; line-height: 1.3; color: var(--gold); text-wrap: balance; }
+.outcome-detail { margin: 0; font-size: .9rem; color: var(--muted); }
+@media (min-width: 1101px) {
+  /* เงาทึบด้านบนปิดช่องขอบ ข้อความที่เลื่อนผ่านจึงไม่โผล่เหนือกล่อง */
+  .this-choice { position: sticky; top: 0; z-index: 3; padding-bottom: 8px; background: var(--card); box-shadow: 0 -14px 0 var(--card), 0 10px 12px -12px rgb(0 0 0 / .35); }
+  .this-choice .this-doc { position: static; box-shadow: none; }
+  .results:has(.this-choice) { scroll-padding-top: 190px; }
+}

@@ -1,13 +1,14 @@
 import { useEffect, useRef } from "react";
+import type { ReactNode } from "react";
 import type { Comparison, Flow, Step, Tile } from "../flows/types.ts";
-import { formatBaht, groupDigits } from "../lib/money.ts";
+import { formatBaht, formatFine, groupDigits } from "../lib/money.ts";
 import { sideTotal, tileChange, tileValue } from "../lib/results.ts";
 import { FLIGHT_MS } from "../lib/reveal.ts";
 import type { Reveal } from "../lib/reveal.ts";
 import { useCountUp } from "./useCountUp.ts";
 
-export const showAmount = ({ unit }: Pick<Tile, "unit">, value: bigint) =>
-  (unit.startsWith("บาท") ? formatBaht(value) : groupDigits(value));
+export const showAmount = ({ unit, places }: Pick<Tile, "unit" | "places">, value: bigint) =>
+  (places ? formatFine(value, places) : unit.startsWith("บาท") ? formatBaht(value) : groupDigits(value));
 export const showChange = (tile: Tile, change: bigint) =>
   `${change > 0n ? "+" : "−"}${showAmount(tile, change > 0n ? change : -change)}`;
 
@@ -198,6 +199,23 @@ function ThisDocument({ flow, position, facts, names, story }: CaseDocuments & {
   );
 }
 
+/** เหนือปุ่มคือสิ่งที่ทำ ใต้ปุ่มคือผลที่เปลี่ยนตามตัวเลือก ทั้งชุดติดอยู่บนสุด เลื่อนลงไปแล้วยังสลับเทียบได้ */
+function ThisChoice({ flow, position, names, choice }: Pick<CaseDocuments, "position" | "names"> & { flow: Flow; choice: Choice }) {
+  const step = flow.steps[position - 1];
+  return (
+    <div className="this-choice">
+      <section className="this-doc" data-start={!step} aria-label="เอกสารขั้นนี้" aria-live="polite">
+        <h2>{step ? <><small>ขั้นที่ {position} จาก {flow.steps.length}</small> {names?.[position - 1] ?? step.title} <small>{step.menu}</small></> : "เรื่องย่อ"}</h2>
+        <p className={step ? "fact" : "story"}>{choice.acts[position]}</p>
+      </section>
+      <div className="outcome">
+        {choice.switcher}
+        <p className="fact" aria-live="polite">{choice.results[position]}</p>
+      </div>
+    </div>
+  );
+}
+
 /** แสดงในหน้าของกรณีใช้งาน: ขั้นที่เลือกอยู่ และใจความสั้นของทุกขั้น */
 interface CaseDocuments {
   position: number;
@@ -205,7 +223,15 @@ interface CaseDocuments {
   /** ชื่อเอกสารเต็ม ถ้าไม่ใส่ใช้ชื่อย่อของขั้น */
   names?: string[];
   story: string;
+  method?: Method;
+  choice?: Choice;
 }
+
+/** ตัวเลือกที่เปลี่ยนตัวเลขทั้งกรณี acts = กิจกรรมที่เหมือนกันทุกตัวเลือก results = ผลของตัวเลือกนี้ details = ที่มาของผล ช่องแรกคือก่อนเริ่ม */
+export interface Choice { switcher: ReactNode; acts: string[]; results: string[]; details: string[] }
+
+/** วิธีลงบัญชีสินค้าที่เลือกอยู่ พร้อมข้อความของแต่ละขั้นว่าอีกวิธีลงต่างกันตรงไหน */
+export interface Method { switcher: ReactNode; notes: string[] }
 
 export function ResultPanel({ flow, reveal, onPick, documents }: Omit<TileProps, "tile"> & { documents?: CaseDocuments }) {
   const step = flow.steps[reveal.position - 1];
@@ -218,7 +244,8 @@ export function ResultPanel({ flow, reveal, onPick, documents }: Omit<TileProps,
   }, [reveal.live, reveal.cue]);
   return (
     <aside ref={panel} className="results" aria-label="ผลลัพธ์" data-spot={reveal.cue?.kind}>
-      {documents && <ThisDocument flow={flow} {...documents} />}
+      {documents && (documents.choice ? <ThisChoice flow={flow} {...documents} choice={documents.choice} /> : <ThisDocument flow={flow} {...documents} />)}
+      {documents?.choice?.details[documents.position] && <p className="outcome-detail">{documents.choice.details[documents.position]}</p>}
       <section className="summary">
         <h2>{tilesHeading(flow, step, reveal)}</h2>
         <Balances flow={flow} reveal={reveal} onPick={onPick} />
@@ -229,6 +256,9 @@ export function ResultPanel({ flow, reveal, onPick, documents }: Omit<TileProps,
       </section>
       <section className="entry">
         <h2>{entryHeading(step)}</h2>
+        {documents?.method && !step?.checks && !step?.compare && (
+          <div className="method">{documents.method.switcher}{step && <p>{documents.method.notes[reveal.position - 1]}</p>}</div>
+        )}
         <Accounting flow={flow} step={step} reveal={reveal} />
       </section>
       <p className="note">{flow.example}{!documents && flow.steps.some((item) => item.doc) && <> · เลขท้ายชื่อขั้นคือรหัสเอกสาร <code>trans_flag</code></>}</p>

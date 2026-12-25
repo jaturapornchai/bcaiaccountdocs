@@ -8,8 +8,9 @@ import { baht, formatBaht } from "../lib/money.ts";
 import { goodsBoxes, goodsPose, goodsTrips, paperPose } from "../lib/motion.ts";
 import { sideTotal, tileValue } from "../lib/results.ts";
 import { playLength } from "../lib/reveal.ts";
-import { buildFlow } from "./build.ts";
-import { caseFacts, ownerFacts } from "./facts.ts";
+import { buildFlow, PERPETUAL_ONLY } from "./build.ts";
+import { caseFacts, ownerFacts, retell } from "./facts.ts";
+import { forMode, methodNotes, otherMode, posts } from "./posting.ts";
 import { DRIVE } from "./goods.ts";
 import type { Mode, UseCase, Value } from "./read.ts";
 import { readCaseHash, SYSTEMS } from "./systems.ts";
@@ -87,10 +88,12 @@ for (const [id, { page }] of Object.entries(SYSTEMS)) {
           });
           return;
         }
+        if (mode === "periodic" && PERPETUAL_ONLY.test(tile.label)) return assert.equal(shown, undefined, `${tile.label} ไม่มีในแบบสิ้นงวด`);
         assert.ok(shown, `ไม่มีช่อง ${tile.label}`);
+        const scaled = (text: string) => { const [whole, part = ""] = text.split("."); return BigInt(whole + part.padEnd(shown.places!, "0")); };
         values.forEach((value, at) => {
           const text = (value as { balance: string }).balance;
-          assert.equal(tileValue(flow, shown, at), shown.unit === "บาท" ? satang(text) : BigInt(text), `${tile.label} ขั้น ${at}`);
+          assert.equal(tileValue(flow, shown, at), shown.places ? scaled(text) : shown.unit === "บาท" ? satang(text) : BigInt(text), `${tile.label} ขั้น ${at}`);
         });
       });
       assert.equal(new Set(flow.tiles.map((tile) => tile.label)).size, flow.tiles.length, "ชื่อช่องยอดซ้ำ");
@@ -161,5 +164,73 @@ test("ทุกขั้นมีใจความสั้นให้อ่�
         }
       }
     }
+  }
+});
+
+/** บัญชีต้นทุนที่แบบสิ้นงวดห้ามลงระหว่างงวด */
+const DAILY_COST = /^(สินค้าคงเหลือ|ต้นทุนขาย|วัตถุดิบคงเหลือ|งานระหว่างทำ)/;
+test("ทุกขั้นที่ลงบัญชีเลือกดูได้ทั้งสองวิธี ใบซื้อขายแบบสิ้นงวดไม่ลงสินค้าคงเหลือและต้นทุนขาย", () => {
+  for (const [system, { page }] of Object.entries(SYSTEMS)) for (const source of load(page)) for (const example of source.examples) {
+    const kinds = example.scene === "cost/average" ? Object.keys(JOBS.cost.kinds).map((kind) => `cost/${kind}`) : [example.scene];
+    for (const scene of kinds) {
+      const flows = Object.fromEntries(MODES.map((mode) => [mode, scene
+        ? forMode(retell(buildOwner(readSelection(`#${scene}`), { ...FIRST_VARIANT, posting: mode })), mode) : buildFlow(system as SystemId, source, example, mode)]));
+      const posted = MODES.some((mode) => flows[mode].steps.some((step) => step.gl?.length));
+      assert.equal(posts(example), posted, `${example.id} ปุ่มเลือกวิธีไม่ตรงกับการลงบัญชี`);
+      for (const mode of MODES) {
+        const flow = flows[mode];
+        const notes = methodNotes(flow, flows[otherMode(mode)], mode);
+        assert.equal(notes.length, flow.steps.length);
+        flow.steps.forEach((step, index) => {
+          assert.equal(sideTotal(step.gl ?? [], "Dr"), sideTotal(step.gl ?? [], "Cr"), `${flow.id} ${step.title}`);
+          const twin = flows[otherMode(mode)].steps.find(({ id }) => id === step.id);
+          assert.equal(Boolean(notes[index]), Boolean(step.gl?.length || twin?.gl?.length), `${flow.id} ${step.title}: ${notes[index]}`);
+          for (const tile of flow.tiles) tileValue(flow, tile, index + 1);
+          for (const line of step.calc ?? []) if (line.tile) assert.ok(flow.tiles.some(({ label }) => label === line.tile), `${flow.id} ${step.title}: ไม่มีช่อง ${line.tile}`);
+        });
+        if (!scene) continue;
+        if (mode === "periodic") {
+          const facts = ownerFacts(flow);
+          flow.steps.forEach((step, index) => {
+            assert.ok(facts[index], `${flow.id} ${step.id} ไม่มีใจความ`);
+            if (!/^(close|reverse)/.test(step.id)) assert.ok(!step.gl?.some(({ account }) => DAILY_COST.test(flow.accounts[account].name)), `${flow.id} ${step.title}`);
+          });
+        }
+      }
+      if (scene) continue;
+      example.steps.forEach((step) => {
+        // ใบซื้อหรือขายที่แบบต่อเนื่องลงสินค้าคงเหลือ แบบสิ้นงวดต้องไม่ลงสินค้าคงเหลือหรือต้นทุนขาย
+        if (!/^(PU|SI|POS|PIU|PI)\d*-/.test(step.doc)) return;
+        const daily = (step.lines.periodic ?? []).filter(({ account }) => DAILY_COST.test(account));
+        assert.deepEqual(daily, [], `${example.id} ${step.name}`);
+      });
+    }
+  }
+});
+
+test("ประเภทภาษีและทศนิยม: ทุนกับภาษีรวมกันได้เท่ายอดบิล และเศษไม่หายระหว่างสต็อกการ์ดกับบัญชี", () => {
+  const find = (page: string, id: string) => load(page).find((source) => source.id === id)!.examples;
+  const line = (example: UseCase["examples"][number], step: number, mode: Mode, account: string) =>
+    example.steps[step].lines[mode]?.filter((item) => item.account === account).reduce((sum, item) => sum + baht(item.amount), 0n) ?? 0n;
+  // พิมพ์ราคาเดียวกัน 107 บาท ต้นทุนต่างกันตามประเภทภาษี
+  assert.deepEqual(find("purchase", "pu-31").map((example) => formatBaht(line(example, 1, "perpetual", "สินค้าคงเหลือ"))), ["1,070.00", "1,000.00", "1,070.00", "1,070.00"]);
+  assert.deepEqual(find("inventory", "ic-19").map((example) => formatBaht(line(example, 1, "perpetual", "ต้นทุนขาย"))), ["400.00", "373.83", "400.00", "400.00"]);
+  for (const [page, id] of [["purchase", "pu-31"], ["sales", "sa-27"], ["inventory", "ic-19"]]) {
+    const source = load(page).find((item) => item.id === id)!;
+    assert.equal(source.choice, "ประเภทภาษี");
+    assert.deepEqual(source.examples.map(({ option }) => option), ["แยกนอก", "รวมใน", "ภาษีศูนย์", "ไม่กระทบภาษี"]);
+    assert.equal(new Set(source.examples.map(({ steps, tiles }) => JSON.stringify([steps.map(({ name }) => name), tiles]))).size, 1, `${id} สลับแล้วขั้นไม่ตรงกัน`);
+    assert.equal(new Set(source.examples.map(({ acts }) => JSON.stringify(acts))).size, 1, `${id} กล่องกิจกรรมต้องเหมือนกันทุกตัวเลือก`);
+    for (const { acts, steps, expect } of source.examples) assert.ok(acts!.length === steps.length + 1 && acts!.every(Boolean) && expect[0]);
+  }
+  for (const example of [...find("purchase", "pu-31"), ...find("purchase", "pu-32"), ...find("purchase", "pu-33"), ...find("tax", "tx-11")]) {
+    const at = example.steps.findIndex(({ lines }) => lines.perpetual);
+    assert.equal(line(example, at, "perpetual", "สินค้าคงเหลือ"), line(example, at, "periodic", "ซื้อสินค้า"), example.id);
+    assert.equal(line(example, at, "perpetual", "สินค้าคงเหลือ") + line(example, at, "perpetual", "ภาษีซื้อ"), line(example, at, "perpetual", "เจ้าหนี้การค้า"), example.id);
+  }
+  // ต้นทุนขายที่ลงทุกบิล เท่ากับที่ลงครั้งเดียวตอนปิดงวด ยกเว้นเศษที่ตั้งใจแสดง
+  for (const example of [...find("inventory", "ic-19"), ...find("inventory", "ic-20")]) {
+    const cost = (mode: Mode) => example.steps.reduce((sum, _, step) => sum + line(example, step, mode, "ต้นทุนขาย"), 0n);
+    assert.equal(cost("periodic") - cost("perpetual"), example.id === "ic-20-2" ? 1n : 0n, example.id);
   }
 });

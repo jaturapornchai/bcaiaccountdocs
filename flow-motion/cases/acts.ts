@@ -216,7 +216,7 @@ export function actFor(system: SystemId, name: string, doc: string, detail: stri
   const undo = UNDO.test(name) && !/ยกเลิกบัตรเครดิต/.test(name);
   const plain = name.replace(/^บันทึก(?!ขึ้นเงิน|สูตร|สมุด|ตัดแต้ม|การ|รายการ)/, "").replace(/^ยกเลิก/, undo ? "" : "ยกเลิก").trim();
   const rule = RULES.find(([pattern, , only]) => pattern.test(plain) && (!only || only.includes(system)))?.[1]
-    ?? (/^(JV|PV|SI)/.test(doc) && (system === "gl" || system === "cl" || system === "ap" || system === "ar") ? { ...LEDGER, why: LEDGER_WHY.find(([pattern]) => pattern.test(plain))?.[1] ?? LEDGER.why } : SETTING);
+    ?? (/^(JV|PV|SI)/.test(doc) && (system === "gl" || system === "cl" || (system === "ic" && /^JV/.test(doc)) || system === "ap" || system === "ar") ? { ...LEDGER, why: LEDGER_WHY.find(([pattern]) => pattern.test(plain))?.[1] ?? LEDGER.why } : SETTING);
   const party = PARTY[system] ?? "customer";
   const act: Act = { color: BLUE, goods: party, money: party, ...rule };
   if (undo) {

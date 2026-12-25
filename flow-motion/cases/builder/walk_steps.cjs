@@ -39,7 +39,7 @@ class El {
 
 const examples = [];
 for (const [, id, body] of html.matchAll(/<article class="fc-case" id="([^"]+)"([\s\S]*?)<\/article>/g)) {
-  const found = [...body.matchAll(/<div class="fc-ex"(?: id="([^"]+)")?>/g)];
+  const found = [...body.matchAll(/<div class="fc-ex"(?: id="([^"]+)")?(?: data-option="[^"]+")?>/g)];
   found.forEach((m) => {
     const ex = new El("div"), article = { id };
     ex.id = m[1] || "";

@@ -11,6 +11,12 @@ export function groupDigits(value: bigint): string {
   return (value < 0n ? "-" : "") + digits.replace(/\B(?=(\d{3})+$)/g, ",");
 }
 
+/** ยอดที่ละเอียดกว่าสตางค์ value คูณ 10 ยกกำลัง places ไว้แล้ว */
+export function formatFine(value: bigint, places: number): string {
+  const [abs, unit] = [value < 0n ? -value : value, 10n ** BigInt(places)];
+  return `${value < 0n ? "-" : ""}${groupDigits(abs / unit)}.${(abs % unit).toString().padStart(places, "0")}`;
+}
+
 export function formatBaht(value: bigint): string {
   const abs = value < 0n ? -value : value;
   return `${value < 0n ? "-" : ""}${groupDigits(abs / 100n)}.${(abs % 100n).toString().padStart(2, "0")}`;

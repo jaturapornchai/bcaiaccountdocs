@@ -142,7 +142,7 @@ def table_facts(page):
     """{example number: (closing row, posting text per step, changes per step)} from the tables on the page."""
     out = {}
     for cid, body in re.findall(r'<article class="fc-case" id="([^"]+)"(.*?)</article>', page, re.S):
-        for ex, table in re.findall(r'<div class="fc-ex"(?: id="([^"]+)")?>.*?<table class="fc-steps">(.*?)</table>',
+        for ex, table in re.findall(r'<div class="fc-ex"(?: id="([^"]+)")?(?: data-option="[^"]+")?>.*?<table class="fc-steps">(.*?)</table>',
                                     body, re.S):
             end = re.search(r'<tr class="fc-end">(.*?)</tr>', table, re.S)
             closing = {squash(a): squash(b) for a, b in re.findall(

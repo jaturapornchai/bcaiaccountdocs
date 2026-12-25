@@ -32,6 +32,7 @@ TEXTS = HERE / "case_texts.txt"  # the "when" sentences and the open questions, 
 ROW_NOTES = HERE / "row_notes.tsv"  # which accounting notes a table row shows
 SNAPSHOT = HERE / "cards.html"  # the cards as they were before the merge
 FACTS = HERE / "step_facts.tsv"  # one short line per step: what the document says
+ACTS = HERE / "choice_acts.tsv"  # what each step does, in words that hold for every value of the switch
 TITLES = HERE / "case_titles.tsv"
 # Top-20 reasons of the old list that described behaviour the guides do not allow
 TOP_REASON = {
@@ -42,8 +43,14 @@ TOP_REASON = {
 }
 # Asked by real users and since covered by the guides
 # Cases added after the list page was frozen, from the owner's own rule and guides
-ADDED = {"OWNER:IC-18": "ic-18", "USER:PU-30A": "pu-30", "USER:PU-30B": "pu-30", "USER:SA-26A": "sa-26", "USER:SA-26B": "sa-26"}
-ADDED_KIND = {"ic-18": "return-adjust", "pu-30": "option", "sa-26": "option"}
+ADDED = {"OWNER:IC-18": "ic-18", "USER:PU-30A": "pu-30", "USER:PU-30B": "pu-30", "USER:SA-26A": "sa-26", "USER:SA-26B": "sa-26",
+         **{f"USER:PU-31{k}": "pu-31" for k in "ABCD"}, **{f"USER:PU-32{k}": "pu-32" for k in "AB"}, **{f"USER:SA-27{k}": "sa-27" for k in "ABCD"},
+         **{f"USER:IC-19{k}": "ic-19" for k in "ABCD"}, **{f"USER:IC-20{k}": "ic-20" for k in "AB"}, "USER:TX-11": "tx-11", "USER:PU-33": "pu-33"}
+ADDED_KIND = {"ic-18": "return-adjust", **dict.fromkeys(("pu-30", "sa-26", "pu-31", "pu-32", "sa-27", "ic-19", "ic-20"), "option"), "tx-11": "problem", "pu-33": "problem"}
+# Cases whose examples are one setting tried in turn: the animation shows a switch with these words instead of 1, 2, 3
+VAT_TYPES = ("ประเภทภาษี", ("แยกนอก", "รวมใน", "ภาษีศูนย์", "ไม่กระทบภาษี"))
+CHOICES = {"pu-31": VAT_TYPES, "sa-27": VAT_TYPES, "ic-19": VAT_TYPES,
+           "pu-32": ("ทศนิยมราคา", ("2 ตำแหน่ง", "4 ตำแหน่ง")), "ic-20": ("ทศนิยมมูลค่าสินค้า", ("2 ตำแหน่ง", "4 ตำแหน่ง"))}
 # Examples added to a case that was already on the list, from the user's answers
 MORE_EXAMPLES = {"USER:PU-09B": "pu-09"}
 NOW_COVERED = ("pu-27", "ar-09", "gl-08", "gl-10", "cl-05")
@@ -604,6 +611,10 @@ def plain_say(text):
     return out
 
 
+BOTH = '<p class="fc-both">ลงเหมือนกันทั้ง Periodic และ Perpetual</p>'
+METHOD_NAMES = ("Periodic (ตรวจนับสิ้นงวด)", "Perpetual (บันทึกต่อเนื่อง)")
+
+
 def posting(entry, where, moved):
     """The accounting of one record. moved collects notes that belong in the details box."""
     note = entry["note"].strip()
@@ -620,9 +631,9 @@ def posting(entry, where, moved):
     periodic, perpetual = side_lines(entry, "periodic"), side_lines(entry, "perpetual")
     need(accounts == {a for _, a, _ in periodic + perpetual}, where,
          f"{entry['doc_no']}: an account line has no amount in either method")
-    names = ("Periodic (ตรวจนับสิ้นงวด)", "Perpetual (บันทึกต่อเนื่อง)")
+    names = METHOD_NAMES
     if periodic == perpetual:
-        body = dr_cr(periodic, where)
+        body = BOTH + dr_cr(periodic, where)
     elif periodic and perpetual:
         body = "".join(f'<div class="fc-method"><em>{name}</em>{dr_cr(lines, where)}</div>'
                        for name, lines in zip(names, (periodic, perpetual)))
@@ -796,6 +807,18 @@ def list_entry(head, parts, shared, asks):
 SCENES = json.loads((HERE / "owner_scenes.json").read_text(encoding="utf-8"))
 
 
+def scene_lines(periodic, perpetual, eid):
+    """The entries of one step of the owner's scene, under both methods."""
+    def rows(lines):
+        need(sum(Decimal(ln["amount"].replace(",", "")) * (1 if ln["side"] == "Dr" else -1) for ln in lines) == 0, eid, "unbalanced scene step")
+        return "".join(f'<div class="fc-line fc-{ln["side"].lower()}"><span class="fc-side">{"เดบิต" if ln["side"] == "Dr" else "เครดิต"}</span>'
+                       f'<span class="fc-acc">{esc(ln["account"], eid)}</span><span class="fc-amt">{ln["amount"]}</span></div>' for ln in lines)
+    if periodic == perpetual:
+        return BOTH + rows(perpetual) if perpetual else ""
+    return "".join(f'<div class="fc-method"><em>{name}</em>{rows(lines)}</div>' if lines else f'<p class="fc-nopost">{name.split(" ")[0]}: ไม่ลงบัญชี</p>'
+                   for name, lines in zip(METHOD_NAMES, (periodic, perpetual)))
+
+
 def scene_part(eid, heading):
     """(start, closed part) of an example told by the owner's scene, with his own figures."""
     mine, scene = OWNER[eid], SCENES[OWNER[eid]["scene"]]
@@ -809,14 +832,17 @@ def scene_part(eid, heading):
             continue
         moved = "".join(f'<li><span class="fc-m">{esc(t["label"], eid)} ({esc(t["unit"], eid)})</span> <b class="fc-delta">{t["moves"][n - 1]}</b>'
                         f'<span class="fc-bal">เหลือ <b>{t["values"][n]}</b></span></li>' for t in scene["tiles"] if t["moves"][n - 1])
-        lines = "".join(f'<div class="fc-line fc-{ln["side"].lower()}"><span class="fc-side">{"เดบิต" if ln["side"] == "Dr" else "เครดิต"}</span>'
-                        f'<span class="fc-acc">{esc(ln["account"], eid)}</span><span class="fc-amt">{ln["amount"]}</span></div>' for ln in step["gl"])
-        need(sum(Decimal(ln["amount"].replace(",", "")) * (1 if ln["side"] == "Dr" else -1) for ln in step["gl"]) == 0, eid, "unbalanced scene step")
+        lines = scene_lines(step["periodic"], step["gl"], eid)
         changed = f'<ul class="fc-changes">{moved}</ul>' if moved else '<p class="fc-still">ยอดไม่เปลี่ยน</p>'
         body += (f'<tr><td class="fc-do"><p class="fc-meta"><span class="fc-step">{n}</span> {esc(step["menu"], eid)}</p>'
                  f'<p class="fc-name"><strong>{esc(step["title"], eid)}</strong></p><p>{esc(step["what"], eid)}</p></td>'
                  f'<td class="fc-chg">{changed}</td><td class="fc-post"><span class="fc-cell-label">ลงบัญชี</span>'
                  f'{lines or "<p>ไม่มีการลงบัญชี</p>"}</td></tr>')
+        for more in step["extra"]:
+            body += (f'<tr><td class="fc-do"><p class="fc-meta">เฉพาะแบบสิ้นงวด {esc(more["menu"], eid)}</p>'
+                     f'<p class="fc-name"><strong>{esc(more["title"], eid)}</strong></p><p>{esc(more["what"], eid)}</p></td>'
+                     f'<td class="fc-chg"><p class="fc-still">จำนวนของไม่เปลี่ยน</p></td><td class="fc-post"><span class="fc-cell-label">ลงบัญชี</span>'
+                     f'{scene_lines(more["gl"], [], eid)}</td></tr>')
     need(see, eid, "the scene has no closing check")
     return (f'<div class="fc-ex fc-owner" data-scene="{mine["scene"]}">{heading}<p class="fc-story">{esc(mine["story"], eid)}</p>',
             f'<table class="fc-steps">{body}</tbody></table>' + box("fc-see", "สิ่งที่ควรเห็นเมื่อจบ", ul(see, eid), 3)
@@ -833,10 +859,13 @@ def case_block(card, examples, text):
     single = total == 1
 
     def heading(at, words):
-        return "" if single else f'<h3><span class="fc-ex-label">ตัวอย่างที่ {at} จาก {total}</span> {esc(words, cid)}</h3>'
+        label = CHOICES[cid][0] if cid in CHOICES else f"ตัวอย่างที่ {at} จาก {total}"
+        return "" if single else f'<h3><span class="fc-ex-label">{label}</span> {esc(words, cid)}</h3>'
 
+    need(cid not in CHOICES or len(CHOICES[cid][1]) == total, cid, "the switch names do not match the examples")
+    choice = f' data-choice="{CHOICES[cid][0]}"' if cid in CHOICES else ""
     flag = '<span class="fc-unconfirmed">ยังไม่ยืนยันว่าโปรแกรมรองรับ</span>' if web else ""
-    out = [f'\n    <article class="fc-case" id="{cid}" data-kind="{card["kind"]}" data-origin="{card["origin"]}"'
+    out = [f'\n    <article class="fc-case" id="{cid}" data-kind="{card["kind"]}" data-origin="{card["origin"]}"{choice}'
            f' data-top="{card["top"][0] if card["top"] else ""}" aria-labelledby="{cid}-title">'
            f'<h2 class="fc-title" id="{cid}-title"><span class="fc-num">{cid}</span> {esc(card["title"], cid)}</h2>'
            f'{flag}<p class="fc-when"><b>ใช้เมื่อ</b> {esc(text["when"].removeprefix("เมื่อ"), cid)}</p>']
@@ -859,6 +888,8 @@ def case_block(card, examples, text):
         more_see += [(c["web"], t) for t in see[3:]]
         eid = "" if w == cid else f' id="{w}"'
         title = heading(len(parts) + 1, OWNER[w]["own"] if w in OWNER else raw["title"])
+        if cid in CHOICES:
+            eid += f' data-option="{CHOICES[cid][1][k - 1]}"'
         parts.append((f'<div class="fc-ex"{eid}>{title}<p class="fc-story">{esc(raw["story"], w)}</p>',
                       table + box("fc-see", "สิ่งที่ควรเห็นเมื่อจบ", ul(see[:3], w), 3)))
         out.append("".join(parts[-1]) + "</div>")
@@ -907,7 +938,7 @@ def case_block(card, examples, text):
     out.append(f'<details class="fc-more"><summary>รายละเอียดเพิ่มเติม</summary>{"".join(body)}</details></article>')
     WEB_ONLY = False
     block = "".join(out)
-    version = hashlib.sha1(block.encode("utf-8")).hexdigest()[:8]
+    version = hashlib.sha1(block.replace(BOTH, "").encode("utf-8")).hexdigest()[:8]
     VERSIONS[cid] = version
     shared = "".join(out[1 + len(parts):-1]) + f'<div class="fc-extra">{"".join(body)}</div>'
     block = list_entry(head, parts, shared, bool(questions))
@@ -1023,6 +1054,28 @@ def fact_of(case, n):
     return esc(fact, case["number"])
 
 
+ACT, ACT_USED = {}, set()
+
+
+def act_of(case, n):
+    """The activity of step n (0 = the story) of a case with a switch: the same words for every value."""
+    cid = case["number"].rsplit("-", 1)[0]
+    if cid not in CHOICES:
+        return {}
+    if not ACT:
+        for line in ACTS.read_text(encoding="utf-8").splitlines():
+            if line and not line.startswith("#"):
+                name, step, words = line.split("\t")
+                need((name, int(step)) not in ACT, "choice_acts", f"{name} step {step} is listed twice")
+                ACT[name, int(step)] = words
+    words = ACT.get((cid, n), "").strip()
+    need(words, cid, f"choice_acts.tsv has no line for step {n}")
+    unknown = figures(words) - figures(json.dumps(case["raw"], ensure_ascii=False, default=str))
+    need(not unknown, case["number"], f"step {n}: the activity has figures that this example does not have: {sorted(unknown)}")
+    ACT_USED.add((cid, n))
+    return {"act": esc(words, cid)}
+
+
 def step_data(case):
     """Everything the player shows, from the same normalised values as the table."""
     steps, w = case["raw"]["steps"], case["number"]
@@ -1040,7 +1093,7 @@ def step_data(case):
         else:
             opening.append(dict(figure(m, m["opening"]), s="same", c=m["note"] or "ยอดตั้งต้น"))
     out = [{"meta": "", "name": "ยอดตั้งต้น", "plain": "ยอดตั้งต้น", "detail": "ยอดก่อนเริ่มทำขั้นที่ 1",
-            "state": "", "badge": "", "post": "", "t": opening}]
+            "state": "", "badge": "", "post": "", "t": opening, **act_of(case, 0)}]
     for n, s in enumerate(steps):
         state, badge = row_state(s["doc_name"])
         post = posts.get(n, "")
@@ -1056,7 +1109,7 @@ def step_data(case):
         name = esc(s["doc_name"], w)
         out.append({"meta": f'{fmt_date(s["date"], w)} · {doc_label(s["doc_no"], w)}', "name": name,
                     "plain": plain(name), "says": fact_of(case, n), "detail": esc(s["detail"], w) if s["detail"] else "",
-                    "state": state, "badge": badge, "post": post, "t": row})
+                    "state": state, "badge": badge, "post": post, "t": row, **act_of(case, n + 1)})
     return {"tiles": tiles, "steps": out}
 
 
