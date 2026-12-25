@@ -86,9 +86,9 @@ test("ใบปิดงวดและใบกลับรายการใ�
   const rows = manualRows("accounting/periodclose.html", "ex-5-1").join(" ");
   const steps = buildCostFlow("average", "single", "periodic").steps;
   const texts = steps.filter((step) => /^(close|reverse)/.test(step.id)).map((step) => step.what);
-  assert.deepEqual(texts.map((text) => text.match(/JVR?-COGS-M\d+/)?.[0]), ["JV-COGS-M2601", "JVR-COGS-M2601"]);
+  assert.deepEqual(texts.map((text) => text.match(/JVR?-COGS-M\d+/)?.[0]), ["JV-COGS-M6901", "JVR-COGS-M6901"]);
   const page = readManual("accounting/periodclose.html");
-  for (const code of ["JV-COGS-M2601", "JVR-COGS-M2601"]) assert.ok(page.includes(code), code);
+  for (const code of ["JV-COGS-M6901", "JVR-COGS-M6901"]) assert.ok(page.includes(code), code);
   assert.ok(rows.length > 0);
 });
 

@@ -42,9 +42,9 @@
         <strong>ความหมาย:</strong> กำหนด <strong>ต้นทุนมาตรฐานต่อหน่วยคงที่ (<code>ic_standard_cost</code>)</strong> ไว้ล่วงหน้า แล้วใช้กับทุกการรับเข้าและจ่ายออก ผลต่างระหว่างราคาซื้อจริงกับต้นทุนมาตรฐานแยกเข้าบัญชี <strong>ผลต่างราคาซื้อ (PPV)</strong> มูลค่าต่อหน่วยในสต็อกจึงไม่เปลี่ยนตามราคาซื้อ
       </p>
       <div class="grid-2">
-        <aside class="ok"><p>ตาราง <code>ic_standard_cost</code> เก็บอัตราทุกช่วงวันที่ พร้อมรหัสสินค้า คลัง หน่วย วันเริ่มและวันสิ้นสุด การคำนวณย้อนหลังเลือกอัตราด้วยวันที่เอกสาร โดยดูงวดของคลังนั้นก่อนงวดกลาง ถ้าไม่มีงวดที่ครอบคลุม ให้ตรวจงวดก่อนหน้าที่ใช้ได้ ห้ามใช้งวดอนาคตหรืออัตราของอีกคลังแทน เพราะต้นทุนจะผิด เมื่อเปลี่ยนทุนให้เพิ่มงวดใหม่และเก็บงวดเดิมไว้</p>
+        <aside class="ok"><p>ตาราง <code>ic_standard_cost</code> เก็บอัตราทุกช่วงวันที่ พร้อมรหัสสินค้า คลัง หน่วย วันเริ่มและวันสิ้นสุด การคำนวณย้อนหลังเลือกอัตราด้วยวันที่เอกสาร ถ้าคิดทุนแยกคลัง (<code>cost_by_wh = true</code>) ให้ดูงวดของคลังนั้นก่อนงวดกลาง ถ้าคิดทุนรวมทุกคลัง ให้ใช้งวดกลางอย่างเดียว ถ้าไม่มีงวดที่ครอบคลุม ให้ตรวจงวดก่อนหน้าที่ใช้ได้ ห้ามใช้งวดอนาคตหรืออัตราของอีกคลังแทน เพราะต้นทุนจะผิด เมื่อเปลี่ยนทุนให้เพิ่มงวดใหม่และเก็บงวดเดิมไว้</p>
           <strong>ขาเข้า (ซื้อ / รับเข้า · <code>calc_flag = +1</code>) — วิธีตั้งทุนมาตรฐาน &amp; PPV</strong>
-          ค้นหา <code>standard_cost</code> ตามช่วงวันที่ โดยดูอัตราเฉพาะคลัง (<code>wh_code</code>) ก่อน ถ้าไม่มีจึงใช้ค่ากลาง (<code>''</code>) แล้วคิดมูลค่าเข้าคลังด้วย <code>base_qty × std_unit</code> ส่วนต่าง <code>ราคาซื้อจริง − ต้นทุนมาตรฐาน</code> เก็บใน <code>profit_lost_cost_amount</code> (PPV) ตั้งแต่ขั้นคำนวณต้นทุน การเลือกวิธีวัดต้นทุนในงบให้ดู<a href="itemcalcindex.html#tas2-cost">เกณฑ์ TAS 2</a>
+          ค้นหา <code>standard_cost</code> ตามช่วงวันที่ เมื่อ <code>cost_by_wh = true</code> ให้ดูอัตราเฉพาะคลัง (<code>wh_code</code>) ก่อน ถ้าไม่มีจึงใช้ค่ากลาง (<code>''</code>) เมื่อ <code>cost_by_wh = false</code> ใช้ค่ากลางอย่างเดียว แล้วคิดมูลค่าเข้าคลังด้วย <code>base_qty × std_unit</code> ส่วนต่าง <code>ราคาซื้อจริง − ต้นทุนมาตรฐาน</code> เก็บใน <code>profit_lost_cost_amount</code> (PPV) ตั้งแต่ขั้นคำนวณต้นทุน การเลือกวิธีวัดต้นทุนในงบให้ดู<a href="itemcalcindex.html#tas2-cost">เกณฑ์ TAS 2</a>
         </aside>
         <aside class="warn">
           <strong>ขาออก (จ่ายออก · <code>calc_flag = -1</code>) — วิธีหาต้นทุนให้เอกสาร</strong>
@@ -5944,7 +5944,7 @@
         <article id="ex-35" data-item-type="single" data-cost-type="std" data-wh-mode="sep" data-features="">
           <h3 id="case-35">ตัวอย่างที่ 35 : ต้นทุนมาตรฐานแยกตามคลัง (<code>wh_code</code> เฉพาะคลัง vs ค่ากลางทุกคลัง) (กรณีเฉพาะทาง ต้นทุนมาตรฐาน (BC 5))</h3>
           <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: ต้นทุนมาตรฐาน (BC 5)</span><span class="tag-pill t-wh-sep">คลัง: แยกคลัง (cost_by_wh = true)</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
-          <p>โปรแกรมหาแถวที่ตรงกับ <code>wh_code</code> ของเอกสารก่อนเสมอ เช่น <code>WH02</code> สาขาต่างจังหวัดกำหนดไว้ <code>158.00</code> รวมค่าขนส่ง ถ้าคลังนั้นไม่ได้กำหนดไว้เฉพาะ เช่น <code>WH01</code> จึงใช้แถวค่ากลาง (<code>wh_code = ""</code> · <code>145.00</code>)</p>
+          <p>ตัวอย่างนี้คิดทุนแยกคลัง (<code>cost_by_wh = true</code>) โปรแกรมจึงหาแถวที่ตรงกับ <code>wh_code</code> ของเอกสารก่อน เช่น <code>WH02</code> สาขาต่างจังหวัดกำหนดไว้ <code>158.00</code> รวมค่าขนส่ง ถ้าคลังนั้นไม่ได้กำหนดไว้เฉพาะ เช่น <code>WH01</code> จึงใช้แถวค่ากลาง (<code>wh_code = ""</code> · <code>145.00</code>)</p>
           <div>
             <strong>ตารางกำหนดต้นทุนมาตรฐาน (<code>ic_standard_cost</code>)</strong>
             <div class="bc-ref-table-wrap"><table>

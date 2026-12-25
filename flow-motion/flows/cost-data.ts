@@ -98,7 +98,7 @@ export const SAMPLES: Record<SampleId, Sample> = {
       date: "ในเดือน ม.ค.", qty: 10n, unit: "ชิ้น", per: 1n, price: baht("180.00"),
       from: { average: 0, fifo: 0, lot: 1, fefo: 2, serial: 1, standard: 0 },
     }],
-    periods: [{ after: "selling", code: "2601", closed: "31/01/69", reversed: "01/02/69", name: "ม.ค.", next: "ก.พ." }],
+    periods: [{ after: "selling", code: "6901", closed: "31/01/69", reversed: "01/02/69", name: "ม.ค.", next: "ก.พ." }],
     names: () => ["L1", "L2", "L3"],
   },
   // costing/itemcalc*.html ตัวอย่างที่ 3 สี่รายการแรก

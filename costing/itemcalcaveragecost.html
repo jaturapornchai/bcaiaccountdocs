@@ -2936,7 +2936,7 @@
             → <code>30/7/69</code> ขาย <code>5</code> → <code>2/8/69</code> ขาย <code>8</code> (ติดลบรอบ 4 <code>-6</code>) → <code>5/8/69</code> ซื้อ <code>4 @ 180</code> (<code>-2</code>) → <code>9/8/69</code> ซื้อ <code>6 @ 190</code> (<code>+4</code>)
           </p>
 
-          <p><strong>แบบที่ 7.1 : ดึงบิลซื้อล่วงหน้ามาเติมทีละใบจนพอตัดบิลขายปัจจุบัน เมื่อครบ 9 ชิ้นให้ตัดขายทันที แล้วจึงรับ <code>PU6907-024</code> ตามวันที่บิล (<code>ignore_all_case = false</code>)</strong></p>
+          <p><strong>แบบที่ 7.1 : ดึงบิลซื้อล่วงหน้ามาเติมทีละใบจนพอตัดบิลขายปัจจุบัน เมื่อครบ 9 ชิ้นให้ตัดขายทันที แล้วจึงรับ <code>PU6907-024</code> ตามวันที่บิล (<code>ignore_all_case = false</code>)</strong> แถวในตารางเรียงตามลำดับคำนวณ ดู<a href="itemcalcindex.html#pull-display">การแสดงบัตรสต็อก</a></p>
           <div class="bc-ref-table-wrap"><table>
             <thead>
               <tr>
@@ -8356,7 +8356,7 @@
           <h3>ตัวอย่างที่ 25 : รับคืนไม่อ้างบิลหลังขายหมดและเมื่อไม่มีประวัติซื้อ (48 · cn_actual_cost เปิดและปิด)</h3>
           <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: ต้นทุนเฉลี่ย (0)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">รับคืนขาย (48)</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
           <p>
-            การรับคืนโดยไม่อ้างบิลให้ใช้ยอดสุทธิ 260.00 บาทสำหรับ 2 ชิ้น หรือชิ้นละ 130.00 บาท ทั้งเมื่อมีประวัติซื้อและเมื่อเป็นสินค้าใหม่ ตัวเลือก cn_actual_cost ใช้พิจารณาเมื่อมีบิลอ้างอิง ดูข้อ 5.1
+            การรับคืนโดยไม่อ้างบิลให้ใช้ยอดสุทธิ 260.00 บาทสำหรับ 2 ชิ้น หรือชิ้นละ 130.00 บาท ทั้งเมื่อมีประวัติซื้อและเมื่อเป็นสินค้าใหม่ ตัวเลือก cn_actual_cost ใช้พิจารณาเมื่อมีบิลอ้างอิง ดู<a href="#ex-5">ตัวอย่างที่ 5.1</a>
           </p>
 <p><strong>แบบที่ 25.1 เปิด cn_actual_cost รับคืนหลังขายหมด ไม่อ้างบิล รับเข้าตามยอดสุทธิ 260.00 บาท</strong></p>
           <div class="bc-ref-table-wrap"><table>
@@ -9076,7 +9076,7 @@
               </tr>
               <tr class="row-adj">
                 <td class="center">5</td><td class="center">10/7/69</td><td class="center"><code>FG6907-001</code></td>
-                <td class="adj">รับสินค้า 4 ชิ้น ไม่กรอกทุน (<code>60</code> · ไม่มีต้นทุน <code>0.00</code> เช่น รับของแถมเข้าคลัง → <code>2,172 ÷ 28 = 77.57</code>)</td>
+                <td class="adj">รับสินค้า 4 ชิ้น ไม่กรอกทุน (<code>60</code> · ไม่มีต้นทุน <code>0.00</code> เช่น รับสินค้าสำเร็จรูปที่ยังไม่ทราบทุนผลิต → <code>2,172 ÷ 28 = 77.57</code>)</td>
                 <td class="center">ชิ้น</td><td class="center">WH01</td><td class="center">A01</td>
                 <td class="num adj">4</td><td class="center">-</td><td class="num">0.00</td><td class="num">0.00</td>
                 <td class="num">28</td><td class="num cost"><strong>77.57</strong></td><td class="num">2,172.00</td>
@@ -10080,13 +10080,13 @@
             <td><code>14</code></td>
             <td class="adj">เพิ่มหนี้ซื้อ / ราคาผิด</td>
             <td class="center adj">+1</td>
-            <td>ในตัวอย่าง BC เมื่อ <code>inquiry_type IN (1, 3)</code> เพิ่มเฉพาะมูลค่า (<code>qty = 0</code> · สะสมตามกฎข้อ 3.3) · เมื่อ <code>0</code> เพิ่มทั้งจำนวนและมูลค่า</td>
+            <td>ในตัวอย่าง BC เมื่อ <code>inquiry_type IN (1, 3)</code> เพิ่มเฉพาะมูลค่า (<code>qty = 0</code> · สะสมตาม<a href="itemcalcindex.html#doc-rules">กฎข้อ 3.3</a>) · เมื่อ <code>0</code> เพิ่มทั้งจำนวนและมูลค่า</td>
           </tr>
           <tr class="row-out">
             <td><code>16</code>, <code>311</code></td>
             <td class="out">ส่งคืนสินค้าให้ผู้ขาย / ลดหนี้ซื้อ</td>
             <td class="center out">-1</td>
-            <td>อ้างบิลซื้อ (<code>12</code>/<code>310</code>) และพบบิล ใช้ทุนของบิลนั้น · ไม่อ้างบิลหรือปรับลดเฉพาะมูลค่า (<code>qty = 0</code>) ใช้ยอดก่อน VAT ของใบคืน (<code>sum_amount_exclude_vat</code>)</td>
+            <td>อ้างบิลซื้อ (<code>12</code>/<code>310</code>) และพบบิล ใช้ทุนของบิลนั้น ถ้าส่งคืนจนของหมดพอดีแต่มูลค่ายังค้าง ให้ลงเป็น <a href="itemcalcindex.html#return-to-zero">PL</a> · ไม่อ้างบิลหรือปรับลดเฉพาะมูลค่า (<code>qty = 0</code>) ใช้ยอดก่อน VAT ของใบคืน (<code>sum_amount_exclude_vat</code>)</td>
           </tr>
           <tr class="row-out">
             <td><code>44</code></td>
@@ -10122,7 +10122,7 @@
             <td><code>66</code>, <code>68</code></td>
             <td class="adj">ปรับปรุงสต็อก (เพิ่ม <code>66</code> / ลด <code>68</code>)</td>
             <td class="center adj">+1 / -1</td>
-            <td><a href="../inventory/stock-balances.html#stock-3">รหัส 66 เมื่อ <code>qty &gt; 0</code></a> ในวิธีปกติที่ไม่ล็อกทุน ประเภท 1 คงมูลค่าที่รับมา ประเภทอื่นใช้ต้นทุนที่กรอกในใบ ถ้าไม่ได้กรอกใช้ต้นทุนเฉลี่ย หรือใช้ต้นทุนล่าสุดเมื่อจำนวนคงเหลือเป็นศูนย์<br>เมื่อ <code>qty &lt; 0</code> คำนวณเป็น 68 ด้วยจำนวนบวกและตัวคูณ −1 โดยคงรหัสเอกสารเดิม<br>68 ตัดลดด้วยต้นทุนเฉลี่ย ส่วน 66 และ 68 ที่ <code>qty = 0</code> ปรับเฉพาะมูลค่า</td>
+            <td><a href="../inventory/stock-balances.html#stock-3">รหัส 66 เมื่อ <code>qty &gt; 0</code></a> ในวิธีปกติที่ไม่ล็อกทุน ใบที่ <code>inquiry_type = 1</code> ใช้มูลค่าที่บันทึกมาในใบ ใบอื่นใช้ต้นทุนที่กรอกในใบ ถ้าไม่ได้กรอกใช้ต้นทุนเฉลี่ย หรือใช้ต้นทุนล่าสุดเมื่อจำนวนคงเหลือเป็นศูนย์<br>เมื่อ <code>qty &lt; 0</code> คำนวณเป็น 68 ด้วยจำนวนบวกและตัวคูณ −1 โดยคงรหัสเอกสารเดิม<br>68 ตัดลดด้วยต้นทุนเฉลี่ย ส่วน 66 และ 68 ที่ <code>qty = 0</code> ปรับเฉพาะมูลค่า</td>
           </tr>
           <tr class="row-trf">
             <td><code>72</code> / <code>70</code></td>
@@ -10156,7 +10156,7 @@
           1. <code>44</code> (ขาย): ถ้าเป็นบิล POS อ้างอิงซ้ำ (<code>doc_ref &lt;&gt; ''</code> และ <code>is_pos = 1</code>) จะไม่ตัดต้นทุนซ้ำ<br />
           2. <code>46</code> (เพิ่มหนี้ขาย): กระทบต้นทุนเฉพาะเมื่อ <code>inquiry_type = 0</code> (มีจำนวนสินค้า)<br />
           3. <code>48</code> (รับคืนขาย): กระทบต้นทุนเฉพาะเมื่อ <code>inquiry_type IN (0, 1)</code><br />
-          4. โอนคลัง ขา 70 อาจใช้ต้นทุนจาก 72 ตามเลขที่เอกสารและบรรทัด โดยคำนวณ 72 ก่อน 70 เสมอ
+          4. โอนคลัง ขา 70 ใช้ต้นทุนจาก 72 ตามเลขที่เอกสารและบรรทัดเดียวกัน โดยคำนวณ 72 ก่อน 70 เสมอ
         </aside>
       </div>
 
@@ -10246,7 +10246,7 @@
             <td><code>66</code>, <code>68</code></td>
             <td class="adj">ปรับเพิ่ม (<code>66</code>) / ปรับลด (<code>68</code>)</td>
             <td class="center adj">+1 / -1</td>
-            <td><a href="../inventory/stock-balances.html#stock-3">รหัส 66 เมื่อ <code>qty &gt; 0</code></a> ในวิธีปกติที่ไม่ล็อกทุน ประเภท 1 คงมูลค่าที่รับมา ประเภทอื่นใช้ต้นทุนที่กรอกในใบ ถ้าไม่ได้กรอกใช้ต้นทุนเฉลี่ย หรือใช้ต้นทุนล่าสุดเมื่อจำนวนคงเหลือเป็นศูนย์<br>เมื่อ <code>qty &lt; 0</code> คำนวณเป็น 68 ด้วยจำนวนบวกและตัวคูณ −1 โดยคงรหัสเอกสารเดิม<br>68 ใช้ต้นทุนเฉลี่ยเมื่อตัดจำนวน ถ้า <code>qty = 0</code> ทั้ง 66 และ 68 ปรับเฉพาะมูลค่า</td>
+            <td><a href="../inventory/stock-balances.html#stock-3">รหัส 66 เมื่อ <code>qty &gt; 0</code></a> ในวิธีปกติที่ไม่ล็อกทุน ใบที่ <code>inquiry_type = 1</code> ใช้มูลค่าที่บันทึกมาในใบ ใบอื่นใช้ต้นทุนที่กรอกในใบ ถ้าไม่ได้กรอกใช้ต้นทุนเฉลี่ย หรือใช้ต้นทุนล่าสุดเมื่อจำนวนคงเหลือเป็นศูนย์<br>เมื่อ <code>qty &lt; 0</code> คำนวณเป็น 68 ด้วยจำนวนบวกและตัวคูณ −1 โดยคงรหัสเอกสารเดิม<br>68 ใช้ต้นทุนเฉลี่ยเมื่อตัดจำนวน ถ้า <code>qty = 0</code> ทั้ง 66 และ 68 ปรับเฉพาะมูลค่า</td>
           </tr>
           <tr class="row-trf">
             <td><strong>โอนระหว่างคลัง</strong></td>
@@ -10272,7 +10272,7 @@
         <aside class="ok">
           <strong>การอ่านคู่บัญชี GL</strong> ยอดมีผลเมื่อผู้มีสิทธิ์<a href="../accounting/periodclose.html#gl-processing">ผ่านรายการหลังตรวจสอบ</a><br />
           1. <b>Periodic (<code>inventory_gl_post = 0</code>)</b> บันทึกซื้อเข้าบัญชีซื้อสินค้า ไม่ตัดต้นทุนขายรายวัน และปรับสินค้าคงเหลือเมื่อปิดงวด ระหว่างงวดข้าม GL Action <code>101, 103, 104, 105, 1802</code> และเอกสารภายใน <code>56, 58, 60, 66, 68, 72/70</code> ใบส่งคืนลงเดบิตตามยอดรวมใบคืน (PT ใช้ Dr.1 ส่วน PIA ใช้ Dr.18) และลงเครดิตตามยอดก่อน VAT (<a href="#gl-rule-PT">PT (16) ใช้ Cr.18</a> และ <a href="#gl-rule-PIA">PIA (311) ใช้ Cr.1</a>) ถ้ายอดใบคืนเป็นศูนย์ ยอดเจ้าหนี้ไม่เปลี่ยน<br />
-          2. <b>Perpetual (<code>inventory_gl_post = 1</code>):</b> ขาซื้อลงบัญชี <b>สินค้าคงเหลือ</b> ขาขายดู<a href="#gl-rule-SI">ยอดทุนรวมของรายการสต็อก</a> ถ้าทุนเป็นบวกลง Dr.101 / Cr.103 ถ้าเป็นลบให้กลับด้าน ถ้าเป็นศูนย์ให้ข้ามคู่นี้ คู่ <code>104/105</code> ใช้ปรับยอดปิดติดลบให้ตรงสต็อกการ์ด และใช้ลงผลต่างล็อกทุนขายที่เกิดขึ้นจริงตามเครื่องหมายของ PL ส่วนรายการปรับเฉพาะมูลค่าขณะจำนวนคงเหลือเป็นศูนย์หรือติดลบ ให้พักยอดตามกฎข้อ 3.3 โดยไม่มี PL ในแถวปรับ
+          2. <b>Perpetual (<code>inventory_gl_post = 1</code>):</b> ขาซื้อลงบัญชี <b>สินค้าคงเหลือ</b> ขาขายดู<a href="#gl-rule-SI">ยอดทุนรวมของรายการสต็อก</a> ถ้าทุนเป็นบวกลง Dr.101 / Cr.103 ถ้าเป็นลบให้กลับด้าน ถ้าเป็นศูนย์ให้ข้ามคู่นี้ คู่ <code>104/105</code> ใช้ปรับยอดปิดติดลบให้ตรงสต็อกการ์ด และใช้ลงผลต่างล็อกทุนขายที่เกิดขึ้นจริงตามเครื่องหมายของ PL ส่วนรายการปรับเฉพาะมูลค่าขณะจำนวนคงเหลือเป็นศูนย์หรือติดลบ ให้พักยอดตาม<a href="itemcalcindex.html#doc-rules">กฎข้อ 3.3</a> โดยไม่มี PL ในแถวปรับ
         </aside>
         <aside class="warn">
           <strong>คู่บัญชีต้นทุนของ Perpetual (<code>101/103</code> vs <code>104/105</code>)</strong>
@@ -10295,31 +10295,38 @@
 <p>Periodic ลงบัญชีซื้อสินค้าด้วย GL Action 1 และข้าม GL Action 101, 103, 104, 105, 1802</p>
 <p>ทุนมาตรฐาน (<code>cost_type = 5</code>) ใน Perpetual ลงบัญชีต่างจากตารางนี้ ดู<a href="#gl-rule-standard">คู่บัญชีซื้อของทุนมาตรฐาน</a></p>
 <ul id="purchase-base">
-<li><b>ยอดก่อน VAT ของใบซื้อ</b> (<code>total_before_vat</code> ใน <code>12</code> และ <code>310</code>) คือยอดหลังหักส่วนลดท้ายบิลและเงินล่วงหน้าที่นำมาตัดแล้ว</li>
-<li><b>Dr.1 ใช้ยอดก่อนหักสองรายการนั้น</b> คือ <code>total_before_vat + advance + discount</code> เท่ากับผลรวม <code>sum_amount_exclude_vat</code> ของทุกรายการในบิล เพราะส่วนลดท้ายบิลไม่ลดต้นทุนสินค้า สินค้าใน GL จึงตรงกับสต็อกการ์ด</li>
-<li><b>ลงเครดิตส่วนลดรับและเงินล่วงหน้าแยกบรรทัด</b> ตามยอดที่หักจริง ยอดศูนย์ไม่ลง ตารางตัวอย่างที่เขียนแค่ <code>total_before_vat</code> ไม่มีสองรายการนี้ ยอดจึงเท่ากัน</li>
+<li><b>ยอดก่อน VAT ของใบซื้อ</b> (<code>total_before_vat</code> ในใบ <code>12</code>) คือยอดหลังหักส่วนลดท้ายบิลและเงินล่วงหน้าหรือมัดจำที่นำมาตัดแล้ว ส่วนใบรับสินค้า (<code>310</code>) หักเฉพาะส่วนลดท้ายบิล เพราะเงินมัดจำนำมาตัดตอน<a href="#gl-rule-315">ตั้งหนี้ที่ใบ 315</a></li>
+<li><b>ฝั่งเดบิตใช้ยอดก่อนหักสองรายการนั้น</b> คือ <code>total_before_vat + advance + discount + total_except_vat</code> (ตัวท้ายคือยอดรายการที่ยกเว้น VAT) ต้องเท่ากับผลรวม <code>sum_amount_exclude_vat</code> ของทุกรายการในบิล เพราะส่วนลดท้ายบิลไม่ลดต้นทุนสินค้า สินค้าใน GL จึงตรงกับสต็อกการ์ด</li>
+<li><b>แยกสินค้ากับค่าใช้จ่าย</b> <code>GL Action 1</code> รับเฉพาะรายการที่คุมสต็อก (<code>item_type IN (0, 4, 6)</code>) ค่าบริการและรายการที่ไม่คุมสต็อกลงบัญชีค่าใช้จ่ายของรายการนั้น ทั้ง Periodic และ Perpetual รวมทุกบรรทัดแล้วต้องเท่ายอดข้างต้น<br>ตัวอย่างตรวจ สินค้า 1,000.00 ค่าติดตั้ง 200.00 VAT 7% ได้ Dr. สินค้า 1,000.00 + Dr. ค่าติดตั้ง 200.00 + Dr. ภาษีซื้อ 84.00 = Cr. เจ้าหนี้ 1,284.00</li>
+<li><b>ลงเครดิตส่วนลดรับและเงินล่วงหน้าแยกบรรทัด</b> ตามยอดที่หักจริง ยอดศูนย์ไม่ลง ตารางตัวอย่างที่เขียนแค่ <code>total_before_vat</code> ไม่มีสองรายการนี้และไม่มีรายการยกเว้น VAT ยอดจึงเท่ากัน</li>
+<li><b>ตัวอย่างตัดเงินมัดจำ</b> สินค้า 1,000.00 ตัดมัดจำก่อน VAT 200.00 ซึ่งลงภาษีซื้อไว้แล้วตอนจ่ายมัดจำ VAT 7% ได้ Dr. สินค้า 1,000.00 + Dr. ภาษีซื้อ 56.00 = Cr. เงินมัดจำ 200.00 + Cr. เจ้าหนี้ 856.00</li>
+<li><b>บิลที่ราคารวม VAT</b> ถอด VAT ออกจากราคาสินค้า ส่วนลดท้ายบิล และเงินมัดจำที่รวม VAT ด้วยอัตราเดียวกันก่อน แล้วจึงใส่ในสูตร เช่น สินค้า 1,070.00 ส่วนลดท้ายบิล 53.50 ได้สินค้า 1,000.00 ส่วนลด 50.00 ยอดก่อน VAT 950.00 ภาษี 66.50 รวม 1,016.50</li>
+<li><b>ส่วนลดชำระเงิน</b> (<code>discount_payment</code>) ลงเฉพาะบิลที่จ่ายเงินพร้อมบิล และต้องหักออกจากยอดเงินสดหรือธนาคารที่จ่าย ไม่เช่นนั้นเครดิตจะเกินเดบิต</li>
+<li><b>ชื่อฟิลด์และรหัสที่ต้องตรวจจากฐานข้อมูลจริงก่อนใช้</b> <code>discount</code> ในสูตรกับ <code>total_discount</code> ในบรรทัดส่วนลด หมายถึงส่วนลดท้ายบิลยอดเดียวกัน <code>VAT2</code> คือบิลที่ใช้ <code>total_value</code> แทนสูตรข้างต้น ส่วนเลข 5/6/7 และ 23 ในวงเล็บคือ <code>GL Action</code> ของช่องทางจ่ายเงินและภาษีซื้อยังไม่ถึงกำหนด คู่มือยังไม่มีหลักฐานว่าแต่ละรหัสเก็บค่าใด ห้ามเดา</li>
 <li><b>ตัวอย่างตรวจ</b> สินค้า 1,000.00 ส่วนลดท้ายบิล 50.00 ไม่มีเงินล่วงหน้า VAT 7% ได้ Dr. สินค้า 1,000.00 + Dr. ภาษีซื้อ 66.50 = Cr. ส่วนลดรับ 50.00 + Cr. เจ้าหนี้ 1,016.50</li>
 <li><b>ภาษีซื้อที่ขอคืนไม่ได้</b> ไม่ลงบรรทัดภาษีซื้อ ให้รวมในบรรทัดสินค้าหรือค่าใช้จ่ายของรายการนั้น ใช้กับทุกตารางฝั่งซื้อ รวมใบเพิ่มหนี้และใบส่งคืน ดู<a href="itemcalcindex.html#nonrefundable-vat">วิธีคิดและตัวอย่าง</a></li>
 <li><b>ใบเพิ่มหนี้และใบส่งคืนที่มีส่วนลดท้ายบิล</b> ใช้หลักเดียวกัน บรรทัดสินค้าใช้ยอดก่อนหักส่วนลดท้ายบิล แล้วลงส่วนลดรับแยกบรรทัด ใบเพิ่มหนี้ (<code>14</code>, <code>316</code>) ลงเครดิต ใบส่งคืนและลดหนี้ (<code>16</code>, <code>311</code>) ลงเดบิต<br>ตัวอย่างตรวจ ส่งคืนสินค้า 1,000.00 ส่วนลดท้ายบิล 50.00 VAT 7% ทุนที่ตัดเท่ายอดคืน ได้ Dr. เจ้าหนี้ 1,016.50 + Dr. ส่วนลดรับ 50.00 = Cr. สินค้า 1,000.00 + Cr. ภาษีซื้อ 66.50</li>
 </ul>
 <div class="bc-ref-table-wrap"><table><thead><tr><th>Action</th><th>วิธีบันทึก</th><th>ชื่อรายการบัญชี</th><th>เดบิต</th><th>เครดิต</th><th>หมายเหตุ</th></tr></thead><tbody>
-<tr><td class="center">1</td><td>Periodic</td><td>ซื้อสินค้า</td><td>total_before_vat + advance + discount (VAT2 ใช้ total_value)</td><td></td><td></td></tr>
-<tr><td class="center">1</td><td>Perpetual</td><td>สินค้าคงเหลือ</td><td>total_before_vat + advance + discount (VAT2 ใช้ total_value)</td><td></td><td></td></tr>
+<tr><td class="center">1</td><td>Periodic</td><td>ซื้อสินค้า</td><td>SUM(sum_amount_exclude_vat) เฉพาะสินค้าคุมสต็อก (item_type IN (0, 4, 6))</td><td></td><td><a href="#purchase-base">หลักยอดใบซื้อ</a></td></tr>
+<tr><td class="center">1</td><td>Perpetual</td><td>สินค้าคงเหลือ</td><td>SUM(sum_amount_exclude_vat) เฉพาะสินค้าคุมสต็อก (item_type IN (0, 4, 6))</td><td></td><td><a href="#purchase-base">หลักยอดใบซื้อ</a></td></tr>
+<tr><td class="center">—</td><td>ทั้งสองวิธี</td><td>ค่าใช้จ่ายหรือบัญชีที่ผูกกับรายการที่ไม่คุมสต็อก เช่น ค่าบริการ</td><td>SUM(sum_amount_exclude_vat) ของรายการนั้น</td><td></td><td><a href="#purchase-base">หลักยอดใบซื้อ</a> ยอดศูนย์ไม่ลง</td></tr>
 <tr><td class="center">2</td><td>ทั้งสองวิธี</td><td>ภาษีซื้อ / ภาษีซื้อยังไม่ถึงกำหนด (23)</td><td>total_vat_value / vat_next_amount</td><td></td><td><a href="itemcalcindex.html#nonrefundable-vat">ไม่รวมภาษีที่ขอคืนไม่ได้</a></td></tr>
-<tr><td class="center">16/17/31</td><td>ทั้งสองวิธี</td><td>ส่วนลดรับจากการซื้อ / ส่วนลดชำระเงิน</td><td></td><td>total_discount / discount_payment</td><td></td></tr>
+<tr><td class="center">16/17/31</td><td>ทั้งสองวิธี</td><td>ส่วนลดรับจากการซื้อ / ส่วนลดชำระเงิน</td><td></td><td>total_discount / discount_payment</td><td>discount_payment เฉพาะบิลที่จ่ายเงินพร้อมบิล</td></tr>
 <tr><td class="center">—</td><td>ทั้งสองวิธี</td><td>เงินล่วงหน้า/มัดจำจ่ายที่นำมาตัด</td><td></td><td>advance</td><td><a href="#purchase-base">หลักยอดใบซื้อ</a></td></tr>
-<tr><td class="center">18</td><td>ทั้งสองวิธี</td><td>เจ้าหนี้การค้า (หรือ เงินสด/ธนาคาร 5/6/7)</td><td></td><td>total_amount (ยอดสุทธิรวม VAT)</td><td></td></tr>
+<tr><td class="center">18</td><td>ทั้งสองวิธี</td><td>เจ้าหนี้การค้า (หรือ เงินสด/ธนาคาร 5/6/7)</td><td></td><td>total_amount (ยอดสุทธิรวม VAT) ถ้าจ่ายพร้อมบิลให้หัก discount_payment</td><td></td></tr>
 <tr><td class="center">104</td><td>Perpetual</td><td>ต้นทุนขาย/ผลต่างต้นทุนปิดติดลบ (PL · ผู้ใช้กำหนดเอง)</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>ถ้า PL &lt; 0: |SUM(profit_lost_cost_amount)|</td><td>Perpetual PL</td></tr>
 <tr><td class="center">105</td><td>Perpetual</td><td>สินค้าคงเหลือ (คู่ปรับยอดจาก PL)</td><td>ถ้า PL &lt; 0: |SUM(profit_lost_cost_amount)|</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>Perpetual PL (หักล้างให้ตรงสต็อกการ์ด)</td></tr>
 </tbody></table></div>
 <h4 id="gl-rule-PI"><code>PI</code> ซื้อ พาเชียล รับสินค้าเข้าคลัง (trans_flag = 310 · glRule46)</h4>
-<p>ใช้หลักเดียวกับ PU แต่ตั้งหนี้พักเข้าบัญชีเจ้าหนี้ยังไม่ถึงกำหนดตั้งหนี้ และภาษีซื้อยังไม่ถึงกำหนด</p>
+<p>ใช้หลักเดียวกับ PU แต่ตั้งหนี้พักเข้าบัญชีเจ้าหนี้ยังไม่ถึงกำหนดตั้งหนี้ และภาษีซื้อยังไม่ถึงกำหนด ไม่ตัดเงินล่วงหน้าหรือมัดจำที่ใบนี้ ให้ตัดตอน<a href="#gl-rule-315">ตั้งหนี้</a></p>
 <p>ทุนมาตรฐาน (<code>cost_type = 5</code>) ใน Perpetual ลงบัญชีต่างจากตารางนี้ ดู<a href="#gl-rule-standard">คู่บัญชีซื้อของทุนมาตรฐาน</a></p>
 <div class="bc-ref-table-wrap"><table><thead><tr><th>Action</th><th>วิธีบันทึก</th><th>ชื่อรายการบัญชี</th><th>เดบิต</th><th>เครดิต</th><th>หมายเหตุ</th></tr></thead><tbody>
-<tr><td class="center">1</td><td>Periodic</td><td>ซื้อสินค้า</td><td>total_before_vat + advance + discount</td><td></td><td></td></tr>
-<tr><td class="center">1</td><td>Perpetual</td><td>สินค้าคงเหลือ</td><td>total_before_vat + advance + discount</td><td></td><td></td></tr>
+<tr><td class="center">1</td><td>Periodic</td><td>ซื้อสินค้า</td><td>SUM(sum_amount_exclude_vat) เฉพาะสินค้าคุมสต็อก (item_type IN (0, 4, 6))</td><td></td><td><a href="#purchase-base">หลักยอดใบซื้อ</a></td></tr>
+<tr><td class="center">1</td><td>Perpetual</td><td>สินค้าคงเหลือ</td><td>SUM(sum_amount_exclude_vat) เฉพาะสินค้าคุมสต็อก (item_type IN (0, 4, 6))</td><td></td><td><a href="#purchase-base">หลักยอดใบซื้อ</a></td></tr>
+<tr><td class="center">—</td><td>ทั้งสองวิธี</td><td>ค่าใช้จ่ายหรือบัญชีที่ผูกกับรายการที่ไม่คุมสต็อก เช่น ค่าบริการ</td><td>SUM(sum_amount_exclude_vat) ของรายการนั้น</td><td></td><td><a href="#purchase-base">หลักยอดใบซื้อ</a> ยอดศูนย์ไม่ลง</td></tr>
 <tr><td class="center">2</td><td>ทั้งสองวิธี</td><td>ภาษีซื้อยังไม่ถึงกำหนด</td><td>total_vat_value</td><td></td><td><a href="itemcalcindex.html#nonrefundable-vat">ไม่รวมภาษีที่ขอคืนไม่ได้</a></td></tr>
-<tr><td class="center">—</td><td>ทั้งสองวิธี</td><td>ส่วนลดรับจากการซื้อ · เงินล่วงหน้า/มัดจำจ่ายที่นำมาตัด</td><td></td><td>discount · advance (แยกบรรทัด)</td><td><a href="#purchase-base">หลักยอดใบซื้อ</a></td></tr>
+<tr><td class="center">—</td><td>ทั้งสองวิธี</td><td>ส่วนลดรับจากการซื้อ</td><td></td><td>total_discount</td><td><a href="#purchase-base">หลักยอดใบซื้อ</a> ยอดศูนย์ไม่ลง</td></tr>
 <tr><td class="center">18</td><td>ทั้งสองวิธี</td><td>เจ้าหนี้ยังไม่ถึงกำหนดตั้งหนี้</td><td></td><td>total_amount</td><td></td></tr>
 <tr><td class="center">104</td><td>Perpetual</td><td>ต้นทุนขาย/ผลต่างต้นทุนปิดติดลบ (PL)</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>ถ้า PL &lt; 0: |SUM(profit_lost_cost_amount)|</td><td>Perpetual PL (รับเข้า 310 ปิดติดลบ)</td></tr>
 <tr><td class="center">105</td><td>Perpetual</td><td>สินค้าคงเหลือ (คู่ปรับยอดจาก PL)</td><td>ถ้า PL &lt; 0: |SUM(profit_lost_cost_amount)|</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>Perpetual PL</td></tr>
@@ -10328,12 +10335,13 @@
 <p>ใบที่ปรับราคาอย่างเดียว (inquiry_type IN (1, 3)) ใช้ qty = 0 จึงเปลี่ยนเฉพาะมูลค่า ถ้าจำนวนคงเหลือเป็นศูนย์หรือติดลบให้พักยอดไว้ก่อน วิธีทุนมาตรฐานลงผลต่างราคาที่ GL Action 104 ส่วน PL จากการปิดยอดติดลบใช้เฉพาะใบที่รับสินค้ามีจำนวน</p>
 <p>ทุนมาตรฐาน (<code>cost_type = 5</code>) ใน Perpetual ลงบัญชีต่างจากตารางนี้ ดู<a href="#gl-rule-standard">คู่บัญชีซื้อของทุนมาตรฐาน</a></p>
 <div class="bc-ref-table-wrap"><table><thead><tr><th>Action</th><th>วิธีบันทึก</th><th>ชื่อรายการบัญชี</th><th>เดบิต</th><th>เครดิต</th><th>หมายเหตุ</th></tr></thead><tbody>
-<tr><td class="center">1</td><td>Periodic</td><td>ซื้อสินค้า / เพิ่มหนี้ซื้อ</td><td>total_before_vat + discount (VAT2 ใช้ total_value)</td><td></td><td></td></tr>
-<tr><td class="center">1</td><td>Perpetual</td><td>สินค้าคงเหลือ</td><td>total_before_vat + discount (VAT2 ใช้ total_value)</td><td></td><td></td></tr>
-<tr><td class="center">2</td><td>ทั้งสองวิธี</td><td>ภาษีซื้อ</td><td>total_vat_value</td><td></td><td><a href="itemcalcindex.html#nonrefundable-vat">ไม่รวมภาษีที่ขอคืนไม่ได้</a></td></tr>
+<tr><td class="center">1</td><td>Periodic</td><td>ซื้อสินค้า / เพิ่มหนี้ซื้อ</td><td>SUM(sum_amount_exclude_vat) เฉพาะสินค้าคุมสต็อก (item_type IN (0, 4, 6))</td><td></td><td><a href="#purchase-base">หลักยอดใบซื้อ</a></td></tr>
+<tr><td class="center">1</td><td>Perpetual</td><td>สินค้าคงเหลือ</td><td>SUM(sum_amount_exclude_vat) เฉพาะสินค้าคุมสต็อก (item_type IN (0, 4, 6))</td><td></td><td><a href="#purchase-base">หลักยอดใบซื้อ</a></td></tr>
+<tr><td class="center">—</td><td>ทั้งสองวิธี</td><td>ค่าใช้จ่ายหรือบัญชีที่ผูกกับรายการที่ไม่คุมสต็อก เช่น ค่าบริการ</td><td>SUM(sum_amount_exclude_vat) ของรายการนั้น</td><td></td><td><a href="#purchase-base">หลักยอดใบซื้อ</a> ยอดศูนย์ไม่ลง</td></tr>
+<tr><td class="center">2</td><td>ทั้งสองวิธี</td><td>ภาษีซื้อ (ถ้ายังไม่ได้รับใบเพิ่มหนี้ที่ใช้เป็นใบกำกับภาษี ใช้ภาษีซื้อยังไม่ถึงกำหนด)</td><td>total_vat_value</td><td></td><td><a href="itemcalcindex.html#nonrefundable-vat">ไม่รวมภาษีที่ขอคืนไม่ได้</a> · <a href="../flow/po.html#missing-tax-inv">กรณีรอใบกำกับ</a></td></tr>
 <tr><td class="center">16</td><td>ทั้งสองวิธี</td><td>ส่วนลดรับจากการซื้อ</td><td></td><td>total_discount</td><td><a href="#purchase-base">หลักยอดใบซื้อ</a> ยอดศูนย์ไม่ลง</td></tr>
 <tr><td class="center">18</td><td>ทั้งสองวิธี</td><td>เจ้าหนี้การค้า</td><td></td><td>total_amount</td><td></td></tr>
-<tr><td class="center">104</td><td>Perpetual</td><td>ต้นทุนขาย/ผลต่างต้นทุนปิดติดลบ (PL)</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>ถ้า PL &lt; 0: |SUM(profit_lost_cost_amount)|</td><td>Perpetual PL (เมื่อมี qty &gt; 0)</td></tr>
+<tr><td class="center">104</td><td>Perpetual</td><td>ต้นทุนขาย/ผลต่างต้นทุนปิดติดลบ (PL)</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>ถ้า PL &lt; 0: |SUM(profit_lost_cost_amount)|</td><td>Perpetual PL (เมื่อมี qty &gt; 0 หรือ<a href="itemcalcindex.html#value-only-cases">บิลที่อ้างขายหมดแล้ว</a>)</td></tr>
 <tr><td class="center">105</td><td>Perpetual</td><td>สินค้าคงเหลือ (คู่ปรับยอดจาก PL)</td><td>ถ้า PL &lt; 0: |SUM(profit_lost_cost_amount)|</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>Perpetual PL</td></tr>
 </tbody></table></div>
 <h4 id="gl-rule-PT"><code>PT</code> ส่งคืนสินค้า / ลดหนี้ซื้อราคาผิด (trans_flag = 16 · glRule44)</h4>
@@ -10341,34 +10349,38 @@
 <p>ทุนมาตรฐาน (<code>cost_type = 5</code>) ใน Perpetual ลงบัญชีต่างจากตารางนี้ ดู<a href="#gl-rule-standard">คู่บัญชีซื้อของทุนมาตรฐาน</a></p>
 <div class="bc-ref-table-wrap"><table><thead><tr><th>Action</th><th>วิธีบันทึก</th><th>ชื่อรายการบัญชี</th><th>เดบิต</th><th>เครดิต</th><th>หมายเหตุ</th></tr></thead><tbody>
 <tr><td class="center">1</td><td>ทั้งสองวิธี</td><td>เจ้าหนี้การค้า / เงินสดรับคืน (5/6/7)</td><td>total_amount</td><td></td><td></td></tr>
-<tr><td class="center">18</td><td>Periodic</td><td>ส่งคืนสินค้า / ลดหนี้ซื้อ (ไม่รวม VAT)</td><td></td><td>sum_amount_exclude_vat (หลังหักส่วนลดต่อรายการ ยังไม่หักส่วนลดท้ายบิล)</td><td></td></tr>
+<tr><td class="center">18</td><td>Periodic</td><td>ส่งคืนสินค้า ถ้าปรับราคาอย่างเดียวใช้ส่วนลดรับ (ไม่รวม VAT)</td><td></td><td>SUM(sum_amount_exclude_vat) หลังหักส่วนลดต่อรายการ ยังไม่หักส่วนลดท้ายบิล เฉพาะสินค้าคุมสต็อก</td><td><a href="../accounting/periodclose.html#rules">บัญชีที่ล้างตอนปิดงวด</a></td></tr>
 <tr><td class="center">18</td><td>Perpetual</td><td>สินค้าคงเหลือ (ตัดต้นทุนที่ส่งคืน)</td><td></td><td>SUM(sum_of_cost) เฉพาะสินค้าคุมสต็อก (item_type IN (0, 4, 6))</td><td></td></tr>
+<tr><td class="center">—</td><td>ทั้งสองวิธี</td><td>ค่าใช้จ่ายหรือบัญชีที่ผูกกับรายการที่ไม่คุมสต็อก เช่น ค่าบริการ</td><td></td><td>SUM(sum_amount_exclude_vat) ของรายการนั้น</td><td><a href="#purchase-base">หลักยอดใบซื้อ</a> ยอดศูนย์ไม่ลง</td></tr>
 <tr><td class="center">2</td><td>ทั้งสองวิธี</td><td>ภาษีซื้อ (ถ้าใบซื้อเดิมยังรอใบกำกับภาษี ใช้ภาษีซื้อยังไม่ถึงกำหนด)</td><td></td><td>total_vat_value</td><td><a href="itemcalcindex.html#nonrefundable-vat">ไม่รวมภาษีที่ขอคืนไม่ได้</a> · <a href="../flow/po.html#missing-tax-inv">กรณีรอใบกำกับ</a></td></tr>
 <tr><td class="center">16</td><td>ทั้งสองวิธี</td><td>ส่วนลดรับจากการซื้อ (กลับส่วนลดท้ายบิลของใบคืน)</td><td>total_discount</td><td></td><td><a href="#purchase-base">หลักยอดใบซื้อ</a> ยอดศูนย์ไม่ลง</td></tr>
-<tr><td class="center">1802</td><td>Perpetual</td><td><a href="itemcalcindex.html#return-gl">ผลต่างราคาส่งคืนก่อน VAT</a> <code>gl_diff_1802 = sum_amount_exclude_vat − SUM(sum_of_cost)</code></td><td>ถ้า <code>gl_diff_1802 &lt; 0</code> ใช้ค่าสัมบูรณ์</td><td>ถ้า <code>gl_diff_1802 &gt; 0</code> ใช้ยอดผลต่าง</td><td>PT · ศูนย์ไม่ลงผลต่าง</td></tr>
-<tr><td class="center">104</td><td>Perpetual</td><td>ต้นทุนขาย/ผลต่างต้นทุน (PL · กรณีตัดไม่ให้ต่ำกว่าศูนย์)</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>ถ้า PL &lt; 0 (ตัดไม่ให้ต่ำกว่าศูนย์): |SUM(profit_lost_cost_amount)|</td><td>Perpetual PL</td></tr>
-<tr><td class="center">105</td><td>Perpetual</td><td>สินค้าคงเหลือ (คู่ปรับยอดจาก PL / ตัดไม่ให้ต่ำกว่าศูนย์)</td><td>ถ้า PL &lt; 0 (ตัดไม่ให้ต่ำกว่าศูนย์): |SUM(profit_lost_cost_amount)|</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>Perpetual PL</td></tr>
+<tr><td class="center">1802</td><td>Perpetual</td><td><a href="itemcalcindex.html#return-gl">ผลต่างราคาส่งคืนก่อน VAT</a> <code>gl_diff_1802 = sum_amount_exclude_vat − SUM(sum_of_cost)</code></td><td>ถ้า <code>gl_diff_1802 &lt; 0</code> ใช้ค่าสัมบูรณ์</td><td>ถ้า <code>gl_diff_1802 &gt; 0</code> ใช้ยอดผลต่าง</td><td>PT · นับเฉพาะรายการที่คุมสต็อกทั้งสองยอด · ศูนย์ไม่ลงผลต่าง</td></tr>
+<tr><td class="center">104</td><td>Perpetual</td><td>ต้นทุนขาย/ผลต่างต้นทุน (PL · <a href="itemcalcindex.html#value-only-cases">ลดเกินมูลค่าที่เหลือ</a> หรือ<a href="itemcalcindex.html#return-to-zero">ส่งคืนจนของหมด</a>)</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>ถ้า PL &lt; 0: |SUM(profit_lost_cost_amount)|</td><td>Perpetual PL</td></tr>
+<tr><td class="center">105</td><td>Perpetual</td><td>สินค้าคงเหลือ (คู่ปรับยอดจาก PL)</td><td>ถ้า PL &lt; 0: |SUM(profit_lost_cost_amount)|</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>Perpetual PL</td></tr>
 </tbody></table></div>
 <h4 id="gl-rule-PIA"><code>PIA</code> ซื้อ พาเชียล ส่งคืนสินค้าหรือราคาผิด (trans_flag = 311 · glRule48)</h4>
-<p>เดบิต GL Action 18 ตามยอดรวมใบคืน ถ้ายอดเป็นศูนย์ เจ้าหนี้ไม่เปลี่ยน เครดิต GL Action 1 ใช้ยอดก่อน VAT ใน Periodic และใช้ทุนที่ตัดออกใน Perpetual ระบบ Perpetual แยกผลต่างราคาส่งคืนไว้ที่ <code>GL Action 1802</code> ทั้งใบที่ส่งคืนสินค้าและใบที่ปรับเฉพาะมูลค่า ตาม<a href="itemcalcindex.html#return-gl">กฎผลต่างส่งคืน</a> และใช้ 104/105 เฉพาะเมื่อมี PL ปรับสต็อกจริง</p>
+<p>เดบิต GL Action 18 ตามยอดรวมใบคืน ถ้ายอดเป็นศูนย์ เจ้าหนี้ไม่เปลี่ยน เครดิต GL Action 1 ใช้ยอดก่อน VAT ใน Periodic และใช้ทุนที่ตัดออกใน Perpetual ระบบ Perpetual แยกผลต่างราคาส่งคืนไว้ที่ <code>GL Action 1802</code> ทั้งใบที่ส่งคืนสินค้าและใบที่ปรับเฉพาะมูลค่า ตาม<a href="itemcalcindex.html#return-gl">กฎผลต่างส่งคืน</a> และใช้ 104/105 เฉพาะเมื่อ<a href="itemcalcindex.html#value-only-cases">ลดเกินมูลค่าที่เหลือ</a>หรือ<a href="itemcalcindex.html#return-to-zero">ส่งคืนจนของหมดแล้วมูลค่ายังค้าง</a></p>
 <div class="bc-ref-table-wrap"><table><thead><tr><th>Action</th><th>วิธีบันทึก</th><th>ชื่อรายการบัญชี</th><th>เดบิต</th><th>เครดิต</th><th>หมายเหตุ</th></tr></thead><tbody>
 <tr><td class="center">18</td><td>ทั้งสองวิธี</td><td>เจ้าหนี้ยังไม่ถึงกำหนดตั้งหนี้</td><td>total_amount</td><td></td><td></td></tr>
-<tr><td class="center">1</td><td>Periodic</td><td>ส่งคืนสินค้า / ลดมูลค่า</td><td></td><td>sum_amount_exclude_vat</td><td></td></tr>
+<tr><td class="center">1</td><td>Periodic</td><td>ส่งคืนสินค้า ถ้าปรับราคาอย่างเดียวใช้ส่วนลดรับ</td><td></td><td>SUM(sum_amount_exclude_vat) เฉพาะสินค้าคุมสต็อก</td><td></td></tr>
 <tr><td class="center">1</td><td>Perpetual</td><td>สินค้าคงเหลือ</td><td></td><td>SUM(sum_of_cost) เฉพาะสินค้าคุมสต็อก (item_type IN (0, 4, 6))</td><td></td></tr>
+<tr><td class="center">—</td><td>ทั้งสองวิธี</td><td>ค่าใช้จ่ายหรือบัญชีที่ผูกกับรายการที่ไม่คุมสต็อก เช่น ค่าบริการ</td><td></td><td>SUM(sum_amount_exclude_vat) ของรายการนั้น</td><td><a href="#purchase-base">หลักยอดใบซื้อ</a> ยอดศูนย์ไม่ลง</td></tr>
 <tr><td class="center">2</td><td>ทั้งสองวิธี</td><td>ภาษีซื้อยังไม่ถึงกำหนด</td><td></td><td>total_vat_value</td><td><a href="itemcalcindex.html#nonrefundable-vat">ไม่รวมภาษีที่ขอคืนไม่ได้</a></td></tr>
 <tr><td class="center">—</td><td>ทั้งสองวิธี</td><td>ส่วนลดรับจากการซื้อ (กลับส่วนลดท้ายบิลของใบคืน)</td><td>total_discount</td><td></td><td><a href="#purchase-base">หลักยอดใบซื้อ</a> ยอดศูนย์ไม่ลง</td></tr>
-<tr><td class="center">1802</td><td>Perpetual</td><td><a href="itemcalcindex.html#return-gl">ผลต่างราคาส่งคืนก่อน VAT</a> <code>gl_diff_1802 = sum_amount_exclude_vat − SUM(sum_of_cost)</code></td><td>ถ้า <code>gl_diff_1802 &lt; 0</code> ใช้ค่าสัมบูรณ์</td><td>ถ้า <code>gl_diff_1802 &gt; 0</code> ใช้ยอดผลต่าง</td><td>PIA · ศูนย์ไม่ลงผลต่าง</td></tr>
-<tr><td class="center">104</td><td>Perpetual</td><td>ต้นทุนขาย/ผลต่างต้นทุน (PL · ลดเกินสต็อก / ตัดไม่ให้ต่ำกว่าศูนย์)</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>ถ้า PL &lt; 0 (ตัดไม่ให้ต่ำกว่าศูนย์): |SUM(profit_lost_cost_amount)|</td><td>Perpetual PL</td></tr>
-<tr><td class="center">105</td><td>Perpetual</td><td>สินค้าคงเหลือ (คู่ปรับยอดจาก PL / ตัดไม่ให้ต่ำกว่าศูนย์)</td><td>ถ้า PL &lt; 0 (ตัดไม่ให้ต่ำกว่าศูนย์): |SUM(profit_lost_cost_amount)|</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>Perpetual PL</td></tr>
+<tr><td class="center">1802</td><td>Perpetual</td><td><a href="itemcalcindex.html#return-gl">ผลต่างราคาส่งคืนก่อน VAT</a> <code>gl_diff_1802 = sum_amount_exclude_vat − SUM(sum_of_cost)</code></td><td>ถ้า <code>gl_diff_1802 &lt; 0</code> ใช้ค่าสัมบูรณ์</td><td>ถ้า <code>gl_diff_1802 &gt; 0</code> ใช้ยอดผลต่าง</td><td>PIA · นับเฉพาะรายการที่คุมสต็อกทั้งสองยอด · ศูนย์ไม่ลงผลต่าง</td></tr>
+<tr><td class="center">104</td><td>Perpetual</td><td>ต้นทุนขาย/ผลต่างต้นทุน (PL · <a href="itemcalcindex.html#value-only-cases">ลดเกินมูลค่าที่เหลือ</a>)</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>ถ้า PL &lt; 0: |SUM(profit_lost_cost_amount)|</td><td>Perpetual PL</td></tr>
+<tr><td class="center">105</td><td>Perpetual</td><td>สินค้าคงเหลือ (คู่ปรับยอดจาก PL)</td><td>ถ้า PL &lt; 0: |SUM(profit_lost_cost_amount)|</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>Perpetual PL</td></tr>
 </tbody></table></div>
 <h4 id="gl-rule-315">ตั้งหนี้ซื้อจากการรับสินค้า (trans_flag = 315)</h4>
-<p>ย้ายหนี้และภาษีที่พักไว้ตอนรับสินค้า <code>310</code> มาเป็นหนี้จริง ไม่รับสินค้าเข้า ไม่แตะบัญชีสินค้าหรือบัญชีซื้อ และไม่คำนวณต้นทุนซ้ำ ยอดต้องเท่ากับใบรับที่อ้างถึงหลังหักใบส่งคืน <code>311</code> ที่ทำก่อนตั้งหนี้ ถ้ายังไม่ได้เลขที่ใบกำกับภาษี ให้ข้ามคู่ภาษีไว้ก่อนตาม<a href="../flow/po.html#missing-tax-inv">กฎใบกำกับภาษีซื้อ</a></p>
+<p>ย้ายหนี้และภาษีที่พักไว้ตอนรับสินค้า <code>310</code> มาเป็นหนี้จริง ไม่รับสินค้าเข้า ไม่แตะบัญชีสินค้าหรือบัญชีซื้อ และไม่คำนวณต้นทุนซ้ำ ยอดก่อนตัดเงินมัดจำต้องเท่ากับใบรับที่อ้างถึงหลังหักใบส่งคืน <code>311</code> ที่ทำก่อนตั้งหนี้ ถ้าราคาในบิลต่างจากใบรับ ดู<a href="../flow/po.html#receipt-price-diff">วิธีปรับราคาก่อนตั้งหนี้</a> ถ้ายังไม่ได้เลขที่ใบกำกับภาษี ให้ข้ามคู่ภาษีไว้ก่อนตาม<a href="../flow/po.html#missing-tax-inv">กฎใบกำกับภาษีซื้อ</a></p>
 <div class="bc-ref-table-wrap"><table><thead><tr><th>วิธีบันทึก</th><th>ชื่อรายการบัญชี</th><th>เดบิต</th><th>เครดิต</th></tr></thead><tbody>
-<tr><td>ทั้งสองวิธี</td><td>เจ้าหนี้ยังไม่ถึงกำหนดตั้งหนี้</td><td>total_amount</td><td></td></tr>
-<tr><td>ทั้งสองวิธี</td><td>ภาษีซื้อ</td><td>total_vat_value</td><td></td></tr>
-<tr><td>ทั้งสองวิธี</td><td>เจ้าหนี้การค้า (หรือเงินสด/ธนาคาร)</td><td></td><td>total_amount</td></tr>
-<tr><td>ทั้งสองวิธี</td><td>ภาษีซื้อยังไม่ถึงกำหนด</td><td></td><td>total_vat_value</td></tr>
+<tr><td>ทั้งสองวิธี</td><td>เจ้าหนี้ยังไม่ถึงกำหนดตั้งหนี้</td><td>ยอดรวม VAT ของใบรับที่อ้าง หลังหักใบส่งคืน 311</td><td></td></tr>
+<tr><td>ทั้งสองวิธี</td><td>ภาษีซื้อ</td><td>total_vat_value (ภาษีหลังตัดมัดจำ)</td><td></td></tr>
+<tr><td>ทั้งสองวิธี</td><td>เจ้าหนี้การค้า (หรือเงินสด/ธนาคาร)</td><td></td><td>total_amount (ยอดหลังตัดมัดจำ)</td></tr>
+<tr><td>ทั้งสองวิธี</td><td>เงินล่วงหน้า/มัดจำจ่ายที่นำมาตัด</td><td></td><td>advance (ยอดก่อน VAT) ยอดศูนย์ไม่ลง</td></tr>
+<tr><td>ทั้งสองวิธี</td><td>ภาษีซื้อยังไม่ถึงกำหนด</td><td></td><td>ภาษีของใบรับที่อ้าง หลังหักใบส่งคืน 311</td></tr>
 </tbody></table></div>
+<p><b>ตัวอย่างตรวจ</b> ใบรับ 1,000.00 VAT 70.00 ตัดมัดจำก่อน VAT 200.00 ซึ่งลงภาษีซื้อ 14.00 ไว้แล้วตอนจ่ายมัดจำ ได้ Dr. เจ้าหนี้ยังไม่ถึงกำหนด 1,070.00 + Dr. ภาษีซื้อ 56.00 = Cr. เจ้าหนี้การค้า 856.00 + Cr. เงินมัดจำ 200.00 + Cr. ภาษีซื้อยังไม่ถึงกำหนด 70.00 ถ้าไม่มีมัดจำ ยอดใบรับกับยอดตั้งหนี้เท่ากัน</p>
 <h4 id="gl-rule-317">ลดหนี้ซื้อจากใบตั้งหนี้ (trans_flag = 317)</h4>
 <p>ใช้เมื่อส่งคืนหลังตั้งหนี้แล้ว อ้างใบส่งคืน <code>311</code> ซึ่งตัดสินค้าและลงผลต่างส่งคืนแล้ว ใบนี้จึงกลับเฉพาะหนี้และภาษี ไม่ตัดสินค้าซ้ำ ใบส่งคืนที่หักไปแล้วตอนตั้งหนี้ห้ามนำมาลดหนี้อีก ถ้าใบตั้งหนี้ <code>315</code> ยังรอใบกำกับภาษีและยังไม่ได้ลงคู่ภาษี ใบนี้ก็ข้ามคู่ภาษีด้วย เพราะใบ <code>311</code> ลดภาษีซื้อยังไม่ถึงกำหนดไว้แล้ว ให้ลงคู่ภาษีของทั้งสองใบเมื่อได้รับใบกำกับภาษีและใบลดหนี้ตาม<a href="../flow/po.html#missing-tax-inv">กฎใบกำกับภาษีซื้อ</a></p>
 <div class="bc-ref-table-wrap"><table><thead><tr><th>วิธีบันทึก</th><th>ชื่อรายการบัญชี</th><th>เดบิต</th><th>เครดิต</th></tr></thead><tbody>
@@ -10382,15 +10394,15 @@
 <li><b>ใช้เมื่อ</b> ผู้ขายเรียกเก็บเพิ่มหลังตั้งหนี้แล้ว โดยอ้างใบตั้งหนี้ <code>315</code></li>
 <li><b>เพิ่มทุนสินค้า</b> ด้วยยอดก่อน VAT พร้อมเพิ่มหนี้และภาษีซื้อ ยกเว้นวิธีมาตรฐาน (<code>cost_type = 5</code>) มูลค่าสินค้าคงเดิมและลงผลต่างราคาซื้อแทน</li>
 <li><b>ไม่เพิ่มจำนวน</b> ใช้ <code>qty = 0</code> ทุกใบ ไม่รับสินค้าเข้าและไม่หักยอดใบสั่งซื้อซ้ำ เพราะรับสินค้าไปแล้วที่ <code>310</code></li>
-<li><b>ส่วนลดท้ายบิล</b> ลงแยกบรรทัดตาม<a href="#purchase-base">หลักยอดใบซื้อ</a> ยอดศูนย์ไม่ลง</li>
-<li><b>คงเหลือเป็นศูนย์หรือติดลบ</b> ให้พักยอดไว้ตาม<a href="itemcalcindex.html#final-spec-rules">กฎข้อ 3.3</a></li>
+<li><b>ส่วนลดท้ายบิลและค่าบริการ</b> ลงแยกบรรทัดตาม<a href="#purchase-base">หลักยอดใบซื้อ</a> ยอดศูนย์ไม่ลง ตารางด้านล่างแสดงบิลที่มีแต่สินค้าคุมสต็อก</li>
+<li><b>คงเหลือเป็นศูนย์หรือติดลบ</b> ให้พักยอดไว้ตาม<a href="itemcalcindex.html#doc-rules">กฎข้อ 3.3</a> ถ้าใบ <code>315</code> ที่อ้างรวมหลายใบรับ ดู<a href="itemcalcindex.html#value-only-cases">ชั้นที่ใช้ปรับ</a></li>
 <li><b>ยังไม่มีเลขที่ใบกำกับภาษี</b> ให้พักภาษีตาม<a href="../flow/po.html#missing-tax-inv">กฎใบกำกับภาษีซื้อ</a></li>
 <li><b>ตัวอย่างตรวจ (วิธีเฉลี่ย)</b> คงเหลือ 10 ชิ้น มูลค่า 1,000.00 เพิ่มหนี้ก่อน VAT 50.00 VAT 3.50 ต้องได้ 10 ชิ้นเท่าเดิม มูลค่า 1,050.00 ทุนเฉลี่ย 105.00 และ Dr. สินค้า 50.00 + Dr. ภาษีซื้อ 3.50 = Cr. เจ้าหนี้ 53.50</li>
 </ul>
 <div class="bc-ref-table-wrap"><table><thead><tr><th>วิธีบันทึก</th><th>ชื่อรายการบัญชี</th><th>เดบิต</th><th>เครดิต</th></tr></thead><tbody>
-<tr><td>Periodic</td><td>ซื้อสินค้า / เพิ่มหนี้ซื้อ</td><td>total_before_vat + discount</td><td></td></tr>
-<tr><td>Perpetual (<code>cost_type</code> 0–4)</td><td>สินค้าคงเหลือ</td><td>total_before_vat + discount</td><td></td></tr>
-<tr><td>Perpetual (<code>cost_type = 5</code>)</td><td>ผลต่างราคาซื้อ (PPV · <code>GL Action 104</code>)</td><td>total_before_vat + discount</td><td></td></tr>
+<tr><td>Periodic</td><td>ซื้อสินค้า / เพิ่มหนี้ซื้อ</td><td>total_before_vat + discount + total_except_vat</td><td></td></tr>
+<tr><td>Perpetual (<code>cost_type</code> 0–4)</td><td>สินค้าคงเหลือ</td><td>total_before_vat + discount + total_except_vat</td><td></td></tr>
+<tr><td>Perpetual (<code>cost_type = 5</code>)</td><td>ผลต่างราคาซื้อ (PPV · <code>GL Action 104</code>)</td><td>total_before_vat + discount + total_except_vat</td><td></td></tr>
 <tr><td>ทั้งสองวิธี</td><td>ภาษีซื้อ</td><td>total_vat_value</td><td></td></tr>
 <tr><td>ทั้งสองวิธี</td><td>ส่วนลดรับจากการซื้อ</td><td></td><td>total_discount</td></tr>
 <tr><td>ทั้งสองวิธี</td><td>เจ้าหนี้การค้า</td><td></td><td>total_amount</td></tr>
@@ -10475,8 +10487,8 @@
 <div class="bc-ref-table-wrap"><table><thead><tr><th>Action</th><th>วิธีบันทึก</th><th>ชื่อรายการบัญชี</th><th>เดบิต</th><th>เครดิต</th><th>หมายเหตุ</th></tr></thead><tbody>
 <tr><td class="center">1</td><td>Perpetual</td><td>ขาดทุนจากสินค้าขาด / ค่าใช้จ่ายปรับปรุง</td><td>SUM(sum_of_cost)</td><td></td><td></td></tr>
 <tr><td class="center">2</td><td>Perpetual</td><td>สินค้าคงเหลือ / วัตถุดิบ</td><td></td><td>SUM(sum_of_cost)</td><td></td></tr>
-<tr><td class="center">104</td><td>Perpetual</td><td>ต้นทุนขาย/ผลต่างต้นทุน (PL · ลดเกินสต็อก / ตัดไม่ให้ต่ำกว่าศูนย์)</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>ถ้า PL &lt; 0 (ตัดไม่ให้ต่ำกว่าศูนย์): |SUM(profit_lost_cost_amount)|</td><td>Perpetual PL</td></tr>
-<tr><td class="center">105</td><td>Perpetual</td><td>สินค้าคงเหลือ (คู่ปรับยอดจาก PL / ตัดไม่ให้ต่ำกว่าศูนย์)</td><td>ถ้า PL &lt; 0 (ตัดไม่ให้ต่ำกว่าศูนย์): |SUM(profit_lost_cost_amount)|</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>Perpetual PL</td></tr>
+<tr><td class="center">104</td><td>Perpetual</td><td>ต้นทุนขาย/ผลต่างต้นทุน (PL · <a href="itemcalcindex.html#value-only-cases">ลดเกินมูลค่าที่เหลือ</a>)</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>ถ้า PL &lt; 0: |SUM(profit_lost_cost_amount)|</td><td>Perpetual PL</td></tr>
+<tr><td class="center">105</td><td>Perpetual</td><td>สินค้าคงเหลือ (คู่ปรับยอดจาก PL)</td><td>ถ้า PL &lt; 0: |SUM(profit_lost_cost_amount)|</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>Perpetual PL</td></tr>
 </tbody></table></div>
 <h4 id="gl-rule-IM"><code>IM</code> โอนสินค้าระหว่างคลัง (trans_flag = 72 ออก → 70 เข้า · glRule34)</h4>
 <p>คู่โอนหลักใช้ทุนของใบ <code>72</code> ส่วนคู่ปรับ 104/105 ลงเพิ่มเมื่อ <code>cost_by_wh = true</code> ใน 2 กรณี คือคลังปลายทางกำลังติดลบ หรือสินค้าทุนมาตรฐานที่สองคลังตั้งอัตราต่างกัน ดู<a href="../accounting/periodclose.html#transfer-gl">วิธีคิดและตัวอย่าง</a></p>
@@ -10514,15 +10526,15 @@
               <td>Dr. ซื้อสินค้า / ภาษีซื้อ<br />Cr. เจ้าหนี้การค้า (หรือเงินสด-ธนาคาร)</td>
               <td>Dr. สินค้าคงเหลือ / ภาษีซื้อ<br />Cr. เจ้าหนี้การค้า · <i>หากมี PL ลง 104/105</i></td>
               <td><code>1</code> (มูลค่าสินค้า), <code>2</code>, <code>18</code><br /><span class="gl-pill pl-new">104 / 105 (PL)</span></td>
-              <td><a href="#purchase-base"><code>total_before_vat + advance + discount</code></a><br /><code>profit_lost_cost_amount</code></td>
-            </tr>
-            <tr class="row-in" data-gl-group="buy">
-              <td><code>PI</code> (<code>310</code>) รับสินค้า</td>
+              <td><a href="#purchase-base"><code>total_before_vat + advance + discount + total_except_vat</code></a><br /><code>profit_lost_cost_amount</code></td>
+</tr>
+<tr class="row-in" data-gl-group="buy">
+<td><code>PI</code> (<code>310</code>) รับสินค้า</td>
               <td class="center"><code>glRule46</code></td>
               <td>Dr. ซื้อสินค้า / ภาษีซื้อยังไม่ถึงกำหนด<br />Cr. เจ้าหนี้ยังไม่ถึงกำหนดตั้งหนี้</td>
               <td>Dr. สินค้าคงเหลือ / ภาษีซื้อยังไม่ถึงกำหนด<br />Cr. เจ้าหนี้ยังไม่ถึงกำหนด · <i>หากมี PL ลง 104/105</i></td>
               <td><code>1</code>, <code>2</code>, <code>18</code><br /><span class="gl-pill pl-new">104 / 105 (PL)</span></td>
-              <td><a href="#purchase-base"><code>total_before_vat + advance + discount</code></a><br /><code>profit_lost_cost_amount</code></td>
+              <td><a href="#purchase-base"><code>total_before_vat + discount + total_except_vat</code></a><br /><code>profit_lost_cost_amount</code></td>
             </tr>
             <tr class="row-adj" data-gl-group="buy">
               <td><code>PA</code> (<code>14</code>) เพิ่มหนี้ซื้อ</td>
@@ -10530,7 +10542,7 @@
               <td>Dr. ซื้อสินค้า / ภาษีซื้อ<br />Cr. เจ้าหนี้การค้า</td>
               <td>Dr. สินค้าคงเหลือ / ภาษีซื้อ<br />Cr. เจ้าหนี้การค้า · <i>หากมี qty ปิดติดลบลง 104/105</i></td>
               <td><code>1</code>, <code>2</code>, <code>18</code><br /><span class="gl-pill pl-new">104 / 105 (PL)</span></td>
-              <td><code>total_before_vat</code><br />(ตัวอย่าง BC <code>inquiry_type 1,3</code> ปรับมูลค่าอย่างเดียว)</td>
+              <td><a href="#purchase-base"><code>total_before_vat + discount + total_except_vat</code></a><br />(ตัวอย่าง BC <code>inquiry_type 1,3</code> ปรับมูลค่าอย่างเดียว)</td>
             </tr>
             <tr class="row-out" data-gl-group="buy">
               <td><code>PT</code> (<code>16</code>) ส่งคืนซื้อ</td>
@@ -10725,9 +10737,9 @@
 <tr class="row-out"><td class="center">5</td><td class="center">5/1/70</td><td>IV7001-007</td><td>18</td><td>ลูกหนี้การค้า (แบบฝึกหัด B102)</td><td class="num">875.00</td><td></td><td></td></tr>
 <tr class="row-out"><td class="center"></td><td class="center"></td><td></td><td>1</td><td>รายได้จากการขายสินค้า</td><td></td><td class="num">875.00</td><td class="num">0.00</td></tr>
 <tr class="row-in"><td class="center">6</td><td class="center">7/1/70</td><td>PU7001-010</td><td>1 / 18</td><td>ซื้อสินค้า / เจ้าหนี้การค้า</td><td class="num">870.00</td><td class="num">870.00</td><td class="num">0.00</td></tr>
-<tr class="row-adj"><td class="center">JV</td><td class="center">31/1/70</td><td>JV-COGS-M2701</td><td>ปรับสิ้นเดือน</td><td>สินค้าคงเหลือปลายงวด</td><td class="num">580.00</td><td></td><td></td></tr>
+<tr class="row-adj"><td class="center">JV</td><td class="center">31/1/70</td><td>JV-COGS-M7001</td><td>ปรับสิ้นเดือน</td><td>สินค้าคงเหลือปลายงวด</td><td class="num">580.00</td><td></td><td></td></tr>
 <tr class="row-adj"><td class="center"></td><td class="center"></td><td></td><td></td><td>ต้นทุนขายจากการเปลี่ยนแปลงสินค้าคงเหลือ</td><td></td><td class="num">580.00</td><td class="num">580.00</td></tr>
-<tr class="row-adj"><td class="center">JVR</td><td class="center">1/2/70</td><td>JVR-COGS-M2701</td><td>กลับรายการ</td><td>ต้นทุนขายจากการเปลี่ยนแปลงสินค้าคงเหลือ</td><td class="num">580.00</td><td></td><td></td></tr>
+<tr class="row-adj"><td class="center">JVR</td><td class="center">1/2/70</td><td>JVR-COGS-M7001</td><td>กลับรายการ</td><td>ต้นทุนขายจากการเปลี่ยนแปลงสินค้าคงเหลือ</td><td class="num">580.00</td><td></td><td></td></tr>
 <tr class="row-adj"><td class="center"></td><td class="center"></td><td></td><td></td><td>สินค้าคงเหลือปลายงวด</td><td></td><td class="num">580.00</td><td class="num">0.00</td></tr>
 </tbody></table></div>
 <div class="gl-recon">
