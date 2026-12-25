@@ -601,7 +601,7 @@
   <div class="case-tags"><span class="tag-pill t-item">สินค้า: หลายหน่วยนับ (ทอนหน่วย)</span><span class="tag-pill t-cost">ต้นทุน: FIFO (1)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">รับคืนขาย (48)</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
   <p>
             มาม่า (<code>unit_type = 1</code>, <code>unit_cost = ซอง</code>) : <code>1 กล่อง = 60 ซอง</code>, <code>1 โหล = 12 ซอง</code>
-            · แปลงเป็น <code>base_qty</code> (ซอง) ทุกบรรทัดแล้วเฉลี่ยต่อซองแบบ <code>RoundHalfUp(มูลค่า ÷ ซอง, 2)</code> ต่อเนื่องทั้ง 14 บรรทัด
+            · แปลงเป็น <code>base_qty</code> (ซอง) ทุกบรรทัด จ่ายตามคิว FIFO ส่วนค่าเฉลี่ยคงเหลือใช้ <code>RoundHalfUp(มูลค่าคงเหลือ ÷ จำนวนซองคงเหลือ, 2)</code>
           </p>
   <aside class="ok" style="margin:6px 0">
     <strong>เทียบกับต้นทุนเฉลี่ย (<a href="itemcalcaveragecost.html#ex-3">ตัวอย่างที่ 3</a>) :</strong>
@@ -6673,7 +6673,7 @@
                 <tr>
                   <th colspan="4" class="center">รวมทั้งหมด (ทุกชั้น)</th>
                   <th class="num">66</th>
-                  <th class="num cost">154.25</th>
+                  <th class="num cost">เฉลี่ยคงเหลือ 154.25</th>
                   <th class="num">8,529.75</th>
                   <th class="num out">62</th>
                   <th class="num out">7,912.75</th>
@@ -6720,13 +6720,13 @@
             <td><code>14</code></td>
             <td class="adj">เพิ่มหนี้ซื้อ / ราคาผิด</td>
             <td class="center adj">+1</td>
-            <td>ในตัวอย่าง BC เมื่อ <code>inquiry_type IN (1, 3)</code> (<code>qty = 0</code>) บวกมูลค่าเข้า <b>ชั้นต้นทุนล่าสุด</b> ถ้าสต็อกเป็น 0 หรือติดลบ ให้พักยอดไว้รวมตอนรับเข้าตามกฎข้อ 3.3 · เมื่อเป็น <code>0</code> สร้างชั้นต้นทุนใหม่</td>
+            <td>ในตัวอย่าง BC เมื่อ <code>inquiry_type IN (1, 3)</code> (<code>qty = 0</code>) บวกมูลค่าเข้า <b>ชั้นต้นทุนล่าสุด</b> ถ้าสต็อกเป็น 0 หรือติดลบ ให้พักยอดไว้รวมตอนรับเข้าตามกฎข้อ 3.3 · เมื่อ <code>inquiry_type = 0</code> (มีจำนวน) สร้างชั้นต้นทุนใหม่</td>
           </tr>
           <tr class="row-out">
             <td><code>16</code>, <code>311</code></td>
             <td class="out">ส่งคืนสินค้าให้ผู้ขาย / ลดหนี้ซื้อ</td>
             <td class="center out">-1</td>
-            <td>ถ้ามีจำนวน ตัดออกจากคิว FIFO · ถ้าลดเฉพาะมูลค่า (<code>qty = 0</code>) หักจาก <b>ชั้นต้นทุนแรกสุด</b> ที่มีมูลค่าคงเหลือ ถ้าสต็อกเป็น 0 หรือติดลบ ให้พักยอดไว้รวมตอนรับเข้า</td>
+            <td>ถ้ามีจำนวน อ้างบิลซื้อให้ตัดชั้นของบิลที่อ้างก่อน ที่เหลือจึงตัดตามคิว FIFO · ถ้าลดเฉพาะมูลค่า (<code>qty = 0</code>) หักจาก <b>ชั้นต้นทุนแรกสุด</b> ที่มีมูลค่าคงเหลือ ถ้าสต็อกเป็น 0 หรือติดลบ ให้พักยอดไว้รวมตอนรับเข้า</td>
           </tr>
           <tr class="row-out">
             <td><code>44</code></td>
@@ -6828,14 +6828,14 @@
             <td><code>14</code></td>
             <td class="adj">เพิ่มหนี้ซื้อ / ราคาผิด</td>
             <td class="center adj">+1</td>
-            <td>ในตัวอย่าง BC เมื่อ <code>inquiry_type IN (1, 3)</code> (<code>qty = 0</code>) บวกมูลค่าเข้า <b>ชั้นต้นทุนล่าสุด</b> · เมื่อเป็น <code>0</code> สร้างชั้นต้นทุนใหม่</td>
+            <td>ในตัวอย่าง BC เมื่อ <code>inquiry_type IN (1, 3)</code> (<code>qty = 0</code>) บวกมูลค่าเข้า <b>ชั้นต้นทุนล่าสุด</b> · เมื่อ <code>inquiry_type = 0</code> (มีจำนวน) สร้างชั้นต้นทุนใหม่</td>
           </tr>
           <tr class="row-out">
             <td><strong>ส่งคืน / ลดหนี้ซื้อ</strong></td>
             <td><code>16</code>, <code>311</code></td>
             <td class="out">ส่งคืนสินค้าให้ผู้ขาย, ส่งคืนจากการรับ</td>
             <td class="center out">-1</td>
-            <td>ในตัวอย่าง BC เมื่อ <code>inquiry_type IN (1, 3)</code> (<code>qty = 0</code>) หักมูลค่าจาก <b>ชั้นต้นทุนแรกสุด</b> · เมื่อมีจำนวน ตัดออกจากคิว FIFO</td>
+            <td>ในตัวอย่าง BC เมื่อ <code>inquiry_type IN (1, 3)</code> (<code>qty = 0</code>) หักมูลค่าจาก <b>ชั้นต้นทุนแรกสุด</b> · เมื่อมีจำนวน อ้างบิลซื้อให้ตัดชั้นของบิลที่อ้างก่อน ที่เหลือจึงตัดตามคิว FIFO</td>
           </tr>
           <tr class="row-out">
             <td><strong>ขายสินค้า</strong></td>
