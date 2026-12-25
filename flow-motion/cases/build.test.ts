@@ -2,13 +2,14 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { JOBS } from "../flows/cases.ts";
+import { buildFlow as buildOwner, FIRST_VARIANT, JOBS, readSelection } from "../flows/cases.ts";
 import { cashStations, findStation } from "../lib/layout.ts";
 import { baht, formatBaht } from "../lib/money.ts";
 import { goodsBoxes, goodsPose, goodsTrips, paperPose } from "../lib/motion.ts";
 import { sideTotal, tileValue } from "../lib/results.ts";
 import { playLength } from "../lib/reveal.ts";
 import { buildFlow } from "./build.ts";
+import { caseFacts, ownerFacts } from "./facts.ts";
 import { DRIVE } from "./goods.ts";
 import type { Mode, UseCase, Value } from "./read.ts";
 import { readCaseHash, SYSTEMS } from "./systems.ts";
@@ -139,3 +140,26 @@ for (const [id, { page }] of Object.entries(SYSTEMS)) {
     });
   }
 }
+
+test("ทุกขั้นมีใจความสั้นให้อ่านที่ฝั่งผลลัพธ์ และฉากของเจ้าของไม่มีตัวเลขที่เรื่องไม่ได้บอก", () => {
+  const figures = (text: string) => (text.match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map((item) => Number(item.replaceAll(",", "")));
+  for (const [system, { page }] of Object.entries(SYSTEMS)) {
+    for (const source of load(page)) {
+      for (const example of source.examples) {
+        const flows = !example.scene ? [buildFlow(system as SystemId, source, example, "perpetual")]
+          : (example.scene === "cost/average" ? Object.keys(JOBS.cost.kinds).map((kind) => `cost/${kind}`) : [example.scene])
+            .map((scene) => buildOwner(readSelection(`#${scene}`), FIRST_VARIANT));
+        for (const flow of flows) {
+          const facts = example.scene ? ownerFacts(flow) : caseFacts(example);
+          assert.equal(facts.length, flow.steps.length, flow.id);
+          facts.forEach((fact, index) => assert.ok(fact, `${example.id} ${flow.id} ขั้น ${index + 1} ไม่มีใจความ`));
+          if (!example.scene) continue;
+          const known = new Set([6, ...figures(example.story), ...flow.steps.flatMap((step, index) => [
+            ...figures(step.what), ...(step.gl ?? []).map(({ amount }) => Number(amount) / 100),
+            ...flow.tiles.map((tile) => Number(tileValue(flow, tile, index + 1)) / (tile.unit.startsWith("บาท") ? 100 : 1))])]);
+          facts.forEach((fact, index) => figures(fact.replace(/L\d/g, "")).forEach((value) => assert.ok(known.has(value), `${flow.id} ขั้น ${index + 1}: ${value}`)));
+        }
+      }
+    }
+  }
+});

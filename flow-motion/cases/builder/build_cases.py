@@ -31,6 +31,7 @@ MAPPING = HERE / "mapping.md"
 TEXTS = HERE / "case_texts.txt"  # the "when" sentences and the open questions, editable
 ROW_NOTES = HERE / "row_notes.tsv"  # which accounting notes a table row shows
 SNAPSHOT = HERE / "cards.html"  # the cards as they were before the merge
+FACTS = HERE / "step_facts.tsv"  # one short line per step: what the document says
 TITLES = HERE / "case_titles.tsv"
 # Top-20 reasons of the old list that described behaviour the guides do not allow
 TOP_REASON = {
@@ -988,6 +989,39 @@ def computed(case, m):
     return any(mv is not None and mv.get("balance") is None for mv in moves)
 
 
+def figures(text):
+    """The numbers in a text, written one way: 1,070.00 and 1070 are the same figure."""
+    return {str(Decimal(x.replace(",", "")).normalize()) for x in re.findall(r"\d[\d,]*(?:\.\d+)?", text)}
+
+
+def load_facts():
+    """{(example number, step number): line}"""
+    out = {}
+    for line in FACTS.read_text(encoding="utf-8").splitlines():
+        if line and not line.startswith("#"):
+            number, step, fact = line.split("\t")
+            need((number, int(step)) not in out, "step_facts", f"{number} step {step} is listed twice")
+            out[number, int(step)] = fact
+    return out
+
+
+FACT = {}
+FACT_USED = set()
+
+
+def fact_of(case, n):
+    key = (case["number"], n + 1)
+    if case["number"] in DROPPED:
+        return ""
+    fact = FACT.get(key, "").strip()
+    need(fact, case["number"], f"step_facts.tsv has no line for step {n + 1}")
+    need(len(fact) <= 46, case["number"], f"step {n + 1}: the fact is longer than 46 characters")
+    unknown = figures(fact) - figures(json.dumps(case["raw"], ensure_ascii=False, default=str))
+    need(not unknown, case["number"], f"step {n + 1}: the fact has figures that are not in the case: {sorted(unknown)}")
+    FACT_USED.add(key)
+    return esc(fact, case["number"])
+
+
 def step_data(case):
     """Everything the player shows, from the same normalised values as the table."""
     steps, w = case["raw"]["steps"], case["number"]
@@ -1020,7 +1054,7 @@ def step_data(case):
             row.append(tile_step(m, m["rows"][n], previous, m["key"] in (s.get("moves") or {})))
         name = esc(s["doc_name"], w)
         out.append({"meta": f'{fmt_date(s["date"], w)} · {doc_label(s["doc_no"], w)}', "name": name,
-                    "plain": plain(name), "detail": esc(s["detail"], w) if s["detail"] else "",
+                    "plain": plain(name), "says": fact_of(case, n), "detail": esc(s["detail"], w) if s["detail"] else "",
                     "state": state, "badge": badge, "post": post, "t": row})
     return {"tiles": tiles, "steps": out}
 
@@ -1569,6 +1603,7 @@ def main(argv):
         exact, parts = load_row_notes()
         ROW_NOTE.update(exact)
         NOTE_PART.update(parts)
+        FACT.update(load_facts())
         cases, excluded = load_cases(load_mapping(), cards)
         total = Counter(i for c in cases for i in c["ids"])
         seq, examples = Counter(), {}
@@ -1603,6 +1638,8 @@ def main(argv):
         print(f"cases={len(cards)} examples={len(cases)} excluded={len(excluded)}")
         stale = sorted(set(ROW_NOTE) - NOTE_USED)
         need(not stale, "row_notes", f"lines that match no note: {stale[:5]}")
+        extra = sorted(set(FACT) - FACT_USED)
+        need(not extra, "step_facts", f"lines that match no step: {extra[:5]}")
         print("stray brackets removed from:", [t[-60:] for t in STRAY] or "none")
         if out is None:
             counts = {p: len(v) for p, v in lines.items()}

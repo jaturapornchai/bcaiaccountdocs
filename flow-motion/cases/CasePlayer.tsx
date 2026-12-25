@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { buildFlow } from "./build.ts";
+import { caseFacts, ownerFacts } from "./facts.ts";
 import type { Example, Mode, UseCase } from "./read.ts";
 import { loadCases, SYSTEMS } from "./systems.ts";
 import type { SystemId } from "./systems.ts";
@@ -127,7 +128,7 @@ export function CasePlayer({ system, id, example: number, sounds, voices }: Play
   // กรณีที่ตรงกับฉากของเจ้าของคู่มือ ใช้ภาพและเสียงของเขาในหน้าแบบเดียวกัน ฉากต้นทุนเลือกดูได้ทั้ง 6 วิธี
   if (example.scene) {
     return <FlowPlayer key={example.id} sounds={sounds} voices={voices}
-      view={{ ...parts, scene: example.scene, choose: example.scene === "cost/average", story: example.story }} />;
+      view={{ ...parts, scene: example.scene, choose: example.scene === "cost/average", story: example.story, facts: ownerFacts }} />;
   }
   return <Player system={system} source={source} example={example} mode={mode} {...parts} />;
 }
@@ -157,6 +158,8 @@ function Onward({ cases, source, example }: { cases: UseCase[]; source: UseCase;
 
 function Player({ system, source, example, mode, brand, picker, after }: CaseProps & { mode: Mode; brand: ReactNode; picker: ReactNode; after: ReactNode }) {
   const flow = useMemo(() => buildFlow(system, source, example, mode), [system, source, example, mode]);
+  const facts = useMemo(() => caseFacts(example), [example]);
+  const names = useMemo(() => example.steps.map(({ name }) => name), [example]);
   const { motion, stopped, setMotion } = useMotion();
   const [theme, setTheme] = useDocsTheme();
   const { position, phase, beat, last, auto, show, setAuto, clock, paused, setPaused, playing } = useStepPlayer({ flow, motion, hold: false, onStep: nothing });
@@ -220,7 +223,7 @@ function Player({ system, source, example, mode, brand, picker, after }: CasePro
             after={after} />
         </section>
         <CalcSheet step={flow.steps[position - 1]} reveal={reveal} hidden={phase === "moving"} />
-        <ResultPanel flow={flow} reveal={reveal} onPick={nothing} />
+        <ResultPanel flow={flow} reveal={reveal} onPick={nothing} documents={{ position, facts, names, story: example.story }} />
         <ValueFlight flow={flow} reveal={reveal} spots={spots} />
       </div>
     </main>

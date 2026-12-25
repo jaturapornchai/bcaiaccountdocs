@@ -133,7 +133,7 @@ const TURN = Math.PI / 5;
 const NO_FILES = "ยังไม่มีไฟล์เสียง สร้างได้ด้วยคำสั่ง npm run sounds";
 
 /** เปิดเป็นหน้าของกรณีใช้งานหนึ่งกรณี: ฉากกำหนดไว้แล้ว ใช้หัวข้อ เรื่องย่อ และตัวเลือกของกรณีนั้น */
-interface CaseView extends FixedScene { brand: ReactNode; picker: ReactNode; story: string; after: ReactNode }
+interface CaseView extends FixedScene { brand: ReactNode; picker: ReactNode; story: string; after: ReactNode; facts: (flow: Flow) => string[] }
 
 export function FlowPlayer({ sounds, voices, view: caseView }: { sounds: SoundName[]; voices: string[]; view?: CaseView }) {
   const [voiceOn, setVoiceOn] = useSavedSwitch("bc-flow-voice");
@@ -239,7 +239,8 @@ export function FlowPlayer({ sounds, voices, view: caseView }: { sounds: SoundNa
             after={caseView?.after} />
         </section>
         <CalcSheet step={flow.steps[position - 1]} reveal={reveal} hidden={phase === "moving"} />
-        <ResultPanel flow={flow} reveal={reveal} onPick={(tile) => say([tileLine(tile)])} />
+        <ResultPanel flow={flow} reveal={reveal} onPick={(tile) => say([tileLine(tile)])}
+          documents={caseView && { position, facts: caseView.facts(flow), story: caseView.story }} />
         <ValueFlight flow={flow} reveal={reveal} spots={spots} />
       </div>
     </main>

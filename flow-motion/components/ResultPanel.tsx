@@ -27,7 +27,7 @@ function TileCard({ flow, tile, reveal, onPick }: TileProps) {
       <span className="tile-label">{tile.label}</span>
       <span className="tile-value">
         {changed && <i key={reveal.position} aria-hidden="true">{change > 0n ? "▲" : "▼"}</i>}
-        <b>{showAmount(tile, shown)}</b> <small>{tile.unit}</small>
+        <b>{showAmount(tile, shown)}</b> <small>{tile.unit}</small>{changed && <em className="tile-delta">{showChange(tile, change)}</em>}
       </span>
       <span className="tile-change">
         {changed ? `เดิม ${showAmount(tile, value - change)} ${change > 0n ? "เพิ่ม" : "ลด"} ${showAmount(tile, change > 0n ? change : -change)}` : tile.hint}
@@ -137,7 +137,7 @@ function Accounting({ flow, step, reveal }: { flow: Flow; step: Step | undefined
 }
 
 /** ยอดสะสมทุกขั้นในตารางเดียว ขั้นที่ยังไม่ถึงเว้นว่างไว้ ถ้ายาวกว่าที่ว่าง ตารางเลื่อนตามขั้นปัจจุบันเอง */
-function History({ flow, reveal }: { flow: Flow; reveal: Reveal }) {
+function History({ flow, reveal, facts }: { flow: Flow; reveal: Reveal; facts?: string[] }) {
   const tiles = flow.tiles.filter((tile) => tile.column);
   const settled = reveal.seen("history") ? reveal.position : reveal.position - 1;
   const table = useRef<HTMLTableElement>(null);
@@ -157,7 +157,7 @@ function History({ flow, reveal }: { flow: Flow; reveal: Reveal }) {
           return (
             <tr key={step.id} data-state={position === settled ? "now" : position < settled ? "done" : "next"}
               data-quiet={tiles.every((tile) => tileChange(flow, tile, position) === 0n)}>
-              <th scope="row">{step.title}{step.doc && <code title={`รหัสเอกสาร trans_flag ${step.doc.flag}`}> {step.doc.flag}</code>}</th>
+              <th scope="row">{step.title}{facts ? <small>{facts[index]}</small> : step.doc && <code title={`รหัสเอกสาร trans_flag ${step.doc.flag}`}> {step.doc.flag}</code>}</th>
               {tiles.map((tile) => (
                 <td key={tile.label}>{position <= settled ? showAmount(tile, tileValue(flow, tile, position)) : ""}</td>
               ))}
@@ -180,7 +180,34 @@ function entryHeading(step: Step | undefined): string {
   return `รายการบัญชี${step ? `ของขั้น${step.title}` : ""}`;
 }
 
-export function ResultPanel({ flow, reveal, onPick }: Omit<TileProps, "tile">) {
+/** ข้อความเต็มที่ต่างจากใจความแค่คำว่า "จำนวน" ไม่ต้องแสดงซ้ำ */
+const plain = (text: string) => text.replace(/จำนวน|เงิน|สินค้า|[\s=@]|ชิ้นละ/g, "");
+
+/** คำอธิบายของขั้นที่เลือกอยู่ อยู่บนสุดของฝั่งผลลัพธ์ จึงอ่านไล่ลงมาได้ทางเดียว ไม่ต้องมองซ้ายขวาสลับกัน */
+function ThisDocument({ flow, position, facts, names, story }: CaseDocuments & { flow: Flow }) {
+  const step = flow.steps[position - 1];
+  if (!step) return <section className="this-doc" data-start="true"><h2>เรื่องย่อ</h2><p className="story">{story}</p></section>;
+  const still = !step.checks && !step.compare && flow.tiles.every((tile) => tileChange(flow, tile, position) === 0n);
+  return (
+    <section className="this-doc" aria-label="เอกสารขั้นนี้" aria-live="polite">
+      <h2><small>ขั้นที่ {position} จาก {flow.steps.length}</small> {names?.[position - 1] ?? step.title} {step.menu && (names ? <small>{step.menu}</small> : <a href={step.manual}>{step.menu}</a>)}</h2>
+      <p className="fact">{facts[position - 1]}</p>
+      {plain(step.what) !== plain(facts[position - 1]) && <p>{step.what}</p>}
+      {(still || step.why) && <p className="why">{still && <b>ยอดยังไม่เปลี่ยน </b>}{step.why}</p>}
+    </section>
+  );
+}
+
+/** แสดงในหน้าของกรณีใช้งาน: ขั้นที่เลือกอยู่ และใจความสั้นของทุกขั้น */
+interface CaseDocuments {
+  position: number;
+  facts: string[];
+  /** ชื่อเอกสารเต็ม ถ้าไม่ใส่ใช้ชื่อย่อของขั้น */
+  names?: string[];
+  story: string;
+}
+
+export function ResultPanel({ flow, reveal, onPick, documents }: Omit<TileProps, "tile"> & { documents?: CaseDocuments }) {
   const step = flow.steps[reveal.position - 1];
   const panel = useRef<HTMLElement>(null);
   // จอเตี้ยฝั่งนี้ยาวกว่าจอ เลื่อนตามจุดที่กำลังเผยเอง
@@ -191,19 +218,20 @@ export function ResultPanel({ flow, reveal, onPick }: Omit<TileProps, "tile">) {
   }, [reveal.live, reveal.cue]);
   return (
     <aside ref={panel} className="results" aria-label="ผลลัพธ์" data-spot={reveal.cue?.kind}>
+      {documents && <ThisDocument flow={flow} {...documents} />}
       <section className="summary">
         <h2>{tilesHeading(flow, step, reveal)}</h2>
         <Balances flow={flow} reveal={reveal} onPick={onPick} />
       </section>
       <section className="past">
         <h2>เอกสารและยอดทุกขั้น</h2>
-        <div className="history-box"><History flow={flow} reveal={reveal} /></div>
+        <div className="history-box"><History flow={flow} reveal={reveal} facts={documents?.facts} /></div>
       </section>
       <section className="entry">
         <h2>{entryHeading(step)}</h2>
         <Accounting flow={flow} step={step} reveal={reveal} />
       </section>
-      <p className="note">{flow.example}{flow.steps.some((item) => item.doc) && <> · เลขท้ายชื่อขั้นคือรหัสเอกสาร <code>trans_flag</code></>}</p>
+      <p className="note">{flow.example}{!documents && flow.steps.some((item) => item.doc) && <> · เลขท้ายชื่อขั้นคือรหัสเอกสาร <code>trans_flag</code></>}</p>
     </aside>
   );
 }

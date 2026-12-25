@@ -10,6 +10,8 @@ export interface CaseStep {
   doc: string;
   name: string;
   detail: string;
+  /** ใจความสั้นของเอกสาร เช่น ขอซื้อ 10 ชิ้น */
+  says: string;
   note: string;
   /** null = ขั้นนี้ไม่ลงบัญชีในวิธีนั้น */
   lines: Record<Mode, Line[] | null>;
@@ -31,7 +33,7 @@ export interface Example {
 export interface UseCase { id: string; title: string; when: string; care: string[]; examples: Example[] }
 
 interface RawTile { v: string; n: string | null }
-interface RawStep { meta: string; plain: string; detail: string; post: string; t: RawTile[] }
+interface RawStep { meta: string; plain: string; says: string; detail: string; post: string; t: RawTile[] }
 interface RawCase { tiles: { label: string; unit: string }[]; steps: RawStep[] }
 
 const NAMED: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', nbsp: " ", "#39": "'", "#x27": "'" };
@@ -92,7 +94,7 @@ function readExample(html: string, id: string, raw: RawCase): Example {
     steps: steps.map((step) => {
       const [date, ...doc] = text(step.meta).split("·");
       return {
-        date: date.trim(), doc: doc.join("·").trim(), name: text(step.plain), detail: text(step.detail),
+        date: date.trim(), doc: doc.join("·").trim(), name: text(step.plain), detail: text(step.detail), says: text(step.says),
         note: text(/<p class="fc-note">(.*?)<\/p>/s.exec(step.post)?.[1] ?? ""),
         ...readPost(step.post, `${id} ${step.meta}`), values: step.t.map(readValue),
       };
