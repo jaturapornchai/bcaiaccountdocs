@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ระบบเจ้าหนี้และลูกหนี้ (AP &amp; AR) | BC Ai Account</title>
-  <meta name="description" content="ขั้นตอนจัดการเจ้าหนี้ (AP) และลูกหนี้ (AR) ใน BC Ai Account ตั้งหนี้อื่นๆ เพิ่มหนี้ ลดหนี้ วางบิล จ่ายชำระ-รับชำระ และยกเลิกเอกสาร">
+  <meta name="description" content="ขั้นตอนจัดการเจ้าหนี้ (AP) และลูกหนี้ (AR) ใน BC Ai Account ตั้งหนี้อื่นๆ เพิ่มหนี้ ลดหนี้ วางบิล (เมื่อเปิดใช้) จ่ายชำระ-รับชำระ และยกเลิกตั้งหนี้อื่น">
   <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/global.css">
 </head>
-<body class="flow-page" id="top">
+<body class="flow-page flow-doc" id="top">
   <nav class="docs-path" aria-label="ตำแหน่งในคู่มือ">
     <a href="../index.html">คู่มือทั้งหมด</a><span aria-hidden="true">/</span>
     <a href="index.html">ภาพรวมขั้นตอนระบบ</a><span aria-hidden="true">/</span>
@@ -20,19 +20,19 @@
       <button id="print" type="button" onclick="window.print()">พิมพ์คู่มือ</button>
     </div>
     <h1>ขั้นตอนระบบเจ้าหนี้และลูกหนี้ (AP &amp; AR)</h1>
-    <p>จัดการหนี้การค้าและหนี้อื่นๆ ที่ไม่ได้ซื้อ-ขายสินค้าเป็นชิ้น ตั้งแต่ตั้งหนี้ เพิ่ม/ลดหนี้ วางบิล ไปจนถึงจ่ายชำระหนี้เจ้าหนี้และรับชำระหนี้ลูกหนี้</p>
+    <p>จัดการหนี้การค้าและหนี้อื่นๆ ที่ไม่ได้ซื้อ-ขายสินค้าเป็นชิ้น ตั้งแต่ตั้งหนี้ เพิ่ม/ลดหนี้ วางบิล (เมื่อเปิดใช้) ไปจนถึงจ่ายชำระหนี้เจ้าหนี้และรับชำระหนี้ลูกหนี้ · ดูรหัส <code>trans_flag</code> ที่ <a href="../index.html#trans-flags">ตารางรหัสเอกสารมาตรฐาน</a></p>
 
     <nav class="flow-diagram" aria-label="แผนภาพขั้นตอน AP และ AR">
       <div class="flow-nodes">
         <a class="flow-node" href="#ap-debt"><span class="flow-node-num">1</span><span>ตั้ง/เพิ่ม/ลดหนี้เจ้าหนี้<small>5010 · 5012 · 5013</small></span></a>
         <span class="flow-arrow" aria-hidden="true">→</span>
-        <a class="flow-node" href="#ap-pay"><span class="flow-node-num">2</span><span>วางบิล &amp; จ่ายเจ้าหนี้<small>5014 → 5016</small></span></a>
+        <a class="flow-node" href="#ap-pay"><span class="flow-node-num">2</span><span>จ่ายเจ้าหนี้<small>5014 (ถ้าเปิดใช้) → 5016</small></span></a>
         <span class="flow-arrow" aria-hidden="true">→</span>
         <a class="flow-node" href="#ar-debt"><span class="flow-node-num">3</span><span>ตั้ง/เพิ่ม/ลดหนี้ลูกหนี้<small>6016 · 6019 · 6020</small></span></a>
         <span class="flow-arrow" aria-hidden="true">→</span>
-        <a class="flow-node" href="#ar-collect"><span class="flow-node-num">4</span><span>วางบิล &amp; รับเงินลูกหนี้<small>6021 → 6023</small></span></a>
+        <a class="flow-node" href="#ar-collect"><span class="flow-node-num">4</span><span>รับเงินลูกหนี้<small>6021 (ถ้าเปิดใช้) → 6023</small></span></a>
         <span class="flow-arrow" aria-hidden="true">→</span>
-        <a class="flow-node" href="#cancel"><span class="flow-node-num">5</span><span>ยกเลิกเอกสาร<small>5019–5023 · 6028–6032</small></span></a>
+        <a class="flow-node" href="#cancel"><span class="flow-node-num">5</span><span>ยกเลิกตั้งหนี้อื่น<small>5019 · 6028</small></span></a>
       </div>
     </nav>
   </header>
@@ -49,17 +49,18 @@
         <div class="fx-row">
           <span class="fx fx-doc">เอกสาร: COB-… (5010) / CDO-… (5012)</span>
           <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
-          <span class="fx fx-warn">หนี้เจ้าหนี้ + (รอวางบิลที่ 5014)</span>
-          <span class="fx fx-gl">GL + ภาษีซื้อ</span>
+          <span class="fx fx-warn">หนี้เจ้าหนี้ +</span>
+          <span class="fx fx-gl">รอตรวจ GL (เมื่อเปิดโอน)</span>
         </div>
-        <p>เปิด <b>5010</b> (ตั้งหนี้ใหม่) หรือ <b>5012</b> (เพิ่มหนี้) กด <b>เพิ่มใหม่</b> เลือกเจ้าหนี้ กรอกรหัสค่าใช้จ่าย จำนวนเงิน และ VAT 7% แล้วกด <b>บันทึก</b> ยอดหนี้จะไปรอให้ดึงในหน้า <b>5014</b> ทันที</p>
+        <p>เปิด <b>5010</b> (ตั้งหนี้ใหม่) หรือ <b>5012</b> (เพิ่มหนี้) กด <b>เพิ่มใหม่</b> เลือกเจ้าหนี้ กรอกรหัสค่าใช้จ่ายและจำนวนเงิน แล้วกด <b>บันทึก</b> ยอดหนี้จะแสดงเป็นเอกสารค้างชำระสำหรับดึงไปจ่ายที่ <b>5016</b> (หรือดึงรวมที่ <b>5014</b> เมื่อเปิดใช้ใบรับวางบิล)</p>
+        <p class="hint"><b>หมายเหตุภาษีซื้อ:</b> คู่มือหลักกำหนดกฎการพักภาษีซื้อไว้ที่บัญชี <code>1152-00</code> เฉพาะฝั่ง<b>ซื้อสินค้า</b>เมื่อปิดตัวเลือกป้อนเลขที่ใบกำกับภาษีทุกครั้ง (<a href="po.html#missing-tax-inv">flow/po.html#missing-tax-inv</a>) และยังไม่ได้ระบุจังหวะรับรู้หรือคู่บัญชีภาษีสำหรับ <code>5010</code>/<code>5012</code>/<code>5013</code></p>
 
         <h3><span class="menu">5013</span> ลดหนี้อื่นๆ (เจ้าหนี้)</h3>
         <div class="fx-row">
           <span class="fx fx-doc">เอกสาร: CCO-…</span>
           <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
           <span class="fx fx-in">หนี้เจ้าหนี้ -</span>
-          <span class="fx fx-gl">GL + ลดภาษีซื้อ</span>
+          <span class="fx fx-gl">รอตรวจ GL (เมื่อเปิดโอน)</span>
         </div>
         <p>เมื่อเจ้าหนี้ส่งใบลดหนี้ค่าบริการมาให้ เปิด <b>5013</b> เลือกเจ้าหนี้และรายการค่าใช้จ่าย เพื่อลดยอดหนี้คงค้างของเจ้าหนี้รายนั้น</p>
       </div>
@@ -68,20 +69,25 @@
     <section class="chapter" id="ap-pay" aria-labelledby="ap-pay-heading">
       <div>
         <span class="step">ฝั่งเจ้าหนี้ 02</span>
-        <h2 id="ap-pay-heading">รับวางบิลและจ่ายชำระหนี้ (เจ้าหนี้)</h2>
+        <h2 id="ap-pay-heading">รับวางบิล (เมื่อเปิดใช้) และจ่ายชำระหนี้ (เจ้าหนี้)</h2>
       </div>
       <div>
-        <h3><span class="menu">5014</span> ใบรับวางบิล (เจ้าหนี้) → <span class="menu">5016</span> จ่ายชำระหนี้ (เจ้าหนี้)</h3>
+        <h3><span class="menu">5014</span> ใบรับวางบิล (เจ้าหนี้) — ใช้เมื่อเปิดตัวเลือกอ้างอิงวางบิล</h3>
         <div class="fx-row">
-          <span class="fx fx-doc">เอกสาร: DD-… (5014) → DE-… (5016)</span>
+          <span class="fx fx-doc">เอกสาร: DD-…</span>
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-zero">หนี้เจ้าหนี้: รวมบิลรอจ่าย</span>
+        </div>
+        <p>ตรวจตัวเลือก <b>จ่ายชำระหนี้อ้างอิงวางบิลทุกครั้ง</b> (ดู <a href="po.html#pay">ขั้นตอนชำระเงินฝั่งซื้อ</a>) หาก<b>เปิดตัวเลือก</b> ต้องรวบรวมบิลค้างชำระ (<code>PU-…</code>, <code>COB-…</code>, <code>CDO-…</code>) ที่ <b>5014</b> ก่อนจ่ายทุกครั้ง หาก<b>ปิดตัวเลือก</b> สามารถข้ามขั้นนี้ไปจ่ายจากบิลค้างชำระใน <b>5016</b> โดยตรงได้</p>
+
+        <h3><span class="menu">5016</span> จ่ายชำระหนี้ (เจ้าหนี้)</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: DE-…</span>
           <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
           <span class="fx fx-in">หนี้เจ้าหนี้ - (ล้างยอดค้าง)</span>
-          <span class="fx fx-gl">GL: ล้างเจ้าหนี้ / ออกเงิน (9004)</span>
+          <span class="fx fx-gl">รอตรวจ GL (เมื่อเปิดโอน)</span>
         </div>
-        <ol>
-          <li><b>รวบรวมบิลรอจ่าย (<span class="menu">5014</span>):</b> เลือกเจ้าหนี้ กด <b>ดึงเอกสารค้างชำระ</b> (ดึงได้ทั้งบิลซื้อสินค้า <code>PU-…</code> และตั้งหนี้อื่นๆ <code>COB-…</code>/<code>CDO-…</code>) แล้วบันทึกใบรับวางบิล</li>
-          <li><b>จ่ายชำระหนี้ (<span class="menu">5016</span>):</b> เลือกเจ้าหนี้ ดึงใบรับวางบิล (หรือบิลค้างชำระโดยตรง) ระบุช่องทางจ่ายเงินในแท็บ <b>การรับ/จ่ายชำระเงิน</b> (เงินสด/โอน/เช็ค) ให้ครบตามยอด แล้วกด <b>บันทึก</b> หนี้ค้างจะหมดจากหน้า 5014 และลงบัญชีใน 9004</li>
-        </ol>
+        <p>เลือกเจ้าหนี้ ดึงใบรับวางบิล (ถ้าเปิดตัวเลือก) หรือกด <b>ดึงเอกสารค้างชำระ</b> โดยตรง (ถ้าปิดตัวเลือก) ระบุช่องทางจ่ายเงินในแท็บ <b>การรับ/จ่ายชำระเงิน</b> (เงินสด/โอน/เช็ค) ให้ครบตามยอด แล้วกด <b>บันทึก</b> หนี้ค้างจะลดลงตามยอดที่จัดสรร เมื่อเปิดโอน GL ระบบสร้างรายการ<b>รอตรวจสอบ</b> (โหมด Batch หรือ Automatic) และจะมีผลในบัญชีแยกประเภทหรืองบทดลองหลัง<b>ผ่านรายการ (Post GL)</b> แล้วเท่านั้น ดู <a href="../accounting/periodclose.html#gl-processing">ขั้นตอน GL</a></p>
       </div>
     </section>
 
@@ -96,17 +102,18 @@
         <div class="fx-row">
           <span class="fx fx-doc">เอกสาร: AOB-… (6016) / ADO-… (6019)</span>
           <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
-          <span class="fx fx-warn">หนี้ลูกหนี้ + (รอวางบิลที่ 6021)</span>
-          <span class="fx fx-gl">GL + ภาษีขาย</span>
+          <span class="fx fx-warn">หนี้ลูกหนี้ +</span>
+          <span class="fx fx-gl">รอตรวจ GL (เมื่อเปิดโอน)</span>
         </div>
-        <p>เปิด <b>6016</b> หรือ <b>6019</b> กด <b>เพิ่มใหม่</b> เลือกลูกหนี้/ลูกค้า กรอกรหัสรายได้ จำนวนเงิน และ VAT 7% แล้วกด <b>บันทึก</b> ยอดหนี้จะไปปรากฏในหน้า <b>6021</b></p>
+        <p>เปิด <b>6016</b> หรือ <b>6019</b> กด <b>เพิ่มใหม่</b> เลือกลูกหนี้/ลูกค้า กรอกรหัสรายได้และจำนวนเงิน แล้วกด <b>บันทึก</b> ยอดหนี้จะแสดงเป็นเอกสารค้างชำระสำหรับดึงไปรับชำระที่ <b>6023</b> (หรือดึงรวมที่ <b>6021</b> เมื่อเปิดใช้ใบวางบิล)</p>
+        <p class="hint"><b>หมายเหตุภาษีขาย:</b> คู่มือหลักระบุว่าภาษีขายงานบริการรับรู้เมื่อรับชำระ (<a href="../accounting/periodclose.html#ex-4-2">accounting/periodclose.html#ex-4-2</a> และ <a href="so.html#service-partial-vat">flow/so.html#service-partial-vat</a>) และยังไม่ได้ระบุจังหวะรับรู้หรือคู่บัญชีภาษีขายที่เอกสาร <code>6016</code>/<code>6019</code>/<code>6020</code></p>
 
         <h3><span class="menu">6020</span> ลดหนี้อื่นๆ (ลูกหนี้)</h3>
         <div class="fx-row">
           <span class="fx fx-doc">เอกสาร: ACO-…</span>
           <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
           <span class="fx fx-in">หนี้ลูกหนี้ -</span>
-          <span class="fx fx-gl">GL + ลดภาษีขาย</span>
+          <span class="fx fx-gl">รอตรวจ GL (เมื่อเปิดโอน)</span>
         </div>
         <p>เมื่อออกใบลดหนี้ค่าบริการให้ลูกค้า เปิด <b>6020</b> เลือกลูกหนี้และรายการรายได้ เพื่อลดยอดหนี้ลูกหนี้</p>
       </div>
@@ -115,60 +122,69 @@
     <section class="chapter" id="ar-collect" aria-labelledby="ar-collect-heading">
       <div>
         <span class="step">ฝั่งลูกหนี้ 04</span>
-        <h2 id="ar-collect-heading">วางบิลและรับชำระหนี้ (ลูกหนี้)</h2>
+        <h2 id="ar-collect-heading">วางบิล (เมื่อเปิดใช้) และรับชำระหนี้ (ลูกหนี้)</h2>
       </div>
       <div>
-        <h3><span class="menu">6021</span> ใบวางบิล (ลูกหนี้) → <span class="menu">6023</span> รับชำระหนี้/ออกใบเสร็จรับเงิน</h3>
+        <h3><span class="menu">6021</span> ใบวางบิล (ลูกหนี้) — ใช้เมื่อเปิดตัวเลือกอ้างอิงวางบิล</h3>
         <div class="fx-row">
-          <span class="fx fx-doc">เอกสาร: ED-… (6021) → EE-… (6023)</span>
+          <span class="fx fx-doc">เอกสาร: ED-…</span>
+          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
+          <span class="fx fx-zero">หนี้ลูกหนี้: รวมบิลรอเก็บเงิน</span>
+          <span class="fx fx-zero">ไม่สร้างรายการ GL</span>
+        </div>
+        <p>ตรวจตัวเลือก <b>รับชำระหนี้อ้างอิงวางบิลทุกครั้ง</b> (ดู <a href="so.html#collect">ขั้นตอนวางบิลและรับชำระหนี้ฝั่งขาย</a>) หาก<b>เปิดตัวเลือก</b> ต้องรวบรวมบิลค้างชำระ (<code>SI-…</code>, <code>AOB-…</code>, <code>ADO-…</code>) ที่ <b>6021</b> ก่อนรับชำระทุกครั้ง หาก<b>ปิดตัวเลือก</b> สามารถดึงเอกสารค้างชำระที่ <b>6023</b> โดยตรงได้</p>
+
+        <h3><span class="menu">6023</span> รับชำระหนี้ / ใบเสร็จรับเงิน</h3>
+        <div class="fx-row">
+          <span class="fx fx-doc">เอกสาร: EE-…</span>
           <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
           <span class="fx fx-in">หนี้ลูกหนี้ - (ล้างยอดค้าง)</span>
-          <span class="fx fx-gl">GL: รับเงิน / ล้างลูกหนี้ (9004)</span>
+          <span class="fx fx-gl">รอตรวจ GL (เมื่อเปิดโอน)</span>
         </div>
-        <ol>
-          <li><b>วางบิล (<span class="menu">6021</span>):</b> เลือกลูกหนี้ กด <b>ดึงเอกสารค้างชำระ</b> เลือกบิลขาย (<code>SI-…</code>) หรือตั้งหนี้อื่นๆ (<code>AOB-…</code>/<code>ADO-…</code>) แล้วบันทึกใบวางบิล</li>
-          <li><b>รับชำระหนี้ (<span class="menu">6023</span>):</b> เลือกลูกหนี้ ดึงใบวางบิล (หรือบิลค้างชำระ) ระบุช่องทางรับเงิน (เงินสด/โอน/เช็ค) ให้ครบตามยอด แล้วกด <b>บันทึก</b> ยอดหนี้ค้างใน 6021 จะถูกตัดออกทันที</li>
-        </ol>
+        <p>เลือกลูกหนี้ ดึงใบวางบิล (ถ้าเปิดตัวเลือก) หรือกด <b>ดึงเอกสารค้างชำระ</b> โดยตรง (ถ้าปิดตัวเลือก) ระบุช่องทางรับเงิน (เงินสด/โอน/เช็ค) ให้ครบตามยอด แล้วกด <b>บันทึก</b> ยอดค้างจะลดลงตามยอดที่จัดสรรให้แต่ละบิล และเมื่อเปิดโอน GL ระบบสร้างรายการ<b>รอตรวจสอบ</b>ก่อน<b>ผ่านรายการ (Post GL)</b> เช่นเดียวกับฝั่งเจ้าหนี้</p>
       </div>
     </section>
 
     <section class="chapter" id="cancel" aria-labelledby="cancel-heading">
       <div>
         <span class="step">ขั้นที่ 05</span>
-        <h2 id="cancel-heading">ยกเลิกเอกสารเจ้าหนี้ / ลูกหนี้</h2>
+        <h2 id="cancel-heading">ยกเลิกตั้งหนี้อื่นๆ และตัวอย่างตัวเลข</h2>
       </div>
       <div>
-        <p>เมื่อเอกสารตั้งหนี้ วางบิล หรือรับ-จ่ายชำระหนี้ทำผิดและยังไม่นำไปใช้ต่อ สามารถยกเลิกได้ตามเมนูคู่กัน:</p>
         <ul>
-          <li><b>ฝั่งเจ้าหนี้:</b> <span class="menu">5019</span> ยกเลิกตั้งหนี้อื่นๆ, <span class="menu">5020</span> ยกเลิกเพิ่มหนี้, <span class="menu">5021</span> ยกเลิกลดหนี้, <span class="menu">5022</span> ยกเลิกใบรับวางบิล, <span class="menu">5023</span> ยกเลิกจ่ายชำระหนี้ (การทดสอบ <code>AP-O08</code> ยืนยันว่ายกเลิก <code>5010</code> ที่ <code>5019</code> แล้วดึงใน <code>5014</code> ไม่ได้)</li>
-          <li><b>ฝั่งลูกหนี้:</b> <span class="menu">6028</span> ยกเลิกตั้งหนี้อื่นๆ, <span class="menu">6029</span> ยกเลิกเพิ่มหนี้, <span class="menu">6030</span> ยกเลิกลดหนี้, <span class="menu">6031</span> ยกเลิกใบวางบิล, <span class="menu">6032</span> ยกเลิกชำระหนี้/ยกเลิกใบเสร็จรับเงิน (การทดสอบ <code>AR-O08</code> ยืนยันว่ายกเลิก <code>6016</code> ที่ <code>6028</code> แล้วดึงใน <code>6021</code> ไม่ได้)</li>
+          <li><b>ฝั่งเจ้าหนี้:</b> <span class="menu">5019</span> ยกเลิกตั้งหนี้อื่นๆ</li>
+          <li><b>ฝั่งลูกหนี้:</b> <span class="menu">6028</span> ยกเลิกตั้งหนี้อื่นๆ</li>
         </ul>
+        <p class="hint"><b>ยกเลิกได้เมื่อวันที่เอกสารและวันที่ยกเลิกอยู่ในงวดที่เปิดทั้งคู่ ถ้างวดใดล็อกแล้ว (ไม่เกิน <code>lock_date</code>) ยกเลิกไม่ได้ทุกเอกสาร</b> ให้ออกเอกสารในงวดเปิดหรือปรับตามกฎข้อ 5 · ส่วนผลเมื่อยกเลิกวันเดียวกัน เดือนเดียวกัน ข้ามเดือน และข้อยกเว้นใบรับ/จ่ายเงิน (<code>trans_flag = 239 / 19</code>) ให้ดูที่ <a href="../accounting/periodclose.html#cancel-date-rules">กฎการยกเลิกเอกสาร</a> (เมนูยกเลิกเพิ่มหนี้/ลดหนี้/วางบิล/รับจ่ายหนี้อื่นๆ ยังไม่ระบุรหัสเมนูในคู่มือหลักชุดนี้)</p>
 
         <div class="flow-example">
-          <h3>ตัวอย่างตัวเลขจริงจากการทดสอบบน BC Ai Account (AP-H01..H04, AR-H01..H04)</h3>
-          <table>
+          <h3>ตัวอย่างตัวเลขการเคลื่อนไหวยอดหนี้ (ก่อนภาษี)</h3>
+          <div class="bc-ref-table-wrap"><table>
             <thead>
-              <tr><th>สายงาน / เคส</th><th>เมนู &amp; เลขที่เอกสาร</th><th>รายการ</th><th class="num">ยอดรวม VAT 7%</th><th>ผลต่อหนี้และ GL</th></tr>
+              <tr><th>ขั้นตอน</th><th>เมนู &amp; เอกสาร</th><th class="num">จำนวนเงิน (บาท)</th><th class="num">ยอดหนี้คงค้าง (บาท)</th></tr>
             </thead>
             <tbody>
-              <tr><td>ตั้งหนี้อื่นเจ้าหนี้ (<code>AP-H01</code>)</td><td><span class="menu">5010</span> <code>COB-…</code></td><td><code>AP001</code> · <code>EXP01</code> 100.00</td><td class="num">107.00</td><td>ขึ้นหนี้ค้างใน 5014</td></tr>
-              <tr><td>เพิ่ม / ลดหนี้เจ้าหนี้ (<code>AP-H02/H03</code>)</td><td><span class="menu">5012</span> <code>CDO-…</code> / <span class="menu">5013</span> <code>CCO-…</code></td><td><code>EXP01</code> 50.00 / 20.00</td><td class="num">53.50 / 21.40</td><td>เพิ่มหนี้ (+53.50) / ลดหนี้ (-21.40)</td></tr>
-              <tr><td>วางบิล &amp; จ่ายเจ้าหนี้ (<code>AP-H04</code>)</td><td><span class="menu">5014</span> <code>DD-…</code> → <span class="menu">5016</span> <code>DE-…</code></td><td>ตัดจ่ายเต็มจำนวน</td><td class="num">107.00</td><td>หนี้ค้าง 5014 หมด · ลง 9004</td></tr>
-              <tr><td>ตั้งหนี้อื่นลูกหนี้ (<code>AR-H01</code>)</td><td><span class="menu">6016</span> <code>AOB-…</code></td><td><code>AR001</code> · <code>INC01</code> 100.00</td><td class="num">107.00</td><td>ขึ้นหนี้ค้างใน 6021</td></tr>
-              <tr><td>เพิ่ม / ลดหนี้ลูกหนี้ (<code>AR-H02/H03</code>)</td><td><span class="menu">6019</span> <code>ADO-…</code> / <span class="menu">6020</span> <code>ACO-…</code></td><td><code>INC01</code> 50.00 / 20.00</td><td class="num">53.50 / 21.40</td><td>เพิ่มหนี้ (+53.50) / ลดหนี้ (-21.40)</td></tr>
-              <tr><td>วางบิล &amp; รับเงินลูกหนี้ (<code>AR-H04</code>)</td><td><span class="menu">6021</span> <code>ED-…</code> → <span class="menu">6023</span> <code>EE-…</code></td><td>รับเงินสดเต็มจำนวน</td><td class="num">107.00</td><td>หนี้ค้าง 6021 หมด · ลง 9004</td></tr>
+              <tr><td>ตั้งหนี้อื่นเจ้าหนี้</td><td><span class="menu">5010</span> <code>COB-…</code></td><td class="num">+100.00</td><td class="num">100.00</td></tr>
+              <tr><td>เพิ่มหนี้อื่นเจ้าหนี้</td><td><span class="menu">5012</span> <code>CDO-…</code></td><td class="num">+50.00</td><td class="num">150.00</td></tr>
+              <tr><td>ลดหนี้อื่นเจ้าหนี้</td><td><span class="menu">5013</span> <code>CCO-…</code></td><td class="num">-20.00</td><td class="num">130.00</td></tr>
+              <tr><td>วางบิล (ถ้าเปิดใช้) &amp; จ่ายเจ้าหนี้</td><td><span class="menu">5014</span> <code>DD-…</code> → <span class="menu">5016</span> <code>DE-…</code></td><td class="num">-130.00</td><td class="num">0.00</td></tr>
+              <tr><td>ตั้งหนี้อื่นลูกหนี้</td><td><span class="menu">6016</span> <code>AOB-…</code></td><td class="num">+100.00</td><td class="num">100.00</td></tr>
+              <tr><td>เพิ่มหนี้อื่นลูกหนี้</td><td><span class="menu">6019</span> <code>ADO-…</code></td><td class="num">+50.00</td><td class="num">150.00</td></tr>
+              <tr><td>ลดหนี้อื่นลูกหนี้</td><td><span class="menu">6020</span> <code>ACO-…</code></td><td class="num">-20.00</td><td class="num">130.00</td></tr>
+              <tr><td>วางบิล (ถ้าเปิดใช้) &amp; รับเงินลูกหนี้</td><td><span class="menu">6021</span> <code>ED-…</code> → <span class="menu">6023</span> <code>EE-…</code></td><td class="num">-130.00</td><td class="num">0.00</td></tr>
             </tbody>
-          </table>
+          </table></div>
         </div>
       </div>
     </section>
 
     <details class="sources">
-      <summary>สำหรับทีมพัฒนา: รายละเอียดทางเทคนิค (trans_flag, ตาราง, โค้ดอ้างอิง)</summary>
+      <summary>สำหรับทีมพัฒนา: แหล่งอ้างอิงกลาง</summary>
       <ul>
-        <li><b>ตารางหลัก:</b> <code>ap_ar_trans</code>, <code>ap_ar_trans_detail</code>, <code>cb_trans</code>, <code>gl_journal</code></li>
-        <li><b>trans_flag (อ้างอิง SML / BC):</b> เจ้าหนี้: ตั้งหนี้อื่น <code>5010</code> = <code>81</code> (ยกเลิก <code>82</code>), เพิ่มหนี้ <code>5012</code> = <code>85</code>, ลดหนี้ <code>5013</code> = <code>87</code>, รับวางบิล <code>5014</code> = <code>18</code>, จ่ายชำระหนี้ <code>5016</code> = <code>19</code>; ลูกหนี้: ตั้งหนี้อื่น <code>6016</code> = <code>91</code> (ยกเลิก <code>92</code>), เพิ่มหนี้ <code>6019</code> = <code>95</code>, ลดหนี้ <code>6020</code> = <code>97</code>, วางบิล <code>6021</code> = <code>22</code>, รับชำระหนี้ <code>6023</code> = <code>23</code></li>
-        <li><b>แหล่งอ้างอิง:</b> <code>/mnt/d/sml-uitest/docs/cases/bc-ap.md</code>, <code>bc-ar.md</code>, <code>overview/spec.html</code>, และ <code>user-guide/flows/ap_flow.md</code> / <code>ar_flow.md</code></li>
+        <li><b>รหัสเมนูและ <code>trans_flag</code>:</b> ใช้ตารางแม่ที่ <a href="../index.html#trans-flags">index.html#trans-flags</a> (เจ้าหนี้และลูกหนี้ — ไม่คัดลอกรหัสซ้ำในหน้านี้)</li>
+        <li><b>ตารางหลัก:</b> <code>ap_ar_trans</code>, <code>gl_journal</code></li>
+        <li><b>ขั้นตอนวางบิลและภาษี:</b> <a href="po.html#pay">flow/po.html#pay</a> · <a href="po.html#missing-tax-inv">flow/po.html#missing-tax-inv</a> · <a href="so.html#collect">flow/so.html#collect</a> · <a href="so.html#service-partial-vat">flow/so.html#service-partial-vat</a></li>
+        <li><b>การผ่านรายการ GL และการยกเลิก:</b> <a href="../accounting/periodclose.html#gl-processing">accounting/periodclose.html#gl-processing</a> · <a href="../accounting/periodclose.html#cancel-date-rules">accounting/periodclose.html#cancel-date-rules</a></li>
       </ul>
     </details>
   </main>

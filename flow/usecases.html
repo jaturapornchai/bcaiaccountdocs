@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>กรณีใช้งานแยกตามระบบ (167 กรณี · 14 สายงาน) | BC Ai Account</title>
+  <meta name="description" content="เมนูกรณีใช้งานของ BC Ai Account แยกหน้าตามระบบ">
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/global.css">
+  <link rel="stylesheet" href="../assets/flow-cases.css">
+</head>
+<body class="flow-page flow-doc flow-menu" id="top">
+  <script>
+  (function () {
+    // Old links to usecases.html#<case id> move on to the same case on its system page.
+    var pages = {"pu": "cases-purchase.html", "sa": "cases-sales.html", "pos": "cases-pos.html", "ic": "cases-inventory.html", "pd": "cases-production.html", "ap": "cases-ap.html", "ar": "cases-ar.html", "cs": "cases-cash.html", "bk": "cases-bank.html", "gl": "cases-gl.html", "tx": "cases-tax.html", "fa": "cases-asset.html", "cl": "cases-closing.html", "st": "cases-setup.html"};
+    function forward() {
+      var m = /^#([a-z]+)-\d+(-\d+)?$/.exec(location.hash);
+      if (m && pages[m[1]]) location.replace(pages[m[1]] + location.hash);
+    }
+    window.addEventListener("hashchange", forward);
+    forward();
+  })();
+  </script>
+  <nav class="docs-path" aria-label="ตำแหน่งในคู่มือ">
+    <a href="../index.html">คู่มือทั้งหมด</a><span aria-hidden="true">/</span>
+    <a href="index.html">ภาพรวมขั้นตอนระบบ</a><span aria-hidden="true">/</span>
+    <span>กรณีใช้งานแยกตามระบบ</span>
+  </nav>
+
+  <header>
+    <div class="mast">
+      <span class="brand">BC Ai Account &nbsp; / &nbsp; กรณีใช้งานทางธุรกิจ</span>
+      <button id="print" type="button" onclick="window.print()">พิมพ์เมนู</button>
+    </div>
+    <h1>กรณีใช้งานแยกตามระบบ (167 กรณี · 14 สายงาน)</h1>
+    <p>เลือกระบบที่ต้องการ แต่ละหน้ามีกรณีของระบบนั้นครบในตัว อ่านและตรวจได้โดยไม่ต้องสลับหน้า</p>
+    <p>อ้างอิงโปรแกรม 110 กรณี · ทั้งสองแหล่ง 30 กรณี · ถามจากผู้ใช้จริง (ยังไม่ยืนยันว่าโปรแกรมรองรับ) 27 กรณี</p>
+  </header>
+
+  <main>
+    <ul class="fc-systems"><li id="line-pu"><a href="cases-purchase.html"><strong>จัดซื้อ</strong><span>ขอซื้อ สั่งซื้อ รับของ ตั้งหนี้ มัดจำ ส่งคืน และยกเลิกเอกสารซื้อ</span><em>29 กรณี</em></a></li><li id="line-sa"><a href="cases-sales.html"><strong>ขาย</strong><span>เสนอราคา สั่งขาย ออกบิล มัดจำ ใบลดหนี้ วงเงินเครดิต และการจัดส่ง</span><em>25 กรณี</em></a></li><li id="line-pos"><a href="cases-pos.html"><strong>ขายหน้าร้าน (POS)</strong><span>ขายหน้าร้าน รับชำระ คืนสินค้า ใบกำกับภาษี แต้มสมาชิก และปิดกะ</span><em>12 กรณี</em></a></li><li id="line-ic"><a href="cases-inventory.html"><strong>คลังสินค้าและสต็อก</strong><span>รับ เบิก โอน ตรวจนับ ปรับปรุง ล็อต ซีเรียล และสต็อกติดลบ</span><em>18 กรณี</em></a></li><li id="line-pd"><a href="cases-production.html"><strong>ผลิตและประกอบสินค้า</strong><span>ประกอบและผลิตสินค้า เบิกวัตถุดิบและรับสินค้าสำเร็จรูป</span><em>5 กรณี</em></a></li><li id="line-ap"><a href="cases-ap.html"><strong>เจ้าหนี้การค้า</strong><span>ตั้งหนี้อื่น เพิ่มและลดหนี้ รับวางบิล จ่ายชำระ และหักกลบหนี้</span><em>10 กรณี</em></a></li><li id="line-ar"><a href="cases-ar.html"><strong>ลูกหนี้การค้า</strong><span>ตั้งหนี้อื่น วางบิล รับชำระ ออกใบเสร็จ แต้มสะสม และเงินโอนเกิน</span><em>10 กรณี</em></a></li><li id="line-cs"><a href="cases-cash.html"><strong>เงินสดและเงินสดย่อย</strong><span>เงินสดย่อย รายได้อื่น ค่าใช้จ่ายอื่น และการแก้ไขยกเลิก</span><em>5 กรณี</em></a></li><li id="line-bk"><a href="cases-bank.html"><strong>ธนาคารและเช็ค</strong><span>ฝาก ถอน โอน เช็ครับ เช็คจ่าย เช็คเด้ง บัตรเครดิต และกระทบยอด</span><em>11 กรณี</em></a></li><li id="line-gl"><a href="cases-gl.html"><strong>บัญชีแยกประเภท (GL)</strong><span>โอนเอกสารเข้าบัญชี ผ่านรายการ ปรับปรุง และรายงานบัญชี</span><em>11 กรณี</em></a></li><li id="line-tx"><a href="cases-tax.html"><strong>ภาษีมูลค่าเพิ่มและหัก ณ ที่จ่าย</strong><span>ภาษีซื้อ ภาษีขาย หัก ณ ที่จ่าย ใบ 50 ทวิ และแบบยื่นภาษี</span><em>10 กรณี</em></a></li><li id="line-fa"><a href="cases-asset.html"><strong>สินทรัพย์ถาวร</strong><span>ซื้อ ขึ้นทะเบียน คิดค่าเสื่อมราคา และขายสินทรัพย์</span><em>4 กรณี</em></a></li><li id="line-cl"><a href="cases-closing.html"><strong>ปิดงวดและปิดบัญชีสิ้นปี</strong><span>ปรับปรุง ปิดงวด ล็อกงวด และปิดบัญชีสิ้นปี</span><em>5 กรณี</em></a></li><li id="line-st"><a href="cases-setup.html"><strong>ตั้งค่าระบบและยอดยกมา</strong><span>ตั้งค่าเริ่มต้น ยอดยกมา สิทธิ์ผู้ใช้ เลขที่เอกสาร และการพิมพ์</span><em>12 กรณี</em></a></li></ul>
+  </main>
+</body>
+</html>

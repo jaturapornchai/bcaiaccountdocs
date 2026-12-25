@@ -103,7 +103,12 @@ export function Ground({ palette, stations }: { palette: Palette; stations: Stat
   const start = Math.min(...xs) - 3.4;
   const onLeft = first - NAME.width / 2 > start + NAME.gap;
   const home = { ...HOME, left: start, right: Math.max(Math.max(...xs) + 4, onLeft ? 0 : last + NAME.width / 2 + NAME.gap) };
-  const away = { ...AWAY, left: Math.min(...guestXs) + AWAY.left, right: Math.max(...guestXs) + AWAY.right };
+  // หน่วยงานในกิจการที่อยู่อีกอาคาร เช่น ฝ่ายผลิต อยู่คนละแท่นกับคนนอก
+  const plates = [guests.filter(({ inside }) => !inside), guests.filter(({ inside }) => inside)].filter((group) => group.length > 0)
+    .map((group) => ({
+      name: group[0].inside ? "ในกิจการ" : "นอกกิจการ", inside: group[0].inside,
+      area: { ...AWAY, left: Math.min(...group.map(({ x }) => x)) + AWAY.left, right: Math.max(...group.map(({ x }) => x)) + AWAY.right },
+    }));
   return (
     <>
       <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]} position={[0, BOTTOM, 0]}>
@@ -112,11 +117,11 @@ export function Ground({ palette, stations }: { palette: Palette; stations: Stat
       </mesh>
       <Plate area={home} at={[onLeft ? first : last, HOME.back + 0.95]} color={palette.plate} line={palette.brass}
         name="ในกิจการ" text={palette.floorText} />
-      {guests.length > 0 && (
-        <Plate area={away} at={[away.left + 0.6 + NAME.width / 2, AWAY.front - 0.85]} color={palette.outer} line={palette.metal}
-          name="นอกกิจการ" text={palette.floorText} />
-      )}
-      {guests.map(({ id, x }) => <Road key={id} x={x} palette={palette} />)}
+      {plates.map(({ name, inside, area }) => (
+        <Plate key={name} area={area} at={[area.left + 0.6 + NAME.width / 2, AWAY.front - 0.85]} color={inside ? palette.plate : palette.outer}
+          line={inside ? palette.brass : palette.metal} name={name} text={palette.floorText} />
+      ))}
+      {guests.filter(({ noRoad }) => !noRoad).map(({ id, x }) => <Road key={id} x={x} palette={palette} />)}
       <SoftShadows stations={stations} palette={palette} />
     </>
   );

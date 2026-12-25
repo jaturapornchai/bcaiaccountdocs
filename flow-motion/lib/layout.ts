@@ -110,6 +110,7 @@ export function printerStations(flow: Flow): Station[] {
 /** จุดงานที่เงินออกและเงินเข้า */
 export function cashStations(flow: Flow): Station[] {
   const coins = flow.props.find((prop) => prop.kind === "coins");
-  const move = flow.steps.flatMap((step) => step.moves).find((item) => item.prop === coins?.id);
-  return flow.stations.filter((station) => move && (station.id === coins?.origin || station.id === move.to));
+  const moves = flow.steps.flatMap((step) => step.moves).filter((item) => item.prop === coins?.id);
+  const ids = moves.flatMap((move) => [move.from ?? coins?.origin, move.to]);
+  return flow.stations.filter((station) => ids.includes(station.id));
 }

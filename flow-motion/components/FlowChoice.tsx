@@ -42,9 +42,14 @@ function useSelection(): Selection {
 
 const JOB_OPTIONS = Object.entries(JOBS).map(([value, { name }]) => ({ value, text: name }));
 
+/** ฉากที่กำหนดไว้แล้วจากกรณีใช้งาน choose = ยังเลือกแบบอื่นของงานเดียวกันได้ */
+export interface FixedScene { scene: string; choose: boolean }
+
 /** ตัวเลือกงานและแบบ พร้อมขั้นตอนที่ตรงกับตัวเลือก กดแล้วพูดชื่อสิ่งที่เลือก */
-export function useFlowChoice(say: (lines: string[]) => void): { flow: Flow; jobs: ReactNode; cases: ReactNode } {
-  const selection = useSelection();
+export function useFlowChoice(say: (lines: string[]) => void, fixed?: FixedScene): { flow: Flow; jobs: ReactNode; cases: ReactNode } {
+  const fromHash = useSelection();
+  const [scene, setScene] = useState(fixed?.scene);
+  const selection = useMemo(() => (scene ? readSelection(`#${scene}`) : fromHash), [scene, fromHash]);
   const { job, kind } = selection;
   const [variant, setVariant] = useState(FIRST_VARIANT);
   const flow = useMemo(() => buildFlow(selection, variant), [selection, variant]);
@@ -55,9 +60,9 @@ export function useFlowChoice(say: (lines: string[]) => void): { flow: Flow; job
   );
   const cases = (
     <>
-      <Choice label={label} look="pills" value={kind} options={Object.entries(kinds).map(([value, text]) => ({ value, text }))}
-        onChange={(next, text) => { say([optionLine(label, text)]); location.hash = `${job}/${next}`; }} />
-      {groupsFor(selection).map((group) => (
+      {(!fixed || fixed.choose) && <Choice label={label} look="pills" value={kind} options={Object.entries(kinds).map(([value, text]) => ({ value, text }))}
+        onChange={(next, text) => { say([optionLine(label, text)]); if (fixed) setScene(`${job}/${next}`); else location.hash = `${job}/${next}`; }} />}
+      {groupsFor(selection).filter((group) => !fixed || group === "posting").map((group) => (
         <Choice key={group} label={GROUPS[group].label} look="segment" value={variant[group]} options={GROUPS[group].options}
           onChange={(next, text) => {
             say([optionLine(GROUPS[group].label, text)]);

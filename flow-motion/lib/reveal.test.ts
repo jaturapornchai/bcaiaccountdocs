@@ -16,7 +16,11 @@ test("ทุกยอดที่เปลี่ยน ทุกบรรทั�
       assert.deepEqual(found("tile"), changed, name);
       assert.deepEqual(found("calc"), (step.calc ?? []).map((_, line) => line), name);
       assert.deepEqual(found("line"), lines.map((_, line) => line), name);
-      assert.equal(cues.at(-1)?.kind, "history", name);
+      // ตารางทุกขั้นอยู่เหนือรายการบัญชี จึงเผยหลังยอด และก่อนบรรทัดบัญชี
+      const kinds = cues.map((cue) => cue.kind);
+      const table = kinds.indexOf("history");
+      assert.equal(table, kinds.lastIndexOf("history"), name);
+      assert.ok(kinds.every((kind, at) => (["calc", "tile"].includes(kind) ? at < table : kind === "history" || at > table)), name);
     });
   }
 });

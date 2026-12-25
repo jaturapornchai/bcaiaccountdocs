@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ระบบขายหน้าร้าน POS (Retail POS) | BC Ai Account</title>
-  <meta name="description" content="ขั้นตอนขายหน้าร้าน POS ตั้งแต่เปิดกะ รับเงินทอน ยิงบาร์โค้ดขาย พักบิล รับคืนสินค้า ออกใบกำกับภาษีเต็มรูป ส่งเงิน และปิดกะ">
+  <meta name="description" content="ข้อกำหนดขายหน้าร้าน POS ใน BC Ai Account เงื่อนไขก่อนขาย การบันทึกบิลและบิลออฟไลน์ การรับคืน (4014) และใบกำกับภาษีเต็มรูปแทนบิลย่อ (trans_flag 144)">
   <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/global.css">
 </head>
-<body class="flow-page" id="top">
+<body class="flow-page flow-doc" id="top">
   <nav class="docs-path" aria-label="ตำแหน่งในคู่มือ">
     <a href="../index.html">คู่มือทั้งหมด</a><span aria-hidden="true">/</span>
     <a href="index.html">ภาพรวมขั้นตอนระบบ</a><span aria-hidden="true">/</span>
@@ -20,62 +20,56 @@
       <button id="print" type="button" onclick="window.print()">พิมพ์คู่มือ</button>
     </div>
     <h1>ขั้นตอนการขายหน้าร้าน (BC Ai POS)</h1>
-    <p>วงจรงานแคชเชียร์ประจำวัน ตั้งแต่เปิดกะรับเงินทอน สแกนขาย พัก/เรียกบิล รับคืนสินค้า ออกใบกำกับภาษีเต็มรูป ไปจนถึงส่งเงินและปิดกะ</p>
+    <p>สรุปเฉพาะข้อกำหนด POS ที่ระบุไว้ในคู่มือมาตรฐาน BC Ai Account ตั้งแต่เงื่อนไขตั้งค่าก่อนขาย การขายและส่งบิลออฟไลน์ การรับคืนสินค้า ไปจนถึงใบกำกับภาษีเต็มรูปแทนบิลย่อ</p>
 
     <nav class="flow-diagram" aria-label="แผนภาพขั้นตอน POS">
       <div class="flow-nodes">
-        <a class="flow-node" href="#open"><span class="flow-node-num">1</span><span>เปิดกะ &amp; เงินทอน<small>*81 · *82</small></span></a>
+        <a class="flow-node" href="#setup"><span class="flow-node-num">1</span><span>ตั้งค่าก่อนขาย<small>คลัง · ภาษี</small></span></a>
         <span class="flow-arrow" aria-hidden="true">→</span>
-        <a class="flow-node" href="#sell"><span class="flow-node-num">2</span><span>ขาย &amp; พัก/เรียกบิล<small>/pos</small></span></a>
+        <a class="flow-node" href="#sell"><span class="flow-node-num">2</span><span>ขาย &amp; ส่งบิลออฟไลน์<small>trans_flag 44 · bill_guid</small></span></a>
         <span class="flow-arrow" aria-hidden="true">→</span>
-        <a class="flow-node" href="#return"><span class="flow-node-num">3</span><span>รับคืน / ยกเลิก<small>4014 · *94</small></span></a>
+        <a class="flow-node" href="#return"><span class="flow-node-num">3</span><span>รับคืน / ลดหนี้<small>4014 (trans_flag 48)</small></span></a>
         <span class="flow-arrow" aria-hidden="true">→</span>
-        <a class="flow-node" href="#fulltax"><span class="flow-node-num">4</span><span>ใบกำกับเต็มรูป<small>ออกแทนบิลย่อ</small></span></a>
+        <a class="flow-node" href="#fulltax"><span class="flow-node-num">4</span><span>ใบกำกับเต็มรูป<small>trans_flag 144</small></span></a>
         <span class="flow-arrow" aria-hidden="true">→</span>
-        <a class="flow-node" href="#close"><span class="flow-node-num">5</span><span>ส่งเงิน &amp; ปิดกะ<small>*83 · *84</small></span></a>
+        <a class="flow-node" href="#period"><span class="flow-node-num">5</span><span>ตรวจก่อนล็อกงวด<small>รอส่ง / ส่งไม่ผ่าน = 0</small></span></a>
       </div>
     </nav>
   </header>
 
   <main>
-    <section class="chapter" id="open" aria-labelledby="open-heading">
+    <section class="chapter" id="setup" aria-labelledby="setup-heading">
       <div>
         <span class="step">ขั้นที่ 01</span>
-        <h2 id="open-heading">เปิดกะและรับเงินทอน</h2>
+        <h2 id="setup-heading">เงื่อนไขตั้งค่าก่อนขาย</h2>
       </div>
       <div>
-        <div class="unconfirmed-box"><b>หมายเหตุสถานะข้อมูล:</b> บนเว็บ BC Ai Account ทดสอบเปิดหน้าจอ <code>/pos</code> แบบอ่านอย่างเดียว (<code>CHQ-H06</code>) แล้ว — ขั้นตอนบันทึกกะ ขาย พักบิล ส่งเงิน และปิดกะด้านล่างอ้างอิงจากระบบ SML เดิม <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></div>
-
-        <h3>ตั้งค่าเริ่มต้น &amp; เปิดหน้าจอ <code>/pos</code> (ยืนยันเส้นทางบน BC)</h3>
-        <p>ผู้ดูแลตั้งค่าเครื่อง POS ที่เมนู <span class="menu">1019</span> กำหนดค่าเริ่มต้น POS, <span class="menu">1020</span> กำหนดรหัสเครื่อง POS และ <span class="menu">1021</span> กำหนดคุณสมบัติของเครื่อง POS จากนั้นแคชเชียร์เข้าหน้าจอ <code>/pos</code> (เริ่มใช้งานได้ตั้งแต่รุ่น Professional ขึ้นไป)</p>
-
-        <h3>เปิดกะ (<code>*81</code>) และรับเงินทอนเปิดลิ้นชัก (<code>*82</code>) <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></h3>
         <div class="fx-row">
           <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
           <span class="fx fx-zero">หนี้ AR/AP: ไม่เกิด</span>
-          <span class="fx fx-zero">GL: บันทึกยอดเงินทอนตั้งต้นเข้ากะ</span>
+          <span class="fx fx-zero">GL: ยังไม่สร้างรายการ</span>
         </div>
-        <p>แคชเชียร์สั่งเปิดกะด้วยคำสั่ง <code>*81</code> และบันทึกเงินทอนตั้งต้นเข้าลิ้นชักด้วยคำสั่ง <code>*82</code> ก่อนเริ่มรับเงินขาย</p>
+        <p>หน้าจอขายหน้าร้าน POS พัฒนาด้วย Flutter (รองรับ Android, iOS, Windows, Web) ก่อนเริ่มขายต้องตั้งค่า<b>คลังสินค้า</b>และ<b>ค่าภาษี</b>ให้เรียบร้อย หากเครื่อง POS ยังไม่ได้ตั้งค่าคลังหรือภาษี ระบบจะ<b>ห้ามขาย</b>และแสดงจุดที่ต้องตั้งค่า โดยไม่ใส่ VAT 7% หรือคลังสมมติแทน ดู <a href="../overview/rules.html#business-guards">กติกาธุรกิจกลาง</a></p>
       </div>
     </section>
 
     <section class="chapter" id="sell" aria-labelledby="sell-heading">
       <div>
         <span class="step">ขั้นที่ 02</span>
-        <h2 id="sell-heading">ขายสินค้าและพัก/เรียกบิล</h2>
+        <h2 id="sell-heading">ขายสินค้าและส่งบิลออฟไลน์</h2>
       </div>
       <div>
-        <h3>ขายหน้าร้านที่ <code>/pos</code> <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></h3>
+        <h3>บันทึกบิลขาย POS (<code>trans_flag = 44</code>, <code>/api/v1/pos/bills</code>)</h3>
         <div class="fx-row">
-          <span class="fx fx-doc">เอกสาร: ใบกำกับภาษีอย่างย่อ (ABB)</span>
-          <span class="fx fx-out">สต็อก - (ตัดทันทีตามคลัง POS)</span>
+          <span class="fx fx-doc">เอกสาร: บิลขาย POS (44)</span>
+          <span class="fx fx-out">สต็อก - (เฉพาะสินค้าคุมสต็อก)</span>
           <span class="fx fx-zero">หนี้ AR: ไม่ค้าง (ขายสด)</span>
-          <span class="fx fx-gl">ภาษีขาย + รอประมวลผล GL</span>
+          <span class="fx fx-gl">รอตรวจ GL (เมื่อเปิดโอน)</span>
         </div>
         <ul>
-          <li><b>สแกนขายและคิดโปรโมชั่น:</b> ยิงบาร์โค้ดหรือค้นหาสินค้า เลือกลูกค้าสมาชิก (ถ้ามี) ระบบดึงราคาและคำนวณโปรโมชั่น/แต้มสะสมให้อัตโนมัติ</li>
-          <li><b>พักบิล / เรียกบิล (Hold / Recall):</b> กรณีลูกค้าเดินไปหยิบของเพิ่ม สามารถพักบิลชั่วคราวแล้วคิดเงินลูกค้ารายถัดไป ก่อนเรียกบิลที่พักไว้กลับมาคิดเงินต่อได้</li>
-          <li><b>รับชำระเงิน:</b> รับได้ทั้งเงินสด บัตรเครดิต เงินโอน QR Payment / e-Wallet คูปอง หรือแต้มสมาชิก เมื่อปิดบิล ระบบตัดสต็อกทันทีและออกสลิปใบกำกับภาษีอย่างย่อ</li>
+          <li><b>ตัดสต็อกและลงบัญชี:</b> เมื่อบันทึกบิลขาย ระบบตัดสต็อกเฉพาะสินค้าที่คุมสต็อก และเมื่อเปิดโอน GL จะสร้างรายการรอตรวจสอบ (กรณีบิลขายที่ไม่มีบรรทัด VAT ตาม <a href="../costing/itemcalcaveragecost.html#ex-29">ตัวอย่างที่ 29</a> จะลง Dr. เงินสด / Cr. รายได้จากการขายสินค้า; แบบ Perpetual เพิ่มคู่ Dr.<code>101</code> / Cr.<code>103</code> ตามทุนขาย) รายการจะมีผลในบัญชีแยกประเภทและงบทดลองเมื่อผ่านรายการ (Post GL) แล้วเท่านั้น ดู <a href="../accounting/periodclose.html#gl-processing">ขั้นตอน GL</a></li>
+          <li><b>กันบิลซ้ำด้วย <code>bill_guid</code>:</b> การส่งบิลเดิมซ้ำด้วย <code>bill_guid</code> เดิมต้องคืนบิลเดิม โดยไม่ตัดสต็อกและไม่ลงบัญชีซ้ำ</li>
+          <li><b>บิลขายตอนออฟไลน์แล้วส่งเข้าทีหลัง:</b> ใช้วันและเวลาขายจริงที่เครื่องขาย (ไม่ใช่เวลาส่งข้อมูล) หากงวดยังเปิด ระบบคำนวณสต็อกและต้นทุนใหม่ตั้งแต่วันที่ขาย หากเข้าหลังล็อกงวด (<code>doc_date &lt;= lock_date</code>) ระบบปฏิเสธบิลและเก็บไว้ในรายการส่งไม่ผ่าน โดยห้ามเปลี่ยนวันที่บิลเอง ดู <a href="../accounting/periodclose.html#pos-offline-rules">กฎบิล POS ออฟไลน์</a></li>
         </ul>
       </div>
     </section>
@@ -83,17 +77,19 @@
     <section class="chapter" id="return" aria-labelledby="return-heading">
       <div>
         <span class="step">ขั้นที่ 03</span>
-        <h2 id="return-heading">รับคืนสินค้าและยกเลิกบิล</h2>
+        <h2 id="return-heading">รับคืนสินค้า / ลดหนี้ขาย</h2>
       </div>
       <div>
-        <h3>รับคืนบางรายการ (<span class="menu">4014</span> รับคืนสินค้า/ลดหนี้ขาย) vs ยกเลิกทั้งบิล (<code>*94</code>) <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></h3>
+        <h3><span class="menu">4014</span> รับคืนสินค้า/ลดหนี้ขาย (<code>trans_flag = 48</code>)</h3>
         <div class="fx-row">
-          <span class="fx fx-in">สต็อก + (คืนเข้าคลัง)</span>
-          <span class="fx fx-in">ลดภาษีขาย / คืนเงิน</span>
+          <span class="fx fx-in">สต็อก + เฉพาะ inquiry_type = 0 หรือ 1</span>
+          <span class="fx fx-zero">inquiry_type &gt; 1: ไม่เพิ่มสต็อก</span>
+          <span class="fx fx-gl">รอตรวจ GL · ลดภาษีขาย</span>
         </div>
+        <p>การรับคืนหรือลดหนี้ใช้เมนู <span class="menu">4014</span> (<code>trans_flag = 48</code>) โดยตรวจค่า <code>inquiry_type</code> แยกเป็น 2 กรณีตาม <a href="so.html#sale-return">ขั้นตอนรับคืนสินค้า (4014)</a> และ <a href="../inventory/stock-balances.html#stock-2">เกณฑ์สต็อก</a>:</p>
         <ul>
-          <li><b>ลูกค้าคืนเฉพาะบางชิ้น:</b> ไปที่เมนูหลังร้าน <span class="menu">4014</span> <b>รับคืนสินค้า/ลดหนี้ขาย</b> อ้างอิงเลขที่บิล POS เพื่อคืนสต็อกเฉพาะชิ้นที่รับคืนและลดภาษีขาย</li>
-          <li><b>ยกเลิกผิดทั้งบิล:</b> ใช้คำสั่ง <code>*94</code> บนหน้าจอขาย POS เพื่อยกเลิกทั้งใบ ระบบจะคืนสต็อกและกลับยอดภาษีขายของบิลนั้นเป็น 0</li>
+          <li><b><code>inquiry_type</code> เป็น <code>0</code> หรือ <code>1</code> (รับคืนสินค้า):</b> เพิ่มสต็อกตามจำนวนที่รับคืนจริง</li>
+          <li><b><code>inquiry_type &gt; 1</code> (ลดหนี้เฉพาะราคา):</b> ไม่เพิ่มจำนวนหรือมูลค่าสต็อก และระบบข้ามรายการนี้ก่อนคำนวณต้นทุน</li>
         </ul>
       </div>
     </section>
@@ -101,58 +97,54 @@
     <section class="chapter" id="fulltax" aria-labelledby="fulltax-heading">
       <div>
         <span class="step">ขั้นที่ 04</span>
-        <h2 id="fulltax-heading">ออกใบกำกับภาษีเต็มรูป</h2>
+        <h2 id="fulltax-heading">ออกใบกำกับภาษีเต็มรูปแทนบิลย่อ</h2>
       </div>
       <div>
-        <h3>ใบกำกับภาษีอย่างเต็มออกแทนบิลย่อ <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></h3>
+        <h3>ใบกำกับภาษีเต็มรูปแทน POS (<code>trans_flag = 144</code>)</h3>
         <div class="fx-row">
           <span class="fx fx-zero">สต็อก: ไม่ตัดซ้ำ</span>
-          <span class="fx fx-zero">ภาษีขาย: ไม่นับซ้ำใน ภ.พ.30</span>
+          <span class="fx fx-zero">GL: ไม่ลงซ้ำ</span>
+          <span class="fx fx-zero">ภาษีขาย: ไม่นับซ้ำ</span>
         </div>
-        <p>เมื่อลูกค้านำสลิปอย่างย่อมาขอใบกำกับภาษีเต็มรูป ให้เปิดรายการใบกำกับภาษีอย่างย่อ ดึงเลขที่บิลเดิม แล้วเลือกลูกค้าที่มีชื่อ-ที่อยู่และเลขประจำตัวผู้เสียภาษีครบ ระบบจะออกเลขที่ใบกำกับเต็มรูปแทนใบเดิมโดย <b>ไม่ตัดสต็อกซ้ำและไม่เบิ้ลยอดภาษีขาย</b></p>
+        <p>เมื่อออกใบกำกับภาษีเต็มรูปแทนบิล POS เดิม (<code>trans_flag = 144</code>) ต้องอ้างเลขที่และวันที่บิลขายเดิมที่ยังใช้งานอยู่ สาขา ยอดเงิน ภาษี และรายละเอียดสินค้าต้องตรงกัน (หากไม่ตรงต้องปฏิเสธโดยไม่มีแถวบันทึกค้าง) และต้องตั้งค่า <code>is_doc_copy = 1</code> ทั้งหัวเอกสารและรายการ ระบบจึงข้ามไม่ตัดสต็อก ไม่ลงบัญชี และไม่นับภาษีขายซ้ำ</p>
+        <p class="hint">รายการขาย POS ที่มี <code>is_pos = 1</code> และ <code>doc_ref</code> ไม่ว่าง จะถูกข้ามในขั้นตอนสต็อกและต้นทุนเช่นเดียวกัน</p>
+
+        <div class="flow-example">
+          <h3>ตัวอย่างการกรอง POS และใบกำกับเต็มรูป</h3>
+          <p>สรุปจาก <a href="../costing/itemcalcaveragecost.html#ex-29">ตัวอย่างที่ 29 (ต้นทุนเฉลี่ยเคลื่อนไหว)</a> หลังซื้อเข้า 20 ชิ้น ทุนเฉลี่ย <code>110.00</code> บาท/ชิ้น (รวม <code>2,200.00</code> บาท):</p>
+          <div class="bc-ref-table-wrap"><table>
+            <thead>
+              <tr><th>เอกสาร</th><th><code>trans_flag</code> / สถานะ</th><th>รายละเอียด</th><th class="num">ยอดสต็อกคงเหลือ</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>POS6912-001</code></td><td><code>44</code> (ใช้งาน)</td><td>ขาย POS 6 ชิ้น × 150.00 = 900.00 · ทุน 6 × 110.00 = 660.00</td><td class="num">14 ชิ้น (1,540.00)</td></tr>
+              <tr><td><code>TAX6912-001</code></td><td><code>144</code> (<code>is_doc_copy = 1</code>)</td><td>ออกใบกำกับเต็มรูปแทน <code>POS6912-001</code></td><td class="num">14 ชิ้น (ไม่ตัดซ้ำ)</td></tr>
+              <tr><td><code>IV6912-701</code></td><td><code>44</code> (<code>last_status = 1</code>)</td><td>บิลขาย 4 ชิ้นที่ยกเลิกภายหลัง</td><td class="num">14 ชิ้น (ข้าม)</td></tr>
+            </tbody>
+          </table></div>
+        </div>
       </div>
     </section>
 
-    <section class="chapter" id="close" aria-labelledby="close-heading">
+    <section class="chapter" id="period" aria-labelledby="period-heading">
       <div>
         <span class="step">ขั้นที่ 05</span>
-        <h2 id="close-heading">ส่งเงิน (Cash Drop) และปิดกะ</h2>
+        <h2 id="period-heading">ตรวจยอดก่อนล็อกงวด &amp; ขอบเขตที่ยังไม่มีข้อกำหนด</h2>
       </div>
       <div>
-        <h3>ส่งเงิน (<code>*83</code>) และปิดกะ (<code>*84</code>) <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></h3>
-        <div class="fx-row">
-          <span class="fx fx-zero">สต็อก: ไม่เปลี่ยน</span>
-          <span class="fx fx-zero">GL: รอประมวลผลรายวัน</span>
-        </div>
-        <ol>
-          <li><b>ส่งเงินระหว่างกะ / สิ้นกะ (<code>*83</code>):</b> นับเงินสดในลิ้นชัก สลิปบัตรเครดิต และคูปอง เทียบกับยอดที่ต้องนำส่งตามหน้าจอส่งเงิน แล้วบันทึกใบส่งเงิน</li>
-          <li><b>ปิดกะ (<code>*84</code>):</b> ระบบตรวจสอบว่าส่งเงินครบตามยอดขายของกะแล้วจึงยอมให้ปิดกะ (หรือแจ้งเตือนตามการตั้งค่า POS)</li>
-        </ol>
-
-        <div class="flow-example">
-          <h3>ตัวอย่างตัวเลขจำลองรอบกะ POS <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></h3>
-          <p>แคชเชียร์เปิดกะเครื่อง <code>POS-01</code> (ตัวอย่างอ้างอิงจาก <code>pos_flow.md</code> ยังไม่ได้ทดสอบเขียนจริงบน BC):</p>
-          <table>
-            <thead>
-              <tr><th>ขั้นตอน</th><th>คำสั่ง / รายการ</th><th class="num">จำนวนเงิน (บาท)</th><th>ผลต่อสต็อก / ภาษี / กะ</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>1. เปิดกะ &amp; เงินทอน</td><td><code>*81</code> → <code>*82</code></td><td class="num">2,000.00</td><td>ตั้งยอดเงินทอนในลิ้นชัก</td></tr>
-              <tr><td>2. ขายสินค้า 2 ชิ้น (ลดโปรโมชั่น 20.00)</td><td>รับชำระ QR <code>ABB6901-0001</code></td><td class="num">980.00</td><td>สต็อก -2 · มูลค่า 915.89 + VAT 64.11</td></tr>
-              <tr><td>3. ออกใบกำกับเต็มรูป</td><td><code>TAX6901-0001</code> แทน <code>ABB6901-0001</code></td><td class="num">980.00</td><td>สต็อก 0 · VAT คงเดิม 64.11 (ไม่เบิ้ล)</td></tr>
-              <tr><td>4. ส่งเงิน &amp; ปิดกะ</td><td><code>*83</code> → <code>*84</code></td><td class="num">เงินสด 2,000.00 / QR 980.00</td><td>ตรวจยอดครบและปิดรอบกะ</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <p>ก่อนล็อกงวดบัญชี ทุกเครื่องขาย POS ต้องมีรายการ<b>รอส่ง</b>และรายการ<b>ส่งไม่ผ่าน</b>ของงวดนั้นเป็น <code>0</code> ทั้งหมด ดู <a href="../accounting/periodclose.html#pos-offline-rules">กฎบิล POS ออฟไลน์</a></p>
+        <p><b>ยกเลิกทั้งบิล:</b> ใช้<a href="../accounting/periodclose.html#cancel-date-rules">กฎการยกเลิกเอกสาร</a>เดียวกับเอกสารทุกชนิด ถ้าออกใบกำกับภาษีเต็มรูปแทนบิลนั้นแล้ว ต้องยกเลิกใบกำกับเต็มรูปก่อนจึงยกเลิกบิลได้ (<a href="../accounting/periodclose.html#cancel-checks">ตรวจก่อนยกเลิก</a>)</p>
+        <p class="notice"><b>ขอบเขตของหน้านี้:</b> ขั้นตอนเปิดกะ เงินทอนเปิดลิ้นชัก พัก/เรียกบิล โปรโมชั่น/แต้มสะสม ส่งเงิน ปิดกะ คำสั่งลัดหน้าแคชเชียร์ รวมถึงรหัสเมนูตั้งค่า POS และสิทธิ์รุ่น ยังไม่มีข้อกำหนดในคู่มือหลักชุดนี้ จึงยังไม่ระบุไว้จนกว่าจะมีการยืนยัน</p>
       </div>
     </section>
 
     <details class="sources">
-      <summary>สำหรับทีมพัฒนา: รายละเอียดทางเทคนิค (trans_flag, ตาราง, โค้ดอ้างอิง)</summary>
+      <summary>สำหรับทีมพัฒนา: แหล่งอ้างอิงกลาง</summary>
       <ul>
-        <li><b>การทดสอบบน BC Ai Account:</b> เคส <code>CHQ-H06</code> เปิดตรวจเฉพาะเส้นทาง <code>/pos</code> แบบอ่านอย่างเดียว (<code>nonGet: 0</code>) ใน <code>cheque-pos-uat-report.md</code></li>
-        <li><b>รายละเอียดอ้างอิงระบบ SML เดิม:</b> บิลขาย POS ใช้คลัง/ที่เก็บที่ผูกกับเครื่อง POS, ใบกำกับภาษีอย่างเต็มออกแทนใช้ <code>trans_flag = 144</code> (ไม่ตัดสต็อกซ้ำ/ไม่เบิ้ลภาษีขาย), ใบส่งเงินบันทึกใน <code>POSCashierSettle</code>, และการลง GL เกิดตอนประมวลผลจากข้อมูลรายวัน</li>
-        <li><b>แหล่งอ้างอิง:</b> <code>/mnt/d/sml-uitest/docs/cases/bc-cheque-pos.md</code> (<code>CHQ-H06</code>), <code>overview/spec.html</code> (<code>1019–1021, 1053</code>), และ <code>user-guide/flows/pos_flow.md</code></li>
+        <li><b>กติกา POS และขอบเขตสินค้าคุมสต็อก:</b> <a href="../overview/rules.html#business-guards">overview/rules.html#business-guards</a></li>
+        <li><b>กฎบิล POS ออฟไลน์และการล็อกงวด:</b> <a href="../accounting/periodclose.html#pos-offline-rules">accounting/periodclose.html#pos-offline-rules</a></li>
+        <li><b>ตัวอย่างบิล POS (<code>44</code>) และใบกำกับเต็มรูปแทน (<code>144</code>):</b> <a href="../costing/itemcalcaveragecost.html#ex-29">costing/itemcalcaveragecost.html#ex-29</a></li>
+        <li><b>กฎรับคืน/ลดหนี้ (4014 · <code>trans_flag = 48</code>):</b> <a href="so.html#sale-return">flow/so.html#sale-return</a> และ <a href="../inventory/stock-balances.html#stock-2">inventory/stock-balances.html#stock-2</a></li>
       </ul>
     </details>
   </main>

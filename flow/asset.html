@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ระบบสินทรัพย์ถาวรและค่าเสื่อมราคา (Fixed Assets) | BC Ai Account</title>
-  <meta name="description" content="ขั้นตอนจัดการสินทรัพย์ถาวรใน BC Ai Account ซื้อและขึ้นทะเบียนสินทรัพย์ (8001) คำนวณค่าเสื่อมวิธีเส้นตรง (8007-8009) โอนเข้าบัญชี (8003) และขาย/ตัดจำหน่าย (8006)">
+  <meta name="description" content="สรุปขั้นตอนค่าเสื่อมราคาสินทรัพย์ถาวรที่ระบุไว้ในคู่มือหลัก BC Ai Account การสร้างรายการประจำเดือน การรอตรวจและผ่านรายการเข้า GL และการปิดบัญชีสิ้นปี">
   <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/global.css">
 </head>
-<body class="flow-page" id="top">
+<body class="flow-page flow-doc" id="top">
   <nav class="docs-path" aria-label="ตำแหน่งในคู่มือ">
     <a href="../index.html">คู่มือทั้งหมด</a><span aria-hidden="true">/</span>
     <a href="index.html">ภาพรวมขั้นตอนระบบ</a><span aria-hidden="true">/</span>
@@ -19,114 +19,82 @@
       <span class="brand">BC Ai Account &nbsp; / &nbsp; คู่มือขั้นตอนการทำงาน</span>
       <button id="print" type="button" onclick="window.print()">พิมพ์คู่มือ</button>
     </div>
-    <h1>ขั้นตอนระบบสินทรัพย์ถาวรและค่าเสื่อมราคา (Fixed Assets)</h1>
-    <p>ดูแลสินทรัพย์ถาวรครบวงจร ตั้งแต่ซื้อและขึ้นทะเบียน คำนวณค่าเสื่อมราคาวิธีเส้นตรง โอนเข้าบัญชี GL ไปจนถึงขายหรือตัดจำหน่ายสินทรัพย์</p>
+    <h1>ค่าเสื่อมราคาสินทรัพย์ถาวร (Fixed Assets)</h1>
+    <p>หน้านี้อธิบายเฉพาะขั้นตอนค่าเสื่อมราคาที่มีข้อกำหนดอยู่ในคู่มือปิดงวดหลักของ BC Ai Account ส่วนหน้าจอทะเบียนสินทรัพย์และงานขาย/ตัดจำหน่ายยังไม่มีข้อกำหนดในคู่มือหลักชุดนี้</p>
 
-    <nav class="flow-diagram" aria-label="แผนภาพขั้นตอนสินทรัพย์ถาวร">
+    <nav class="flow-diagram" aria-label="แผนภาพขั้นตอนค่าเสื่อมราคา">
       <div class="flow-nodes">
-        <a class="flow-node" href="#register"><span class="flow-node-num">1</span><span>ซื้อ &amp; ขึ้นทะเบียน<small>5010/3011 · 8001</small></span></a>
+        <a class="flow-node" href="#depreciation"><span class="flow-node-num">1</span><span>สร้างค่าเสื่อมประจำเดือน<small>menu_asset_transfers</small></span></a>
         <span class="flow-arrow" aria-hidden="true">→</span>
-        <a class="flow-node" href="#depreciation"><span class="flow-node-num">2</span><span>คำนวณค่าเสื่อมเส้นตรง<small>8007 · 8008 · 8009</small></span></a>
+        <a class="flow-node" href="#post-gl"><span class="flow-node-num">2</span><span>รอตรวจ &amp; ผ่านรายการ<small>Post GL (9011)</small></span></a>
         <span class="flow-arrow" aria-hidden="true">→</span>
-        <a class="flow-node" href="#transfer"><span class="flow-node-num">3</span><span>โอนค่าเสื่อมเข้า GL<small>8003</small></span></a>
-        <span class="flow-arrow" aria-hidden="true">→</span>
-        <a class="flow-node" href="#sale"><span class="flow-node-num">4</span><span>ขาย / ตัดจำหน่าย<small>8006</small></span></a>
+        <a class="flow-node" href="#year-end"><span class="flow-node-num">3</span><span>ปิดบัญชีสิ้นปี<small>ล้างหมวด 5 · ยกยอดหมวด 1</small></span></a>
       </div>
     </nav>
   </header>
 
   <main>
-    <section class="chapter" id="register" aria-labelledby="register-heading">
-      <div>
-        <span class="step">ขั้นที่ 01</span>
-        <h2 id="register-heading">ซื้อและขึ้นทะเบียนสินทรัพย์</h2>
-      </div>
-      <div>
-        <div class="unconfirmed-box"><b>หมายเหตุสถานะข้อมูล:</b> บนเว็บ BC Ai Account ทดสอบเปิดดูหน้าจอ <code>8003</code>, <code>8006</code>, <code>8007–8009</code> แบบอ่านอย่างเดียว (<code>ACC-H07</code>, <code>ACC-H08</code>) ขั้นตอนการบันทึกและคำนวณค่าเสื่อมด้านล่างอ้างอิงจากระบบ SML เดิม <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></div>
-
-        <h3><span class="menu">8001</span> ข้อมูลสินทรัพย์ <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></h3>
-        <div class="fx-row">
-          <span class="fx fx-zero">สต็อก: ไม่กระทบ</span>
-          <span class="fx fx-zero">หนี้เจ้าหนี้: ตั้งหนี้ซื้อแยกที่ 5010/3011</span>
-          <span class="fx fx-zero">GL: กำหนดผังบัญชีสินทรัพย์</span>
-        </div>
-        <p>เมื่อซื้อสินทรัพย์ถาวร (เช่น เครื่องจักร คอมพิวเตอร์ รถยนต์) ให้บันทึกบิลตั้งหนี้เจ้าหนี้ตามปกติ แล้วมาขึ้นทะเบียนที่ <b>8001 ข้อมูลสินทรัพย์</b> โดยระบุราคาซื้อ มูลค่าซาก อายุใช้งาน (ปี) วันเริ่ม-วันสิ้นสุดคิดค่าเสื่อม และผูกบัญชีสินทรัพย์ บัญชีค่าเสื่อมราคา และบัญชีค่าเสื่อมราคาสะสม (หากมีการซ่อมบำรุง ใช้ <span class="menu">8004</span> <b>บันทึกการซ่อมบำรุงสินทรัพย์</b> เพื่อเก็บประวัติ โดยไม่หยุดค่าเสื่อม)</p>
-      </div>
-    </section>
-
     <section class="chapter" id="depreciation" aria-labelledby="dep-heading">
       <div>
-        <span class="step">ขั้นที่ 02</span>
-        <h2 id="dep-heading">คำนวณค่าเสื่อมราคา (วิธีเส้นตรง)</h2>
+        <span class="step">ขั้นที่ 01</span>
+        <h2 id="dep-heading">สร้างรายการค่าเสื่อมราคาประจำเดือน</h2>
       </div>
       <div>
-        <h3><span class="menu">8007</span> รายวัน · <span class="menu">8008</span> รายเดือน · <span class="menu">8009</span> รายปี <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></h3>
+        <h3>งานโอนค่าเสื่อมราคา (<code>menu_asset_transfers</code>)</h3>
         <div class="fx-row">
           <span class="fx fx-zero">สต็อก/หนี้: ไม่กระทบ</span>
-          <span class="fx fx-zero">GL: แสดงยอดคำนวณก่อนโอน</span>
+          <span class="fx fx-gl">รอตรวจ GL · ไม่กลับรายการ</span>
         </div>
-        <p>ระบบคำนวณค่าเสื่อมราคาด้วย <b>วิธีเส้นตรง (Straight-Line)</b> จากสูตร <code>(มูลค่าที่คิดค่าเสื่อม − มูลค่าซาก) ÷ อายุใช้งาน</code> โดยเลือกโหมดนับวันได้ 3 แบบตามนโยบายบริษัท คือ โหมดสรรพากร (365 วัน, ก.พ. 28 วัน), โหมดบัญชี (360 วัน, เดือนละ 30 วัน) หรือโหมดวันจริง (365–366 วัน) และจะทบเศษปัดทศนิยมให้งวดสุดท้ายพอดี</p>
-      </div>
-    </section>
-
-    <section class="chapter" id="transfer" aria-labelledby="transfer-heading">
-      <div>
-        <span class="step">ขั้นที่ 03</span>
-        <h2 id="transfer-heading">โอนค่าเสื่อมราคาเข้าบัญชี GL</h2>
-      </div>
-      <div>
-        <h3><span class="menu">8003</span> โอนข้อมูลเข้าระบบบัญชี <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></h3>
-        <div class="fx-row">
-          <span class="fx fx-gl">GL: Dr. ค่าเสื่อมราคา / Cr. ค่าเสื่อมสะสม</span>
-        </div>
-        <p>เมื่อตรวจยอดค่าเสื่อมจากหน้า <b>8007–8009</b> ถูกต้องแล้ว เปิด <b>8003</b> เลือกงวดวันที่ที่ต้องการโอน ระบบจะสร้างใบสำคัญรายวัน (JV) <b>เดบิต ค่าเสื่อมราคา / เครดิต ค่าเสื่อมราคาสะสม</b> เข้าสู่สมุดรายวัน GL (ควรตรวจยอดให้ตรงก่อนโอนและระวังไม่โอนช่วงเวลาซ้ำ)</p>
-      </div>
-    </section>
-
-    <section class="chapter" id="sale" aria-labelledby="sale-heading">
-      <div>
-        <span class="step">ขั้นที่ 04</span>
-        <h2 id="sale-heading">ขายหรือตัดจำหน่ายสินทรัพย์</h2>
-      </div>
-      <div>
-        <h3><span class="menu">8006</span> บันทึกการขายสินทรัพย์ <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></h3>
-        <div class="fx-row">
-          <span class="fx fx-doc">เอกสาร: ASS-…</span>
-          <span class="fx fx-warn">ขายเชื่อ: ตั้งลูกหนี้ / ขายสด: รับเงิน</span>
-          <span class="fx fx-gl">GL: ล้างสินทรัพย์ + ภาษีขาย + กำไร/ขาดทุน</span>
-        </div>
-        <p>เมื่อขายหรือตัดจำหน่ายสินทรัพย์ ต้องบันทึกผ่าน <b>8006</b> เพื่อให้ระบบ:</p>
-        <ul>
-          <li><b>หยุดคิดค่าเสื่อมราคาอัตโนมัติ</b> ณ 1 วันก่อนวันขาย (<code>วันขาย − 1 วัน</code>)</li>
-          <li>ลง <b>ภาษีขาย (VAT 7%)</b> เข้าภ.พ.30 และรับเงินสด/โอน หรือตั้งลูกหนี้อื่น</li>
-          <li>ล้างราคาทุนสินทรัพย์ ค่าเสื่อมราคาสะสม และบันทึกกำไรหรือขาดทุนจากการขายเข้าบัญชี GL</li>
-        </ul>
+        <p>ในขั้นตอนปรับปรุงสิ้นงวด (<a href="../accounting/periodclose.html#ex-4-4">accounting/periodclose.html#ex-4-4</a>) ระบบสร้างรายการค่าเสื่อมราคาประจำเดือนโดย<b>เดบิต ค่าเสื่อมราคา — อุปกรณ์ (หมวด 5)</b> และ<b>เครดิต ค่าเสื่อมราคาสะสม — อุปกรณ์ (หมวด 1)</b> รายการนี้<b>ไม่ต้องกลับรายการ (no auto-reversal)</b> เพราะเป็นการตัดมูลค่าใช้งานจริงของเดือนนั้นและยอดค่าเสื่อมสะสมต้องทบไปเรื่อยๆ</p>
 
         <div class="flow-example">
-          <h3>ตัวอย่างตัวเลขจำลองสินทรัพย์ &amp; ค่าเสื่อมเส้นตรง <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></h3>
-          <p>เครื่องจักร <code>MAC-001</code> ราคาซื้อ <b>102,000.00</b> บาท · มูลค่าซาก <b>2,000.00</b> บาท · มูลค่าคิดค่าเสื่อม <b>100,000.00</b> บาท · อายุใช้งาน <b>5 ปี</b> (ปีละ <b>20,000.00</b> บาท) อ้างอิงจาก <code>asset_flow.md</code>:</p>
-          <table>
+          <h3>ตัวอย่างตัวเลขจากคู่มือปิดงวด (<code>accounting/periodclose.html#ex-4-4</code>)</h3>
+          <div class="bc-ref-table-wrap"><table>
             <thead>
-              <tr><th>ขั้นตอน</th><th>เมนู / เงื่อนไข</th><th class="num">ยอดเงิน / ค่าเสื่อม (บาท)</th><th>ผลต่อระบบ</th></tr>
+              <tr><th>รายการ</th><th>วันที่</th><th>คู่บัญชี</th><th class="num">เดบิต (บาท)</th><th class="num">เครดิต (บาท)</th></tr>
             </thead>
             <tbody>
-              <tr><td>1. ขึ้นทะเบียน</td><td><span class="menu">8001</span> เริ่มคิด 01/01/2567</td><td class="num">102,000.00</td><td>ฐานคิดค่าเสื่อม 100,000.00</td></tr>
-              <tr><td>2. ค่าเสื่อม ก.พ. 2567 (28 วันสรรพากร)</td><td><span class="menu">8008</span> 28 × (20,000 ÷ 365)</td><td class="num">1,534.12</td><td>แสดงยอดค่าเสื่อมรายเดือน</td></tr>
-              <tr><td>3. โอนเข้าบัญชี GL</td><td><span class="menu">8003</span> โอนเข้าสมุดรายวัน</td><td class="num">1,534.12</td><td>Dr. ค่าเสื่อม / Cr. ค่าเสื่อมสะสม</td></tr>
-              <tr><td>4. ขายสินทรัพย์ (15/06/2569)</td><td><span class="menu">8006</span> 60,000 + VAT 7%</td><td class="num">64,200.00</td><td>หยุดค่าเสื่อม ณ 14/06/2569 + ล้างบัญชี</td></tr>
+              <tr><td>ค่าเสื่อมราคาประจำเดือน</td><td><code>31/12/69</code></td><td>Dr. ค่าเสื่อมราคา — อุปกรณ์ (หมวด 5)</td><td class="num">2,000.00</td><td class="num">—</td></tr>
+              <tr><td>ค่าเสื่อมราคาสะสม</td><td><code>31/12/69</code></td><td>Cr. ค่าเสื่อมราคาสะสม — อุปกรณ์ (หมวด 1)</td><td class="num">—</td><td class="num">2,000.00</td></tr>
             </tbody>
-          </table>
+          </table></div>
         </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="post-gl" aria-labelledby="post-gl-heading">
+      <div>
+        <span class="step">ขั้นที่ 02</span>
+        <h2 id="post-gl-heading">ตรวจสอบและผ่านรายการเข้า GL</h2>
+      </div>
+      <div>
+        <div class="fx-row">
+          <span class="fx fx-gl">ต้องตรวจและผ่านรายการ (9011) ก่อนมีผลใน GL</span>
+        </div>
+        <p>รายการค่าเสื่อมราคาไม่เข้าบัญชีแยกประเภทหรืองบทดลองทันทีที่สร้าง แต่เข้าสู่สถานะ<b>รอตรวจสอบ</b>เหมือนใบสำคัญปรับปรุงอื่น ผู้ตรวจต้องเทียบยอด งวด และคู่บัญชีให้ถูกต้อง (Dr. = Cr.) แล้วให้ผู้มีสิทธิ์สั่ง<b>ผ่านรายการ (Post GL)</b> ที่ <span class="menu">9011</span> จึงจะแสดงยอดในบัญชีแยกประเภทและงบทดลอง ดู <a href="../accounting/periodclose.html#gl-processing">ขั้นตอนเอกสารรายวันถึงบัญชีแยกประเภท</a></p>
+      </div>
+    </section>
+
+    <section class="chapter" id="year-end" aria-labelledby="year-end-heading">
+      <div>
+        <span class="step">ขั้นที่ 03</span>
+        <h2 id="year-end-heading">ปิดบัญชีสิ้นปี และขอบเขตที่ยังไม่มีข้อกำหนด</h2>
+      </div>
+      <div>
+        <ul>
+          <li><b>ค่าเสื่อมราคา (หมวด 5):</b> ปิดยอดทั้งปีเป็น <code>0.00</code> เข้ากำไร(ขาดทุน)สะสมเมื่อปิดบัญชีสิ้นปี ดู <a href="../accounting/periodclose.html#year-end-close">คู่มือปิดบัญชีสิ้นปี</a></li>
+          <li><b>ค่าเสื่อมราคาสะสม (หมวด 1 — บัญชีหักยอด):</b> ไม่ล้างเป็นศูนย์ แต่ยกยอดไปปีถัดไปเพื่อหักจากมูลค่าสินทรัพย์</li>
+        </ul>
+        <p class="notice"><b>ขอบเขตของหน้านี้:</b> ขั้นตอนขึ้นทะเบียนสินทรัพย์ การซ่อมบำรุง สูตรคำนวณค่าเสื่อมราคาและโหมดนับวัน การขายหรือตัดจำหน่ายสินทรัพย์ รวมถึงรหัสเมนูและรหัส <code>trans_flag</code> สำหรับงานสินทรัพย์ถาวร ยังไม่มีข้อกำหนดในคู่มือหลักชุดนี้ จึงยังไม่ระบุไว้จนกว่าเจ้าของระบบจะยืนยัน</p>
       </div>
     </section>
 
     <details class="sources">
-      <summary>สำหรับทีมพัฒนา: รายละเอียดทางเทคนิค (trans_flag, ตาราง, โค้ดอ้างอิง)</summary>
+      <summary>สำหรับทีมพัฒนา: แหล่งอ้างอิงกลาง</summary>
       <ul>
-        <li><b>การทดสอบบน BC Ai Account:</b> เคส <code>ACC-H07</code> (<code>8007</code>/<code>8008</code>/<code>8009</code>) และ <code>ACC-H08</code> (<code>8003</code>, <code>8006</code>) เปิดตรวจโครงสร้างหน้าจอแบบอ่านอย่างเดียว (<code>nonGet: 0</code>) ใน <code>accounting-uat-report.md</code></li>
-        <li><b>trans_flag (อ้างอิง SML):</b> โอนค่าเสื่อมราคาเข้า GL (<code>8003</code>) = <code>1801</code>, บันทึกการขายสินทรัพย์ (<code>8006</code>) = <code>1802</code> (รหัสเอกสาร <code>ASS</code>)</li>
-        <li><b>ข้อสังเกต WHT จาก SML เดิม:</b> แถวหัก ณ ที่จ่ายในหน้าขายสินทรัพย์ (<code>1802</code>) ไม่ถูกดึงเข้า <code>รายงานภาษีถูกหัก ณ ที่จ่าย</code> อัตโนมัติ</li>
-        <li><b>แหล่งอ้างอิง:</b> <code>/mnt/d/sml-uitest/docs/cases/bc-accounting.md</code> (<code>ACC-H07</code>, <code>ACC-H08</code>), <code>overview/spec.html</code> (<code>8001–8012</code>), และ <code>user-guide/flows/asset_flow.md</code></li>
+        <li><b>ค่าเสื่อมราคาประจำเดือน (<code>menu_asset_transfers</code> / <code>fa_depreciation.go</code>):</b> <a href="../accounting/periodclose.html#ex-4-4">accounting/periodclose.html#ex-4-4</a></li>
+        <li><b>ขั้นตอนตรวจและผ่านรายการ GL:</b> <a href="../accounting/periodclose.html#gl-processing">accounting/periodclose.html#gl-processing</a></li>
+        <li><b>การปิดบัญชีสิ้นปี:</b> <a href="../accounting/periodclose.html#year-end-close">accounting/periodclose.html#year-end-close</a></li>
       </ul>
     </details>
   </main>

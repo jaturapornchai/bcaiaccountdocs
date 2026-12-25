@@ -1,6 +1,8 @@
 export type StationId =
   | "requester" | "approver" | "purchasing" | "supplier" | "sales" | "customer"
-  | "warehouse" | "accounting" | "finance";
+  | "warehouse" | "accounting" | "finance"
+  // จุดที่ใช้เฉพาะฉากของกรณีใช้งาน (cases/)
+  | "bank" | "revenue" | "maker" | "branch";
 
 export interface Station {
   id: StationId;
@@ -10,6 +12,12 @@ export interface Station {
   z: number;
   kind: "desk" | "factory" | "shop" | "warehouse" | "ledger" | "safe";
   color: string;
+  /** หน้าที่ของจุดนี้ ถ้าต่างจากคำอธิบายกลาง */
+  role?: string;
+  /** อาคารที่เป็นหน่วยงานในกิจการเอง เช่น ฝ่ายผลิต ไม่ใช่คนนอก */
+  inside?: boolean;
+  /** ไม่มีรถวิ่งไปจุดนี้ เช่น ธนาคาร จึงไม่มีถนน */
+  noRoad?: boolean;
 }
 
 /** "screen" คือจอแขวนที่ลงมาตอนตรวจความเชื่อมโยง ตัวเอกสารยังอยู่บนโต๊ะเดิม */
@@ -46,6 +54,8 @@ export interface GoodsDef {
 export interface Move {
   prop: string;
   to: Place;
+  /** เฉพาะเงิน: ออกจากจุดนี้ ถ้าไม่ใส่คือจุดเริ่มต้นของเงิน */
+  from?: StationId;
   /** วินาทีนับจากเริ่มขั้น */
   start: number;
   duration: number;
@@ -69,7 +79,7 @@ export interface GlLine {
   amount: bigint;
 }
 
-export type Unit = "หน่วย" | "ชิ้น" | "ซอง" | "บาท" | "บาทต่อชิ้น" | "บาทต่อหน่วย" | "บาทต่อซอง";
+export type Unit = "หน่วย" | "ชิ้น" | "ซอง" | "บาท" | "บาทต่อชิ้น" | "บาทต่อหน่วย" | "บาทต่อซอง" | (string & {});
 
 /** หนึ่งบรรทัดของวิธีคำนวณ สร้างด้วย calc() ใน lib/calc.ts เพื่อให้ผลตรงกับสูตรเสมอ */
 export interface Calc {

@@ -1,0 +1,72 @@
+/* ฉากของกรณีใช้งาน ใช้หน้าตาเดียวกับงานซื้อและงานขาย ที่นี่มีเฉพาะส่วนที่ต่าง จึงขึ้นต้นด้วย .case-view ทุกบรรทัด */
+.case-view .caption .story { font-size: 1rem; }
+.case-view .brand h1 { text-wrap: balance; }
+.case-view .brand .back { font-weight: 700; font-size: .95rem; }
+.case-view .still {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 8px 14px; border-radius: 14px;
+  background: var(--gold-soft); border: 1px solid var(--gold-line); font-size: .9rem;
+}
+.case-view .still button { padding: 4px 16px; font-size: .88rem; border-color: var(--gold-line); }
+/* กรณีที่ไม่มียอดให้ติดตาม เช่น ยกเลิกใบเสนอซื้อ ไม่ต้องแสดงหัวข้อว่าง */
+.case-view .results:not(:has(.tile)) > :is(.summary, .past) { display: none; }
+@media (min-width: 1101px) { .case-view header { grid-template-columns: minmax(0, 1fr) auto; } }
+/* ตัวเลือกระบบและกรณี */
+.case-view .pick { display: flex; align-items: center; gap: 8px; font-size: .84rem; color: var(--muted); white-space: nowrap; }
+.case-view select {
+  max-width: 100%; min-width: 0; padding: 6px 12px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--card); color: var(--text); font: inherit; font-size: .92rem; font-weight: 600; text-overflow: ellipsis;
+}
+.case-view select:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.case-view .pick.wide { flex: 1 1 320px; min-width: 0; max-width: 720px; }
+.case-view .pick.wide select { flex: 1; }
+.case-view .steps { display: flex; gap: 5px; }
+.case-view .steps button { padding: 5px 13px; font-size: .84rem; white-space: nowrap; }
+.case-view .brand .example { font-size: .9rem; color: var(--text); }
+@media (max-width: 760px) {
+  .case-view .pick { width: 100%; }
+  .case-view .pick select { flex: 1; }
+  .case-view .steps { width: 100%; }
+  .case-view .steps button { flex: 1; }
+}
+/* ลูกศรเลื่อนขั้นบนภาพ */
+.scene > .step-arrow {
+  z-index: 4; display: grid; place-items: center; width: 46px; height: 46px; padding: 0 0 4px;
+  border-radius: 50%; font-size: 1.7rem; line-height: 1; background: color-mix(in srgb, var(--card) 88%, transparent); transform: translateY(-50%);
+}
+.scene > .step-arrow[data-side="left"] { inset: 50% auto auto 12px; }
+.scene > .step-arrow[data-side="right"] { inset: 50% 12px auto auto; }
+@media (max-width: 640px) { .scene > .step-arrow { width: 38px; height: 38px; font-size: 1.4rem; } }
+/* มีจุด Start เพิ่มมาหนึ่งจุด จึงบีบระยะบนจอขนาดกลางให้เห็นครบ */
+@media (min-width: 641px) and (max-width: 1100px) { .case-view .timeline li { flex-basis: 74px; } }
+/* ตารางทุกขั้น: หัวคอลัมน์ยาวตัดบรรทัดได้ และฝั่งผลลัพธ์กว้างขึ้นตามจำนวนคอลัมน์ จึงเห็นครบโดยไม่ต้องเลื่อน */
+.history thead th { vertical-align: bottom; line-height: 1.25; }
+.history thead th[data-long="true"] { white-space: normal; min-width: 4.8em; }
+.history tbody th { white-space: normal; min-width: 7.5em; }
+.history td { white-space: nowrap; }
+@media (min-width: 1101px) {
+  .board:has(.history thead th:nth-child(6)) { grid-template-columns: minmax(0, 1.05fr) minmax(400px, 1fr); }
+  .board:has(.history thead th:nth-child(8)) { grid-template-columns: minmax(0, 1fr) minmax(400px, 1.15fr); }
+  .board:has(.history thead th:nth-child(10)) { grid-template-columns: minmax(0, 1fr) minmax(400px, 1.5fr); }
+}
+.history:has(thead th:nth-child(9)) :is(td, thead th:not(:first-child)) { padding-left: 5px; }
+.history:has(thead th:nth-child(10)) { font-size: .76rem; }
+.history:has(thead th:nth-child(10)) tbody th { min-width: 6em; }
+/* แสดงทุกขั้นเต็มความสูง เลื่อนที่ฝั่งผลลัพธ์ที่เดียว ไม่มีกรอบเลื่อนซ้อนข้างใน */
+.results > .past { flex: none; min-height: 0; }
+/* จอเตี้ยหรือฝั่งภาพแคบลง: ภาพยอมเตี้ยลงได้ คำบรรยายกับปุ่มจึงไม่ทับกัน และปุ่มอยู่แถวเดียว */
+@media (min-width: 1101px) and (max-height: 940px) { .scene { min-height: 190px; } }
+@media (min-width: 1101px) and (max-width: 1700px) {
+  .controls { gap: 6px; padding-inline: 10px; }
+  .controls button { padding-inline: 11px; }
+  .controls .primary { padding-inline: 24px; }
+}
+@media (min-width: 1101px) and (max-width: 1300px) {
+  .history { font-size: .76rem; }
+  .history:has(thead th:nth-child(9)) { font-size: .72rem; }
+  .history :is(td, thead th:not(:first-child)) { padding-left: 5px; }
+  .history tbody th, .history:has(thead th:nth-child(10)) tbody th { min-width: 5em; }
+}
+/* จอที่แคบจนยังต้องเลื่อนข้าง ชื่อขั้นติดอยู่ทางซ้ายเสมอ */
+.history tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--card); }
+.history thead tr > :first-child { z-index: 2; }
+.history tr[data-state="now"] > :first-child { background: color-mix(in srgb, var(--primary) 12%, var(--card)); }

@@ -247,7 +247,8 @@ export function coinPose(flow: Flow, index: number, count: number, position: num
   if (air < 0 || air > COIN_FLIGHT) return null;
   // เริ่มและจบใต้ปากกล่องเงิน เหรียญจึงออกจากกล่องและตกลงกล่องจริง
   const inside = ([x, y, z]: Vec3): Vec3 => [x, y - COIN.radius - 0.06, z];
-  const start = inside(cashSpot(findStation(flow, coins.origin)));
+  // เงินไหลกลับมาที่เดิมได้ เช่น ผู้ขายคืนมัดจำ
+  const start = inside(cashSpot(findStation(flow, move.from ?? coins.origin)));
   const end = inside(cashSpot(findStation(flow, move.to)));
   return { position: thrown(start, end, COIN_FLIGHT, air).position, rotation: [Math.PI / 2 + air * 9, 0, index * 0.7] };
 }

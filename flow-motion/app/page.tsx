@@ -1,6 +1,6 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { FlowPlayer } from "../components/FlowPlayer.tsx";
+import { MotionPage } from "../cases/MotionPage.tsx";
 import { SOUNDS } from "../lib/sound.ts";
 import type { SoundName } from "../lib/sound.ts";
 
@@ -13,5 +13,5 @@ const voices = existsSync(voiceFolder)
   : [];
 
 export default function Page() {
-  return <FlowPlayer sounds={sounds} voices={voices} />;
+  return <MotionPage sounds={sounds} voices={voices} />;
 }

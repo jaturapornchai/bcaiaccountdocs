@@ -6,6 +6,8 @@ import type { Phase, Play } from "../lib/reveal.ts";
 
 const AUTO_START_MS = 700;
 const AUTO_PAUSE_MS = 1500;
+/** กดเดินทีละขั้นเอง ภาพทั้งขั้นย่อเหลือเท่านี้ แล้วแสดงผลทันที */
+const BRIEF_SECONDS = 1.6;
 
 interface PlayerOptions {
   flow: Flow;
@@ -21,6 +23,10 @@ export function useStepPlayer({ flow, motion, hold, onStep }: PlayerOptions) {
   const [held, setPlay] = useState<Play>(() => opening(flow));
   const play = playFor(held, flow);
   const [auto, setAuto] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [brief, setBrief] = useState(false);
+  const pace = useRef({ paused, brief });
+  pace.current = { paused, brief };
   const clock = useRef(Infinity);
   const animated = useRef(motion);
   animated.current = motion;
@@ -28,9 +34,11 @@ export function useStepPlayer({ flow, motion, hold, onStep }: PlayerOptions) {
   announce.current = onStep;
   const last = flow.steps.length;
 
-  const show = useCallback((position: number, animate: boolean, quiet = false) => {
+  const show = useCallback((position: number, animate: boolean, { quiet = false, short = false } = {}) => {
     const moving = animate && animated.current && position > 0;
     if (position > 0 && !quiet) announce.current(flow.steps[position - 1], flow.steps[position]);
+    setPaused(false);
+    setBrief(short);
     setPlay((now) => ({
       flow, position, run: now.run + 1, phase: moving ? "moving" : "done", beat: moving ? 0 : Infinity,
     }));
@@ -53,10 +61,12 @@ export function useStepPlayer({ flow, motion, hold, onStep }: PlayerOptions) {
     clock.current = 0;
     const tick = (now: number) => {
       // แท็บที่ถูกพักไว้จะกลับมาเล่นต่อจากเดิม ไม่กระโดดข้ามภาพ
-      time += Math.min((now - before) / 1000, 0.25);
+      const { paused: waiting, brief: short } = pace.current;
+      const rate = waiting ? 0 : short ? Math.max(1, resultAt / BRIEF_SECONDS) : 1;
+      time += Math.min((now - before) / 1000, 0.25) * rate;
       before = now;
       clock.current = time;
-      if (time >= length) {
+      if (time >= (short ? resultAt : length)) {
         clock.current = Infinity;
         reach("done", Infinity);
         return;
@@ -74,14 +84,16 @@ export function useStepPlayer({ flow, motion, hold, onStep }: PlayerOptions) {
   }, [play.run, flow]);
 
   useEffect(() => {
-    if (!auto || hold || play.phase !== "done") return;
+    if (!auto || hold || paused || play.phase !== "done") return;
     if (play.position >= last) {
       setAuto(false);
       return;
     }
     const wait = setTimeout(() => show(play.position + 1, true), play.position === 0 ? AUTO_START_MS : AUTO_PAUSE_MS);
     return () => clearTimeout(wait);
-  }, [auto, hold, play, last, show]);
+  }, [auto, hold, paused, play, last, show]);
 
-  return { ...play, last, auto, setAuto, show, clock };
+  /** กำลังเล่นเต็มขั้น จึงหยุดกลางทางหรือข้ามไปดูผลได้ */
+  const playing = play.phase !== "done" && !brief;
+  return { ...play, last, auto, setAuto, show, clock, paused, setPaused, playing, brief: brief && play.phase !== "done" };
 }

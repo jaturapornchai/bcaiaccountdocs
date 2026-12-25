@@ -58,7 +58,7 @@ export function voiceFile(line: string): string {
 }
 
 /** หน้าที่ของแต่ละจุดงาน พูดเมื่อกดป้ายชื่อในภาพ */
-export const ROLES: Record<StationId, string> = {
+export const ROLES: Partial<Record<StationId, string>> = {
   requester: "บอกว่าต้องการสินค้าอะไร จำนวนเท่าไร",
   approver: "ตรวจแล้วอนุมัติ ก่อนให้เอกสารเดินต่อ",
   purchasing: "เลือกผู้ขาย แล้วออกใบสั่งซื้อ",
@@ -73,7 +73,7 @@ export const ROLES: Record<StationId, string> = {
 export const BUTTONS = { play: "เล่นต่อเนื่อง", pause: "หยุดเล่น", restart: "กลับไปเริ่มใหม่ตั้งแต่ต้น" };
 export const stepLines = (step: Step) => [step.what, step.why];
 export const tileLine = (tile: Tile) => `${tile.label} ${tile.hint}`;
-export const stationLine = ({ id, name }: { id: StationId; name: string }) => `${name} ${ROLES[id]}`;
+export const stationLine = ({ id, name }: { id: StationId; name: string }) => `${name} ${ROLES[id] ?? ""}`;
 export const optionLine = (label: string, text: string) => `${label} ${text}`;
 
 /** ทุกประโยคที่หน้านี้พูดได้ ใช้ตอนสร้างไฟล์เสียง */

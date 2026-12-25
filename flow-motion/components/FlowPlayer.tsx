@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import type { Flow, Step } from "../flows/types.ts";
 import { BUTTONS, stationLine, stepLines, tileLine } from "../lib/narration.ts";
 import { readReveal } from "../lib/reveal.ts";
@@ -9,11 +10,14 @@ import type { Phase } from "../lib/reveal.ts";
 import type { SoundName } from "../lib/sound.ts";
 import { CalcSheet } from "./CalcSheet.tsx";
 import { useFlowChoice } from "./FlowChoice.tsx";
+import type { FixedScene } from "./FlowChoice.tsx";
 import { ResultPanel } from "./ResultPanel.tsx";
 import type { ViewControl } from "./scene/CameraRig.tsx";
 import type { ScreenSpots } from "./scene/Scene.tsx";
 import { SceneBoundary } from "./SceneBoundary.tsx";
 import { SceneLabels } from "./SceneLabels.tsx";
+import { StepArrows } from "./StepArrows.tsx";
+import { StepControls } from "./StepControls.tsx";
 import type { LabelMap } from "./SceneLabels.tsx";
 import { useDocsTheme } from "./useDocsTheme.ts";
 import { useSound } from "./useSound.ts";
@@ -27,16 +31,31 @@ const Scene = dynamic(() => import("./scene/Scene.tsx"), {
   loading: () => <p className="scene-message">กำลังเตรียมภาพ</p>,
 });
 
-function Timeline({ flow, position, onPick }: { flow: Flow; position: number; onPick: (position: number) => void }) {
+interface TimelineProps {
+  flow: Flow;
+  position: number;
+  /** มีจุด Start หน้าขั้นที่ 1 กดกลับมาอ่านเรื่องย่อได้ */
+  start?: boolean;
+  onPick: (position: number) => void;
+}
+
+export function Timeline({ flow, position, start = false, onPick }: TimelineProps) {
   const list = useRef<HTMLOListElement>(null);
   // จอแคบแถบขั้นตอนยาวกว่าจอ เลื่อนให้เห็นขั้นปัจจุบันเสมอ
   useEffect(() => {
     const bar = list.current;
-    const item = bar?.children[Math.max(position - 1, 0)] as HTMLElement | undefined;
+    const item = bar?.children[Math.max(start ? position : position - 1, 0)] as HTMLElement | undefined;
     if (bar && item) bar.scrollLeft = item.offsetLeft - bar.offsetLeft - (bar.clientWidth - item.offsetWidth) / 2;
-  }, [flow, position]);
+  }, [flow, position, start]);
   return (
     <ol className="timeline" ref={list} aria-label="ขั้นตอนทั้งหมด">
+      {start && (
+        <li className="start" data-state={position === 0 ? "now" : "done"}>
+          <button type="button" onClick={() => onPick(0)} title="อ่านเรื่องย่อของกรณีนี้" aria-current={position === 0 ? "step" : undefined}>
+            <span>▸</span>Start เรื่องย่อ
+          </button>
+        </li>
+      )}
       {flow.steps.map((step, index) => {
         const number = index + 1;
         const state = number < position ? "done" : number === position ? "now" : "next";
@@ -52,7 +71,15 @@ function Timeline({ flow, position, onPick }: { flow: Flow; position: number; on
   );
 }
 
-function Caption({ flow, step, position }: { flow: Flow; step: Step | undefined; position: number }) {
+function Caption({ flow, step, position, story }: { flow: Flow; step: Step | undefined; position: number; story?: string }) {
+  if (!step && story) {
+    return (
+      <div className="caption" aria-live="polite">
+        <h2>เรื่องย่อ</h2>
+        <p className="story">{story}</p>
+      </div>
+    );
+  }
   if (!step) {
     return (
       <div className="caption" aria-live="polite">
@@ -100,18 +127,22 @@ function useGuidedScroll(phase: Phase, position: number, beat: number) {
   return board;
 }
 
-const prefersStill = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** มาจากปุ่มดูอนิเมชั่นในรายการกรณี แปลว่าอยากดูภาพ จึงเปิดให้แม้เครื่องตั้งลดภาพเคลื่อนไหว */
+const prefersStill = () => !new URLSearchParams(location.search).has("play") && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const TURN = Math.PI / 5;
 const NO_FILES = "ยังไม่มีไฟล์เสียง สร้างได้ด้วยคำสั่ง npm run sounds";
 
-export function FlowPlayer({ sounds, voices }: { sounds: SoundName[]; voices: string[] }) {
+/** เปิดเป็นหน้าของกรณีใช้งานหนึ่งกรณี: ฉากกำหนดไว้แล้ว ใช้หัวข้อ เรื่องย่อ และตัวเลือกของกรณีนั้น */
+interface CaseView extends FixedScene { brand: ReactNode; picker: ReactNode; story: string; after: ReactNode }
+
+export function FlowPlayer({ sounds, voices, view: caseView }: { sounds: SoundName[]; voices: string[]; view?: CaseView }) {
   const [voiceOn, setVoiceOn] = useSavedSwitch("bc-flow-voice");
   const [soundOn, setSoundOn] = useSavedSwitch("bc-flow-sound");
   const hearing = (voiceOn && voices.length > 0) || (soundOn && sounds.length > 0);
   const { speaker, awake } = useSpeaker(hearing);
   const [speaking, setSpeaking] = useState(false);
   const { say, prepare } = useVoice(voices, voiceOn, speaker, awake, setSpeaking);
-  const { flow, jobs, cases } = useFlowChoice(say);
+  const { flow, jobs, cases } = useFlowChoice(say, caseView);
   const [motion, setMotion] = useState(true);
   const [theme, setTheme] = useDocsTheme();
   const player = useStepPlayer({
@@ -122,19 +153,21 @@ export function FlowPlayer({ sounds, voices }: { sounds: SoundName[]; voices: st
     },
   });
   const { position, phase, beat, last, auto, show, setAuto } = player;
-  useSound(sounds, soundOn, speaker, awake, flow, position, player.run, player.clock);
+  useSound(sounds, soundOn && !player.brief, speaker, awake, flow, position, player.run, player.clock);
   const board = useGuidedScroll(phase, position, beat);
   const reveal = useMemo(() => readReveal(flow, position, phase, beat), [flow, position, phase, beat]);
   const spots = useRef<ScreenSpots>({});
   const labels = useRef<LabelMap>(new Map());
   const view = useRef<ViewControl>(null);
   const [ready, setReady] = useState(false);
+  const inCase = caseView !== undefined;
   const onReady = useCallback(() => setReady(true), []);
   useEffect(() => setMotion(!prefersStill()), []);
 
-  const go = (target: number, animate: boolean) => {
+  // กดเองให้ภาพขยับสั้นๆ แล้วเห็นผลเลย ส่วนเล่นขั้นนี้และเล่นทุกขั้นเดินเต็มเวลา
+  const go = (target: number, animate: boolean, short = true) => {
     setAuto(false);
-    show(target, animate);
+    show(target, animate, { short });
   };
   const restart = () => {
     say([BUTTONS.restart]);
@@ -143,8 +176,9 @@ export function FlowPlayer({ sounds, voices }: { sounds: SoundName[]; voices: st
   // เปิดหน้าหรือเปลี่ยนเคส เล่นต่อเนื่องตั้งแต่ต้นทันทีที่ฉากพร้อม
   useEffect(() => {
     show(0, false);
-    setAuto(ready && !prefersStill());
-  }, [flow, ready, setAuto, show]);
+    // หน้าของกรณีให้อ่านเรื่องย่อก่อน แล้วค่อยกดเดินหน้า
+    setAuto(ready && !inCase && !prefersStill());
+  }, [flow, ready, inCase, setAuto, show]);
   const toggleAuto = () => {
     say([auto ? BUTTONS.pause : BUTTONS.play]);
     if (!auto && position === last) show(0, false);
@@ -159,16 +193,18 @@ export function FlowPlayer({ sounds, voices }: { sounds: SoundName[]; voices: st
   const changeMotion = (on: boolean) => {
     setMotion(on);
     setAuto(false);
-    show(position, false, true);
+    show(position, false, { quiet: true });
   };
   return (
-    <main>
+    <main className={inCase ? "case-view" : undefined}>
       <header>
-        <div className="brand">
-          <p><a href="../index.html">คู่มือทั้งหมด</a> · <a href={flow.guide.href}>{flow.guide.text}</a></p>
-          <h1>ดู{flow.title}ทีละขั้น</h1>
-        </div>
-        {jobs}
+        {caseView?.brand ?? (
+          <div className="brand">
+            <p><a href="../index.html">คู่มือทั้งหมด</a> · <a href={flow.guide.href}>{flow.guide.text}</a></p>
+            <h1>ดู{flow.title}ทีละขั้น</h1>
+          </div>
+        )}
+        {!inCase && jobs}
         <div className="switches">
           {hearing && !awake && <p className="sound-hint" role="status">แตะหน้าจอหนึ่งครั้งเพื่อเปิดเสียง</p>}
           <Switch label="เสียงบรรยาย" on={voiceOn} onChange={changeVoice} missing={voices.length ? undefined : NO_FILES} />
@@ -177,7 +213,7 @@ export function FlowPlayer({ sounds, voices }: { sounds: SoundName[]; voices: st
           <Switch label="โหมดมืด" on={theme === "dark"} onChange={(on) => setTheme(on ? "dark" : "light")} />
         </div>
       </header>
-      <div className="cases">{cases}</div>
+      <div className="cases">{caseView?.picker}{cases}</div>
       <div className="board" ref={board} data-look={phase === "moving" ? "scene" : phase === "reveal" ? "results" : "both"}>
         <section className="stage" aria-label="ภาพขั้นตอนงาน">
           <div className="scene">
@@ -186,6 +222,7 @@ export function FlowPlayer({ sounds, voices }: { sounds: SoundName[]; voices: st
                 spots={spots} labels={labels} view={view} onReady={onReady} />
               <SceneLabels flow={flow} position={position} labels={labels} onPick={(station) => say([stationLine(station)])} />
             </SceneBoundary>
+            <StepArrows position={position} last={last} onGo={(target) => go(target, false)} />
             <div className="view-controls" role="group" aria-label="หมุนภาพ">
               <span>ลากบนภาพเพื่อหมุน</span>
               <button type="button" onClick={() => view.current?.turn(TURN)} aria-label="หมุนซ้าย">↶</button>
@@ -193,19 +230,13 @@ export function FlowPlayer({ sounds, voices }: { sounds: SoundName[]; voices: st
               <button type="button" onClick={() => view.current?.turn(-TURN)} aria-label="หมุนขวา">↷</button>
             </div>
           </div>
-          <Timeline flow={flow} position={position} onPick={(target) => go(target, true)} />
-          <Caption flow={flow} step={flow.steps[position - 1]} position={position} />
-          <div className="controls">
-            <button type="button" onClick={restart} disabled={position === 0}>เริ่มใหม่</button>
-            <button type="button" onClick={() => (position === 1 ? restart() : go(position - 1, false))} disabled={position === 0}>ย้อนกลับ</button>
-            <button type="button" className="primary" onClick={() => go(position + 1, true)} disabled={position === last}>
-              เดินหน้า
-            </button>
-            <button type="button" onClick={() => go(position, true)} disabled={position === 0 || !motion}>ดูขั้นนี้ซ้ำ</button>
-            <button type="button" aria-pressed={auto} onClick={toggleAuto}>
-              {auto ? "หยุดเล่น" : position === last ? "เล่นอีกรอบ" : "เล่นต่อเนื่อง"}
-            </button>
-          </div>
+          <Timeline flow={flow} position={position} start={inCase} onPick={(target) => go(target, true)} />
+          <Caption flow={flow} step={flow.steps[position - 1]} position={position} story={caseView?.story} />
+          <StepControls position={position} last={last} motion={motion} playing={player.playing} paused={player.paused} auto={auto}
+            onRestart={restart} onBack={() => (position === 1 ? restart() : go(position - 1, false))} onNext={() => go(position + 1, true)}
+            onResult={() => show(position, false, { quiet: true })} onReplay={() => go(position, true, false)}
+            onPause={player.setPaused} onAuto={toggleAuto}
+            after={caseView?.after} />
         </section>
         <CalcSheet step={flow.steps[position - 1]} reveal={reveal} hidden={phase === "moving"} />
         <ResultPanel flow={flow} reveal={reveal} onPick={(tile) => say([tileLine(tile)])} />

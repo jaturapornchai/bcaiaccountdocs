@@ -33,8 +33,8 @@ export function SceneLabels({ flow, position, labels, onPick }: LabelsProps) {
   return (
     <div className="labels">
       {flow.stations.map((station) => (
-        <button key={station.id} ref={anchor(stationKey(station.id))} type="button" className="spot" title={ROLES[station.id]}
-          data-active={focus.includes(station.id)} data-outsider={outside(station)}
+        <button key={station.id} ref={anchor(stationKey(station.id))} type="button" className="spot" title={station.role ?? ROLES[station.id]}
+          data-active={focus.includes(station.id)} data-outsider={outside(station) && !station.inside}
           style={{ "--spot": station.color } as React.CSSProperties} onClick={() => onPick(station)}>
           {station.name}
         </button>

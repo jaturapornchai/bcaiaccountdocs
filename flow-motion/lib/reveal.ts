@@ -22,7 +22,7 @@ const TILE_GAP = 0.85;
 const LINE_GAP = 0.4;
 const HOLD = 1;
 
-/** ลำดับ: วิธีคำนวณแต่ละบรรทัดแล้วผลลอยไปลงช่องยอด → ยอดอื่นที่เปลี่ยน → บรรทัดบัญชีทีละบรรทัด → เดบิตเท่ากับเครดิต → ตารางสรุป */
+/** ลำดับ: วิธีคำนวณแต่ละบรรทัดแล้วผลลอยไปลงช่องยอด → ยอดอื่นที่เปลี่ยน → ตารางทุกขั้น → บรรทัดบัญชีทีละบรรทัด → เดบิตเท่ากับเครดิต */
 export function revealCues(flow: Flow, position: number): TimedCue[] {
   const step = flow.steps[position - 1];
   if (!step) return [];
@@ -43,10 +43,11 @@ export function revealCues(flow: Flow, position: number): TimedCue[] {
     if (tile && waiting.has(tile)) showTile(tile);
   });
   [...waiting].forEach(showTile);
+  // ตารางทุกขั้นอยู่เหนือรายการบัญชี จึงเผยก่อน สายตาไล่ลงทางเดียว
+  add({ kind: "history" }, 0.7);
   (step.gl ?? step.checks ?? step.compare?.rows ?? []).forEach((_, index) => add({ kind: "line", index }, LINE_GAP));
   if (step.gl) add({ kind: "balance" }, 0.7);
   else if (!step.checks && !step.compare) add({ kind: "same" }, 0.7);
-  add({ kind: "history" }, 0);
   return cues;
 }
 

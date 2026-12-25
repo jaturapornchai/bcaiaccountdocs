@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ระบบบัญชีแยกประเภทและภาษี (GL &amp; Tax) | BC Ai Account</title>
-  <meta name="description" content="ขั้นตอนงานบัญชีแยกประเภท (GL) ใน BC Ai Account บันทึกรายวัน (9004) การลงบัญชีอัตโนมัติ (Realtime GL) รายงานภาษีซื้อ-ขาย-หัก ณ ที่จ่าย และลิงก์ไปคู่มือปิดงวด/ปิดบัญชี">
+  <meta name="description" content="ขั้นตอนงานบัญชีแยกประเภท (GL) ใน BC Ai Account โหมดสร้างรายการ Batch และ Automatic สถานะรอตรวจ ผ่านรายการ (9011) บันทึกรายวัน (9004) กฎภาษีซื้อรอใบกำกับ (1152-00) และลิงก์ไปคู่มือปิดงวด">
   <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/global.css">
 </head>
-<body class="flow-page" id="top">
+<body class="flow-page flow-doc" id="top">
   <nav class="docs-path" aria-label="ตำแหน่งในคู่มือ">
     <a href="../index.html">คู่มือทั้งหมด</a><span aria-hidden="true">/</span>
     <a href="index.html">ภาพรวมขั้นตอนระบบ</a><span aria-hidden="true">/</span>
@@ -20,35 +20,40 @@
       <button id="print" type="button" onclick="window.print()">พิมพ์คู่มือ</button>
     </div>
     <h1>ขั้นตอนระบบบัญชีแยกประเภทและภาษี (GL &amp; Tax)</h1>
-    <p>ศูนย์รวมรายการบัญชีจากทุกฝ่าย ทั้งที่ระบบลงบัญชีให้อัตโนมัติ (Realtime GL) และที่นักบัญชีบันทึกเองในสมุดรายวัน พร้อมรายงานภาษีและงบการเงิน</p>
+    <p>ศูนย์รวมรายการบัญชีจากทุกฝ่าย เมื่อเปิดโอน GL ระบบสร้างรายการในสถานะ<b>รอตรวจสอบ</b> (แบบ Batch หรือ Automatic) และจะมีผลในบัญชีแยกประเภทหรืองบทดลองเมื่อผู้มีสิทธิ์สั่ง<b>ผ่านรายการ (Post GL)</b> แล้วเท่านั้น</p>
 
     <nav class="flow-diagram" aria-label="แผนภาพขั้นตอนบัญชี GL">
       <div class="flow-nodes">
-        <a class="flow-node" href="#autogl"><span class="flow-node-num">1</span><span>ลงบัญชีอัตโนมัติ<small>จากทุกเอกสาร</small></span></a>
+        <a class="flow-node" href="#gl-transfer"><span class="flow-node-num">1</span><span>สร้างรายการรอตรวจ<small>Batch / Automatic</small></span></a>
         <span class="flow-arrow" aria-hidden="true">→</span>
         <a class="flow-node" href="#jv"><span class="flow-node-num">2</span><span>บันทึกรายวัน<small>9004</small></span></a>
         <span class="flow-arrow" aria-hidden="true">→</span>
-        <a class="flow-node" href="#post"><span class="flow-node-num">3</span><span>ประมวลผล &amp; ผ่านรายการ<small>9012 · 9011 · 9031</small></span></a>
+        <a class="flow-node" href="#post"><span class="flow-node-num">3</span><span>ตรวจ &amp; ผ่านรายการ<small>9011 · 9031</small></span></a>
         <span class="flow-arrow" aria-hidden="true">→</span>
-        <a class="flow-node" href="#tax"><span class="flow-node-num">4</span><span>รายงานภาษี VAT / WHT<small>9035 · 9041 · 9046–9049</small></span></a>
+        <a class="flow-node" href="#tax"><span class="flow-node-num">4</span><span>ภาษีมูลค่าเพิ่ม (VAT)<small>9035 · 9041 · 1152-00</small></span></a>
         <span class="flow-arrow" aria-hidden="true">→</span>
-        <a class="flow-node" href="#close"><span class="flow-node-num">5</span><span>งบการเงิน &amp; ปิดงวด<small>9015 · 9017 · ปิดงวด</small></span></a>
+        <a class="flow-node" href="#close"><span class="flow-node-num">5</span><span>ตรวจงบ &amp; ปิดงวด<small>9015 · 9017 · ปิดงวด</small></span></a>
       </div>
     </nav>
   </header>
 
   <main>
-    <section class="chapter" id="autogl" aria-labelledby="autogl-heading">
+    <section class="chapter" id="gl-transfer" aria-labelledby="gl-transfer-heading">
       <div>
         <span class="step">ขั้นที่ 01</span>
-        <h2 id="autogl-heading">การลงบัญชีอัตโนมัติ (Realtime GL)</h2>
+        <h2 id="gl-transfer-heading">จากเอกสารรายวันถึงรายการรอตรวจ GL</h2>
       </div>
       <div>
         <div class="fx-row">
-          <span class="fx fx-gl">ลงบัญชี GL ทันทีเมื่อบันทึกบิล</span>
-          <span class="fx fx-zero">เอกสารขอ/สั่ง (PR/PO/SO): ไม่ลง GL</span>
+          <span class="fx fx-gl">เมื่อเปิดโอน GL: สร้างรายการรอตรวจสอบ</span>
+          <span class="fx fx-zero">เอกสารขอ/สั่ง (PR/PO/SO): ไม่สร้าง GL</span>
         </div>
-        <p>บน BC Ai Account เมื่อบันทึกเอกสารซื้อ (<code>3011</code>), ขาย (<code>4013</code>), จ่าย/รับชำระหนี้ (<code>5016</code>/<code>6023</code>), ฝาก-ถอนเงิน (<code>7014</code>/<code>7015</code>) หรือรายได้-รายจ่ายอื่น (<code>7006</code>/<code>7009</code>) ระบบจะสร้างรายการบัญชี (Dr./Cr.) เข้าสู่ <b>9004 ข้อมูลรายวัน</b>, <b>9015 แยกประเภท</b> และ <b>9017 งบทดลอง</b> ให้อัตโนมัติทันทีตามผังบัญชีที่ตั้งไว้</p>
+        <p>เอกสารจะไม่ถูกส่งเข้าบัญชีแยกประเภทหรืองบทดลองทันทีตอนกดบันทึก แต่ทำงานตามลำดับใน <a href="../accounting/periodclose.html#gl-processing">accounting/periodclose.html#gl-processing</a> ดังนี้:</p>
+        <ul>
+          <li><b>Batch:</b> ผู้ใช้ระบุช่วงวันที่แล้วสั่งประมวลผลจากข้อมูลรายวัน ระบบสร้างคู่เดบิตและเครดิตสำหรับเอกสารที่เข้าเกณฑ์ในช่วงนั้น</li>
+          <li><b>Automatic:</b> เมื่อบันทึกเอกสารรายวันที่เข้าเกณฑ์สำเร็จแต่ละครั้ง ระบบสร้างคู่เดบิตและเครดิตให้อัตโนมัติ เฉพาะขาที่ต้องลงตามวิธีบัญชีสินค้า (<a href="../accounting/periodclose.html#basics-per-vs-perp">Periodic vs Perpetual</a>)</li>
+          <li><b>ทั้งสองแบบสร้างรายการไว้ในสถานะรอตรวจสอบ:</b> ผู้ตรวจเทียบใบต้นทาง ผังบัญชี งวด ยอด Dr./Cr. และตรวจว่าขาที่ใช้ต้นทุนคำนวณเสร็จแล้ว การตรวจสอบอย่างเดียวยังไม่เปลี่ยนยอด GL</li>
+        </ul>
       </div>
     </section>
 
@@ -62,26 +67,26 @@
         <div class="fx-row">
           <span class="fx fx-doc">เอกสาร: JV-…</span>
           <span class="fx fx-zero">สต็อก/AP/AR ย่อย: ไม่เปลี่ยน</span>
-          <span class="fx fx-gl">GL: บันทึก Dr. = Cr.</span>
+          <span class="fx fx-gl">รอตรวจ GL (Dr. = Cr.)</span>
         </div>
-        <p>ใช้สำหรับรายการปรับปรุงบัญชี ค่าใช้จ่ายค้างจ่าย เงินเดือน ยอดยกมางบดุล หรือรายการที่ไม่ได้เกิดจากเอกสารซื้อ-ขาย เปิด <b>9004</b> กด <b>เพิ่มใหม่</b> เลือกสมุดรายวัน ใส่รหัสบัญชีฝั่งเดบิต (Dr.) และฝั่งเครดิต (Cr.) โดย <b>ยอดรวม Dr. ต้องเท่ากับ Cr. เสมอ</b> แล้วกด <b>บันทึก</b></p>
+        <p>ใช้สำหรับรายการปรับปรุงบัญชี ค่าใช้จ่ายค้างจ่าย เงินเดือน ยอดยกมางบดุล หรือรายการที่ไม่ได้เกิดจากเอกสารซื้อ-ขาย เปิด <b>9004</b> กด <b>เพิ่มใหม่</b> เลือกสมุดรายวัน ใส่รหัสบัญชีฝั่งเดบิต (Dr.) และฝั่งเครดิต (Cr.) โดย <b>ยอดรวม Dr. ต้องเท่ากับ Cr. เสมอ</b> แล้วกด <b>บันทึก</b> (ใบปรับปรุง JV, ใบปิดงวด และใบกลับรายการ <code>JVR-</code> ต้องผ่านขั้นตรวจและสั่งผ่านรายการเช่นเดียวกัน)</p>
       </div>
     </section>
 
     <section class="chapter" id="post" aria-labelledby="post-heading">
       <div>
         <span class="step">ขั้นที่ 03</span>
-        <h2 id="post-heading">ประมวลผลและผ่านรายการ</h2>
+        <h2 id="post-heading">ผ่านรายการและยกเลิกผ่านรายการ</h2>
       </div>
       <div>
-        <h3><span class="menu">9012</span> ประมวลผลจากข้อมูลรายวัน และ <span class="menu">9011</span> ผ่านรายการ / <span class="menu">9031</span> ยกเลิกผ่านรายการ <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></h3>
+        <h3><span class="menu">9011</span> ผ่านรายการ (Post GL) และ <span class="menu">9031</span> ยกเลิกผ่านรายการ</h3>
         <div class="fx-row">
           <span class="fx fx-zero">สต็อก/หนี้: ไม่เปลี่ยน</span>
-          <span class="fx fx-gl">GL: สร้าง/รับรองสถานะใบสำคัญ</span>
+          <span class="fx fx-gl">ผ่านรายการแล้วจึงมียอดใน GL และงบทดลอง</span>
         </div>
         <ul>
-          <li><b>9012 ประมวลผลจากข้อมูลรายวัน:</b> ใช้ดึงเอกสารที่ยังไม่ลง GL (เช่น บิล POS หรือเอกสารที่แก้ไขผังบัญชีใหม่) มาสร้างใบสำคัญรายวันเป็นชุด</li>
-          <li><b>9011 ผ่านรายการ:</b> ใช้ตรวจสอบความถูกต้องของใบสำคัญและรับรองสถานะ <b>ผ่านรายการแล้ว</b> (หากต้องแก้ไขใบสำคัญที่ผ่านแล้ว ให้ใช้ <span class="menu">9031</span> <b>ยกเลิกผ่านรายการ</b> ก่อน)</li>
+          <li><b>9011 ผ่านรายการ:</b> เมื่อผู้ตรวจยืนยันความถูกต้องของรายการรอตรวจแล้ว ผู้มีสิทธิ์สั่งผ่านรายการที่ <b>9011</b> เฉพาะรายการที่ผ่านรายการแล้วเท่านั้นจึงจะแสดงยอดในบัญชีแยกประเภท (<code>9015</code>) และงบทดลอง (<code>9017</code>)</li>
+          <li><b>9031 ยกเลิกผ่านรายการ:</b> ใช้ยกเลิกการผ่านรายการในงวดที่ยังเปิด รายการที่ผ่านรายการแล้ว<b>ห้ามแก้หรือลบ</b> ให้แก้ด้วยการลงรายการกลับที่อ้างถึงใบเดิม (ดู <a href="../accounting/periodclose.html#gl-processing">ขั้นตอน GL</a>) ส่วนงวดที่ล็อกแล้ว <b>ห้ามปลดล็อกงวดเพื่อแก้สต็อก ต้นทุน หรือเอกสารย้อนหลัง</b> ให้กลับรายการหรือปรับปรุงในงวดเปิด มีข้อยกเว้นเดียวคือ<b>การแก้รายการบัญชีหลังปิดบัญชีสิ้นปี</b>ที่ครบเงื่อนไขทั้ง 3 ข้อ (งบการเงินยังไม่ได้รับอนุมัติ, ไม่กระทบจำนวนหรือมูลค่าสินค้า, และ <code>lock_date</code> คือวันสิ้นปีนั้นโดยยังไม่ล็อกงวดปีถัดไป) ดู <a href="../accounting/periodclose.html#rules">กฎข้อ 5</a> และ <a href="../accounting/periodclose.html#year-end-reclose">ขั้นตอนแก้รายการหลังปิดปี</a></li>
         </ul>
       </div>
     </section>
@@ -89,54 +94,59 @@
     <section class="chapter" id="tax" aria-labelledby="tax-heading">
       <div>
         <span class="step">ขั้นที่ 04</span>
-        <h2 id="tax-heading">ภาษีมูลค่าเพิ่ม (VAT) และหัก ณ ที่จ่าย (WHT)</h2>
+        <h2 id="tax-heading">ภาษีมูลค่าเพิ่ม (VAT)</h2>
       </div>
       <div>
-        <h3>ภาษีซื้อ-ขาย (VAT 7%)</h3>
+        <h3>รายงานภาษีขาย (<span class="menu">9035</span>) และรายงานภาษีซื้อ (<span class="menu">9041</span>)</h3>
         <div class="fx-row">
           <span class="fx fx-gl">9035: รายงานภาษีขาย</span>
           <span class="fx fx-gl">9041: รายงานภาษีซื้อ</span>
         </div>
-        <p>ข้อมูลภาษีมูลค่าเพิ่มเกิดอัตโนมัติเมื่อบันทึกเอกสารซื้อ/ขาย/รายได้-รายจ่ายอื่น สามารถเปิดตรวจได้ที่ <span class="menu">9035</span> <b>รายงานภาษีขาย (มาตรฐาน)</b> (แสดงบิลขาย <code>SI-…</code> และรายได้อื่น <code>OI-…</code>) และ <span class="menu">9041</span> <b>รายงานภาษีซื้อ (มาตรฐาน)</b> (แสดงบิลซื้อ <code>PU-…</code> และค่าใช้จ่ายอื่น <code>EPO-…</code>)</p>
-
-        <h3>ภาษีหัก ณ ที่จ่าย (WHT — ภ.ง.ด.3 / ภ.ง.ด.53) <span class="unconfirmed-badge">อ้างอิงระบบ SML เดิม — ยังไม่ยืนยันบน BC Ai Account</span></h3>
-        <p>เมื่อหักภาษี ณ ที่จ่ายตอนจ่ายชำระหนี้ (<code>5016</code>) หรือค่าใช้จ่ายอื่นๆ (<code>7009</code>) รายการจะถูกรวบรวมในรายงาน <span class="menu">9046</span> <b>รายงานภาษีหัก ณ ที่จ่าย (ภงด.53)</b>, <span class="menu">9047</span> <b>(ภงด.3)</b>, <span class="menu">9048</span> <b>ภาษีถูกหัก ณ ที่จ่าย</b> และส่งออกข้อมูลที่ <span class="menu">9049</span></p>
+        <ul>
+          <li><b>ฝั่งขาย (<span class="menu">9035</span>):</b> แสดงบิลขาย (<code>SI-…</code>) และรายได้อื่น (<code>OI-…</code>) กรณีรับชำระงานบริการบางส่วน ดู <a href="so.html#service-partial-vat">วิธีย้ายภาษีขายยังไม่ถึงกำหนด</a></li>
+          <li><b>ฝั่งซื้อ (<span class="menu">9041</span>):</b> ภาษีซื้อ<b>ไม่เข้ารายงานอัตโนมัติ</b>หากยังไม่มีเลขที่ใบกำกับภาษีผู้ขาย เมื่อเว้นว่างเลขใบกำกับ (กรณีปิดตัวเลือก <b>ป้อนเลขที่ใบกำกับภาษีทุกครั้ง</b>) ภาษีจะพักไว้เป็น<b>“ภาษีซื้อยังไม่ถึงกำหนด” (<code>1152-00</code>)</b> และ<b>ยังไม่เข้ารายงานภาษีซื้อหรือ ภ.พ.30</b> จนกว่าจะกรอกเลขที่และวันที่ใบกำกับจริง ห้ามใช้เลขที่เอกสารภายในแทนเลขใบกำกับของผู้ขาย ดูรายละเอียดและคู่บัญชีที่ <a href="po.html#missing-tax-inv">flow/po.html#missing-tax-inv</a></li>
+          <li><b>ปิดภาษีซื้อ-ขาย (ภ.พ.30) สิ้นงวด:</b> ค่าเริ่มต้นรหัสบัญชี (ภาษีขาย <code>2121-00</code>, ภาษีซื้อ <code>1151-00</code>, ภาษีที่ต้องชำระ <code>2129-00</code>, ภาษีชำระเกิน <code>1159-00</code>) อยู่ที่ <a href="../accounting/periodclose.html#close-defaults">accounting/periodclose.html#close-defaults</a> และดูตัวอย่างคู่บัญชีปิด ภ.พ.30 ที่ <a href="../accounting/periodclose.html#ex-4-4">accounting/periodclose.html#ex-4-4</a></li>
+        </ul>
+        <p class="notice"><b>ขอบเขตของหน้านี้:</b> ขั้นตอนและรายงานภาษีหัก ณ ที่จ่าย (WHT — ภ.ง.ด.3 / ภ.ง.ด.53) รวมถึงรหัสเมนูประมวลผลแบบ Batch และงบการเงินเพิ่มเติม ยังไม่มีข้อกำหนดในคู่มือหลักชุดนี้ จึงยังไม่ระบุไว้จนกว่าจะมีการยืนยัน</p>
       </div>
     </section>
 
     <section class="chapter" id="close" aria-labelledby="close-heading">
       <div>
         <span class="step">ขั้นที่ 05</span>
-        <h2 id="close-heading">ตรวจงบและปิดงวดบัญชี</h2>
+        <h2 id="close-heading">ตรวจยอดและปิดงวดบัญชี</h2>
       </div>
       <div>
-        <h3>ตรวจบัญชีแยกประเภท (<span class="menu">9015</span>), งบทดลอง (<span class="menu">9017</span>) และงบการเงิน (<span class="menu">9061</span> / <span class="menu">9062</span>)</h3>
-        <p>ตรวจความสมดุลของบัญชีได้ที่ <b>9015 แสดงบัญชีแยกประเภท</b>, <b>9017 แสดงงบทดลอง</b>, <b>9010 ตรวจสอบความถูกต้อง</b> และออกงบการเงินที่ <b>9061 งบดุล</b> / <b>9062 งบกำไรขาดทุน</b></p>
+        <h3>ตรวจบัญชีแยกประเภท (<span class="menu">9015</span>) และงบทดลอง (<span class="menu">9017</span>)</h3>
+        <p>หลังผ่านรายการ (<b>9011</b>) แล้ว เปิดตรวจความสมดุลได้ที่ <b>9015 แสดงบัญชีแยกประเภท</b> และ <b>9017 แสดงงบทดลอง</b> โดยยอดรวมเดบิตต้องเท่ากับเครดิตเสมอ</p>
 
         <div class="flow-example">
-          <h3>ตัวอย่างตัวเลขจริงจากการทดสอบบน BC Ai Account (ACC-H01, ACC-H04, ACC-H06)</h3>
-          <table>
+          <h3>สรุปจุดตรวจบัญชีและภาษีหลังผ่านรายการ</h3>
+          <div class="bc-ref-table-wrap"><table>
             <thead>
-              <tr><th>รายการ (เคส)</th><th>เมนู &amp; เอกสาร</th><th>รายละเอียด</th><th class="num">ยอดเงิน (บาท)</th><th>ผลที่ตรวจพบใน GL / ภาษี</th></tr>
+              <tr><th>รายการ</th><th>เมนู &amp; เอกสาร</th><th>รายละเอียด</th><th>เงื่อนไขความถูกต้อง</th></tr>
             </thead>
             <tbody>
-              <tr><td>บันทึกรายวัน (<code>ACC-H01</code>)</td><td><span class="menu">9004</span> <code>JV-26110001</code></td><td>Dr. <code>11200</code> / Cr. <code>11100</code></td><td class="num">100.00</td><td>สมดุล Dr. = Cr. ปรากฏใน 9004</td></tr>
-              <tr><td>งบทดลอง (<code>ACC-H04</code>)</td><td><span class="menu">9015</span> · <span class="menu">9017</span></td><td>ยอดรวมหลังบันทึกการเงิน + JV</td><td class="num">5,414.47</td><td>ยอด Dr. = Cr. สมดุล (ยกไป 2,164.02)</td></tr>
-              <tr><td>ภาษีขาย / ซื้อ (<code>ACC-H06</code>)</td><td><span class="menu">9035</span> · <span class="menu">9041</span></td><td><code>SI-…</code>, <code>OI-…</code> / <code>PU-…</code>, <code>EPO-…</code></td><td class="num">VAT 7%</td><td>เอกสารข้ามโมดูลขึ้นรายงานครบ</td></tr>
+              <tr><td>บันทึกรายวัน</td><td><span class="menu">9004</span> <code>JV-…</code></td><td>กรอกรหัสบัญชี Dr./Cr. ตามผังบัญชี</td><td>ยอดรวม Dr. = Cr. และผ่านรายการที่ 9011</td></tr>
+              <tr><td>บัญชีแยกประเภท / งบทดลอง</td><td><span class="menu">9015</span> · <span class="menu">9017</span></td><td>ยอดรวมหลังผ่านรายการ</td><td>ยอดรวม Dr. = Cr. สมดุล</td></tr>
+              <tr><td>รายงานภาษีขาย / ภาษีซื้อ</td><td><span class="menu">9035</span> · <span class="menu">9041</span></td><td><code>SI-…</code>, <code>OI-…</code> / <code>PU-…</code>, <code>EPO-…</code></td><td>ฝั่งซื้อเข้า 9041 เมื่อกรอกเลขใบกำกับภาษีผู้ขายจริง</td></tr>
             </tbody>
-          </table>
+          </table></div>
         </div>
 
-        <p class="notice"><b>ขั้นตอนปิดงวดและปิดบัญชีสิ้นปี:</b> สำหรับวิธีปรับปรุงบัญชี ปิดต้นทุนขาย (Periodic vs Perpetual) ล็อกงวด และปิดบัญชีสิ้นปี อ่านต่อฉบับเต็มได้ที่ <a href="../accounting/periodclose.html"><b>คู่มือปรับปรุงบัญชี ปิดงวด และปิดบัญชีสิ้นปี (periodclose.html)</b></a></p>
+        <p class="notice"><b>ขั้นตอนปิดงวดและปิดบัญชีสิ้นปี:</b> สำหรับวิธีปรับปรุงบัญชี ปิดต้นทุนขาย (Periodic vs Perpetual) ล็อกงวด และปิดบัญชีสิ้นปี อ่านต่อฉบับเต็มได้ที่ <a href="../accounting/periodclose.html"><b>คู่มือวิธีการปิดงวดและปิดบัญชี (periodclose.html)</b></a></p>
       </div>
     </section>
 
     <details class="sources">
-      <summary>สำหรับทีมพัฒนา: รายละเอียดทางเทคนิค (trans_flag, ตาราง, โค้ดอ้างอิง)</summary>
+      <summary>สำหรับทีมพัฒนา: แหล่งอ้างอิงกลาง</summary>
       <ul>
-        <li><b>ตารางหลัก:</b> <code>gl_journal</code>, <code>gl_journal_detail</code>, <code>gl_chart_of_account</code></li>
-        <li><b>ข้อสังเกตจากการทดสอบบน BC (<code>ACC-H04</code>):</b> ระบบลงบัญชีแบบ Realtime GL ทันที และพบ 9 รหัสผังบัญชีจาก auto-GL (<code>1111</code>, <code>1121</code>, <code>1131</code>, <code>1151-00</code>, <code>2111</code>, <code>2121-00</code>, <code>4111</code>, <code>5110</code>, <code>5111</code>) ที่ต้องตั้งค่าในผังบัญชีให้ตรงกัน</li>
-        <li><b>แหล่งอ้างอิง:</b> <code>/mnt/d/sml-uitest/docs/cases/bc-accounting.md</code>, <code>accounting-uat-report.md</code>, <code>overview/spec.html</code>, <code>accounting/periodclose.html</code>, และ <code>user-guide/flows/gl_flow.md</code></li>
+        <li><b>ขั้นตอนเอกสารถึง GL (Batch/Automatic → รอตรวจ → Post GL):</b> <a href="../accounting/periodclose.html#gl-processing">accounting/periodclose.html#gl-processing</a></li>
+        <li><b>กฎภาษีซื้อรอใบกำกับ (<code>1152-00</code>):</b> <a href="po.html#missing-tax-inv">flow/po.html#missing-tax-inv</a></li>
+        <li><b>ผังบัญชีเริ่มต้นเมื่อปิดงวด:</b> <a href="../accounting/periodclose.html#close-defaults">accounting/periodclose.html#close-defaults</a></li>
+        <li><b>การแก้รายการบัญชีหลังปิดปี:</b> <a href="../accounting/periodclose.html#year-end-reclose">accounting/periodclose.html#year-end-reclose</a></li>
+        <li><b>ภาษีขายงานบริการรับชำระบางส่วน:</b> <a href="so.html#service-partial-vat">flow/so.html#service-partial-vat</a></li>
+        <li><b>รหัสเมนูและ <code>trans_flag</code>:</b> <a href="../index.html#trans-flags">index.html#trans-flags</a></li>
       </ul>
     </details>
   </main>

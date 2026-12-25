@@ -1,0 +1,332 @@
+/* ==========================================================================
+   Business use cases: the system pages flow/cases-*.html (body.flow-cases)
+   and their menu flow/usecases.html (body.flow-menu).
+   Loaded after global.css and uses its theme variables only.
+   ========================================================================== */
+.flow-cases [hidden] { display: none !important; }
+
+/* ---------- page header ---------- */
+.flow-cases .fc-legend { list-style: none; margin: 12px 0 0; padding: 10px 0 0; border-top: 1px solid var(--border); font-size: .9em; }
+.flow-cases .fc-legend li { margin: 0 0 2px; }
+.flow-cases footer { justify-content: flex-start; gap: 8px 24px; }
+
+/* ---------- bar that stays while reading ---------- */
+.fc-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-bottom: 14px;
+  padding: 5px 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-bottom: 3px solid var(--primary);
+  border-radius: 10px;
+}
+.fc-near { display: flex; gap: 6px; }
+.flow-cases .fc-near a {
+  display: block;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: .85em;
+  line-height: 1.6;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.fc-near-end { justify-content: space-between; margin: 0 0 12px; }
+.fc-near-end a { background: var(--card); }
+.flow-cases .fc-menu { margin: 0; padding: 0; border: 0; background: none; }
+.flow-cases .fc-menu > summary {
+  padding: 3px 12px;
+  color: var(--card);
+  background: var(--primary);
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: .92em;
+}
+.fc-panel {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 0;
+  right: 0;
+  max-height: 70vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px 14px 14px;
+  background: var(--card);
+  border: 2px solid var(--primary);
+  border-radius: 10px;
+}
+.flow-cases .fc-tools input[type="search"],
+.flow-cases .fc-review input {
+  font: inherit;
+  font-size: .92em;
+  min-height: 36px;
+  padding: 4px 10px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.fc-tools input[type="search"] { width: 100%; }
+.fc-filter { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.fc-filter button,
+.fc-reset,
+.fc-review-bar button,
+.fc-review button {
+  font: inherit;
+  font-size: .85em;
+  font-weight: 600;
+  min-height: 34px;
+  padding: 3px 12px;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.fc-filter button span { margin-left: 3px; opacity: .75; }
+.fc-filter button[aria-pressed="true"] { color: var(--card); background: var(--primary); border-color: var(--primary); }
+.flow-cases .fc-status { margin-top: 8px; color: var(--text-muted); font-size: .88em; }
+.flow-cases .fc-index { list-style: none; margin: 8px 0 0; padding: 0; columns: 2 320px; column-gap: 20px; }
+.flow-cases .fc-index li { margin: 0; break-inside: avoid; border-top: 1px solid var(--border); }
+.flow-cases .fc-index a { display: flex; align-items: flex-start; gap: 8px; padding: 6px 2px; color: var(--text); text-decoration: none; line-height: 1.45; }
+.flow-cases .fc-index a:hover { background: var(--primary-soft); }
+.fc-index li[data-review="ok"] a::after { content: "✓"; margin-left: auto; color: var(--ok-text); font-weight: 800; }
+.fc-index li[data-review="fix"] a::after { content: "ต้องแก้"; margin-left: auto; color: var(--bad-text); font-weight: 700; white-space: nowrap; font-size: .85em; }
+.fc-num {
+  flex: none;
+  display: inline-block;
+  min-width: 4.6em;
+  padding: 0 7px;
+  text-align: center;
+  white-space: nowrap;
+  font: 700 .82em/1.8 ui-monospace, Consolas, monospace;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-radius: 5px;
+}
+.fc-none-found { margin: 0 0 14px; }
+
+/* ---------- one case, one block ---------- */
+.flow-page article.fc-case {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 28px;
+  scroll-margin-top: var(--fc-bar, 96px);
+}
+.flow-page article.fc-case:target { box-shadow: 0 0 0 2px var(--primary); }
+.flow-cases .fc-title { margin: 0; font-size: 1.3em; line-height: 1.45; text-wrap: balance; }
+.fc-title .fc-num { font-size: .68em; vertical-align: 3px; margin-right: 4px; }
+.flow-cases .case-tags { margin: 8px 0; font-size: .82em; }
+.flow-cases .tag-pill { background: var(--muted-bg); color: var(--text); border-color: var(--border); }
+.flow-cases .tag-pill.fc-kind-cancel,
+.flow-cases .tag-pill.fc-origin-web { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+.flow-cases .tag-pill.fc-top { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+.flow-cases .fc-asked { font-size: .92em; margin-bottom: 8px; }
+.fc-asked span { color: var(--text-muted); }
+.flow-cases .fc-when { max-width: 90ch; font-size: 1.04em; }
+.fc-docs { margin-top: 8px; font-size: .9em; }
+.fc-docs > b { color: var(--text-muted); }
+
+.fc-ex { margin-top: 12px; scroll-margin-top: var(--fc-bar, 96px); }
+.fc-ex + .fc-ex { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+.flow-cases .fc-ex h3 { margin: 0 0 4px; font-size: 1.08em; }
+.fc-ex-label { display: inline-block; margin-right: 6px; color: var(--primary); }
+.flow-cases .fc-story { max-width: 90ch; margin-bottom: 10px; }
+
+/* ---------- the one table of an example ---------- */
+.flow-cases table.fc-steps {
+  width: 100%;
+  table-layout: fixed;
+  margin: 0;
+  font-size: .88em;
+  line-height: 1.55;
+}
+.fc-steps col.fc-c1 { width: 34%; }
+.fc-steps col.fc-c2 { width: 29%; }
+.fc-steps col.fc-c3 { width: 37%; }
+.flow-cases .fc-steps th,
+.flow-cases .fc-steps td { padding: 8px 10px; vertical-align: top; overflow-wrap: anywhere; border: 1px solid var(--border); }
+.flow-cases .fc-steps thead th { background: var(--primary-soft); color: var(--primary); }
+.flow-cases .fc-steps .fc-open th,
+.flow-cases .fc-steps .fc-open td,
+.flow-cases .fc-steps .fc-end th,
+.flow-cases .fc-steps .fc-end td { background: var(--muted-bg); }
+.flow-cases .fc-steps .fc-end th,
+.flow-cases .fc-steps .fc-end td { border-top: 2px solid var(--primary); }
+.flow-cases .fc-steps p { margin: 0; }
+.flow-cases .fc-steps .fc-do p + p { margin-top: 3px; }
+.fc-meta { color: var(--text-muted); font-size: .92em; }
+.fc-step { display: inline-block; min-width: 1.7em; text-align: center; font-weight: 800; color: var(--card); background: var(--primary); border-radius: 5px; }
+.fc-suffix { color: var(--text-muted); }
+.fc-steps tr.fc-cancel td.fc-do { border-left: 5px solid var(--bad-border); }
+.fc-steps tr.fc-return td.fc-do { border-left: 5px solid var(--warn-border); }
+.fc-badge { display: inline-block; padding: 0 7px; border: 1px solid; border-radius: 4px; font-size: .86em; font-weight: 700; }
+.fc-badge-cancel { color: var(--bad-text); border-color: var(--bad-border); background: var(--bad-bg); }
+.fc-badge-return { color: var(--warn-text); border-color: var(--warn-border); background: var(--warn-bg); }
+
+.flow-cases .fc-changes,
+.flow-cases .fc-inline { list-style: none; margin: 0; padding: 0; }
+.flow-cases .fc-changes li { margin: 0 0 5px; font-variant-numeric: tabular-nums; }
+.fc-changes .fc-m { display: block; color: var(--text-muted); font-size: .92em; line-height: 1.35; }
+.fc-delta { margin-right: 10px; white-space: nowrap; }
+.fc-bal { white-space: nowrap; }
+.flow-cases .fc-inline { display: flex; flex-wrap: wrap; gap: 2px 22px; font-variant-numeric: tabular-nums; }
+.flow-cases .fc-inline li { margin: 0; }
+.fc-inline .fc-m { color: var(--text-muted); margin-right: 4px; }
+.flow-cases .fc-still,
+.flow-cases .fc-note,
+.flow-cases .fc-nopost { color: var(--text-muted); }
+.flow-cases .fc-note { margin-top: 4px; font-size: .92em; }
+.flow-cases .fc-unknown-post { padding: 4px 8px; background: var(--warn-bg); color: var(--warn-text); border-radius: 6px; }
+
+.fc-line { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; font-variant-numeric: tabular-nums; }
+.fc-side { flex: none; width: 3.6em; font-weight: 700; }
+.fc-acc { flex: 1 1 8em; min-width: 0; }
+.fc-amt { margin-left: auto; white-space: nowrap; font-weight: 700; }
+.fc-cr .fc-side,
+.fc-cr .fc-acc { padding-left: 1em; }
+.fc-cr .fc-side { width: 4.6em; color: var(--text-muted); }
+.fc-method + .fc-method { margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--border); }
+.fc-method em { display: block; font-style: normal; font-weight: 700; color: var(--primary); font-size: .9em; }
+.fc-cell-label { display: none; }
+.fc-none { color: var(--text-muted); }
+.fc-ns {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px dashed var(--warn-border);
+  border-radius: 4px;
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  font-weight: 600;
+}
+
+/* ---------- after the table ---------- */
+.fc-box { padding: 8px 14px; margin-top: 8px; border-left: 5px solid var(--border); background: var(--muted-bg); border-radius: 6px; }
+.flow-cases .fc-box h3 { margin: 0; font-size: 1em; }
+.flow-cases .fc-box ul { margin: 4px 0 0; }
+.fc-see { border-left-color: var(--ok-border); }
+.fc-care { border-left-color: var(--warn-border); }
+.fc-open-q { border: 1px dashed var(--warn-border); border-left: 5px solid var(--warn-border); background: var(--card); }
+.fc-unconfirmed { display: inline-block; margin-top: 4px; padding: 0 8px; border: 1px solid var(--warn-border); border-radius: 999px; background: var(--warn-bg); color: var(--warn-text); font-size: .8em; font-weight: 700; }
+
+/* ---------- everything else, closed until asked for ---------- */
+.flow-cases .fc-more { margin-top: 10px; padding: 0; border: 1px solid var(--border); border-radius: 8px; background: none; font-size: .9em; overflow-wrap: anywhere; }
+.flow-cases .fc-more > summary { padding: 6px 12px; color: var(--primary); font-weight: 700; }
+.flow-cases .fc-more > :not(summary) { margin-inline: 14px; }
+.flow-cases .fc-more > :last-child { margin-bottom: 12px; }
+.flow-cases .fc-more h4 { margin: 12px 14px 2px; font-size: 1em; }
+.fc-sources { color: var(--text-muted); }
+
+/* ---------- checking aid (created by script on localhost only) ---------- */
+.fc-review-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-left: auto; font-size: .88em; }
+.fc-review-bar button { min-height: 30px; }
+.fc-progress { font-weight: 700; }
+.fc-msg { color: var(--text-muted); }
+.fc-copy-area { width: 100%; font: inherit; font-size: .85em; color: var(--text); background: var(--bg); border: 1px solid var(--border); }
+.fc-review { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 2px dashed var(--border); }
+.fc-review button[data-s="ok"][aria-pressed="true"] { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); box-shadow: inset 0 0 0 1px var(--ok-border); }
+.fc-review button[data-s="fix"][aria-pressed="true"] { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); box-shadow: inset 0 0 0 1px var(--bad-border); }
+.flow-cases .fc-review input { flex: 1 1 220px; min-width: 0; }
+.fc-stale { flex-basis: 100%; margin: 0; color: var(--text-muted); font-size: .9em; }
+
+/* ---------- menu of systems ---------- */
+.flow-menu .fc-systems { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
+.flow-menu .fc-systems li { margin: 0; scroll-margin-top: 12px; }
+.flow-menu .fc-systems a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  padding: 16px 18px;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-decoration: none;
+}
+.flow-menu .fc-systems a:hover,
+.flow-menu .fc-systems li:target a { border-color: var(--primary); background: var(--primary-soft); }
+.fc-systems strong { color: var(--primary); font-size: 1.1em; }
+.fc-systems span { color: var(--text-muted); font-size: .9em; }
+.fc-systems em { margin-top: auto; font-style: normal; font-weight: 700; }
+
+/* ---------- narrow screens: each table row becomes a card ---------- */
+@media screen and (max-width: 760px) {
+  .flow-cases .fc-steps,
+  .flow-cases .fc-steps tbody,
+  .flow-cases .fc-steps tr,
+  .flow-cases .fc-steps th,
+  .flow-cases .fc-steps td { display: block; width: auto; }
+  .flow-cases .fc-steps colgroup,
+  .flow-cases .fc-steps thead { display: none; }
+  .flow-cases .fc-steps tr { margin-bottom: 12px; border: 1px solid var(--text-muted); border-radius: 8px; overflow: hidden; }
+  .flow-cases .fc-steps th,
+  .flow-cases .fc-steps td { border: 0; padding: 7px 10px; }
+  .flow-cases .fc-steps .fc-do { background: var(--muted-bg); }
+  .flow-cases .fc-steps .fc-post:not(.fc-empty) { border-top: 1px dashed var(--border); }
+  .flow-cases .fc-steps .fc-empty { display: none; }
+  .flow-cases .fc-steps .fc-end th,
+  .flow-cases .fc-steps .fc-end td { border: 0; }
+  .fc-cell-label { display: block; margin-bottom: 2px; font-weight: 700; color: var(--primary); }
+  .flow-cases .fc-changes .fc-m { display: inline; margin-right: 6px; }
+}
+@media (max-width: 640px) {
+  .flow-page article.fc-case { padding: 14px 10px; }
+  .fc-bar { padding: 4px 6px; gap: 4px 6px; justify-content: space-between; }
+  .flow-cases .fc-near a { padding-inline: 7px; }
+  .flow-cases .fc-menu > summary { padding-inline: 8px; font-size: .82em; }
+  .fc-review-bar { width: 100%; justify-content: space-between; margin: 0; }
+  .fc-panel { max-height: 62vh; padding: 8px 10px; }
+}
+
+@media print {
+  .fc-bar,
+  .fc-near-end,
+  .flow-cases .fc-more > summary,
+  .fc-review,
+  .flow-cases footer,
+  .flow-cases .fc-none-found { display: none !important; }
+  /* A printout always holds every case, whatever filter is on screen */
+  .flow-cases article.fc-case[hidden] { display: block !important; }
+  .flow-page article.fc-case { border: 0; border-top: 2px solid var(--primary); border-radius: 0; padding: 8pt 0; margin: 0; box-shadow: none; }
+  .flow-cases table.fc-steps { font-size: 8.5pt; }
+  .flow-cases .fc-steps tr,
+  .flow-cases .fc-box { break-inside: avoid; }
+  .flow-cases .fc-title,
+  .flow-cases .fc-ex h3 { break-after: avoid; }
+  .flow-cases *,
+  .flow-menu * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+/* ---- link from a case to its animated scene  */
+.flow-cases .fc-index .fc-has-motion { display: flex; align-items: center; gap: 8px; }
+.flow-cases .fc-index .fc-has-motion > a:first-child { flex: 1; }
+.flow-cases a.fc-motion { flex: none; padding: 3px 12px; border-radius: 999px; background: var(--primary); color: var(--on-primary, #fff); font-size: .85em; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.flow-cases a.fc-motion:hover, .flow-cases a.fc-motion:focus-visible { background: var(--primary); outline: 2px solid var(--primary); outline-offset: 2px; }
+.flow-cases a.fc-motion::after { content: none !important; }
+.flow-cases a.fc-motion-main { float: left; margin: 0 10px 10px 0; padding: 6px 18px; border-radius: 10px; font-size: 1em; }
+
+/* ---- a case is a list entry: title, use, story and button; the rest is closed */
+.flow-cases .fc-ex { margin-top: 6px; }
+.flow-cases .fc-ex a.fc-motion-main { float: right; margin: 0 0 0 10px; }
+.flow-cases .fc-more { margin-top: 0; border: 0; border-radius: 0; font-size: 1em; }
+.flow-cases .fc-more > summary { width: fit-content; padding: 6px 0; }
+.flow-cases .fc-more > :not(summary) { margin-inline: 0; }
+.flow-cases .fc-more > summary + * { margin-top: 10px; clear: both; }
+.flow-cases .fc-more > :last-child { margin-bottom: 0; }
+.flow-cases .fc-ex + .fc-more { clear: both; margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--border); }
+.flow-cases .fc-extra { margin-top: 10px; font-size: .9em; }
+.flow-cases .fc-more .fc-extra h4 { margin: 12px 0 2px; }
+.fc-decide { margin-left: 6px; padding: 0 8px; border: 1px solid var(--warn-border); border-radius: 999px; background: var(--warn-bg); color: var(--warn-text); font-size: .8em; white-space: nowrap; }
+@media print { .fc-motion { display: none !important; } }
+.flow-cases .fc-from { margin: 8px 0 0; font-size: .9em; color: var(--text-muted); }

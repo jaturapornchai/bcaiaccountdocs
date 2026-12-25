@@ -149,7 +149,7 @@ function History({ flow, reveal }: { flow: Flow; reveal: Reveal }) {
   return (
     <table className="history" ref={table}>
       <thead>
-        <tr><th scope="col">ขั้น</th>{tiles.map((tile) => <th key={tile.label} scope="col" title={tile.label}>{tile.column}</th>)}</tr>
+        <tr><th scope="col">ขั้น</th>{tiles.map((tile) => <th key={tile.label} scope="col" title={tile.label} data-long={(tile.column?.length ?? 0) > 11}>{tile.column}</th>)}</tr>
       </thead>
       <tbody>
         {flow.steps.map((step, index) => {
@@ -182,21 +182,28 @@ function entryHeading(step: Step | undefined): string {
 
 export function ResultPanel({ flow, reveal, onPick }: Omit<TileProps, "tile">) {
   const step = flow.steps[reveal.position - 1];
+  const panel = useRef<HTMLElement>(null);
+  // จอเตี้ยฝั่งนี้ยาวกว่าจอ เลื่อนตามจุดที่กำลังเผยเอง
+  useEffect(() => {
+    if (!reveal.live) return;
+    const spot = reveal.cue?.kind === "history" ? '.history [data-state="now"]' : '[data-now="true"]';
+    panel.current?.querySelector(spot)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [reveal.live, reveal.cue]);
   return (
-    <aside className="results" aria-label="ผลลัพธ์" data-spot={reveal.cue?.kind}>
+    <aside ref={panel} className="results" aria-label="ผลลัพธ์" data-spot={reveal.cue?.kind}>
       <section className="summary">
         <h2>{tilesHeading(flow, step, reveal)}</h2>
         <Balances flow={flow} reveal={reveal} onPick={onPick} />
-      </section>
-      <section className="entry">
-        <h2>{entryHeading(step)}</h2>
-        <Accounting flow={flow} step={step} reveal={reveal} />
       </section>
       <section className="past">
         <h2>เอกสารและยอดทุกขั้น</h2>
         <div className="history-box"><History flow={flow} reveal={reveal} /></div>
       </section>
-      <p className="note">{flow.example} · เลขท้ายชื่อขั้นคือรหัสเอกสาร <code>trans_flag</code></p>
+      <section className="entry">
+        <h2>{entryHeading(step)}</h2>
+        <Accounting flow={flow} step={step} reveal={reveal} />
+      </section>
+      <p className="note">{flow.example}{flow.steps.some((item) => item.doc) && <> · เลขท้ายชื่อขั้นคือรหัสเอกสาร <code>trans_flag</code></>}</p>
     </aside>
   );
 }

@@ -10,14 +10,69 @@
 <body class="docs-home">
   <header>
     <h1>คู่มือ BC Ai Account</h1>
-    <p>เลือกอ่านตามระบบ หรือค้นตัวอย่างจากทั้ง 6 วิธีคำนวณต้นทุนของ BC</p>
+    <p>เริ่มจากดูอนิเมชั่น แล้วอ่านรายละเอียดเรื่องต้นทุน</p>
   </header>
+  <!-- cases:start -->
   <section id="motion" aria-labelledby="motion-title">
-    <h2 id="motion-title">ดูเป็นภาพเคลื่อนไหว</h2>
-    <a class="guide-link" href="flow-motion/#purchase">งานซื้อ <span>5 แบบ · ขอซื้อถึงจ่ายเงิน</span></a>
-    <a class="guide-link" href="flow-motion/#sales">งานขาย <span>5 แบบ · เสนอราคาถึงรับเงิน</span></a>
-    <a class="guide-link" href="flow-motion/#cost">คำนวณต้นทุน <span>6 วิธี · คิดให้ดูทีละบรรทัด</span></a>
+    <h2 id="motion-title">เรียนรู้จากอนิเมชั่น</h2>
+    <p>เลือกระบบ แล้วกดดูทีละขั้น เห็นเอกสาร สินค้า และเงินเดินทาง พร้อมยอดที่เปลี่ยน รวม 167 กรณี</p>
+    <div class="bc-ref-table-wrap"><table class="by-system">
+      <thead><tr><th scope="col">ระบบ</th><th scope="col">กรณีที่เจอจริง</th><th scope="col">ต้นฉบับของเจ้าของคู่มือ</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">จัดซื้อ</th><td><a href="flow/cases-purchase.html">▶ 29 กรณี</a></td><td><a href="flow-motion/#purchase">อนิเมชั่นภาพรวม 5 แบบ มีเสียง</a><a href="flow/po.html">ขั้นตอนจัดซื้อและรับสินค้า</a></td></tr>
+        <tr><th scope="row">ขาย</th><td><a href="flow/cases-sales.html">▶ 25 กรณี</a></td><td><a href="flow-motion/#sales">อนิเมชั่นภาพรวม 5 แบบ มีเสียง</a><a href="flow/so.html">ขั้นตอนขายและยอดค้าง</a></td></tr>
+        <tr><th scope="row">ขายหน้าร้าน (POS)</th><td><a href="flow/cases-pos.html">▶ 12 กรณี</a></td><td><span>ยังไม่มี</span></td></tr>
+        <tr><th scope="row">คลังสินค้าและสต็อก</th><td><a href="flow/cases-inventory.html">▶ 18 กรณี</a></td><td><a href="flow/inventory.html">ขั้นตอนคลังสินค้า รับผลิต เบิก โอน</a><a href="inventory/stock-balances.html">ยอดสต็อก ค้างรับ ค้างจอง ค้างส่ง</a><a href="inventory/stock.html">หน่วยนับและหน่วยคู่ขนาน</a><a href="flow/inventory.html#warehouse-example">ตัวอย่าง 3 คลัง</a><a href="flow/inventory.html#warehouse-eight">ตัวอย่าง 8 คลัง</a></td></tr>
+        <tr><th scope="row">ผลิตและประกอบสินค้า</th><td><a href="flow/cases-production.html">▶ 5 กรณี</a></td><td><span>ยังไม่มี</span></td></tr>
+        <tr><th scope="row">เจ้าหนี้การค้า</th><td><a href="flow/cases-ap.html">▶ 10 กรณี</a></td><td><span>ยังไม่มี</span></td></tr>
+        <tr><th scope="row">ลูกหนี้การค้า</th><td><a href="flow/cases-ar.html">▶ 10 กรณี</a></td><td><span>ยังไม่มี</span></td></tr>
+        <tr><th scope="row">เงินสดและเงินสดย่อย</th><td><a href="flow/cases-cash.html">▶ 5 กรณี</a></td><td><span>ยังไม่มี</span></td></tr>
+        <tr><th scope="row">ธนาคารและเช็ค</th><td><a href="flow/cases-bank.html">▶ 11 กรณี</a></td><td><span>ยังไม่มี</span></td></tr>
+        <tr><th scope="row">บัญชีแยกประเภท (GL)</th><td><a href="flow/cases-gl.html">▶ 11 กรณี</a></td><td><a href="accounting/branch-accounting.html#branch-options">สำนักงานใหญ่กับ 3 สาขา</a><a href="accounting/branch-accounting.html#branch-96">ฝึกลงบัญชีสาขา 96 กรณี</a><a href="accounting/branch-accounting.html#branch">ลงบัญชีสาขาเมื่อใช้คลังร่วมกัน</a><a href="accounting/budget.html">คุมงบประมาณ</a></td></tr>
+        <tr><th scope="row">ภาษีมูลค่าเพิ่มและหัก ณ ที่จ่าย</th><td><a href="flow/cases-tax.html">▶ 10 กรณี</a></td><td><span>ยังไม่มี</span></td></tr>
+        <tr><th scope="row">สินทรัพย์ถาวร</th><td><a href="flow/cases-asset.html">▶ 4 กรณี</a></td><td><span>ยังไม่มี</span></td></tr>
+        <tr><th scope="row">ปิดงวดและปิดบัญชีสิ้นปี</th><td><a href="flow/cases-closing.html">▶ 5 กรณี</a></td><td><a href="accounting/periodclose.html">ประมวลผล GL และปิดบัญชี</a></td></tr>
+        <tr><th scope="row">ตั้งค่าระบบและยอดยกมา</th><td><a href="flow/cases-setup.html">▶ 12 กรณี</a></td><td><span>ยังไม่มี</span></td></tr>
+      </tbody>
+    </table></div>
   </section>
+  <!-- cases:end -->
+  <section id="costing" aria-labelledby="costing-title">
+    <h2 id="costing-title">ต้นทุนสินค้า</h2>
+    <a class="guide-link" href="flow-motion/#cost">อนิเมชั่นคำนวณต้นทุน คิดให้ดูทีละบรรทัด <span>6 วิธี · มีเสียงบรรยาย</span></a>
+    <a class="guide-link" href="costing/itemcalcindex.html">มาตรฐานกลางสต็อกและวิธีคำนวณต้นทุนทั้ง 6 ของ BC</a>
+    <a class="guide-link" href="accounting/branch-accounting.html">คำนวณต้นทุนรวมทุกคลังและแยกคลัง <span>เทียบบิลเดียวกัน</span></a>
+    <a class="guide-link guide-search" href="costing/itemcalcusecases.html">ค้นตัวอย่างตามสินค้า วิธีต้นทุน และคลัง <span>223 ตัวอย่าง</span></a>
+    <h3>คู่มือแต่ละวิธี</h3>
+    <a class="guide-link" href="costing/itemcalcaveragecost.html">ต้นทุนเฉลี่ยเคลื่อนไหว <span>33 ตัวอย่าง</span></a>
+    <a class="guide-link" href="costing/itemcalcfifo.html">เข้าก่อน ออกก่อน (FIFO) <span>33 ตัวอย่าง</span></a>
+    <a class="guide-link" href="costing/itemcalccustomlotnumber.html">เลือกล็อตเอง (LOT) <span>40 ตัวอย่าง</span></a>
+    <a class="guide-link" href="costing/itemcalcfefo.html">หมดอายุก่อน ออกก่อน (FEFO) <span>38 ตัวอย่าง</span></a>
+    <a class="guide-link" href="costing/itemcalcserial.html">ระบุรายชิ้น (Serial) <span>40 ตัวอย่าง</span></a>
+    <a class="guide-link" href="costing/itemcalcstandardcost.html">ต้นทุนมาตรฐานและผลต่างราคา <span>39 ตัวอย่าง</span></a>
+  </section>
+  <div class="docs-old" id="old">
+    <h2>แบบเก่า ยังไม่ได้ตรวจและเรียบเรียง</h2>
+    <p>เนื้อหาใต้เส้นนี้ยังรอตรวจ จะเก็บรายละเอียดทีละส่วนแล้วย้ายขึ้นไปด้านบน</p>
+  </div>
+  <main aria-label="คู่มือแยกตามระบบ">
+    <section id="overview">
+      <h2>ภาพรวมระบบ</h2>
+      <a class="guide-link" href="overview/global.html">เป้าหมายและขอบเขตการใช้งาน</a>
+      <a class="guide-link" href="flow/index.html">ภาพรวมขั้นตอนการทำงานทั้งระบบ <span>ซื้อ ขาย POS คลัง AP/AR เงินสด ธนาคาร GL สินทรัพย์</span></a>
+      <a class="guide-link" href="flow/usecases.html">กรณีใช้งานทางธุรกิจทั้งหมด <span>167 กรณี · 14 สายงาน</span></a>
+      <a class="guide-link" href="#trans-flags">ตารางรหัสเอกสาร trans_flag มาตรฐาน <span>คลัง ขาย เจ้าหนี้ ลูกหนี้ เงินสด ธนาคาร</span></a>
+    </section>
+    <section id="accounting">
+      <h2>ขั้นตอนแยกตามระบบ (ฉบับเดิม)</h2>
+      <a class="guide-link" href="flow/pos.html">ขั้นตอนขายหน้าร้าน POS <span>เงื่อนไขก่อนขาย → ขาย → รับคืน → ใบกำกับเต็มรูป</span></a>
+      <a class="guide-link" href="flow/apar.html">ขั้นตอนเจ้าหนี้และลูกหนี้ (AP &amp; AR) <span>ตั้งหนี้อื่น → วางบิล → จ่าย/รับชำระ</span></a>
+      <a class="guide-link" href="flow/cashbank.html">ขั้นตอนเงินสดและธนาคาร <span>เงินสดย่อย → ฝาก/ถอน/โอน → รายได้/รายจ่ายอื่น</span></a>
+      <a class="guide-link" href="flow/gl.html">ขั้นตอนบัญชีแยกประเภทและภาษี (GL &amp; Tax) <span>รอตรวจ → ผ่านรายการ → ภาษีมูลค่าเพิ่ม</span></a>
+      <a class="guide-link" href="flow/asset.html">ค่าเสื่อมราคาสินทรัพย์ถาวร <span>โอนค่าเสื่อมประจำเดือน → ผ่านรายการ → ปิดปี</span></a>
+      <a class="guide-link" href="costing/itemcalcaveragecost.html#gl-ex12-walkthrough">ตัวอย่างลงบัญชีรายเอกสารข้ามปี</a>
+    </section>
+  </main>
   <section id="rules" aria-labelledby="rules-title">
     <h2 id="rules-title">กฎสำหรับ AI และนักพัฒนา</h2>
     <a class="guide-link" href="overview/rules.html#read-map">แผนที่การอ่านสำหรับ AI <span>เปิดเฉพาะหัวข้อที่ใช้</span></a>
@@ -25,45 +80,6 @@
     <a class="guide-link" href="overview/rules.html#testing">ขั้นตอนการทดสอบโปรแกรม <span>8 วิธี · ตรวจทีละขั้น</span></a>
     <a class="guide-link" href="overview/rules.html#ux-ui">กฎการออกแบบ UX/UI <span>หน้าจอ · ตาราง · รายงาน</span></a>
   </section>
-  <main aria-label="คู่มือแยกตามระบบ">
-    <section id="costing">
-      <h2>ต้นทุนสินค้า</h2>
-      <a class="guide-link" href="costing/itemcalcindex.html">มาตรฐานกลางสต็อกและวิธีคำนวณต้นทุนทั้ง 6 ของ BC</a>
-      <a class="guide-link" href="accounting/branch-accounting.html">คำนวณต้นทุนรวมทุกคลังและแยกคลัง <span>เทียบบิลเดียวกัน</span></a>
-      <a class="guide-link guide-search" href="costing/itemcalcusecases.html">ค้นตัวอย่างตามสินค้า วิธีต้นทุน และคลัง <span>223 ตัวอย่าง</span></a>
-      <h3>คู่มือแต่ละวิธี</h3>
-      <a class="guide-link" href="costing/itemcalcaveragecost.html">ต้นทุนเฉลี่ยเคลื่อนไหว <span>33 ตัวอย่าง</span></a>
-      <a class="guide-link" href="costing/itemcalcfifo.html">เข้าก่อน ออกก่อน (FIFO) <span>33 ตัวอย่าง</span></a>
-      <a class="guide-link" href="costing/itemcalccustomlotnumber.html">เลือกล็อตเอง (LOT) <span>40 ตัวอย่าง</span></a>
-      <a class="guide-link" href="costing/itemcalcfefo.html">หมดอายุก่อน ออกก่อน (FEFO) <span>38 ตัวอย่าง</span></a>
-      <a class="guide-link" href="costing/itemcalcserial.html">ระบุรายชิ้น (Serial) <span>40 ตัวอย่าง</span></a>
-      <a class="guide-link" href="costing/itemcalcstandardcost.html">ต้นทุนมาตรฐานและผลต่างราคา <span>39 ตัวอย่าง</span></a>
-    </section>
-    <section id="overview">
-      <h2>ภาพรวมระบบ</h2>
-      <a class="guide-link" href="overview/global.html">เป้าหมายและขอบเขตการใช้งาน</a>
-      <a class="guide-link" href="#trans-flags">ตารางรหัสเอกสาร trans_flag มาตรฐาน <span>คลัง ขาย เจ้าหนี้ ลูกหนี้ เงินสด ธนาคาร</span></a>
-    </section>
-    <section id="inventory">
-      <h2>สินค้าและสต็อก</h2>
-      <a class="guide-link guide-search" href="inventory/stock-balances.html">ระบบสต็อกและยอดค้างรับ ค้างจอง ค้างส่ง <span>เกณฑ์อ้างอิง</span></a>
-      <a class="guide-link" href="inventory/stock.html">หน่วยนับ หน่วยคู่ขนาน และการเคลื่อนไหวสินค้า</a>
-      <a class="guide-link" href="flow/inventory.html">ขั้นตอนคลังสินค้า <span>รับผลิต เบิก โอน ปรับปรุง</span></a>
-      <a class="guide-link" href="flow/inventory.html#warehouse-example">ตัวอย่างเบิก โอน และคิดต้นทุน <span>3 คลัง 11 ที่เก็บ</span></a>
-      <a class="guide-link" href="flow/inventory.html#warehouse-eight">กระจายสินค้าไปอีก 5 คลัง <span>8 คลัง 34 ที่เก็บ</span></a>
-      <a class="guide-link" href="flow/po.html">ขั้นตอนจัดซื้อและรับสินค้า <span>เริ่มที่ PR ตามสิทธิ์รุ่น หรือสั่งซื้อโดยตรง → รับของ → จ่ายเงิน</span></a>
-      <a class="guide-link" href="flow/so.html">ขั้นตอนขายและยอดค้าง <span>เสนอราคา → ใบสั่งขาย → ขาย → รับชำระ</span></a>
-    </section>
-    <section id="accounting">
-      <h2>บัญชีและการปิดงวด</h2>
-      <a class="guide-link" href="accounting/budget.html">คุมงบประมาณแผนก/โครงการ <span>เมนู 1096 · การคืนงบ</span></a>
-      <a class="guide-link" href="accounting/branch-accounting.html#branch-options">สำนักงานใหญ่แห่งเดียว หรือเพิ่ม 3 สาขา <span>ใช้ 8 คลังร่วมกัน</span></a>
-      <a class="guide-link" href="accounting/branch-accounting.html#branch-96">ฝึกลงบัญชีสาขาแบบผูกและไม่ผูกคลัง <span>6 วิธีต้นทุน · 96 กรณี</span></a>
-      <a class="guide-link" href="accounting/branch-accounting.html#branch">ลงบัญชีสาขาเมื่อใช้คลังร่วมกัน <span>ตัวอย่างเดบิตและเครดิต</span></a>
-      <a class="guide-link" href="accounting/periodclose.html">ประมวลผล GL และปิดบัญชี <span>สร้างรายการบัญชี → รอตรวจ → ผ่านรายการ → ปิดงวดและสิ้นปี</span></a>
-      <a class="guide-link" href="costing/itemcalcaveragecost.html#gl-ex12-walkthrough">ตัวอย่างลงบัญชีรายเอกสารข้ามปี</a>
-    </section>
-  </main>
   <section id="trans-flags" aria-labelledby="trans-flags-title">
     <h2 id="trans-flags-title">ตารางรหัสเอกสารมาตรฐาน (<code>trans_flag</code>)</h2>
     <p>เลขสี่หลักคือเมนู BC ตัวเลขหลังลูกศรคือ <code>trans_flag</code> (คนละชุดกับ <b>GL Action Code</b> เช่น <code>101/103</code> ในคู่มือปิดงวดและต้นทุน)</p>
