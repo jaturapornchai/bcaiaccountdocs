@@ -42,6 +42,8 @@ TOP_REASON = {
 # Asked by real users and since covered by the guides
 # Cases added after the list page was frozen, from the owner's own rule and guides
 ADDED = {"OWNER:IC-18": "ic-18"}
+# Examples added to a case that was already on the list, from the user's answers
+MORE_EXAMPLES = {"USER:PU-09B": "pu-09"}
 NOW_COVERED = ("pu-27", "ar-09", "gl-08", "gl-10", "cl-05")
 # A tax note pointing at a manual that is not one of the guides
 NOT_HIS = "; รายละเอียดการใช้งานเฉพาะร้านค้าดูได้จากคู่มือระบบ POS"
@@ -733,24 +735,24 @@ def load_texts(cards):
     for line in TEXTS.read_text(encoding="utf-8").splitlines():
         if not line.strip() or line.startswith("#"):
             continue
-        if line.startswith("?"):
-            need(current, "case_texts", "a question before any case")
-            refs, _, question = line[1:].partition("|")
-            texts[current]["asks"].append((refs, question))
+        if line[0] in "?=":
+            need(current, "case_texts", "a question or an answer before any case")
+            refs, _, words = line[1:].partition("|")
+            texts[current]["asks" if line[0] == "?" else "answers"].append((refs, words))
         else:
             current, _, when = line.partition("|")
             need(current in cards and current not in texts and when, "case_texts", f"bad or repeated line: {line!r}")
-            texts[current] = {"when": when, "asks": []}
+            texts[current] = {"when": when, "asks": [], "answers": []}
     need(set(texts) == set(cards), "case_texts", f"cases without text: {sorted(set(cards) - set(texts))}")
     return texts
 
 
 def open_points(card, examples, text):
-    """(questions, unknown items no question covers as (example, item))."""
+    """(questions, answers, unknown items that neither covers as (example, item))."""
     cid = card["id"]
     items = {(k, j): u for k, c in enumerate(examples, 1) for j, u in enumerate(c["raw"]["unknown"], 1)}
-    covered, questions = set(), []
-    for refs, question in text["asks"]:
+    covered, questions, answers = set(), [], []
+    for refs, question, said in [(*a, questions) for a in text["asks"]] + [(*a, answers) for a in text["answers"]]:
         if refs == "STOCK":
             hit = {key for key, u in items.items() if STOCK_MARK in u}
             need(hit, cid, "?STOCK without a matching unknown item")
@@ -761,10 +763,10 @@ def open_points(card, examples, text):
                 key = tuple(int(n) for n in ref.split(".")) if "." in ref else (1, int(ref))
                 need(key in items, cid, f"question points at a missing unknown item {ref}")
                 covered.add(key)
-        need(question.strip(), cid, "empty question")
-        questions.append(question)
+        need(question.strip(), cid, "empty question or answer")
+        said.append(question)
     rest = [(key, u) for key, u in items.items() if key not in covered]
-    return questions, rest
+    return questions, answers, rest
 
 
 def part(title, inner):
@@ -863,8 +865,9 @@ def case_block(card, examples, text):
     pitfalls = merged(*[c["raw"]["pitfalls"] for c in examples])
     care, more_care = pitfalls[:3], pitfalls[3:]
     out.append(box("fc-care", "ข้อควรระวัง", ul(care, cid), 3))
-    questions, rest = open_points(card, examples, text)
+    questions, answers, rest = open_points(card, examples, text)
     rest = [((k, j), u) for (k, j), u in rest if examples[k - 1]["number"] not in DROPPED]
+    out.append(box("fc-answer", "ข้อสรุปที่ใช้", ul(answers, cid), 3))
     out.append(box("fc-open-q", "ต้องตัดสินใจ", ul(questions, cid), 3))
     silent = any('class="fc-silent"' in h or "fc-unknown-post" in h for h in out)
     need(questions or not silent, cid, "a row is not stated but the case asks no question")
@@ -1059,7 +1062,7 @@ def load_mapping():
     text = MAPPING.read_text(encoding="utf-8").split("\n## 6.")[1].split("\n## 7.")[0]
     parts = re.split(r"\n### 6\.\d ", text)[1:]
     need(len(parts) == 3, "mapping", "expected the three tables 6.1 to 6.3")
-    mapping = dict(ADDED)
+    mapping = {**ADDED, **MORE_EXAMPLES}
     for n, part in enumerate(parts):
         source = "WEB" if n == 2 else "SML"
         for row in part.splitlines():

@@ -216,6 +216,7 @@
 .flow-cases .fc-box ul { margin: 4px 0 0; }
 .fc-see { border-left-color: var(--ok-border); }
 .fc-care { border-left-color: var(--warn-border); }
+.fc-answer { border: 1px solid var(--border); border-left: 5px solid var(--primary); background: var(--card); }
 .fc-open-q { border: 1px dashed var(--warn-border); border-left: 5px solid var(--warn-border); background: var(--card); }
 .fc-unconfirmed { display: inline-block; margin-top: 4px; padding: 0 8px; border: 1px solid var(--warn-border); border-radius: 999px; background: var(--warn-bg); color: var(--warn-text); font-size: .8em; font-weight: 700; }
 

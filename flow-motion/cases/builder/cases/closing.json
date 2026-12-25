@@ -860,8 +860,23 @@
   "entries": [
    {
     "doc_no": "BK7001-001",
-    "note": "ยังไม่ระบุการลงบัญชี",
-    "lines": []
+    "note": "",
+    "lines": [
+     {
+      "account": "ค่าธรรมเนียมธนาคาร",
+      "periodic_dr": 100,
+      "periodic_cr": null,
+      "perpetual_dr": 100,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": null,
+      "periodic_cr": 100,
+      "perpetual_dr": null,
+      "perpetual_cr": 100
+     }
+    ]
    },
    {
     "doc_no": "IS7001-001",
