@@ -2751,7 +2751,7 @@
   <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: FIFO (1)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">สต็อกติดลบ / โป๊ว / PL</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
   <p class="note" id="ex-13-option">ตัวอย่างนี้ใช้ <code>ignore_all_case = true</code></p>
   <p>
-            <strong>1) คำนวณตามวันที่เอกสาร</strong> ข้ามเดือนได้เฉพาะเมื่อทุกงวดที่เกี่ยวข้องยังเปิดอยู่ (<code>ส.ค. → ก.ย. → ต.ค. 69</code>) ต้องสะสางยอดติดลบก่อน<a href="../accounting/periodclose.html#steps-flow">ล็อกงวด</a> และห้ามคำนวณทับงวดที่ล็อกแล้ว<br>
+            <strong>1) คำนวณตามวันที่เอกสาร</strong> ข้ามเดือนได้เฉพาะเมื่อทุกงวดที่เกี่ยวข้องยังเปิดอยู่ (<code>ส.ค. → ก.ย. → ต.ค. 69</code>) ควรสะสางยอดติดลบก่อน<a href="../accounting/periodclose.html#user-closes">ล็อกงวด</a> และห้ามคำนวณทับงวดที่ล็อกแล้ว<br>
             <strong>2) ขายเกินคงเหลือ</strong> บิล <code>IV6908-042</code> ขาย 15 ชิ้น มาจากของที่มี 10 ชิ้นและส่วนขาด 5 ชิ้น บิล <code>IV6909-033</code> ขาย 12 ชิ้น มาจากของที่มี 3 ชิ้นและส่วนขาด 9 ชิ้น ดูแต่ละชั้นในตารางรายละเอียด ส่วน <code>PU6910-001</code> ใช้ 9 ชิ้นปิดส่วนขาด และอีก 6 ชิ้นตั้งเป็นสต็อกใหม่ภายใต้เลขบิลเดิม
           </p>
   <aside class="ok" style="margin:6px 0">

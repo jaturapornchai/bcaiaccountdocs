@@ -5130,7 +5130,7 @@
           <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: ต้นทุนเฉลี่ย (0)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">สต็อกติดลบ / โป๊ว / PL</span><span class="tag-pill t-feat">แตกบรรทัด (+)</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
   <p class="note" id="ex-13-option">ตัวอย่างนี้ใช้ <code>ignore_all_case = true</code></p>
           <p>
-            <strong>1) คำนวณตามวันที่เอกสาร</strong> ข้ามเดือนได้เฉพาะเมื่อทุกงวดที่เกี่ยวข้องยังเปิดอยู่ (<code>ส.ค. → ก.ย. → ต.ค. 69</code>) ต้องสะสางยอดติดลบก่อน<a href="../accounting/periodclose.html#steps-flow">ล็อกงวด</a> และห้ามคำนวณทับงวดที่ล็อกแล้ว<br>
+            <strong>1) คำนวณตามวันที่เอกสาร</strong> ข้ามเดือนได้เฉพาะเมื่อทุกงวดที่เกี่ยวข้องยังเปิดอยู่ (<code>ส.ค. → ก.ย. → ต.ค. 69</code>) ควรสะสางยอดติดลบก่อน<a href="../accounting/periodclose.html#user-closes">ล็อกงวด</a> และห้ามคำนวณทับงวดที่ล็อกแล้ว<br>
             <strong>2) ทุกครั้งที่ขายเกินคงเหลือ</strong> ให้ตัดของที่มีจริงเป็น <code>0</code> ก่อน แล้วเพิ่มบรรทัดตัดที่เหลือใส่เครื่องหมาย <code>+</code> นำหน้าเลขที่เอกสาร (<code>+IV6908-042</code>, <code>+IV6909-033</code>) แล้วจึงแตกบรรทัด <code>+PU...</code> เมื่อซื้อมาปิดติดลบข้ามเดือน
           </p>
           <div class="bc-ref-table-wrap"><table>
@@ -9399,7 +9399,7 @@
           <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: ต้นทุนเฉลี่ย (0)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">สต็อกติดลบ / โป๊ว / PL</span><span class="tag-pill t-feat">แตกบรรทัด (+)</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
           <p>
             ชุดเอกสารเดียวกัน 6 ใบ (<code>30/12/69 IV6912-099 -12</code> → <code>2/1/70 PU +4@120</code> → <code>PU +6@150</code> → <code>4/1/70 PU +5@135</code> → <code>5/1/70 IV -5</code> → <code>7/1/70 PU +6@145</code>):
-            เทียบผลของสองแบบ แบบ <b>32.1</b> ดึงใบซื้อขึ้นมาคำนวณก่อน จึงไม่เกิด PL ส่วนแบบ <b>32.2</b> เรียงตามวันที่จริงและลงผลต่างตอนปิดยอดติดลบเป็น PL ทั้งสองปีในโจทย์ยังเปิดให้คำนวณตาม<a href="itemcalcindex.html#cost-order">เกณฑ์ลำดับต้นทุน</a> ต้องสะสางยอดติดลบก่อนล็อกงวด
+            เทียบผลของสองแบบ แบบ <b>32.1</b> ดึงใบซื้อขึ้นมาคำนวณก่อน จึงไม่เกิด PL ส่วนแบบ <b>32.2</b> เรียงตามวันที่จริงและลงผลต่างตอนปิดยอดติดลบเป็น PL ทั้งสองปีในโจทย์ยังเปิดให้คำนวณตาม<a href="itemcalcindex.html#cost-order">เกณฑ์ลำดับต้นทุน</a> ควรสะสางยอดติดลบก่อน<a href="../accounting/periodclose.html#user-closes">ล็อกงวด</a>
           </p>
           <div class="grid-2">
             <aside class="ok">
@@ -10659,7 +10659,7 @@
       <p>
         เปรียบเทียบ 4 วิธีด้วยเอกสารชุดเดียวกัน วิธีที่ 3 ใช้สมมติฐานของกรณี 32.1 ส่วนวิธีที่ 1, 2 และ 4 ใช้ <a href="#ex-32">กรณี 32.2</a> ซึ่งมียอดขายค้างข้ามปี (<code>IV6912-099 = -12</code> ชิ้น) และรายการซื้อขายปี 70 สมมติให้เป็นซื้อเชื่อและขายเชื่อ ไม่รวม VAT แบบฝึกหัดคิดราคาขายชิ้นละ 175.00 บาท ทั้ง 4 แบบลงรายได้ปี 69 จำนวน 12 ชิ้น รวม 2,100.00 บาท และปี 70 จำนวน 5 ชิ้น รวม 875.00 บาท รายได้นี้แยกจากต้นทุนขาย
       </p>
-      <p class="note"><strong>เงื่อนไขของตัวอย่าง</strong> ณ 31/12/69 ยังขาดสินค้า 12 ชิ้น ทั้ง 4 กรณีใช้เทียบผลต้นทุนก่อนล็อกงวด แยกจาก<a href="../accounting/periodclose.html#gl-processing">วิธีสร้างรายการ GL</a> ต้องสะสางยอดติดลบก่อนปิดงวดจริงตาม<a href="../accounting/periodclose.html#cogs-close">คู่มือปิดงวด</a></p>
+      <p class="note"><strong>เงื่อนไขของตัวอย่าง</strong> ณ 31/12/69 ยังขาดสินค้า 12 ชิ้น ทั้ง 4 กรณีใช้เทียบผลต้นทุนก่อนล็อกงวด แยกจาก<a href="../accounting/periodclose.html#gl-processing">วิธีสร้างรายการ GL</a> ควรสะสางยอดติดลบก่อนปิดงวดจริงตาม<a href="../accounting/periodclose.html#cogs-close">คู่มือปิดงวด</a></p>
 <h4 id="gl-walk-perp_104">1. Perpetual ใช้ Action 104/105</h4>
 <div class="gl-screen-card"><div class="gl-grid-wrap"><table>
 <thead><tr><th>ลำดับ</th><th>วันที่</th><th>เอกสาร</th><th>Action</th><th>รายการบัญชี</th><th class="num">เดบิต</th><th class="num">เครดิต</th><th class="num">ยอดบัญชีสินค้าคงเหลือ</th></tr></thead><tbody id="gl-ex12-tbody">
@@ -10740,7 +10740,7 @@
 <thead><tr><th>ลำดับ</th><th>วันที่</th><th>เอกสาร</th><th>Action</th><th>รายการบัญชี</th><th class="num">เดบิต</th><th class="num">เครดิต</th><th class="num">ยอดบัญชีสินค้าคงเหลือ</th></tr></thead><tbody>
 <tr class="row-out"><td class="center">1</td><td class="center">30/12/69</td><td>IV6912-099</td><td>18</td><td>ลูกหนี้การค้า (แบบฝึกหัด B101)</td><td class="num">2,100.00</td><td></td><td></td></tr>
 <tr class="row-out"><td class="center"></td><td class="center"></td><td></td><td>1</td><td>รายได้จากการขายสินค้า</td><td></td><td class="num">2,100.00</td><td class="num">0.00</td></tr>
-<tr class="row-adj"><td class="center"></td><td class="center">31/12/69</td><td>ก่อนล็อกงวด</td><td></td><td>ขาด 12 ชิ้น มูลค่าในแบบฝึกหัด 0.00 บาท ต้องสะสางก่อนล็อกงวด</td><td></td><td></td><td class="num">0.00</td></tr>
+<tr class="row-adj"><td class="center"></td><td class="center">31/12/69</td><td>ก่อนล็อกงวด</td><td></td><td>ขาด 12 ชิ้น มูลค่าในแบบฝึกหัด 0.00 บาท ควรสะสางก่อนล็อกงวด</td><td></td><td></td><td class="num">0.00</td></tr>
 <tr class="row-in"><td class="center">2</td><td class="center">2/1/70</td><td>PU7001-001</td><td>1 / 18</td><td>ซื้อสินค้า / เจ้าหนี้การค้า</td><td class="num">480.00</td><td class="num">480.00</td><td class="num">0.00</td></tr>
 <tr class="row-in"><td class="center">3</td><td class="center">2/1/70</td><td>PU7001-002</td><td>1 / 18</td><td>ซื้อสินค้า / เจ้าหนี้การค้า</td><td class="num">900.00</td><td class="num">900.00</td><td class="num">0.00</td></tr>
 <tr class="row-in"><td class="center">4</td><td class="center">4/1/70</td><td>PU7001-004</td><td>1 / 18</td><td>ซื้อสินค้า / เจ้าหนี้การค้า</td><td class="num">675.00</td><td class="num">675.00</td><td class="num">0.00</td></tr>

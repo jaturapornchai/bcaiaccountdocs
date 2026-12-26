@@ -2547,7 +2547,7 @@
   <h3 id="case-13">ตัวอย่างที่ 13 : ขายเกินคงเหลือ 2 รอบข้ามเดือนในงวดที่ยังเปิดอยู่ (7 บรรทัดหลัก)</h3>
   <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: ต้นทุนมาตรฐาน (BC 5)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">สต็อกติดลบ / โป๊ว / PL</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
   <p>
-            <strong>1) คำนวณตามวันที่เอกสาร</strong> ข้ามเดือนได้เฉพาะเมื่อทุกงวดที่เกี่ยวข้องยังเปิดอยู่ (<code>ส.ค. → ก.ย. → ต.ค. 69</code>) ต้องสะสางยอดติดลบก่อน<a href="../accounting/periodclose.html#steps-flow">ล็อกงวด</a> และห้ามคำนวณทับงวดที่ล็อกแล้ว<br>
+            <strong>1) คำนวณตามวันที่เอกสาร</strong> ข้ามเดือนได้เฉพาะเมื่อทุกงวดที่เกี่ยวข้องยังเปิดอยู่ (<code>ส.ค. → ก.ย. → ต.ค. 69</code>) ควรสะสางยอดติดลบก่อน<a href="../accounting/periodclose.html#user-closes">ล็อกงวด</a> และห้ามคำนวณทับงวดที่ล็อกแล้ว<br>
             <strong>2) ขายเกินคงเหลือ</strong> ตัดเต็มจำนวนในบิลเดียวตามทุนมาตรฐาน <code>IV6908-042</code> ตัด <code>15 × 119.00 = 1,785.00</code> บาท และ <code>IV6909-033</code> ตัด <code>12 × 119.00 = 1,428.00</code> บาท ส่วน <code>PU6910-001</code> แยกรับ 9 ชิ้นเพื่อปิดส่วนขาดและ 6 ชิ้นเพื่อตั้งสต็อกใหม่โดยใช้เลขบิลเดิม
           </p>
   <aside class="ok" style="margin:6px 0">

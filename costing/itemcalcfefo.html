@@ -2748,7 +2748,7 @@
   <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: FEFO วันหมดอายุ (3)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">สต็อกติดลบ / โป๊ว / PL</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
   <p class="note" id="ex-13-option">ตัวอย่างนี้ใช้ <code>ignore_all_case = true</code></p>
   <p>
-            <strong>1) คำนวณตามวันที่เอกสาร</strong> ข้ามเดือนได้เฉพาะเมื่อทุกงวดที่เกี่ยวข้องยังเปิดอยู่ (<code>ส.ค. → ก.ย. → ต.ค. 69</code>) ต้องสะสางยอดติดลบก่อน<a href="../accounting/periodclose.html#steps-flow">ล็อกงวด</a> และห้ามคำนวณทับงวดที่ล็อกแล้ว<br>
+            <strong>1) คำนวณตามวันที่เอกสาร</strong> ข้ามเดือนได้เฉพาะเมื่อทุกงวดที่เกี่ยวข้องยังเปิดอยู่ (<code>ส.ค. → ก.ย. → ต.ค. 69</code>) ควรสะสางยอดติดลบก่อน<a href="../accounting/periodclose.html#user-closes">ล็อกงวด</a> และห้ามคำนวณทับงวดที่ล็อกแล้ว<br>
             <strong>2) เมื่อตัดเกินยอดที่มี</strong> ตารางหลักรวมยอดขายไว้บิลละแถว <code>IV6908-042</code> จ่ายจากของที่มี 10 ชิ้นและขาด 5 ชิ้น ส่วน <code>IV6909-033</code> จ่ายจากของที่มี 3 ชิ้นและขาด 9 ชิ้น ตรวจยอดแยกในตารางชั้นต้นทุน ใบซื้อ <code>PU6910-001</code> แสดงสองแถวโดยใช้เลขเดิม แถวแรกปิดส่วนขาด 9 ชิ้น แถวถัดไปรับเข้าคงเหลือ 6 ชิ้น
           </p>
   <aside class="ok" style="margin:6px 0">

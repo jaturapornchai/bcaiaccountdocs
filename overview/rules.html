@@ -148,7 +148,7 @@
             <li>เป็นโปรแกรมสำเร็จรูป ลูกค้าใช้งานได้ทันที และกำหนดรหัสกับผังบัญชีเองได้ทั้งหมด ระบบไม่ล็อกไว้</li>
             <li>ทุกรายงานดูบนหน้าจอ สร้างเป็น PDF และส่งออกเป็น Excel ได้</li>
             <li>เปิดงวดถัดไปทำงานต่อได้โดยยังไม่ต้องล็อกงวดเดิม ปีและเดือนของแต่ละงวดกำหนดตามที่สรรพากรกำหนด</li>
-            <li>การล็อกงวด (<code>lock_date</code>) และการปิดต้นทุนขายรายเดือนพร้อมใบกลับรายการ <code>JVR-</code> ในแบบ Periodic (<code>inventory_gl_post = 0</code>) ให้ทำตาม<a href="../accounting/periodclose.html#rules">กฎการล็อกและปิดงวด</a></li>
+            <li>การล็อกงวด (<code>lock_date</code>) และการปิดต้นทุนขายรายเดือนพร้อมใบกลับรายการ <code>JVR-</code> ในแบบ Periodic (<code>inventory_gl_post = 0</code>) ให้ทำตาม<a href="../accounting/periodclose.html#rules">กฎการล็อกและปิดงวด</a> <a href="../accounting/periodclose.html#user-closes">ผู้ใช้เป็นคนสั่งเอง</a> ระบบเตือนแต่ไม่บังคับ</li>
             <li id="system-log">บันทึกเหตุการณ์ที่ผู้ใช้ทำในระบบ (Log) ต้องมีหน้าจอเปิดดูได้ ใช้หาสาเหตุของปัญหา ดูว่าใครทำอะไร และป้องกันทุจริต:
               <ul>
                 <li>เก็บ Log เป็นรูปแบบ JSON</li>
@@ -303,7 +303,7 @@
               <ul>
                 <li>ตัวตั้ง (<code>stand_value &gt; 0</code>) และตัวหาร (<code>divide_value &gt; 0</code>) ของหน่วยนับต้องมากกว่าศูนย์ทั้งคู่</li>
                 <li>ช่องที่ว่าง (<code>NULL</code>) ให้นับเป็นศูนย์ด้วย <code>COALESCE(..., 0)</code></li>
-                <li>ห้ามแก้ ยกเลิก หรือคืนสถานะเอกสารในงวดที่ล็อกแล้ว (<code>doc_date &lt;= lock_date</code>) โดยเทียบด้วย<a href="#date-time">วันที่ของสาขา</a> การยกเลิกและคืนสถานะต้องตรวจงวดของวันที่ยกเลิกด้วย ถ้าเปิดอยู่ทั้งสองงวด <a href="../accounting/periodclose.html#cancel-date-rules">ยกเลิกข้ามเดือนได้</a></li>
+                <li>ห้ามแก้ ยกเลิก หรือคืนสถานะเอกสารในงวดที่ล็อกแล้ว (<code>doc_date &lt;= lock_date</code>) โดยเทียบด้วย<a href="#date-time">วันที่ของสาขา</a> การยกเลิกและคืนสถานะต้องตรวจงวดของวันที่ยกเลิกด้วย ถ้าเปิดอยู่ทั้งสองงวด <a href="../accounting/periodclose.html#cancel-date-rules">ยกเลิกข้ามเดือนได้</a> ถ้าจำเป็นต้องแก้งวดที่ล็อก ผู้มีสิทธิ์<a href="../accounting/periodclose.html#unlock-period">ปลดล็อกก่อน</a></li>
                 <li>เมื่อคำนวณใหม่ ให้เริ่มจากยอดที่เก็บไว้ตอนปิดงวด (<code>ic_period_snapshot</code>) และคิดเฉพาะเอกสารที่ <code>doc_date &gt; lock_date</code> รวม<a href="../accounting/periodclose.html#cancel-effective">ผลกลับของใบที่ยกเลิกหลังวันล็อก</a></li>
                 <li>เปลี่ยนสถานะหัวเอกสารและรายการพร้อมกันในชุดคำสั่งเดียว (ทรานแซกชัน) โดยใช้เลขเอกสาร (<code>doc_no</code>) คู่กับ <code>trans_flag</code> เสมอ</li>
               </ul>
