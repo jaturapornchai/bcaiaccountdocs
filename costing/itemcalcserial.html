@@ -2492,7 +2492,8 @@
 
         <article id="ex-5" data-item-type="single" data-cost-type="serial" data-wh-mode="all" data-features="return">
   <h3 id="case-5">ตัวอย่างที่ 5 : รับคืนจากการขาย ( trans_flag = 48 ) และ ส่งคืนผู้ขาย ( trans_flag = 16 ) — เทียบแบบอ้างอิงบิลต้นทาง vs ไม่อ้างอิงบิลซื้อต้นทาง</h3>
-  <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: Serial รายชิ้น (BC 4)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">รับคืน / ส่งคืน (48/16)</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div><p class="note"><strong>ทะเบียนตัวอย่าง</strong> แบบ 5.1 รับคืนขาย (48) อ้างประวัติ IV6905-001 ใช้เลข SN-020 และ SN-019 ที่ขายไปแล้ว เมื่อรับเข้าคลังแล้วจึงเลือกสองเลขนี้พร้อม SN-011 และ SN-012 ส่งคืนผู้ขาย (16) ได้ครบสี่เครื่อง</p>
+  <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: Serial รายชิ้น (BC 4)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">รับคืน / ส่งคืน (48/16)</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
+  <p class="note" id="ex-5-option">ตัวอย่างนี้เปิด <code>cn_actual_cost = true</code></p><p class="note"><strong>ทะเบียนตัวอย่าง</strong> แบบ 5.1 รับคืนขาย (48) อ้างประวัติ IV6905-001 ใช้เลข SN-020 และ SN-019 ที่ขายไปแล้ว เมื่อรับเข้าคลังแล้วจึงเลือกสองเลขนี้พร้อม SN-011 และ SN-012 ส่งคืนผู้ขาย (16) ได้ครบสี่เครื่อง</p>
   <p><strong>แบบที่ 5.1 : รับคืนขาย (<code>48</code>) และ ส่งคืนผู้ขาย (<code>16</code>) แบบอ้างอิงบิลต้นทาง (12 บรรทัด)</strong></p>
   <aside class="ok" style="margin:6px 0">
     <strong>เทียบกับต้นทุนเฉลี่ย (<a href="itemcalcaveragecost.html#ex-5">ตัวอย่างที่ 5</a>) :</strong>
@@ -3731,7 +3732,7 @@
 <table>
 <thead>
 <tr>
-<th>ลำดับ</th><th class="center">วันเวลา</th><th class="center">เลขที่เอกสาร</th><th>รายการ</th><th class="center">Serial / LOT</th><th class="center">หน่วยในบิล</th><th class="center">คลัง</th><th class="center">ที่เก็บ</th><th class="num">เข้า</th><th class="num">ออก</th><th class="num">ทุนรายการ/หน่วย<br><code>ic_<wbr>trans_<wbr>detail.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าต้นทุน<br><code>sum_of_cost</code></th><th class="num">จำนวนคงเหลือ<br><code>balance_qty</code></th><th class="num">เฉลี่ยคงเหลือในคลังนี้<br><code>ic_<wbr>inventory.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าคงเหลือ</th><th class="num">ผลต่าง PL<br><code>profit_<wbr>lost_<wbr>cost_<wbr>amount</code></th>
+<th>ลำดับ</th><th class="center">วันเวลา</th><th class="center">เลขที่เอกสาร</th><th>รายการ</th><th class="center">Serial / LOT</th><th class="center">หน่วยในบิล</th><th class="center">คลัง</th><th class="center">ที่เก็บ</th><th class="num">เข้า</th><th class="num">ออก</th><th class="num">ทุนรายการ/หน่วย<br><code>ic_<wbr>trans_<wbr>detail.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าต้นทุน<br><code>sum_of_cost</code></th><th class="num">จำนวนคงเหลือทุกคลัง<br><code>balance_qty</code></th><th class="num">เฉลี่ยคงเหลือในคลังนี้<br><code>ic_<wbr>inventory.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าคงเหลือทุกคลัง</th><th class="num">ผลต่าง PL<br><code>profit_<wbr>lost_<wbr>cost_<wbr>amount</code></th>
 </tr>
 </thead>
 <tbody>
@@ -4718,7 +4719,8 @@
 
         <article id="ex-12" data-item-type="single" data-cost-type="serial" data-wh-mode="all" data-features="neg">
   <h3 id="case-12">ตัวอย่างที่ 12 : สินค้าติดลบระหว่างวัน + ยอดยกมา (<code>54</code>) — เอารายการเพิ่มสินค้าของวันเดียวกันขึ้นก่อน (10 บรรทัด)</h3>
-  <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: Serial รายชิ้น (BC 4)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">สต็อกติดลบ / โป๊ว / PL</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div><p class="note"><strong>ทะเบียนตัวอย่าง</strong> รับเข้าก่อนจ่ายในวันเดียวกัน วันที่ 5 ใช้ SN-014 ถึง SN-011 กับ SN-015 ถึง SN-019 สำหรับบิลแรก ตามด้วย SN-020 ถึง SN-026 และปิดด้วย SN-027 ถึง SN-030</p>
+  <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: Serial รายชิ้น (BC 4)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">สต็อกติดลบ / โป๊ว / PL</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
+  <p class="note" id="ex-12-option">ตัวอย่างนี้เปิด <code>inbound_first = 1</code></p><p class="note"><strong>ทะเบียนตัวอย่าง</strong> รับเข้าก่อนจ่ายในวันเดียวกัน วันที่ 5 ใช้ SN-014 ถึง SN-011 กับ SN-015 ถึง SN-019 สำหรับบิลแรก ตามด้วย SN-020 ถึง SN-026 และปิดด้วย SN-027 ถึง SN-030</p>
   <p>
             สถานการณ์ต่อเนื่องข้ามปี <code>2/1/70</code> และ <code>5/1/70</code>: ตอนเช้าขายออกไปก่อนในขณะที่ใบรับซื้อเพิ่งคีย์เข้าระบบตอนบ่าย
             ระบบใช้ <strong>รับเข้าก่อนจ่ายภายในวัน</strong> (คิดรายการรับของวันเดียวกันก่อนรายการขาย) และ <strong>ปิดยอดติดลบก่อน</strong> (นำยอดซื้อไปปิดยอดติดลบที่ค้างข้ามวันหรือข้ามปีก่อน แล้วจึงตั้งสต็อกใหม่)
@@ -4922,7 +4924,8 @@
 
         <article id="ex-13" data-item-type="single" data-cost-type="serial" data-wh-mode="all" data-features="neg">
   <h3 id="case-13">ตัวอย่างที่ 13 : ขายเกินคงเหลือ 2 รอบข้ามเดือนในงวดที่ยังเปิดอยู่ (7 บรรทัดหลัก)</h3>
-  <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: Serial รายชิ้น (BC 4)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">สต็อกติดลบ / โป๊ว / PL</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div><p class="note"><strong>ทะเบียนตัวอย่าง</strong> คู่เลขที่ปิดส่วนขาด 5 และ 9 ชิ้นคือ SN-011 ถึง SN-015 กับ SN-019 ถึง SN-027 ตามลำดับ PL รวม 85 + 135 = 220.00</p>
+  <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: Serial รายชิ้น (BC 4)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">สต็อกติดลบ / โป๊ว / PL</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
+  <p class="note" id="ex-13-option">ตัวอย่างนี้ใช้ <code>ignore_all_case = true</code></p><p class="note"><strong>ทะเบียนตัวอย่าง</strong> คู่เลขที่ปิดส่วนขาด 5 และ 9 ชิ้นคือ SN-011 ถึง SN-015 กับ SN-019 ถึง SN-027 ตามลำดับ PL รวม 85 + 135 = 220.00</p>
   <p>
             <strong>1) คำนวณตามวันที่เอกสาร</strong> ข้ามเดือนได้เฉพาะเมื่อทุกงวดที่เกี่ยวข้องยังเปิดอยู่ (<code>ส.ค. → ก.ย. → ต.ค. 69</code>) ต้องสะสางยอดติดลบก่อน<a href="../accounting/periodclose.html#steps-flow">ล็อกงวด</a> และห้ามคำนวณทับงวดที่ล็อกแล้ว<br>
             <strong>2) เมื่อตัดเกินยอดที่มี</strong> ตารางหลักรวมยอดขายไว้บิลละแถว <code>IV6908-042</code> จ่ายจากของที่มี 10 ชิ้นและขาด 5 ชิ้น ส่วน <code>IV6909-033</code> จ่ายจากของที่มี 3 ชิ้นและขาด 9 ชิ้น ตรวจยอดแยกในตารางชั้นต้นทุน ใบซื้อ <code>PU6910-001</code> แสดงสองแถวโดยใช้เลขเดิม แถวแรกปิดส่วนขาด 9 ชิ้น แถวถัดไปรับเข้าคงเหลือ 6 ชิ้น
@@ -6506,7 +6509,7 @@
 <table>
 <thead>
 <tr>
-<th>ลำดับ</th><th class="center">วันเวลา</th><th class="center">เลขที่เอกสาร</th><th>รายการ</th><th class="center">Serial / LOT</th><th class="center">หน่วยในบิล</th><th class="center">คลัง</th><th class="center">ที่เก็บ</th><th class="num">เข้า</th><th class="num">ออก</th><th class="num">ทุนรายการ/หน่วย<br><code>ic_<wbr>trans_<wbr>detail.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าต้นทุน<br><code>sum_of_cost</code></th><th class="num">จำนวนคงเหลือ<br><code>balance_qty</code></th><th class="num">เฉลี่ยคงเหลือในคลังนี้<br><code>ic_<wbr>inventory.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าคงเหลือ</th><th class="num">ผลต่าง PL<br><code>profit_<wbr>lost_<wbr>cost_<wbr>amount</code></th>
+<th>ลำดับ</th><th class="center">วันเวลา</th><th class="center">เลขที่เอกสาร</th><th>รายการ</th><th class="center">Serial / LOT</th><th class="center">หน่วยในบิล</th><th class="center">คลัง</th><th class="center">ที่เก็บ</th><th class="num">เข้า</th><th class="num">ออก</th><th class="num">ทุนรายการ/หน่วย<br><code>ic_<wbr>trans_<wbr>detail.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าต้นทุน<br><code>sum_of_cost</code></th><th class="num">จำนวนคงเหลือทุกคลัง<br><code>balance_qty</code></th><th class="num">เฉลี่ยคงเหลือในคลังนี้<br><code>ic_<wbr>inventory.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าคงเหลือทุกคลัง</th><th class="num">ผลต่าง PL<br><code>profit_<wbr>lost_<wbr>cost_<wbr>amount</code></th>
 </tr>
 </thead>
 <tbody>
@@ -7355,7 +7358,8 @@
 
         <article id="ex-22" data-item-type="single" data-cost-type="serial" data-wh-mode="sep" data-features="transfer">
   <h3 id="case-22">ตัวอย่างที่ 22 : การคำนวณแบบแยกคลัง + ยอดยกมา ( cost_by_wh = true · ชุดเอกสารเดียวกัน → 15 บรรทัดหลัก)</h3>
-  <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: Serial รายชิ้น (BC 4)</span><span class="tag-pill t-wh-sep">คลัง: แยกคลัง (cost_by_wh = true)</span><span class="tag-pill t-feat">โอนคลัง (72→70)</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div><p class="note"><strong>ทะเบียนตัวอย่าง</strong> คลังแยกกัน ดึง PU6910-003 มาเติม WH02 ก่อนขาย IV6910-002 โดยใช้ SN-021 และ SN-022 ปิดส่วนขาด จึงไม่ดึงเครื่องอีกสองเครื่องจาก WH01 ไปขาย</p>
+  <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: Serial รายชิ้น (BC 4)</span><span class="tag-pill t-wh-sep">คลัง: แยกคลัง (cost_by_wh = true)</span><span class="tag-pill t-feat">โอนคลัง (72→70)</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
+  <p class="note" id="ex-22-option">ตัวอย่างนี้ใช้ <code>ignore_all_case = false</code></p><p class="note"><strong>ทะเบียนตัวอย่าง</strong> คลังแยกกัน ดึง PU6910-003 มาเติม WH02 ก่อนขาย IV6910-002 โดยใช้ SN-021 และ SN-022 ปิดส่วนขาด จึงไม่ดึงเครื่องอีกสองเครื่องจาก WH01 ไปขาย</p>
   <p>กรณีแยกคลัง (<code>cost_by_wh = true</code>) การโอนส่งต่อต้นทุนของ Serial เดิม วันที่ 10/10/69 WH02 ขาย 16 ชิ้นทั้งที่มี 14 ชิ้น จึงขาด 2 ชิ้น แม้ WH01 จะเหลือ 2 ชิ้น ให้ตรวจส่วนที่ขาดกับ PU6910-003 ใน WH02 ตารางหลักแสดงยอดรวมทั้งสองคลังตามลำดับแถว</p>
   <aside class="ok" style="margin:6px 0">
     <strong>เทียบกับต้นทุนเฉลี่ย (<a href="itemcalcaveragecost.html#ex-22">ตัวอย่างที่ 22</a>) :</strong>
@@ -7366,7 +7370,7 @@
 <table>
 <thead>
 <tr>
-<th>ลำดับ</th><th class="center">วันที่</th><th class="center">เลขที่เอกสาร</th><th>รายการ</th><th class="center">Serial / LOT</th><th class="center">หน่วยในบิล</th><th class="center">คลัง</th><th class="center">ที่เก็บ</th><th class="num">เข้า</th><th class="num">ออก</th><th class="num">ทุนรายการ/หน่วย<br><code>ic_<wbr>trans_<wbr>detail.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าต้นทุน<br><code>sum_of_cost</code></th><th class="num">จำนวนคงเหลือ<br><code>balance_qty</code></th><th class="num">เฉลี่ยคงเหลือในคลังนี้<br><code>ic_<wbr>inventory.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าคงเหลือ</th><th class="num">ผลต่าง PL<br><code>profit_<wbr>lost_<wbr>cost_<wbr>amount</code></th>
+<th>ลำดับ</th><th class="center">วันที่</th><th class="center">เลขที่เอกสาร</th><th>รายการ</th><th class="center">Serial / LOT</th><th class="center">หน่วยในบิล</th><th class="center">คลัง</th><th class="center">ที่เก็บ</th><th class="num">เข้า</th><th class="num">ออก</th><th class="num">ทุนรายการ/หน่วย<br><code>ic_<wbr>trans_<wbr>detail.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าต้นทุน<br><code>sum_of_cost</code></th><th class="num">จำนวนคงเหลือทุกคลัง<br><code>balance_qty</code></th><th class="num">เฉลี่ยคงเหลือในคลังนี้<br><code>ic_<wbr>inventory.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าคงเหลือทุกคลัง</th><th class="num">ผลต่าง PL<br><code>profit_<wbr>lost_<wbr>cost_<wbr>amount</code></th>
 </tr>
 </thead>
 <tbody>
@@ -7642,7 +7646,7 @@
 <table>
 <thead>
 <tr>
-<th>ลำดับ</th><th class="center">วันที่</th><th class="center">เลขที่เอกสาร</th><th>รายการ</th><th class="center">Serial / LOT</th><th class="center">หน่วยในบิล</th><th class="center">คลัง</th><th class="center">ที่เก็บ</th><th class="num">เข้า</th><th class="num">ออก</th><th class="num">ทุนรายการ/หน่วย<br><code>ic_<wbr>trans_<wbr>detail.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าต้นทุน<br><code>sum_of_cost</code></th><th class="num">จำนวนคงเหลือ<br><code>balance_qty</code></th><th class="num">เฉลี่ยคงเหลือในคลังนี้<br><code>ic_<wbr>inventory.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าคงเหลือ</th><th class="num">ผลต่าง PL<br><code>profit_<wbr>lost_<wbr>cost_<wbr>amount</code></th>
+<th>ลำดับ</th><th class="center">วันที่</th><th class="center">เลขที่เอกสาร</th><th>รายการ</th><th class="center">Serial / LOT</th><th class="center">หน่วยในบิล</th><th class="center">คลัง</th><th class="center">ที่เก็บ</th><th class="num">เข้า</th><th class="num">ออก</th><th class="num">ทุนรายการ/หน่วย<br><code>ic_<wbr>trans_<wbr>detail.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าต้นทุน<br><code>sum_of_cost</code></th><th class="num">จำนวนคงเหลือทุกคลัง<br><code>balance_qty</code></th><th class="num">เฉลี่ยคงเหลือในคลังนี้<br><code>ic_<wbr>inventory.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าคงเหลือทุกคลัง</th><th class="num">ผลต่าง PL<br><code>profit_<wbr>lost_<wbr>cost_<wbr>amount</code></th>
 </tr>
 </thead>
 <tbody>
@@ -8607,7 +8611,7 @@
 <table>
 <thead>
 <tr>
-<th>ลำดับ</th><th class="center">วันที่</th><th class="center">เลขที่เอกสาร</th><th>รายการ</th><th class="center">Serial / LOT</th><th class="center">หน่วยในบิล</th><th class="center">คลัง</th><th class="center">ที่เก็บ</th><th class="num">เข้า</th><th class="num">ออก</th><th class="num">ทุนรายการ/หน่วย<br><code>ic_<wbr>trans_<wbr>detail.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าต้นทุน<br><code>sum_of_cost</code></th><th class="num">ต้นทุนแฝง<br><code>hidden_<wbr>cost_<wbr>amount</code></th><th class="num">รวมแฝง<br><code>sum_<wbr>of_<wbr>cost_1</code></th><th class="num">จำนวนคงเหลือ<br><code>balance_qty</code></th><th class="num">เฉลี่ยคงเหลือในคลังนี้<br><code>ic_<wbr>inventory.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าคงเหลือ</th><th class="num">ผลต่าง PL<br><code>profit_<wbr>lost_<wbr>cost_<wbr>amount</code></th>
+<th>ลำดับ</th><th class="center">วันที่</th><th class="center">เลขที่เอกสาร</th><th>รายการ</th><th class="center">Serial / LOT</th><th class="center">หน่วยในบิล</th><th class="center">คลัง</th><th class="center">ที่เก็บ</th><th class="num">เข้า</th><th class="num">ออก</th><th class="num">ทุนรายการ/หน่วย<br><code>ic_<wbr>trans_<wbr>detail.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าต้นทุน<br><code>sum_of_cost</code></th><th class="num">ต้นทุนแฝง<br><code>hidden_<wbr>cost_<wbr>amount</code></th><th class="num">รวมแฝง<br><code>sum_<wbr>of_<wbr>cost_1</code></th><th class="num">จำนวนคงเหลือทุกคลัง<br><code>balance_qty</code></th><th class="num">เฉลี่ยคงเหลือในคลังนี้<br><code>ic_<wbr>inventory.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าคงเหลือทุกคลัง</th><th class="num">ผลต่าง PL<br><code>profit_<wbr>lost_<wbr>cost_<wbr>amount</code></th>
 </tr>
 </thead>
 <tbody>
@@ -10710,6 +10714,7 @@
         <article id="ex-36" data-item-type="serial" data-cost-type="serial" data-wh-mode="all" data-features="return split">
           <h3 id="case-36">ตัวอย่างที่ 36 : รับคืนขาย / เคลม RMA (<code>48</code>) กลับเข้า Serial เดิมด้วยต้นทุนเดิม + ส่งคืนผู้ขาย (<code>16</code>) ระบุเครื่องชำรุด (กรณีเฉพาะทาง Serial รายชิ้น (BC 4))</h3>
           <div class="case-tags"><span class="tag-pill t-item">สินค้า: สินค้าคุม Serial รายชิ้น</span><span class="tag-pill t-cost">ต้นทุน: Serial รายชิ้น (BC 4)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">รับคืน / ส่งคืน (48/16)</span><span class="tag-pill t-feat">แตกบรรทัด (+)</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
+  <p class="note" id="ex-36-option">ตัวอย่างนี้เปิด <code>cn_actual_cost = true</code></p>
           <p>ลูกค้าส่งเคลมคืนเครื่อง <code>SN-CAM02</code> (<code>48</code>) ระบบรับกลับเข้าคลังด้วยหมายเลข <code>SN-CAM02</code> และต้นทุนเดิม <code>18,400.00</code> แล้วส่งคืนผู้ผลิต (<code>16</code>) เฉพาะเครื่อง <code>SN-CAM02</code> เพื่อเคลมประกัน</p>
           <div class="bc-ref-table-wrap"><table>
             <thead>
@@ -11500,6 +11505,7 @@
         <article id="ex-40" data-item-type="serial" data-cost-type="serial" data-wh-mode="sep" data-features="return transfer split master">
           <h3 id="case-40">ตัวอย่างที่ 40 : กรณีรวมครบวงจร Serial Number 3 สาขา — ยอดยกมา + ซื้อหลายเครื่อง + โอนข้ามสาขา + ขายหลาย Serial แตก <code>+</code> + รับคืน RMA (กรณีเฉพาะทาง Serial รายชิ้น (BC 4))</h3>
           <div class="case-tags"><span class="tag-pill t-item">สินค้า: สินค้าคุม Serial รายชิ้น</span><span class="tag-pill t-cost">ต้นทุน: Serial รายชิ้น (BC 4)</span><span class="tag-pill t-wh-sep">คลัง: แยกคลัง (cost_by_wh = true)</span><span class="tag-pill t-feat">รับคืนขาย (48)</span><span class="tag-pill t-feat">โอนคลัง (72→70)</span><span class="tag-pill t-feat">แตกบรรทัด (+)</span><span class="tag-pill t-feat">โจทย์รวมทุกกรณี</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
+  <p class="note" id="ex-40-option">ตัวอย่างนี้เปิด <code>cn_actual_cost = true</code></p>
           <p>บริหารเครื่อง Server แยก 3 คลัง (<code>WH01</code> สำนักงานใหญ่, <code>WH02</code> สาขาเหนือ, <code>WH03</code> สาขาใต้) — ตรวจสอบได้ทุกเครื่องว่าอยู่ที่คลังไหน ต้นทุนเท่าไร และขายออกไปในบิลใด</p>
           <div class="bc-ref-table-wrap"><table>
             <thead>

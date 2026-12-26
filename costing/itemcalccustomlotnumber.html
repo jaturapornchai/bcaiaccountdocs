@@ -953,6 +953,7 @@
         <article id="ex-5" data-item-type="single" data-cost-type="lot" data-wh-mode="all" data-features="return">
   <h3 id="case-5">ตัวอย่างที่ 5 : รับคืนจากการขาย ( trans_flag = 48 ) และ ส่งคืนผู้ขาย ( trans_flag = 16 ) — เทียบแบบอ้างอิงบิลต้นทาง vs ไม่อ้างอิงบิลซื้อต้นทาง</h3>
   <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: LOT กำหนดเอง (2)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">รับคืน / ส่งคืน (48/16)</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
+  <p class="note" id="ex-5-option">ตัวอย่างนี้เปิด <code>cn_actual_cost = true</code></p>
   <p><strong>แบบที่ 5.1 : รับคืนขาย (<code>48</code>) และ ส่งคืนผู้ขาย (<code>16</code>) แบบอ้างอิงบิลต้นทาง (12 บรรทัด)</strong></p>
   <aside class="ok" style="margin:6px 0">
     <strong>เทียบกับต้นทุนเฉลี่ย (<a href="itemcalcaveragecost.html#ex-5">ตัวอย่างที่ 5</a>) :</strong>
@@ -1867,7 +1868,7 @@
 <table>
 <thead>
 <tr>
-<th>ลำดับ</th><th class="center">วันเวลา</th><th class="center">เลขที่เอกสาร</th><th>รายการ</th><th class="center">เลข LOT</th><th class="center">หน่วยในบิล</th><th class="center">คลัง</th><th class="center">ที่เก็บ</th><th class="num">เข้า</th><th class="num">ออก</th><th class="num">ทุนรายการ/หน่วย<br><code>ic_<wbr>trans_<wbr>detail.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าต้นทุน<br><code>sum_of_cost</code></th><th class="num">จำนวนคงเหลือ<br><code>balance_qty</code></th><th class="num">เฉลี่ยคงเหลือ<br><code>ic_<wbr>inventory.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าคงเหลือ</th><th class="num">ผลต่าง PL<br><code>profit_<wbr>lost_<wbr>cost_<wbr>amount</code></th>
+<th>ลำดับ</th><th class="center">วันเวลา</th><th class="center">เลขที่เอกสาร</th><th>รายการ</th><th class="center">เลข LOT</th><th class="center">หน่วยในบิล</th><th class="center">คลัง</th><th class="center">ที่เก็บ</th><th class="num">เข้า</th><th class="num">ออก</th><th class="num">ทุนรายการ/หน่วย<br><code>ic_<wbr>trans_<wbr>detail.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าต้นทุน<br><code>sum_of_cost</code></th><th class="num">จำนวนคงเหลือทุกคลัง<br><code>balance_qty</code></th><th class="num">เฉลี่ยคงเหลือในคลังนี้<br><code>ic_<wbr>inventory.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าคงเหลือทุกคลัง</th><th class="num">ผลต่าง PL<br><code>profit_<wbr>lost_<wbr>cost_<wbr>amount</code></th>
 </tr>
 </thead>
 <tbody>
@@ -2587,7 +2588,8 @@
 
         <article id="ex-12" data-item-type="single" data-cost-type="lot" data-wh-mode="all" data-features="neg">
   <h3 id="case-12">ตัวอย่างที่ 12 : สินค้าติดลบระหว่างวัน + ยอดยกมา (<code>54</code>) — เอารายการเพิ่มสินค้าของวันเดียวกันขึ้นก่อน (10 บรรทัด)</h3>
-  <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: LOT กำหนดเอง (2)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">สต็อกติดลบ / โป๊ว / PL</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div> <p>IV7001-007 แยก LOT-04 จำนวน 1 และ LOT-05 จำนวน 6 ชิ้น ตารางหลักเรียงตามเวลา ใช้เลขลำดับกำกับการคำนวณรับก่อนขาย</p>
+  <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: LOT กำหนดเอง (2)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">สต็อกติดลบ / โป๊ว / PL</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
+  <p class="note" id="ex-12-option">ตัวอย่างนี้เปิด <code>inbound_first = 1</code></p> <p>IV7001-007 แยก LOT-04 จำนวน 1 และ LOT-05 จำนวน 6 ชิ้น ตารางหลักเรียงตามเวลา ใช้เลขลำดับกำกับการคำนวณรับก่อนขาย</p>
   <p>
             สถานการณ์ต่อเนื่องข้ามปี <code>2/1/70</code> และ <code>5/1/70</code>: ตอนเช้าขายออกไปก่อนในขณะที่ใบรับซื้อเพิ่งคีย์เข้าระบบตอนบ่าย
             เมื่อเปิด<strong>ตัวเลือกรับเข้าก่อนจ่าย</strong> โปรแกรมคำนวณใบรับทั้งสองใบของแต่ละวันก่อนรายการขาย แล้วตัดตามล็อตที่ระบุ ตารางหลักสะสมยอดตามเวลาบนเอกสาร จึงอาจติดลบระหว่างวัน ส่วนตารางชั้นต้นทุนเรียงตามลำดับคำนวณ
@@ -2745,6 +2747,7 @@
         <article id="ex-13" data-item-type="single" data-cost-type="lot" data-wh-mode="all" data-features="neg">
   <h3 id="case-13">ตัวอย่างที่ 13 : ขายเกินคงเหลือ 2 รอบข้ามเดือนในงวดที่ยังเปิดอยู่ (7 บรรทัดหลัก)</h3>
   <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: LOT กำหนดเอง (2)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">สต็อกติดลบ / โป๊ว / PL</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
+  <p class="note" id="ex-13-option">ตัวอย่างนี้ใช้ <code>ignore_all_case = true</code></p>
   <p>
             <strong>1) คำนวณตามวันที่เอกสาร</strong> ข้ามเดือนได้เฉพาะเมื่อทุกงวดที่เกี่ยวข้องยังเปิดอยู่ (<code>ส.ค. → ก.ย. → ต.ค. 69</code>) ต้องสะสางยอดติดลบก่อน<a href="../accounting/periodclose.html#steps-flow">ล็อกงวด</a> และห้ามคำนวณทับงวดที่ล็อกแล้ว<br>
             <strong>2) เมื่อตัดเกินยอดที่มี</strong> ตารางหลักรวมยอดขายไว้บิลละแถว <code>IV6908-042</code> จ่ายจากของที่มี 10 ชิ้นและขาด 5 ชิ้น ส่วน <code>IV6909-033</code> จ่ายจากของที่มี 3 ชิ้นและขาด 9 ชิ้น ตรวจยอดแยกในตารางชั้นต้นทุน ใบซื้อ <code>PU6910-001</code> แสดงสองแถวโดยใช้เลขเดิม แถวแรกปิดส่วนขาด 9 ชิ้น แถวถัดไปรับเข้าคงเหลือ 6 ชิ้น
@@ -3633,7 +3636,7 @@
 <table>
 <thead>
 <tr>
-<th>ลำดับ</th><th class="center">วันเวลา</th><th class="center">เลขที่เอกสาร</th><th>รายการ</th><th class="center">เลข LOT</th><th class="center">หน่วยในบิล</th><th class="center">คลัง</th><th class="center">ที่เก็บ</th><th class="num">เข้า</th><th class="num">ออก</th><th class="num">ทุนรายการ/หน่วย<br><code>ic_<wbr>trans_<wbr>detail.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าต้นทุน<br><code>sum_of_cost</code></th><th class="num">จำนวนคงเหลือ<br><code>balance_qty</code></th><th class="num">เฉลี่ยคงเหลือ<br><code>ic_<wbr>inventory.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าคงเหลือ</th><th class="num">ผลต่าง PL<br><code>profit_<wbr>lost_<wbr>cost_<wbr>amount</code></th>
+<th>ลำดับ</th><th class="center">วันเวลา</th><th class="center">เลขที่เอกสาร</th><th>รายการ</th><th class="center">เลข LOT</th><th class="center">หน่วยในบิล</th><th class="center">คลัง</th><th class="center">ที่เก็บ</th><th class="num">เข้า</th><th class="num">ออก</th><th class="num">ทุนรายการ/หน่วย<br><code>ic_<wbr>trans_<wbr>detail.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าต้นทุน<br><code>sum_of_cost</code></th><th class="num">จำนวนคงเหลือทุกคลัง<br><code>balance_qty</code></th><th class="num">เฉลี่ยคงเหลือในคลังนี้<br><code>ic_<wbr>inventory.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าคงเหลือทุกคลัง</th><th class="num">ผลต่าง PL<br><code>profit_<wbr>lost_<wbr>cost_<wbr>amount</code></th>
 </tr>
 </thead>
 <tbody>
@@ -4231,7 +4234,8 @@
 
         <article id="ex-22" data-item-type="single" data-cost-type="lot" data-wh-mode="sep" data-features="transfer">
   <h3 id="case-22">ตัวอย่างที่ 22 : การคำนวณแบบแยกคลัง + ยอดยกมา ( cost_by_wh = true · ชุดเอกสารเดียวกัน → 15 บรรทัดหลัก)</h3>
-  <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: LOT กำหนดเอง (2)</span><span class="tag-pill t-wh-sep">คลัง: แยกคลัง (cost_by_wh = true)</span><span class="tag-pill t-feat">โอนคลัง (72→70)</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div> <p>กำหนด IV6910-001 ใช้ LOT-01 และ IV6910-005 ใช้ LOT-05 ใน WH01 บิลซื้อ PU6910-003 ของ WH02 แสดงก่อน IV6910-002 ตามลำดับดึงมาคำนวณ</p>
+  <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: LOT กำหนดเอง (2)</span><span class="tag-pill t-wh-sep">คลัง: แยกคลัง (cost_by_wh = true)</span><span class="tag-pill t-feat">โอนคลัง (72→70)</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
+  <p class="note" id="ex-22-option">ตัวอย่างนี้ใช้ <code>ignore_all_case = false</code></p> <p>กำหนด IV6910-001 ใช้ LOT-01 และ IV6910-005 ใช้ LOT-05 ใน WH01 บิลซื้อ PU6910-003 ของ WH02 แสดงก่อน IV6910-002 ตามลำดับดึงมาคำนวณ</p>
   <p>ใช้บิลเดียวกับตัวอย่าง 21 และเปิด <code>cost_by_wh = true</code> แยกต้นทุน WH01 กับ WH02 ใบโอนสองครั้งส่งต้นทุน 400 ÷ 4 = 100 และ 530 ÷ 5 = 106 บาท/ชิ้น ตามลำดับ ตารางหลักแสดงจำนวนและมูลค่ารวมตามลำดับคำนวณ ส่วนอัตราคงเหลือใช้กองของคลังในแถวนั้น วันที่ 10/10/69 WH02 ขาย 16 ชิ้น มีจริง 14 ชิ้น ต้องดึงอีก 2 ชิ้นจาก PU6910-003 ของ WH02 แม้ WH01 ยังเหลือ 2 ชิ้น</p>
   <aside class="ok" style="margin:6px 0">
     <strong>เทียบกับต้นทุนเฉลี่ย (<a href="itemcalcaveragecost.html#ex-22">ตัวอย่างที่ 22</a>) :</strong>
@@ -4242,7 +4246,7 @@
 <table>
 <thead>
 <tr>
-<th>ลำดับ</th><th class="center">วันที่</th><th class="center">เลขที่เอกสาร</th><th>รายการ</th><th class="center">เลข LOT</th><th class="center">หน่วยในบิล</th><th class="center">คลัง</th><th class="center">ที่เก็บ</th><th class="num">เข้า</th><th class="num">ออก</th><th class="num">ทุนรายการ/หน่วย<br><code>ic_<wbr>trans_<wbr>detail.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าต้นทุน<br><code>sum_of_cost</code></th><th class="num">จำนวนคงเหลือ<br><code>balance_qty</code></th><th class="num">เฉลี่ยคงเหลือ<br><code>ic_<wbr>inventory.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าคงเหลือ</th><th class="num">ผลต่าง PL<br><code>profit_<wbr>lost_<wbr>cost_<wbr>amount</code></th>
+<th>ลำดับ</th><th class="center">วันที่</th><th class="center">เลขที่เอกสาร</th><th>รายการ</th><th class="center">เลข LOT</th><th class="center">หน่วยในบิล</th><th class="center">คลัง</th><th class="center">ที่เก็บ</th><th class="num">เข้า</th><th class="num">ออก</th><th class="num">ทุนรายการ/หน่วย<br><code>ic_<wbr>trans_<wbr>detail.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าต้นทุน<br><code>sum_of_cost</code></th><th class="num">จำนวนคงเหลือทุกคลัง<br><code>balance_qty</code></th><th class="num">เฉลี่ยคงเหลือในคลังนี้<br><code>ic_<wbr>inventory.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าคงเหลือทุกคลัง</th><th class="num">ผลต่าง PL<br><code>profit_<wbr>lost_<wbr>cost_<wbr>amount</code></th>
 </tr>
 </thead>
 <tbody>
@@ -4426,7 +4430,8 @@
 
         <article id="ex-23" data-item-type="multi" data-cost-type="lot" data-wh-mode="sep" data-features="neg return transfer master special">
   <h3 id="case-23">ตัวอย่างที่ 23 : กรณีรวมครบทุกกรณี — ยอดยกมา + หลายหน่วยนับ (ทอนหน่วย) + แยกคลัง/ที่เก็บ + ติดลบ + เหลือ 0 + มีคงเหลือ + ขายก่อนซื้อ + โอนคลัง + รับคืน + ปรับปรุง (17 บรรทัดหลัก)</h3>
-  <div class="case-tags"><span class="tag-pill t-item">สินค้า: หลายหน่วยนับ (ทอนหน่วย)</span><span class="tag-pill t-cost">ต้นทุน: LOT กำหนดเอง (2)</span><span class="tag-pill t-wh-sep">คลัง: แยกคลัง (cost_by_wh = true)</span><span class="tag-pill t-feat">สต็อกติดลบ / โป๊ว / PL</span><span class="tag-pill t-feat">รับคืนขาย (48)</span><span class="tag-pill t-feat">โอนคลัง (72→70)</span><span class="tag-pill t-feat">โจทย์รวมทุกกรณี</span><span class="tag-pill t-feat">ของแถมในบิลซื้อ</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div> <p>กำหนดล็อตในคลังที่ทำรายการ IV6911-001 ใช้ LOT-01, IV6911-004 ใช้ LOT-06 และ AD6911-001 ใช้ LOT-02 แยกยอดต้นทุนตามคลัง ใน WH01 ใบปรับลดบันทึกจำนวน 6 ขวดที่ A02 และตัดทุน LOT-02 ที่เคยรับที่ A01 รวม 60.00 บาท บิลขายสุดท้ายบันทึกจำนวนที่ A01 และรวม LOT-05 ที่เคยรับที่ A02 จำนวน 6 ขวด ทุน 0.00 บาท ที่เก็บในแถวจ่ายเป็นที่เก็บตามเอกสารจ่าย</p>
+  <div class="case-tags"><span class="tag-pill t-item">สินค้า: หลายหน่วยนับ (ทอนหน่วย)</span><span class="tag-pill t-cost">ต้นทุน: LOT กำหนดเอง (2)</span><span class="tag-pill t-wh-sep">คลัง: แยกคลัง (cost_by_wh = true)</span><span class="tag-pill t-feat">สต็อกติดลบ / โป๊ว / PL</span><span class="tag-pill t-feat">รับคืนขาย (48)</span><span class="tag-pill t-feat">โอนคลัง (72→70)</span><span class="tag-pill t-feat">โจทย์รวมทุกกรณี</span><span class="tag-pill t-feat">ของแถมในบิลซื้อ</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
+  <p class="note" id="ex-23-option">ตัวอย่างนี้ใช้ <code>ignore_all_case = false</code></p> <p>กำหนดล็อตในคลังที่ทำรายการ IV6911-001 ใช้ LOT-01, IV6911-004 ใช้ LOT-06 และ AD6911-001 ใช้ LOT-02 แยกยอดต้นทุนตามคลัง ใน WH01 ใบปรับลดบันทึกจำนวน 6 ขวดที่ A02 และตัดทุน LOT-02 ที่เคยรับที่ A01 รวม 60.00 บาท บิลขายสุดท้ายบันทึกจำนวนที่ A01 และรวม LOT-05 ที่เคยรับที่ A02 จำนวน 6 ขวด ทุน 0.00 บาท ที่เก็บในแถวจ่ายเป็นที่เก็บตามเอกสารจ่าย</p>
   <p>
             สินค้าหลายหน่วยนับ (<code>unit_type = 1</code>, <code>unit_cost = ขวด</code> · <code>1 ลัง = 24 ขวด</code>, <code>1 แพ็ค = 6 ขวด</code>, <code>1 ขวด = 1 ขวด</code>) เปิดโหมด <strong>แยกต้นทุนตามคลัง (<code>cost_by_wh = true</code>)</strong> 3 คลัง (<code>WH01</code>, <code>WH02</code>, <code>WH03</code>) และ 6 ที่เก็บ (<code>A01</code>, <code>A02</code>, <code>B01</code>, <code>B02</code>, <code>B03</code>, <code>C01</code>) — แสดงครบทั้ง <strong>คงเหลือติดลบ</strong> (<code>WH01</code>), <strong>มีคงเหลือจริง</strong> (<code>WH02</code>), <strong>เหลือ 0 ขวด</strong> (<code>WH03</code> และที่เก็บ <code>B03</code>) ทอนหน่วยจากใหญ่ไปเล็กตามจำนวนเต็มของแต่ละหน่วย ใช้เครื่องหมายลบหน้าวงเล็บเมื่อขาดสินค้า WH01 ใช้เฉลี่ยก่อนขายเป็นอัตราส่วนขาด 9.67 บาทต่อขวด
           </p>
@@ -4439,7 +4444,7 @@
 <table>
 <thead>
 <tr>
-<th>ลำดับ</th><th class="center">วันที่</th><th class="center">เลขที่เอกสาร</th><th>รายการ</th><th class="center">เลข LOT</th><th class="center">หน่วยในบิล</th><th class="center">คลัง</th><th class="center">ที่เก็บ</th><th class="num">เข้า</th><th class="num">ออก</th><th class="num">ทุนรายการ/หน่วย<br><code>ic_<wbr>trans_<wbr>detail.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าต้นทุน<br><code>sum_of_cost</code></th><th class="num">จำนวนคงเหลือ<br><code>balance_qty</code></th><th class="num">เฉลี่ยคงเหลือ<br><code>ic_<wbr>inventory.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าคงเหลือ</th><th class="num">ผลต่าง PL<br><code>profit_<wbr>lost_<wbr>cost_<wbr>amount</code></th>
+<th>ลำดับ</th><th class="center">วันที่</th><th class="center">เลขที่เอกสาร</th><th>รายการ</th><th class="center">เลข LOT</th><th class="center">หน่วยในบิล</th><th class="center">คลัง</th><th class="center">ที่เก็บ</th><th class="num">เข้า</th><th class="num">ออก</th><th class="num">ทุนรายการ/หน่วย<br><code>ic_<wbr>trans_<wbr>detail.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าต้นทุน<br><code>sum_of_cost</code></th><th class="num">จำนวนคงเหลือทุกคลัง<br><code>balance_qty</code></th><th class="num">เฉลี่ยคงเหลือในคลังนี้<br><code>ic_<wbr>inventory.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าคงเหลือทุกคลัง</th><th class="num">ผลต่าง PL<br><code>profit_<wbr>lost_<wbr>cost_<wbr>amount</code></th>
 </tr>
 </thead>
 <tbody>
@@ -4942,7 +4947,7 @@
 <table>
 <thead>
 <tr>
-<th>ลำดับ</th><th class="center">วันที่</th><th class="center">เลขที่เอกสาร</th><th>รายการ</th><th class="center">เลข LOT</th><th class="center">หน่วยในบิล</th><th class="center">คลัง</th><th class="center">ที่เก็บ</th><th class="num">เข้า</th><th class="num">ออก</th><th class="num">ทุนรายการ/หน่วย<br><code>ic_<wbr>trans_<wbr>detail.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าต้นทุน<br><code>sum_of_cost</code></th><th class="num">ต้นทุนแฝง<br><code>hidden_<wbr>cost_<wbr>amount</code></th><th class="num">รวมแฝง<br><code>sum_<wbr>of_<wbr>cost_1</code></th><th class="num">จำนวนคงเหลือ<br><code>balance_qty</code></th><th class="num">เฉลี่ยคงเหลือ<br><code>ic_<wbr>inventory.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าคงเหลือ</th><th class="num">ผลต่าง PL<br><code>profit_<wbr>lost_<wbr>cost_<wbr>amount</code></th>
+<th>ลำดับ</th><th class="center">วันที่</th><th class="center">เลขที่เอกสาร</th><th>รายการ</th><th class="center">เลข LOT</th><th class="center">หน่วยในบิล</th><th class="center">คลัง</th><th class="center">ที่เก็บ</th><th class="num">เข้า</th><th class="num">ออก</th><th class="num">ทุนรายการ/หน่วย<br><code>ic_<wbr>trans_<wbr>detail.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าต้นทุน<br><code>sum_of_cost</code></th><th class="num">ต้นทุนแฝง<br><code>hidden_<wbr>cost_<wbr>amount</code></th><th class="num">รวมแฝง<br><code>sum_<wbr>of_<wbr>cost_1</code></th><th class="num">จำนวนคงเหลือทุกคลัง<br><code>balance_qty</code></th><th class="num">เฉลี่ยคงเหลือในคลังนี้<br><code>ic_<wbr>inventory.<wbr>average_<wbr>cost</code></th><th class="num">มูลค่าคงเหลือทุกคลัง</th><th class="num">ผลต่าง PL<br><code>profit_<wbr>lost_<wbr>cost_<wbr>amount</code></th>
 </tr>
 </thead>
 <tbody>

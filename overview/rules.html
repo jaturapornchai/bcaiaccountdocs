@@ -19,12 +19,12 @@
   <nav class="docs-path" aria-label="ตำแหน่งในคู่มือ"><a href="../index.html">คู่มือทั้งหมด</a><span aria-hidden="true">/</span><span>กฎสำหรับ AI และนักพัฒนา</span></nav>
   <header>
     <h1>กฎสำหรับ AI และนักพัฒนา BC Ai Account</h1>
-    <p>กฎมาตรฐานเอกสารและข้อมูลกลาง อ้างอิงจาก <code>AGENTS.md</code> และ <code>check_docs.py</code> · <a href="#terms">ดูคำศัพท์ ↓</a></p>
+    <p>กฎฉบับเต็มของคู่มือและโปรแกรม · <a href="#terms">ดูคำศัพท์ ↓</a></p>
   </header>
   <main>
     <section id="ai-rules" aria-labelledby="ai-rules-title">
       <h2 id="ai-rules-title">กฎมาตรฐานเอกสารและข้อมูลกลางสำหรับ AI และนักพัฒนา</h2>
-      <p>เอกสารชุดนี้คือแหล่งอ้างอิงหลัก (Source of Truth) สำหรับเขียนโปรแกรม BC Ai Account และใช้กติกาชุดเดียวกับ <code>AGENTS.md</code> ไม่ต้องอ่านทั้งหน้า เลือกหัวข้อที่ตรงกับงานจาก<a href="#read-map">แผนที่การอ่าน</a></p>
+      <p>เอกสารชุดนี้คือแหล่งอ้างอิงหลัก (Source of Truth) สำหรับเขียนโปรแกรม BC Ai Account หน้านี้คือกฎฉบับเต็ม ส่วน <code>AGENTS.md</code> มีเฉพาะข้อที่ใช้ทุกงาน ไม่ต้องอ่านทั้งหน้า เลือกหัวข้อที่ตรงกับงานจาก<a href="#read-map">แผนที่การอ่าน</a></p>
 
       <div class="grid-1">
         <!-- ───── กฎ ───── -->
@@ -40,20 +40,21 @@
           <div class="bc-ref-table-wrap"><table>
             <thead><tr><th scope="col">กำลังทำเรื่อง</th><th scope="col">เปิดหัวข้อนี้</th></tr></thead>
             <tbody>
-              <tr><th scope="row">รหัสเอกสารและเมนู</th><td><a href="../index.html#trans-flags">ตารางรหัสเอกสาร</a> ถ้ารู้รหัสเมนูงานซื้อ ขาย หรือคลัง เปิดหัวข้อ <code>#menu-</code> ตามด้วยรหัสได้เลย เช่น <a href="../flow/inventory.html#menu-2040"><code>#menu-2040</code></a> โอนสินค้า หรือ <a href="../flow/so.html#menu-4013"><code>#menu-4013</code></a> ขายสินค้า</td></tr>
+              <tr><th scope="row">รหัสเอกสารและเมนู</th><td><a href="../index.html#trans-flags">ตารางรหัสเอกสาร</a> · <a href="../inventory/stock-balances.html#flags">รหัสที่มีผลต่อสต็อก</a> ถ้ารู้รหัสเมนูงานซื้อ ขาย หรือคลัง เปิดหัวข้อ <code>#menu-</code> ตามด้วยรหัสได้เลย เช่น <a href="../flow/inventory.html#menu-2040"><code>#menu-2040</code></a> โอนสินค้า หรือ <a href="../flow/so.html#menu-4013"><code>#menu-4013</code></a> ขายสินค้า</td></tr>
               <tr><th scope="row">รหัส ชื่อช่องข้อมูล เงิน และผลต่างทางบัญชี</th><td><a href="#codes">รหัส</a> · <a href="#cost-types">วิธีต้นทุนและสินค้าที่นับสต็อก</a> · <a href="#fields">ช่องข้อมูล</a> · <a href="#money">เงินและการปัดเศษ</a></td></tr>
               <tr><th scope="row">วันที่ เวลา และเขตเวลาของสาขา</th><td><a href="#date-time">เก็บเป็น UTC+0 แสดงตามเวลาของสาขา</a></td></tr>
-              <tr><th scope="row">งานซื้อ</th><td><a href="../flow/po.html#pr">ขอซื้อ</a> · <a href="../flow/po.html#po">สั่งซื้อ</a> · <a href="../flow/po.html#receive">รับสินค้าและตั้งหนี้</a> · <a href="../flow/po.html#receipt-price-diff">ราคาในบิลไม่ตรงกับใบรับ</a> · <a href="../flow/po.html#pay">ชำระเงิน</a></td></tr>
-              <tr><th scope="row">งานขาย</th><td><a href="../flow/so.html#sq">เสนอราคา</a> · <a href="../flow/so.html#so">สั่งขาย</a> · <a href="../flow/so.html#sale">ขายและเปิดบิล</a> · <a href="../flow/so.html#pos-full-invoice">ใบกำกับเต็มรูปแทนบิลหน้าร้าน</a> · <a href="../flow/so.html#collect">รับชำระ</a> · <a href="../flow/so.html#special">มัดจำ รับคืน เพิ่มหนี้ ยกเลิก</a></td></tr>
+              <tr><th scope="row">งานซื้อ</th><td><a href="../flow/po.html#pr">ขอซื้อ</a> · <a href="../flow/po.html#po">สั่งซื้อ</a> · <a href="../flow/po.html#receive">รับสินค้าและตั้งหนี้</a> · <a href="../flow/po.html#receipt-price-diff">ราคาในบิลไม่ตรงกับใบรับ</a> · <a href="../flow/po.html#pay">ชำระเงิน</a> · <a href="../flow/po.html#check">ตรวจผลหลังบันทึก</a> · <a href="../flow/po.html#return-or-cancel">ส่งคืน ปรับยอด ยกเลิก</a></td></tr>
+              <tr><th scope="row">งานขาย</th><td><a href="../flow/so.html#sq">เสนอราคา</a> · <a href="../flow/so.html#so">สั่งขาย</a> · <a href="../flow/so.html#sale">ขายและเปิดบิล</a> · <a href="../flow/so.html#pos-full-invoice">ใบกำกับเต็มรูปแทนบิลหน้าร้าน</a> · <a href="../flow/so.html#pos-backoffice-cancel">ยกเลิกบิลหน้าร้าน</a> · <a href="../flow/so.html#collect">รับชำระ</a> · <a href="../flow/so.html#special">มัดจำ รับคืน เพิ่มหนี้ ยกเลิก</a> · <a href="../flow/so.html#money-status">เช็ค คาดการณ์เงินสด วงเงินเครดิต ค่าคอมมิชชั่น</a></td></tr>
               <tr><th scope="row">งานคลัง</th><td><a href="../flow/inventory.html#fg">รับสินค้าสำเร็จรูป</a> · <a href="../flow/inventory.html#issue">เบิกและรับคืน</a> · <a href="../flow/inventory.html#over-request">จำนวนเกินใบที่อ้างถึง</a> · <a href="../flow/inventory.html#transfer">โอน</a> · <a href="../flow/inventory.html#adjust">ปรับปรุงสต็อก</a> · <a href="../flow/inventory.html#stock-count">ตรวจนับ</a> · <a href="../flow/inventory.html#cancel">ยกเลิก</a></td></tr>
               <tr><th scope="row">ยอดสต็อก</th><td><a href="../inventory/stock-balances.html#stock">คงเหลือและมูลค่า</a> · <a href="../inventory/stock-balances.html#outstanding">ค้างรับ ค้างจอง ค้างส่ง</a> · <a href="../inventory/stock-balances.html#availability">ยอดขายได้และจุดสั่งซื้อ</a> · <a href="../inventory/stock-balances.html#opening">ยอดยกมา</a></td></tr>
-              <tr><th scope="row">หน่วยนับ</th><td><a href="../inventory/stock.html#examples">หลายหน่วยนับ</a> · <a href="../inventory/stock.html#parallel-unit">หน่วยนับขนาน</a></td></tr>
+              <tr><th scope="row">สินค้าและหน่วยนับ</th><td><a href="../inventory/stock.html#item-kinds">ประเภทสินค้า</a> · <a href="../inventory/stock.html#consignment">สินค้าฝากขาย</a> · <a href="../inventory/stock.html#examples">หลายหน่วยนับ</a> · <a href="../inventory/stock.html#parallel-unit">หน่วยนับขนาน</a></td></tr>
               <tr><th scope="row">คำนวณต้นทุน</th><td><a href="../costing/itemcalcindex.html#stock-rules">กฎกลางทั้ง 6 วิธี</a> · <a href="../costing/itemcalcindex.html#base-rules">กฎพื้นฐานที่ใช้คู่กัน</a> · <a href="../costing/itemcalcindex.html#unit-zero">ยอดศูนย์ ติดลบ ขายก่อนซื้อ</a> · <a href="../costing/itemcalcindex.html#doc-rules">กฎตามประเภทเอกสาร</a> · <a href="../costing/itemcalcindex.html#gl-rules">กฎลงบัญชีของต้นทุน</a> · <a href="../costing/itemcalcindex.html#tables">ตารางและช่องข้อมูล</a> · <a href="../costing/itemcalcusecases.html">ค้นตัวอย่าง 223 กรณี</a> · <a href="../costing/itemcalcindex.html#catalog">เลือกตัวอย่างของแต่ละวิธี</a></td></tr>
               <tr><th scope="row">เอกสารลงบัญชีอย่างไร</th><td><a href="../costing/itemcalcaveragecost.html#gl-rule-PU">ซื้อ</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-PI">รับสินค้า</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-PA">เพิ่มหนี้ซื้อ</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-PT">ส่งคืนผู้ขาย</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-PIA">ส่งคืนจากการรับ</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-315">ตั้งหนี้จากการรับ</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-317">ลดหนี้จากใบตั้งหนี้</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-316">เพิ่มหนี้จากใบตั้งหนี้</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-SI">ขาย</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-SA">เพิ่มหนี้ขาย</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-ST">รับคืนขาย</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-IO">เบิก</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-IR">รับคืนเบิก</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-IF">รับสินค้าสำเร็จรูป</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-IA">ปรับเพิ่ม</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-IS">ปรับลด</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-IM">โอนคลัง</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-SB">ยอดยกมา</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-standard">ทุนมาตรฐาน (ต่างจากวิธีอื่น)</a></td></tr>
               <tr><th scope="row">ปิดงวด ล็อกงวด ยกเลิกข้ามวันหรือข้ามเดือน</th><td><a href="../accounting/periodclose.html#rules">กฎปิดงวด</a> · <a href="../accounting/periodclose.html#cancel-date-rules">กฎยกเลิกและคืนสถานะ</a></td></tr>
-              <tr><th scope="row">สาขาและงบประมาณ</th><td><a href="../accounting/branch-accounting.html#branch">บัญชีสาขา</a> · <a href="../accounting/budget.html#budget-return">คืนงบประมาณ</a></td></tr>
+              <tr><th scope="row">สาขาและงบประมาณ</th><td><a href="../accounting/branch-accounting.html#branch">บัญชีสาขา</a> · <a href="../accounting/budget.html#budget-return">คืนงบประมาณ</a> · <a href="../accounting/budget.html#budget-use">ยอดใช้งบและห้ามเกินงบ</a></td></tr>
+              <tr><th scope="row">ไฟล์ส่งสรรพากร ภาษีบริการต่างประเทศ เงินกู้กรรมการ เช่าซื้อ เงินเดือน Marketplace กระทบยอดธนาคาร ปฏิทินผู้บริหาร</th><td><a href="../accounting/other-tasks.html">งานบัญชีและภาษีอื่น</a></td></tr>
               <tr><th scope="row">หน้าจอและรายงาน</th><td><a href="#ux-ui">กฎหน้าจอ</a> · <a href="global.html#languages">ภาษาที่รองรับ</a> · <a href="#ux-report">รายงานและ PDF</a> · <a href="#ux-accept">ตรวจรับหน้าจอ</a></td></tr>
-              <tr><th scope="row">กติกาธุรกิจและระบบ</th><td><a href="#business-guards">ส่วนลด POS เครดิต อนุมัติ</a> · <a href="#rule-editions">สิทธิ์ของแต่ละรุ่น</a> · <a href="#rule-database">ฐานข้อมูล</a> · <a href="#system-log">Log</a> · <a href="#backend">Backend</a></td></tr>
+              <tr><th scope="row">กติกาธุรกิจและระบบ</th><td><a href="#business-guards">ส่วนลด POS เครดิต อนุมัติ</a> · <a href="../accounting/budget.html#approval-level">ผู้อนุมัติตามวงเงิน</a> · <a href="#rule-editions">สิทธิ์ของแต่ละรุ่น</a> · <a href="#rule-database">ฐานข้อมูล</a> · <a href="#system-log">Log</a> · <a href="#backend">Backend</a> · <a href="#command-key">กดบันทึกซ้ำ</a> · <a href="#summary-rights">สิทธิ์ดูยอดรวม</a></td></tr>
               <tr><th scope="row">ทดสอบ</th><td><a href="#test-steps">ลำดับทดสอบ</a> · <a href="#test-evidence">หลักฐาน</a> · <a href="#test-stop">จุดหยุด</a></td></tr>
               <tr><th scope="row">ก่อนสรุปหรือตอบทุกครั้ง</th><td><a href="#no-guess">ห้ามเดา ต้องมีหลักฐานจากฐานข้อมูลหรือรายงาน</a></td></tr>
               <tr><th scope="row">คู่มือไม่ชัด หรือไม่รู้จักคำ</th><td><a href="#ai-unclear">วิธีทำงานเมื่อไม่ชัดเจน</a> · <a href="#terms">คำศัพท์</a></td></tr>
@@ -104,7 +105,7 @@
             <li>รหัส ชื่อช่องข้อมูล และสูตรที่โปรแกรมใช้ ยังเก็บไว้ให้ถูกต้อง โดยมีคำอธิบายที่คนเข้าใจนำหน้า</li>
             <li>ข้อความเดิมที่อ่านยากหรือบังคับเกินไป ปรับให้ง่ายขึ้นได้ โดยความหมายของกฎและตัวเลขไม่เปลี่ยน</li>
             <li>เขียนให้อ่านแยกหัวข้อได้: หนึ่งหัวข้อจบเรื่องเดียว มี <code>id</code> ให้ลิงก์ถึง และขึ้นต้นด้วยข้อสรุปก่อนรายละเอียด</li>
-            <li>กฎเรื่องหนึ่งเขียนไว้ที่เดียว หน้าอื่นใส่ลิงก์แทนการคัดลอก ถ้าเพิ่มหัวข้อหลักใหม่ ให้เพิ่มแถวใน<a href="#read-map">แผนที่การอ่าน</a>ด้วย</li>
+            <li>กฎเรื่องหนึ่งเขียนไว้ที่เดียว หน้าอื่นใส่ลิงก์แทนการคัดลอก แก้กฎเดิมก่อนเพิ่มกฎใหม่ ถ้าเพิ่มหัวข้อหลักใหม่ ให้เพิ่มแถวใน<a href="#read-map">แผนที่การอ่าน</a>ด้วย</li>
           </ul>
         </article>
 
@@ -187,6 +188,23 @@
             <li>ทำงานได้บน Linux, Windows และ macOS</li>
             <li>สถานะงานจริงเก็บใน PostgreSQL และส่งงานผ่าน RabbitMQ ถ้าคิวล่ม ให้ทำงานต่อจากฐานข้อมูล แล้วกลับมาใช้คิวเองเมื่อพร้อม</li>
             <li>งานเดียวกันห้ามเกิดผลซ้ำ ส่วน Redis ใช้เก็บข้อมูลชั่วคราวเท่านั้น</li>
+          </ul>
+        </article>
+        <article id="command-key">
+          <h3>กดบันทึกซ้ำต้องได้เอกสารใบเดิม</h3>
+          <ul>
+            <li>ทุกคำสั่งบันทึกมีรหัสคำสั่ง (<code>command_key</code>) ที่หน้าจอสร้างครั้งเดียวต่อการกดบันทึกหนึ่งครั้ง ส่งซ้ำด้วยรหัสเดิมต้องได้เอกสารใบเดิม ห้ามเกิดใบใหม่</li>
+            <li>เก็บในตาราง <code>bc_command_key</code>: <code>command_key</code> (รหัสคำสั่ง ห้ามซ้ำ), <code>command</code> (ชื่อคำสั่ง), <code>request_hash</code> (ลายนิ้วมือของข้อมูลที่ส่ง), <code>result</code> ชนิด <code>jsonb</code> (ผลที่ตอบไป), <code>created_by</code>, <code>create_date_time_now</code></li>
+            <li>ใช้รหัสเดิมแต่ข้อมูลต่างกันให้ปฏิเสธ</li>
+            <li>ยังไม่ลบข้อมูลในตารางนี้ จนกว่าลุงจืดจะกำหนดจำนวนวันที่เก็บ</li>
+          </ul>
+        </article>
+        <article id="many-users">
+          <h3>ผู้ใช้พร้อมกันจำนวนมาก</h3>
+          <ul>
+            <li>เมื่อการเชื่อมต่อฐานข้อมูลเต็ม ให้รอไม่เกิน 15 วินาที แล้วแจ้งให้ลองใหม่</li>
+            <li>ห้ามแสดงข้อความดิบของฐานข้อมูล</li>
+            <li>การอ่านข้อมูลห้ามแก้โครงสร้างตาราง</li>
           </ul>
         </article>
         <article>
@@ -316,7 +334,7 @@
             <li>แยกผังบัญชีผลต่างเป็น 3 กลุ่ม และแยกผลต่างส่งคืนไว้อีกกลุ่ม เพื่อให้รู้ว่าผลต่างเกิดจากอะไร:
               <ul>
                 <li><strong>ผลต่างปิดสต็อกติดลบ/ล็อกทุน (PL)</strong> ใช้ <code>GL Action 104/105</code> รวม<a href="../accounting/periodclose.html#cancel-value-diff">ผลต่างจากการยกเลิกเอกสารคนละวัน</a> <a href="../costing/itemcalcindex.html#value-only-layer">ยอดลดที่เกินมูลค่าของที่เหลือ</a> และ<a href="../costing/itemcalcindex.html#return-to-zero">มูลค่าที่ค้างเมื่อส่งคืนจนของหมด</a></li>
-                <li><strong>ผลต่างราคาซื้อ (PPV)</strong> มีเฉพาะวิธีต้นทุนมาตรฐาน (<code>cost_type = 5</code>) จากซื้อ (<code>12</code>) รับสินค้า (<code>310</code>) และใบที่ปรับราคาอย่างเดียว (<code>14, 16, 316</code>) ใช้ <code>GL Action 104</code> แต่ผูกผังบัญชีแยกจาก PL</li>
+                <li><strong>ผลต่างราคาซื้อ (PPV)</strong> มีเฉพาะวิธีต้นทุนมาตรฐาน (<code>cost_type = 5</code>) จากซื้อ (<code>12</code>) รับสินค้า (<code>310</code>) เพิ่มหนี้ที่รับสินค้าเพิ่ม (<code>14</code>) และใบที่ปรับราคาอย่างเดียว (<code>14, 16, 316</code>) ใช้ <code>GL Action 104</code> แต่ผูกผังบัญชีแยกจาก PL</li>
                 <li><strong>ผลต่างต้นทุนผลิต</strong> จากรับสินค้าสำเร็จรูป (<code>60</code> IF/FG) ผูกผังบัญชีแยกจาก PPV</li>
                 <li><strong>ผลต่างส่งคืน</strong> จากส่งคืนผู้ขาย (<code>16</code> PT) และส่งคืนจากการรับสินค้า (<code>311</code> PIA) ใช้ <code>GL Action 1802</code> ยกเว้นใบ <code>16</code> ที่ปรับราคาอย่างเดียวของวิธีต้นทุนมาตรฐาน ให้ลงผลต่างราคาซื้อ (PPV) เพียงครั้งเดียว</li>
               </ul>
@@ -325,6 +343,7 @@
             <li>สูตรผลต่างส่งคืน <code>gl_diff_1802 = sum_amount_exclude_vat − SUM(sum_of_cost)</code> คือ ยอดคืนก่อนภาษี ลบ ต้นทุนสินค้าที่ตัดออก ถ้าบิลเดิมมี<a href="../costing/itemcalcindex.html#nonrefundable-vat">ภาษีซื้อที่ขอคืนไม่ได้</a> ให้บวกภาษีส่วนนั้นในยอดคืนด้วย</li>
             <li>ผลมากกว่าศูนย์ (<code>&gt; 0</code>) ลงเครดิต <code>Cr.1802</code> · ผลน้อยกว่าศูนย์ (<code>&lt; 0</code>) ลงเดบิต <code>Dr.1802</code></li>
             <li>แบบลงต้นทุนตอนสิ้นงวด (Periodic, <code>inventory_gl_post = 0</code>) ระหว่างงวดไม่ลง <code>GL Action 101, 103, 104, 105, 1802</code></li>
+            <li id="no-vat-doc">เอกสารประเภทไม่กระทบภาษี ทุกบรรทัดต้องมีภาษีเป็น <code>0</code> ถ้าบรรทัดใดมีภาษี ให้ปฏิเสธการบันทึก</li>
             <li>แบบ Periodic เมื่อปิดต้นทุนขายรายเดือน ต้องมีใบกลับรายการ (<code>JVR-</code>) ลงวันที่ 1 ของงวดถัดไป</li>
           </ul>
         </article>
@@ -345,24 +364,47 @@
           <h3>กติกาธุรกิจกลาง (ส่วนลด ตรวจนับ POS เครดิต สิทธิ์ อนุมัติ สลิป)</h3>
           <ul>
             <li><strong>ส่วนลดเป็นจำนวนเงินเมื่ออนุมัติหรืออ้างอิงบางส่วน:</strong> เฉลี่ยตามสัดส่วนมูลค่า (ปัด <code>RoundHalfUp</code> 2 ตำแหน่ง) งวดสุดท้ายรับส่วนที่เหลือ</li>
+            <li id="last-return-value"><strong>คืนหรือลดหนี้ก้อนสุดท้ายของบรรทัด:</strong> ใบที่คืนหรือลดหนี้จำนวนคงเหลือก้อนสุดท้ายของบรรทัด ใช้มูลค่าคงเหลือทั้งหมดของบรรทัดนั้น (มูลค่าบรรทัดเดิม − มูลค่าที่คืนไปแล้วในใบที่ยังมีผล) ไม่ใช้จำนวน × ราคาต่อหน่วยที่ปัดแล้ว ใบก่อนหน้านั้นใช้จำนวน × ราคาต่อหน่วยตามปกติ ใช้กับใบ <code>16</code>, <code>48</code> และ <code>311</code> เช่น บรรทัด 3 ชิ้น <code>100.00</code> คืนครั้งแรก 1 ชิ้น <code>33.33</code> คืนครั้งสุดท้าย 2 ชิ้น <code>66.67</code> รวม <code>100.00</code> คืนครบ 3 ชิ้นในใบเดียวได้ <code>100.00</code></li>
             <li><strong>ตรวจนับสินค้า (เมนู <code>2044</code>):</strong> ช่องที่เว้นว่าง = ยังไม่ได้นับ ไม่สร้างใบปรับปรุง; นับแล้วไม่มีของต้องกรอก <code>0</code></li>
             <li><strong>POS:</strong> ถ้าเครื่องยังไม่ตั้งคลังหรือค่าภาษี ให้ห้ามขายและบอกจุดที่ต้องตั้งค่า ห้ามใช้ VAT 7% หรือคลังสมมติแทน</li>
-            <li><strong>วันครบกำหนดชำระ:</strong> ใช้จำนวนวันเครดิตของคู่ค้า ถ้าไม่มีให้ผู้ใช้กรอกเอง ห้ามบวก 7 วันเอง</li>
+            <li><strong>วันครบกำหนดชำระ:</strong> ใช้จำนวนวันเครดิตของคู่ค้า ถ้าไม่มีให้ผู้ใช้กรอกเอง ห้ามบวก 7 วันเอง เฉพาะ<a href="../flow/so.html#billing-auto">วางบิลอัตโนมัติ</a>ที่ไม่มีคนกรอก ให้ใช้วันครบกำหนดช้าสุดของบิลในใบ</li>
             <li><strong>สิทธิ์และรหัสผ่าน:</strong> ลดสิทธิ์ผู้ใช้มีผลทันที และเปลี่ยนรหัสผ่านแล้วทุกอุปกรณ์อื่นต้องเข้าสู่ระบบใหม่</li>
-            <li><strong>ยอดรวมทั้งบริษัทในแดชบอร์ดและผู้ช่วย AI:</strong> เห็นเฉพาะผู้ใช้ที่มีสิทธิ์ดูรายงานนั้น</li>
-            <li><strong>ผู้อนุมัติ:</strong> เลือกได้เฉพาะผู้ที่อยู่ในกลุ่มผู้อนุมัติของเอกสารนั้น และผู้ขออนุมัติรายการของตัวเองไม่ได้</li>
-            <li><strong>สลิปโอนเงิน:</strong> ตรวจซ้ำในเอกสารเดิมให้แสดงผลเดิม หากใช้สลิปเดียวกับเอกสารอื่นให้แจ้งซ้ำ</li>
+            <li id="company-code"><strong>รหัสบริษัทและรหัสผู้ให้บริการ:</strong> ห้ามซ้ำ โดยไม่แยกตัวพิมพ์เล็กใหญ่ ถ้าซ้ำให้ปฏิเสธและไม่บันทึก เช่น มี <code>ABC</code> แล้ว สร้าง <code>abc</code> ไม่ได้</li>
+            <li id="mcp-token"><strong>โทเค็น MCP:</strong> ใช้ได้เท่าสิทธิ์ปัจจุบันของเจ้าของ เมื่อปิดผู้ใช้หรือถอนบริษัท ต้องใช้ไม่ได้ทันที</li>
+            <li id="master-in-use"><strong>ลบข้อมูลหลัก:</strong> รหัสข้อมูลหลัก (สินค้า หน่วยนับ คลัง ลูกหนี้ เจ้าหนี้ กลุ่ม และรหัสอื่น) ที่มีข้อมูลอื่นใช้อยู่ ห้ามลบ ให้เปลี่ยนสถานะเป็นไม่ใช้งานแทน ทั้งจากหน้าจอและ API</li>
+            <li><strong>ยอดรวมทั้งบริษัทในแดชบอร์ดและผู้ช่วย AI:</strong> เห็นเฉพาะผู้ใช้ที่มีสิทธิ์ดูรายงานนั้น ตาม<a href="#summary-rights">ตารางสิทธิ์ดูยอดรวม</a></li>
+            <li><strong>ผู้อนุมัติ:</strong> เลือกได้เฉพาะผู้ที่อยู่ในกลุ่มผู้อนุมัติของเอกสารนั้นและ<a href="../accounting/budget.html#approval-level">วงเงินครอบคลุมยอดของเอกสาร</a> และผู้ขออนุมัติรายการของตัวเองไม่ได้</li>
+            <li><strong>สลิปโอนเงิน:</strong> ตรวจซ้ำในเอกสารเดิมให้แสดงผลเดิม หากใช้สลิปเดียวกับเอกสารอื่นให้แจ้งซ้ำ <span id="slip-date">วันที่โอนในสลิปต้องไม่เกินวันนี้ตามเวลาไทย</span></li>
           </ul>
+        </article>
+
+        <article id="summary-rights">
+          <h3>สิทธิ์ดูยอดรวมทั้งบริษัท</h3>
+          <p>ใช้กับแดชบอร์ด ปฏิทิน งานเช้า ติดตามงาน และผู้ช่วย AI ผู้ใช้ต้องมีสิทธิ์ดูอย่างน้อย 1 รายงานในแถวนั้น ยกเว้นแถวเช็คที่ต้องมีสิทธิ์ทั้งสองฝั่ง</p>
+          <div class="bc-ref-table-wrap"><table>
+            <thead><tr><th scope="col">ยอดรวม</th><th scope="col">รายงานที่เปิดสิทธิ์</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">ยอดขาย</th><td><code>menu_so_report_invoice</code>, <code>menu_so_sale_service_by_item</code>, <code>menu_shipments_by_date</code>, <code>menu_sell_by_sale</code>, <code>menu_fast_report_summary_sell_by_sale</code>, <code>menu_fast_report_analysis_sell_ex_by_product</code>, <code>menu_fast_report_analysis_sell_sum_by_docno</code>, <code>menu_fast_report_product_rank</code></td></tr>
+              <tr><th scope="row">ยอดซื้อ</th><td><code>menu_po_report_purchase</code>, <code>menu_po_recive_by_item</code>, <code>menu_report_purchase_by_date</code>, <code>menu_report_sum_purchase_by_vat</code>, <code>menu_report_purchase_rank_item_group</code>, <code>menu_po_report_purchase_analyze</code></td></tr>
+              <tr><th scope="row">มูลค่าสต็อก</th><td><code>menu_ic_info_stk_balance</code>, <code>menu_item_balance</code>, <code>menu_stock_balance_all_show_current_value</code></td></tr>
+              <tr><th scope="row">สินค้าถึงจุดสั่งซื้อ</th><td><code>menu_ic_info_stk_reorder</code>, <code>menu_ic_report_info_stk_reorder</code></td></tr>
+              <tr><th scope="row">ลูกหนี้</th><td>รายงานสถานะ เคลื่อนไหว อายุหนี้ หรือหนี้ค้างของลูกหนี้</td></tr>
+              <tr><th scope="row">เจ้าหนี้</th><td>รายงานสถานะ เคลื่อนไหว อายุหนี้ หรือหนี้ค้างของเจ้าหนี้</td></tr>
+              <tr><th scope="row">เงินสดและธนาคาร</th><td><code>menu_book_bank_balance</code>, <code>_menu_bank_statement</code>, <code>_menu_cash_movements</code></td></tr>
+              <tr><th scope="row">เช็ค</th><td>ต้องมีสิทธิ์ทั้งรายงานเช็ครับและเช็คจ่ายอย่างละ 1 รายงาน</td></tr>
+              <tr><th scope="row">บัญชีแยกประเภท</th><td>งบทดลอง หรืองบแสดงฐานะการเงิน</td></tr>
+              <tr><th scope="row">สถิติการพิมพ์</th><td><code>menu_audit_print_minio</code></td></tr>
+            </tbody>
+          </table></div>
+          <p>ยอดที่ไม่มีสิทธิ์ให้แสดงคำว่า “ไม่มีสิทธิ์ดู” ห้ามแสดงเลข <code>0</code> และการเรียกรายงานผ่าน API ต้องมีสิทธิ์ของรายงานนั้น</p>
         </article>
 
       </div>
 
-      <p><small>อ้างอิงฉบับเต็มและรายการตรวจรับ (checklist) ใน <code>AGENTS.md</code> และสคริปต์ตรวจอัตโนมัติ <code>check_docs.py</code></small></p>
     </section>
 
     <section id="testing" aria-labelledby="testing-title">
       <h2 id="testing-title">ขั้นตอนการทดสอบโปรแกรม BC Ai Account</h2>
-      <p>สรุปจากโปรเจกต์โปรแกรม <code>D:\bcaiaccount</code> (ตรวจเมื่อ 23 ธ.ค. 2569) ฉบับเต็มอยู่ใน <code>AGENTS.md</code> ของโปรเจกต์โปรแกรม ข้อ 10, 26, 28, 30 และ 36 ซึ่งเป็นคนละไฟล์กับ <code>AGENTS.md</code> ของเอกสารชุดนี้ ผู้ที่แก้เอกสารไม่ต้องเปิดไฟล์นั้น ส่วนเรื่องหลักฐานจากรายงานและความเร็วเป็นข้อกำหนดเพิ่มของลุงจืด</p>
       <p><strong>ผู้ทดสอบ:</strong> AI ที่แก้โปรแกรมเป็นผู้รันชุดทดสอบและอ่านผลเอง ถ้าขั้นตอนใน <code>AGENTS.md</code> ของโปรเจกต์โปรแกรมต่างจากหน้านี้ ให้ใช้หน้านี้</p>
 
       <div class="grid-1">
@@ -427,7 +469,7 @@
         <article id="walk-forward">
           <h3>Walk-Forward: ทดสอบทีละขั้นพร้อมหลักฐานจากฐานข้อมูล</h3>
           <ul>
-            <li>ทุกรอบสร้างฐานทดสอบรุ่น Enterprise ใหม่ด้วยสคริปต์ ห้ามคัดลอกฐานอื่น และห้ามใช้ <code>bcdemo</code></li>
+            <li>ทุกรอบสร้างฐานทดสอบรุ่น Enterprise ใหม่ด้วยสคริปต์ ถ้างานเกี่ยวกับ<a href="#rule-editions">สิทธิ์ของแต่ละรุ่น</a> ให้สร้างฐานของรุ่นนั้นเพิ่ม เพื่อดูว่าเมนูที่ต้องไม่มีหายไปจริง ห้ามคัดลอกฐานอื่น และห้ามใช้ <code>bcdemo</code></li>
             <li>จดชื่อฐาน หมายเลขฐาน (OID) และรุ่นที่อ่านจาก <code>erp_feature_option.edition</code></li>
             <li>Step 0: ดึงข้อมูลจาก PostgreSQL เพื่อพิสูจน์ยอดเริ่มต้น</li>
             <li>บันทึกทีละเอกสารผ่าน API จริง แล้วดูตารางจริงทันที เทียบทุกช่องและยอดรวมกับค่าที่คาดจากคู่มือ</li>
@@ -466,14 +508,13 @@
     <section id="ux-ui" aria-labelledby="ux-ui-title">
       <h2 id="ux-ui-title">กฎการออกแบบ UX/UI (หน้าจอและรายงาน)</h2>
       <p>ข้อด้านล่างเป็นแนวทางให้ทุกหน้าจอเหมือนกันและใช้ง่าย AI ปรับวิธีทำได้ถ้าผลที่ผู้ใช้เห็นยังตรงกัน ส่วนข้อที่เขียนว่า “ต้อง” หรือ “ห้าม” คือเรื่องที่พลาดแล้วข้อมูล ตัวเลข หรือเอกสารเสียหาย</p>
-      <p>สรุปจากโปรเจกต์โปรแกรม <code>D:\bcaiaccount</code> (ตรวจเมื่อ 23 ธ.ค. 2569) คือ <code>AGENTS.md</code> ข้อ 1–4, 6, 12, 17–19, 21, 28 และ skill ใน <code>.agents/skills/</code> ได้แก่ <code>bc-ux-workflow-and-platform-standards</code>, <code>premium-ui-motion-system</code>, <code>resizable-table-columns</code>, <code>report-and-form-engine</code>, <code>bc-screen-schema-deep-inspect</code>, <code>inventory-costing-and-parallel-unit</code>, <code>secure-api-data-integrity-checklist</code>, <code>uat-swarm-and-issuemate-workflow</code></p>
 
       <div class="grid-1">
         <article id="ux-header">
           <h3>หัวจอแถวเดียว ทุกหน้าจอเหมือนกัน</h3>
           <ul>
             <li>หัวจอมีแถวเดียว ปุ่มคำสั่งอยู่ซ้าย ส่วนสถานะ รหัสเมนู และชื่อจออยู่ขวา</li>
-            <li>โหมดดู: <strong>แก้ไข · เพิ่มใหม่ · ลบ · ปิดหน้าจอ</strong> (ปุ่มลบใช้กับข้อมูลหลัก ส่วนเอกสารรายวันห้ามลบทิ้ง ให้ยกเลิกผ่านเมนูยกเลิกเอกสาร ยกเว้น<a href="../flow/so.html#pos-full-invoice-button">ใบกำกับเต็มรูปแทนบิลหน้าร้าน</a>ที่ยกเลิกด้วยปุ่มในบิล)</li>
+            <li>โหมดดู: <strong>แก้ไข · เพิ่มใหม่ · ลบ · ปิดหน้าจอ</strong> (ปุ่มลบใช้กับข้อมูลหลัก ส่วนเอกสารรายวันห้ามลบทิ้ง ให้ยกเลิกผ่านเมนูยกเลิกเอกสาร ยกเว้น<a href="../flow/so.html#pos-full-invoice-button">ใบกำกับเต็มรูปแทนบิลหน้าร้าน</a>ที่ยกเลิกด้วยปุ่มในบิล และ<a href="../inventory/stock-balances.html#opening">เอกสารยอดยกมา</a>ที่ยกเลิกจากใบเดิมได้)</li>
             <li>โหมดเพิ่ม/แก้ไข: <strong>บันทึก · ปิดหน้าจอ</strong> (ปิดหน้าจอในโหมดนี้คือยกเลิกการแก้ไขและย้อนกลับ)</li>
             <li>ปุ่มเฉพาะของจอนั้นวางต่อท้ายปุ่มมาตรฐาน</li>
             <li>สถานะเรียงจากเวลาบันทึกล่าสุด จำนวนช่องที่แก้ ป้ายโหมด และจำนวนรายการ</li>
@@ -539,7 +580,7 @@
         <article id="ux-behavior">
           <h3>พฤติกรรมของหน้าจอ</h3>
           <ul>
-            <li>การยกเลิกเอกสารรายวันทำผ่านเมนูยกเลิกโดยเฉพาะ ยกเว้นเอกสารยอดยกมา เช่น <code>54</code> ที่ยกเลิกโดยตรงได้ในงวดเปิด หรือยกเลิกด้วยหัวเอกสาร <code>55</code> ตาม<a href="../inventory/stock-balances.html#opening">คู่มือยอดยกมา</a> วันมีผลและสิ่งที่ต้องตรวจดู<a href="../accounting/periodclose.html#cancel-date-rules">กฎยกเลิกและคืนสถานะ</a></li>
+            <li>การยกเลิกเอกสารรายวันทำผ่านเมนูยกเลิกโดยเฉพาะ ยกเว้นเอกสารยอดยกมา เช่น <code>54</code> ที่ยกเลิกโดยตรงได้ในงวดเปิด หรือยกเลิกด้วยหัวเอกสาร <code>55</code> ตาม<a href="../inventory/stock-balances.html#opening">คู่มือยอดยกมา</a> และ<a href="../flow/so.html#pos-full-invoice-button">ใบกำกับเต็มรูปแทนบิลหน้าร้าน</a> (<code>144</code>) ที่ยกเลิกด้วยปุ่มในบิล วันมีผลและสิ่งที่ต้องตรวจดู<a href="../accounting/periodclose.html#cancel-date-rules">กฎยกเลิกและคืนสถานะ</a></li>
             <li>ช่องค้นหาที่สัมพันธ์กันกรองตามค่าที่เลือกก่อนหน้า เช่น จังหวัด → อำเภอ → ตำบล, คลัง → ที่เก็บ, ธนาคาร → สาขา</li>
             <li>ช่องหน่วยคู่และจำนวนคู่แสดงเฉพาะสินค้าที่มีหน่วยคู่ เงื่อนไขการกรอกดู<a href="../inventory/stock.html#parallel-unit">หน่วยนับขนาน</a></li>
             <li>คำเตือนในบรรทัดสินค้า เช่น ถึงจุดสั่งซื้อ หรือมีของหมดอายุ แสดงเฉพาะเอกสารที่ทำให้สินค้าออก เป็นแค่คำเตือน ยังกรอกต่อได้</li>

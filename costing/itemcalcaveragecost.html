@@ -5128,6 +5128,7 @@
         <article id="ex-13" data-item-type="single" data-cost-type="avg" data-wh-mode="all" data-features="neg split">
           <h3>ตัวอย่างที่ 13 : ขายเกินคงเหลือ 2 รอบข้ามเดือนในงวดที่ยังเปิดอยู่ (แตกบรรทัด <code>+</code> · 10 บรรทัด)</h3>
           <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: ต้นทุนเฉลี่ย (0)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">สต็อกติดลบ / โป๊ว / PL</span><span class="tag-pill t-feat">แตกบรรทัด (+)</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
+  <p class="note" id="ex-13-option">ตัวอย่างนี้ใช้ <code>ignore_all_case = true</code></p>
           <p>
             <strong>1) คำนวณตามวันที่เอกสาร</strong> ข้ามเดือนได้เฉพาะเมื่อทุกงวดที่เกี่ยวข้องยังเปิดอยู่ (<code>ส.ค. → ก.ย. → ต.ค. 69</code>) ต้องสะสางยอดติดลบก่อน<a href="../accounting/periodclose.html#steps-flow">ล็อกงวด</a> และห้ามคำนวณทับงวดที่ล็อกแล้ว<br>
             <strong>2) ทุกครั้งที่ขายเกินคงเหลือ</strong> ให้ตัดของที่มีจริงเป็น <code>0</code> ก่อน แล้วเพิ่มบรรทัดตัดที่เหลือใส่เครื่องหมาย <code>+</code> นำหน้าเลขที่เอกสาร (<code>+IV6908-042</code>, <code>+IV6909-033</code>) แล้วจึงแตกบรรทัด <code>+PU...</code> เมื่อซื้อมาปิดติดลบข้ามเดือน
@@ -7982,6 +7983,7 @@
         <article id="ex-23" data-item-type="multi" data-cost-type="avg" data-wh-mode="sep" data-features="neg return transfer split master special">
           <h3>ตัวอย่างที่ 23 : กรณีรวมครบทุกกรณี — หลายหน่วยนับ + แยกคลัง/ที่เก็บ + ติดลบ + เหลือ 0 + ขายก่อนซื้อ (ดึงใบซื้อถัดไปมาคำนวณก่อน) + โอนคลัง + รับคืน (เรียงแยกตารางตามคลัง <code>WH01 / WH02 / WH03</code>)</h3>
           <div class="case-tags"><span class="tag-pill t-item">สินค้า: หลายหน่วยนับ (ทอนหน่วย)</span><span class="tag-pill t-cost">ต้นทุน: ต้นทุนเฉลี่ย (0)</span><span class="tag-pill t-wh-sep">คลัง: แยกคลัง (cost_by_wh = true)</span><span class="tag-pill t-feat">สต็อกติดลบ / โป๊ว / PL</span><span class="tag-pill t-feat">รับคืนขาย (48)</span><span class="tag-pill t-feat">โอนคลัง (72→70)</span><span class="tag-pill t-feat">แตกบรรทัด (+)</span><span class="tag-pill t-feat">โจทย์รวมทุกกรณี</span><span class="tag-pill t-feat">ของแถมในบิลซื้อ</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
+  <p class="note" id="ex-23-option">ตัวอย่างนี้ใช้ <code>ignore_all_case = false</code> และตัวอย่างนี้เปิด <code>cn_actual_cost = true</code></p>
           <p>
             สินค้าหลายหน่วยนับ (<code>unit_type = 1</code>, <code>unit_cost = ขวด</code> · <code>1 ลัง = 24 ขวด</code>, <code>1 แพ็ค = 6 ขวด</code>, <code>1 ขวด = 1 ขวด</code>) เปิดโหมด <strong>แยกต้นทุนตามคลัง (<code>cost_by_wh = true</code>)</strong> 3 คลัง (<code>WH01</code>, <code>WH02</code>, <code>WH03</code>) เรียงแยกตารางตามคลังเหมือนกรณีอื่นเพื่อให้ตรวจสอบง่าย: <code>WH01</code> แสดงครบ <strong>ของแถม + โอนออก + ปรับลด + แตกบรรทัดขายติดลบค้าง (-38)</strong>, <code>WH02</code> แสดง <strong>ดึงซื้ออนาคต <code>PU6911-005</code> ขึ้นมาก่อน (<code>PL = 0.00</code>) + รับโอน + รับคืนอ้างบิล</strong>, และ <code>WH03</code> แสดง <strong>ขายหมด เหลือ 0.00</strong>
           </p>
@@ -8520,6 +8522,7 @@
         <article id="ex-26" data-item-type="single" data-cost-type="avg" data-wh-mode="sep" data-features="neg transfer hidden split">
           <h3>ตัวอย่างที่ 26 : โอนคลังพร้อมต้นทุนแฝง (<code>sum_of_cost_1</code>) + โอนเข้าคลังปลายทางที่กำลังติดลบ (<code>72 → 70</code> · <code>cost_by_wh = true</code> · เรียงแยกตารางตามคลัง <code>WH01 / WH02</code>)</h3>
           <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: ต้นทุนเฉลี่ย (0)</span><span class="tag-pill t-wh-sep">คลัง: แยกคลัง (cost_by_wh = true)</span><span class="tag-pill t-feat">สต็อกติดลบ / โป๊ว / PL</span><span class="tag-pill t-feat">โอนคลัง (72→70)</span><span class="tag-pill t-feat">ต้นทุนแฝง (hidden_cost_amount)</span><span class="tag-pill t-feat">แตกบรรทัด (+)</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
+  <p class="note" id="ex-26-option">ตัวอย่างนี้ใช้ <code>ignore_all_case = true</code></p>
           <p>
             ใบโอนหนึ่งคู่ส่งต้นทุนจากคลังต้นทางไปคลังปลายทางดังนี้
             (1) ใบโอนออก <code>72</code> ส่งต่อทั้ง <strong>ต้นทุนปกติ (<code>transferOut0</code>)</strong> และ <strong>ต้นทุนรวมแฝง (<code>transferOut1</code>)</strong> ไปให้ใบรับโอน <code>70</code> ที่คลังปลายทาง โดยใช้ต้นทุนแฝงของต้นทางครั้งเดียว ไม่บันทึกแฝงซ้ำที่ปลายทาง
@@ -10118,7 +10121,7 @@
             <td class="center in">+1</td>
             <td>ใช้ต้นทุนผลิตตามเอกสาร เมื่อไม่กรอกทุนและปิด <code>finishgoods_cost_auto</code> ให้รับที่ <code>0.00</code> เมื่อเปิดและมีทุนเฉลี่ยให้ใช้ทุนเฉลี่ยก่อนรับเข้า สำหรับสินค้าประกอบชุดให้ใช้ต้นทุนวัตถุดิบที่เบิกตามตัวอย่างที่ 19</td>
           </tr>
-          <tr class="row-adj">
+          <tr class="row-adj" id="cost-rule-66">
             <td><code>66</code>, <code>68</code></td>
             <td class="adj">ปรับปรุงสต็อก (เพิ่ม <code>66</code> / ลด <code>68</code>)</td>
             <td class="center adj">+1 / -1</td>
@@ -10272,7 +10275,7 @@
         <aside class="ok">
           <strong>การอ่านคู่บัญชี GL</strong> ยอดมีผลเมื่อผู้มีสิทธิ์<a href="../accounting/periodclose.html#gl-processing">ผ่านรายการหลังตรวจสอบ</a><br />
           1. <b>Periodic (<code>inventory_gl_post = 0</code>)</b> บันทึกซื้อเข้าบัญชีซื้อสินค้า ไม่ตัดต้นทุนขายรายวัน และปรับสินค้าคงเหลือเมื่อปิดงวด ระหว่างงวดข้าม GL Action <code>101, 103, 104, 105, 1802</code> และเอกสารภายใน <code>56, 58, 60, 66, 68, 72/70</code> ใบส่งคืนลงเดบิตตามยอดรวมใบคืน (PT ใช้ Dr.1 ส่วน PIA ใช้ Dr.18) และลงเครดิตตามยอดก่อน VAT (<a href="#gl-rule-PT">PT (16) ใช้ Cr.18</a> และ <a href="#gl-rule-PIA">PIA (311) ใช้ Cr.1</a>) ถ้ายอดใบคืนเป็นศูนย์ ยอดเจ้าหนี้ไม่เปลี่ยน<br />
-          2. <b>Perpetual (<code>inventory_gl_post = 1</code>):</b> ขาซื้อลงบัญชี <b>สินค้าคงเหลือ</b> ขาขายดู<a href="#gl-rule-SI">ยอดทุนรวมของรายการสต็อก</a> ถ้าทุนเป็นบวกลง Dr.101 / Cr.103 ถ้าเป็นลบให้กลับด้าน ถ้าเป็นศูนย์ให้ข้ามคู่นี้ คู่ <code>104/105</code> ใช้ปรับยอดปิดติดลบให้ตรงสต็อกการ์ด และใช้ลงผลต่างล็อกทุนขายที่เกิดขึ้นจริงตามเครื่องหมายของ PL ส่วนรายการปรับเฉพาะมูลค่าขณะจำนวนคงเหลือเป็นศูนย์หรือติดลบ ให้พักยอดตาม<a href="itemcalcindex.html#doc-rules">กฎข้อ 3.3</a> โดยไม่มี PL ในแถวปรับ
+          2. <b>Perpetual (<code>inventory_gl_post = 1</code>):</b> ขาซื้อลงบัญชี <b>สินค้าคงเหลือ</b> ขาขายดู<a href="#gl-rule-SI">ยอดทุนรวมของรายการสต็อก</a> ถ้าทุนเป็นบวกลง Dr.101 / Cr.103 ถ้าเป็นลบให้กลับด้าน ถ้าเป็นศูนย์ให้ข้ามคู่นี้ คู่ <code>104/105</code> ใช้ปรับยอดปิดติดลบให้ตรงสต็อกการ์ด และใช้ลงผลต่างล็อกทุนขายกับ<a href="itemcalcstandardcost.html#std-zero-residue">เศษของวิธีมาตรฐาน</a>ที่เกิดขึ้นจริงตามเครื่องหมายของ PL ส่วนรายการปรับเฉพาะมูลค่าขณะจำนวนคงเหลือเป็นศูนย์หรือติดลบ ให้พักยอดตาม<a href="itemcalcindex.html#doc-rules">กฎข้อ 3.3</a> โดยไม่มี PL ในแถวปรับ
         </aside>
         <aside class="warn">
           <strong>คู่บัญชีต้นทุนของ Perpetual (<code>101/103</code> vs <code>104/105</code>)</strong>
@@ -10286,7 +10289,7 @@
 <h4 id="gl-rule-standard">ทุนมาตรฐาน (cost_type = 5) ลงบัญชีซื้อต่างจากวิธีอื่น</h4>
 <p>ตารางคู่บัญชีซื้อด้านล่างใช้กับวิธีต้นทุน 0–4 ถ้าสินค้าใช้ทุนมาตรฐานใน Perpetual ให้เปลี่ยนเฉพาะขาสินค้าและผลต่างตามนี้ ขาภาษีและเจ้าหนี้เหมือนเดิม</p>
 <ul>
-<li><b>ซื้อและรับสินค้า (<code>12</code>, <code>310</code>)</b> เดบิตสินค้าคงเหลือด้วยทุนมาตรฐาน ส่วนที่ต่างจากราคาซื้อลงผลต่างราคาซื้อ (PPV · <code>GL Action 104</code>) บรรทัดเดียว ซื้อแพงกว่าลงเดบิต ซื้อถูกกว่าลงเครดิต ไม่ใช้ 105</li>
+<li><b>ซื้อ รับสินค้า และเพิ่มหนี้ที่รับสินค้าเพิ่ม (<code>12</code>, <code>310</code> และ <code>14</code> ที่มีจำนวน)</b> เดบิตสินค้าคงเหลือด้วยทุนมาตรฐาน ส่วนที่ต่างจากราคาซื้อลงผลต่างราคาซื้อ (PPV · <code>GL Action 104</code>) บรรทัดเดียว ซื้อแพงกว่าลงเดบิต ซื้อถูกกว่าลงเครดิต ไม่ใช้ 105</li>
 <li><b>เพิ่มหนี้หรือลดหนี้ที่ปรับราคาอย่างเดียว (<code>14</code>, <code>16</code>, <code>316</code>)</b> มูลค่าสินค้าไม่เปลี่ยน ยอดก่อน VAT ทั้งหมดลง PPV ครั้งเดียว เพิ่มหนี้ลงเดบิต ลดหนี้ลงเครดิต ใบ <code>16</code> แบบนี้ไม่ใช้ 1802</li>
 <li><b>ส่งคืนสินค้าที่มีจำนวน (<code>16</code>) และใบ <code>311</code></b> ใช้ <code>GL Action 1802</code> เหมือนวิธีอื่น ดู<a href="itemcalcindex.html#return-gl">กฎผลต่างส่งคืน</a></li>
 <li><b>ตัวอย่างตรวจ</b> <a href="itemcalcstandardcost.html#ex-1">ซื้อ 1,000.00 ทุนมาตรฐาน 1,240.00</a> ได้ Dr. สินค้า 1,240.00 = Cr. เจ้าหนี้ 1,000.00 + Cr. PPV 240.00</li>
@@ -10408,7 +10411,7 @@
 <tr><td>ทั้งสองวิธี</td><td>เจ้าหนี้การค้า</td><td></td><td>total_amount</td></tr>
 </tbody></table></div>
 <h4 id="gl-rule-SI"><code>SI</code> ขายสินค้าและบริการ (trans_flag = 44 · glRule55)</h4>
-<p>Periodic (inventory_gl_post = 0) ข้าม GL Action 101, 103, 104, 105, 1802 โดยอัตโนมัติ ส่วน Perpetual ลงต้นทุนด้วย SUM(sum_of_cost) เฉพาะสินค้าที่คุมสต็อก (item_type IN (0, 4, 6)) · บริการ (1) ไม่ตัดสต็อก · สินค้าชุด (3) ตัดเฉพาะสินค้าลูกตามสูตร · ใบที่ล็อกทุนแล้วมีผลต่างใช้ GL Action 104/105</p>
+<p>Periodic (inventory_gl_post = 0) ข้าม GL Action 101, 103, 104, 105, 1802 โดยอัตโนมัติ ส่วน Perpetual ลงต้นทุนด้วย SUM(sum_of_cost) เฉพาะสินค้าที่คุมสต็อก (item_type IN (0, 4, 6)) · บริการ (1) ไม่ตัดสต็อก · สินค้าชุด (3) ตัดเฉพาะสินค้าลูกตามสูตร · ใบที่มี PL เช่น ล็อกทุน หรือ<a href="itemcalcstandardcost.html#std-zero-residue">เศษของวิธีมาตรฐาน</a> ใช้ GL Action 104/105</p>
 <p>ใน Perpetual ให้ดู <code>SUM(sum_of_cost)</code> ของรายการที่เข้าเกณฑ์ในบิลเดียวกันหลังปัดยอดแล้ว หากเป็นบวกให้ลง Dr.101 / Cr.103 หากเป็นลบให้กลับด้านเป็น Dr.103 / Cr.101 ด้วยค่าสัมบูรณ์ หากยอดทุนรวมเป็นศูนย์ให้ข้ามเฉพาะคู่ 101/103 ดู<a href="#ex-2">ตัวอย่างที่ 2</a></p>
 <ul id="sale-base">
 <li><b>ยอดก่อน VAT ของใบขาย</b> (<code>total_before_vat</code>) คือยอดหลังหักส่วนลดท้ายบิล และเงินมัดจำหรือเงินรับล่วงหน้าที่นำมาตัดแล้ว ใช้หลักเดียวกับ<a href="#purchase-base">ใบซื้อ</a></li>
@@ -10436,6 +10439,8 @@
 <tr><td class="center">2</td><td>ทั้งสองวิธี</td><td>ภาษีขาย</td><td></td><td>total_vat_value</td><td></td></tr>
 <tr><td class="center">101</td><td>Perpetual</td><td>ต้นทุนขายเพิ่ม (เฉพาะ inquiry_type = 0)</td><td>SUM(sum_of_cost)</td><td></td><td></td></tr>
 <tr><td class="center">103</td><td>Perpetual</td><td>สินค้าคงเหลือ</td><td></td><td>SUM(sum_of_cost)</td><td></td></tr>
+<tr><td class="center">104</td><td>Perpetual</td><td>ต้นทุนขาย/ผลต่างต้นทุน (PL)</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>ถ้า PL &lt; 0: |SUM(profit_lost_cost_amount)|</td><td>เฉพาะเมื่อมี PL เช่น <a href="itemcalcstandardcost.html#std-zero-residue">เศษของวิธีมาตรฐาน</a></td></tr>
+<tr><td class="center">105</td><td>Perpetual</td><td>สินค้าคงเหลือ (คู่ปรับยอดจาก PL)</td><td>ถ้า PL &lt; 0: |SUM(profit_lost_cost_amount)|</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>เฉพาะเมื่อมี PL</td></tr>
 </tbody></table></div>
 <h4 id="gl-rule-ST"><code>ST</code> รับคืนสินค้าจากการขายและลดหนี้ (trans_flag = 48 · glRule56)</h4>
 <p>glRule56 ลงคู่ต้นทุน 101/103 ได้ (รับกลับสินค้าคงเหลือ / ลดต้นทุนขาย) ถ้าฐานข้อมูลเดิมยังไม่มี 101/103 ในรูปแบบบัญชีของ ST ให้เพิ่มใน erp_doc_format_gl สำหรับ Perpetual</p>
@@ -10454,6 +10459,8 @@
 <div class="bc-ref-table-wrap"><table><thead><tr><th>Action</th><th>วิธีบันทึก</th><th>ชื่อรายการบัญชี</th><th>เดบิต</th><th>เครดิต</th><th>หมายเหตุ</th></tr></thead><tbody>
 <tr><td class="center">1</td><td>Perpetual</td><td>งานระหว่างทำ (WIP)</td><td>total_amount (= SUM(sum_of_cost))</td><td></td><td></td></tr>
 <tr><td class="center">2</td><td>Perpetual</td><td>วัตถุดิบคงเหลือ</td><td></td><td>total_amount (= SUM(sum_of_cost))</td><td></td></tr>
+<tr><td class="center">104</td><td>Perpetual</td><td>ต้นทุนขาย/ผลต่างต้นทุน (PL)</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>ถ้า PL &lt; 0: |SUM(profit_lost_cost_amount)|</td><td>เฉพาะเมื่อมี PL เช่น <a href="itemcalcstandardcost.html#std-zero-residue">เศษของวิธีมาตรฐาน</a></td></tr>
+<tr><td class="center">105</td><td>Perpetual</td><td>วัตถุดิบคงเหลือ (คู่ปรับยอดจาก PL)</td><td>ถ้า PL &lt; 0: |SUM(profit_lost_cost_amount)|</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>เฉพาะเมื่อมี PL</td></tr>
 </tbody></table></div>
 <h4 id="gl-rule-IR"><code>IR</code> รับคืนสินค้า / วัตถุดิบจากการเบิก (trans_flag = 58 · glRule35)</h4>
 <p>รับคืนเบิก (58) อ้างอิงใบเบิก (56) เมื่อเปิด <code>issue_return_real_cost = true</code> ให้ใช้ทุนตามใบเบิก เมื่อปิดให้ใช้ทุนที่ระบุ หากไม่ระบุให้ใช้ทุนเฉลี่ยก่อนรับคืน · มาตรฐานใช้ราคาตามวันที่ · Periodic ข้ามไม่ลงรายวัน · หากรับคืนเข้าคลังที่กำลังติดลบและเกิด PL สามารถผูก 104/105 เพิ่มได้</p>
@@ -10476,6 +10483,7 @@
 </tbody></table></div>
 <h4 id="gl-rule-IA"><code>IA</code> ปรับปรุงสต็อกเพิ่ม (trans_flag = 66 · glRule36)</h4>
 <p>Periodic ไม่ปรับบัญชีสินค้าคงเหลือระหว่างงวด (รอตรวจนับปลายงวด) · Perpetual ปรับเข้าสินค้าคงเหลือด้วย SUM(sum_of_cost)</p>
+<p id="adjust-66-gl"><b>บรรทัดที่ <code>qty &lt; 0</code></b> สต็อกจ่ายออก จึงลงคู่แบบ<a href="#gl-rule-IS">ใบ 68</a> คือ Dr. ขาดทุนจากสินค้าขาด / Cr. สินค้าคงเหลือ ถ้าใบเดียวมีทั้งบรรทัดบวกและลบ ให้รวมยอดแยกตามเครื่องหมายแล้วลงทั้งสองคู่ เช่น จำนวน −2 ทุนหน่วยละ 100.00 ได้ Dr. ขาดทุน 200.00 = Cr. สินค้าคงเหลือ 200.00</p>
 <div class="bc-ref-table-wrap"><table><thead><tr><th>Action</th><th>วิธีบันทึก</th><th>ชื่อรายการบัญชี</th><th>เดบิต</th><th>เครดิต</th><th>หมายเหตุ</th></tr></thead><tbody>
 <tr><td class="center">1</td><td>Perpetual</td><td>สินค้าคงเหลือ / วัตถุดิบ</td><td>SUM(sum_of_cost)</td><td></td><td></td></tr>
 <tr><td class="center">2</td><td>Perpetual</td><td>รายได้อื่น / กำไรจากการปรับสต็อก</td><td></td><td>SUM(sum_of_cost)</td><td></td></tr>
@@ -10565,7 +10573,7 @@
               <td class="center"><code>glRule55</code></td>
               <td>Dr. ลูกหนี้การค้า (หรือเงินสด-ธนาคาร)<br />Cr. รายได้จากการขาย / ภาษีขาย <i>(ข้าม 101/103)</i></td>
               <td>เหมือน Periodic และลงต้นทุนตาม<a href="#gl-rule-SI">กฎใบขาย</a><br />ทุนบวก เดบิตต้นทุนขาย เครดิตสินค้าคงเหลือ<br />ทุนลบ กลับด้าน<br />ทุนศูนย์ ข้ามคู่ต้นทุน</td>
-              <td><code>18</code>, <code>1</code>/<code>1001</code>, <code>2</code><br /><span class="gl-pill perp">ทุนบวก Dr.101 / Cr.103 · ทุนลบ Dr.103 / Cr.101</span><br />104 / 105 เฉพาะผลต่างล็อกทุนที่เกิดขึ้นจริง</td>
+              <td><code>18</code>, <code>1</code>/<code>1001</code>, <code>2</code><br /><span class="gl-pill perp">ทุนบวก Dr.101 / Cr.103 · ทุนลบ Dr.103 / Cr.101</span><br />104 / 105 เมื่อมี PL เช่น ล็อกทุน หรือ<a href="itemcalcstandardcost.html#std-zero-residue">เศษของวิธีมาตรฐาน</a></td>
               <td><code>SUM(sum_of_cost)</code><br />เฉพาะ <code>item_type IN (0, 4, 6)</code> · <code>profit_lost_cost_amount</code> เมื่อมีผลต่าง</td>
             </tr>
             <tr class="row-out" data-gl-group="sale">
@@ -10573,7 +10581,7 @@
               <td class="center"><code>glRule57</code></td>
               <td>Dr. ลูกหนี้การค้า<br />Cr. รายได้จากการขาย / ภาษีขาย</td>
               <td>เหมือน Periodic + (เฉพาะ <code>inquiry_type = 0</code>)<br /><b>Dr. ต้นทุนขาย / Cr. สินค้าคงเหลือ</b></td>
-              <td><code>18</code>, <code>1</code>, <code>2</code><br /><span class="gl-pill perp">101 / 103</span></td>
+              <td><code>18</code>, <code>1</code>, <code>2</code><br /><span class="gl-pill perp">101 / 103</span><br />104 / 105 เมื่อมี PL</td>
               <td><code>SUM(sum_of_cost)</code><br />(เฉพาะกรณีเพิ่มจำนวนสินค้า)</td>
             </tr>
             <tr class="row-in" data-gl-group="sale">
@@ -10589,7 +10597,7 @@
               <td class="center"><code>glRule33</code></td>
               <td>ไม่ลงบัญชีรายวัน</td>
               <td><b>Dr. งานระหว่างทำ (WIP)<br />Cr. วัตถุดิบคงเหลือ</b></td>
-              <td><code>1</code> (Dr.งานระหว่างทำ), <code>2</code> (Cr.วัตถุดิบ)</td>
+              <td><code>1</code> (Dr.งานระหว่างทำ), <code>2</code> (Cr.วัตถุดิบ)<br />104 / 105 เมื่อมี PL</td>
               <td><code>total_amount</code> (ปรับตาม <code>sum_of_cost</code>)</td>
             </tr>
             <tr class="row-in" data-gl-group="inv">
@@ -10612,7 +10620,7 @@
               <td><code>IA</code> (<code>66</code>) ปรับปรุงสต็อกเพิ่ม</td>
               <td class="center"><code>glRule36</code></td>
               <td>ไม่ปรับบัญชีสินค้าคงเหลือระหว่างงวด (รวมผลในตรวจนับปลายงวด)</td>
-              <td><b>Dr. สินค้าคงเหลือ<br />Cr. รายได้อื่น / กำไรปรับปรุงสต็อก</b></td>
+              <td><b>Dr. สินค้าคงเหลือ<br />Cr. รายได้อื่น / กำไรปรับปรุงสต็อก</b><br /><i>บรรทัดจำนวนลบ<a href="#adjust-66-gl">ลงคู่แบบใบ 68</a></i></td>
               <td><code>1</code> (Dr.สินค้า), <code>2</code> (Cr.กำไรปรับสต็อก)<br /><span class="gl-pill pl-new">104 / 105 (PL)</span></td>
               <td><code>SUM(sum_of_cost)</code></td>
             </tr>

@@ -957,6 +957,7 @@
         <article id="ex-5" data-item-type="single" data-cost-type="fifo" data-wh-mode="all" data-features="return">
   <h3 id="case-5">ตัวอย่างที่ 5 : รับคืนจากการขาย ( trans_flag = 48 ) และ ส่งคืนผู้ขาย ( trans_flag = 16 ) — เทียบแบบอ้างอิงบิลต้นทาง vs ไม่อ้างอิงบิลซื้อต้นทาง</h3>
   <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: FIFO (1)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">รับคืน / ส่งคืน (48/16)</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
+  <p class="note" id="ex-5-option">ตัวอย่างนี้เปิด <code>cn_actual_cost = true</code></p>
   <p><strong>แบบที่ 5.1 : รับคืนขาย (<code>48</code>) และ ส่งคืนผู้ขาย (<code>16</code>) แบบอ้างอิงบิลต้นทาง (12 บรรทัด)</strong></p>
   <aside class="ok" style="margin:6px 0">
     <strong>เทียบกับต้นทุนเฉลี่ย (<a href="itemcalcaveragecost.html#ex-5">ตัวอย่างที่ 5</a>) :</strong>
@@ -2590,6 +2591,7 @@
         <article id="ex-12" data-item-type="single" data-cost-type="fifo" data-wh-mode="all" data-features="neg">
   <h3 id="case-12">ตัวอย่างที่ 12 : สินค้าติดลบระหว่างวัน + ยอดยกมา (<code>54</code>) — เอารายการเพิ่มสินค้าของวันเดียวกันขึ้นก่อน (10 บรรทัด)</h3>
   <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: FIFO (1)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">สต็อกติดลบ / โป๊ว / PL</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
+  <p class="note" id="ex-12-option">ตัวอย่างนี้เปิด <code>inbound_first = 1</code></p>
   <p>
             สถานการณ์ต่อเนื่องข้ามปี <code>2/1/70</code> และ <code>5/1/70</code>: ตอนเช้าขายออกไปก่อนในขณะที่ใบรับซื้อเพิ่งคีย์เข้าระบบตอนบ่าย
             เมื่อเปิด <strong>รับเข้าก่อนจ่ายภายในวัน</strong> โปรแกรมคิดรายการรับเข้าก่อน แล้วจึงตัดขายของวันเดียวกัน ตารางหลักเรียงตามวันเวลาของเอกสาร จึงอาจเห็นยอดสะสมติดลบระหว่างวัน ลำดับที่ใช้คำนวณจริงดูได้ที่ตาราง <code>ic_trans_detail_lot</code> ด้านล่าง
@@ -2747,6 +2749,7 @@
         <article id="ex-13" data-item-type="single" data-cost-type="fifo" data-wh-mode="all" data-features="neg">
   <h3 id="case-13">ตัวอย่างที่ 13 : ขายเกินคงเหลือ 2 รอบข้ามเดือนในงวดที่ยังเปิดอยู่ (7 บรรทัดหลัก)</h3>
   <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: FIFO (1)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">สต็อกติดลบ / โป๊ว / PL</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
+  <p class="note" id="ex-13-option">ตัวอย่างนี้ใช้ <code>ignore_all_case = true</code></p>
   <p>
             <strong>1) คำนวณตามวันที่เอกสาร</strong> ข้ามเดือนได้เฉพาะเมื่อทุกงวดที่เกี่ยวข้องยังเปิดอยู่ (<code>ส.ค. → ก.ย. → ต.ค. 69</code>) ต้องสะสางยอดติดลบก่อน<a href="../accounting/periodclose.html#steps-flow">ล็อกงวด</a> และห้ามคำนวณทับงวดที่ล็อกแล้ว<br>
             <strong>2) ขายเกินคงเหลือ</strong> บิล <code>IV6908-042</code> ขาย 15 ชิ้น มาจากของที่มี 10 ชิ้นและส่วนขาด 5 ชิ้น บิล <code>IV6909-033</code> ขาย 12 ชิ้น มาจากของที่มี 3 ชิ้นและส่วนขาด 9 ชิ้น ดูแต่ละชั้นในตารางรายละเอียด ส่วน <code>PU6910-001</code> ใช้ 9 ชิ้นปิดส่วนขาด และอีก 6 ชิ้นตั้งเป็นสต็อกใหม่ภายใต้เลขบิลเดิม
@@ -4268,6 +4271,7 @@
         <article id="ex-22" data-item-type="single" data-cost-type="fifo" data-wh-mode="sep" data-features="transfer">
   <h3 id="case-22">ตัวอย่างที่ 22 : การคำนวณแบบแยกคลัง + ยอดยกมา ( cost_by_wh = true · ชุดเอกสารเดียวกัน → 15 บรรทัดหลัก)</h3>
   <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: FIFO (1)</span><span class="tag-pill t-wh-sep">คลัง: แยกคลัง (cost_by_wh = true)</span><span class="tag-pill t-feat">โอนคลัง (72→70)</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
+  <p class="note" id="ex-22-option">ตัวอย่างนี้ใช้ <code>ignore_all_case = false</code></p>
   <p>ใช้เอกสารชุดเดียวกับข้อ 21 แต่ <strong>แยกคิว FIFO ตามคลัง (<code>cost_by_wh = true</code>)</strong> โอนจาก WH01 ไป WH02 ครั้งแรก <code>4 × 100.00 = 400.00</code> บาท ครั้งที่สอง <code>5 × 110.00 = 550.00</code> บาท วันที่ 10/10/69 WH02 ขาย 16 ชิ้นทั้งที่มี 14 ชิ้น ส่วนที่ขาด 2 ชิ้นใช้ต้นทุนจาก <code>PU6910-003</code> ของ WH02 ตารางแสดงรวมเป็นแถวขายเดียวของ <code>IV6910-002</code></p>
   <aside class="ok" style="margin:6px 0">
     <strong>เทียบกับต้นทุนเฉลี่ย (<a href="itemcalcaveragecost.html#ex-22">ตัวอย่างที่ 22</a>) :</strong>
@@ -4461,6 +4465,7 @@
         <article id="ex-23" data-item-type="multi" data-cost-type="fifo" data-wh-mode="sep" data-features="neg return transfer master special">
   <h3 id="case-23">ตัวอย่างที่ 23 : กรณีรวมครบทุกกรณี — ยอดยกมา + หลายหน่วยนับ (ทอนหน่วย) + แยกคลัง/ที่เก็บ + ติดลบ + เหลือ 0 + มีคงเหลือ + ขายก่อนซื้อ + โอนคลัง + รับคืน + ปรับปรุง (17 บรรทัดหลัก)</h3>
   <div class="case-tags"><span class="tag-pill t-item">สินค้า: หลายหน่วยนับ (ทอนหน่วย)</span><span class="tag-pill t-cost">ต้นทุน: FIFO (1)</span><span class="tag-pill t-wh-sep">คลัง: แยกคลัง (cost_by_wh = true)</span><span class="tag-pill t-feat">สต็อกติดลบ / โป๊ว / PL</span><span class="tag-pill t-feat">รับคืนขาย (48)</span><span class="tag-pill t-feat">โอนคลัง (72→70)</span><span class="tag-pill t-feat">โจทย์รวมทุกกรณี</span><span class="tag-pill t-feat">ของแถมในบิลซื้อ</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
+  <p class="note" id="ex-23-option">ตัวอย่างนี้ใช้ <code>ignore_all_case = false</code></p>
   <p>
             ตัวอย่างนี้เป็นสินค้าหลายหน่วยนับ (<code>unit_type = 1</code>, <code>unit_cost = ขวด</code> · <code>1 ลัง = 24 ขวด</code>, <code>1 แพ็ค = 6 ขวด</code>, <code>1 ขวด = 1 ขวด</code>) และ <strong>แยกต้นทุนตามคลัง (<code>cost_by_wh = true</code>)</strong> มี 3 คลัง (<code>WH01</code>, <code>WH02</code>, <code>WH03</code>) และ 6 ที่เก็บ (<code>A01</code>, <code>A02</code>, <code>B01</code>, <code>B02</code>, <code>B03</code>, <code>C01</code>) มีครบทั้งคลังที่ <strong>คงเหลือติดลบ</strong> (<code>WH01</code>), <strong>มีคงเหลือจริง</strong> (<code>WH02</code>), <strong>เหลือ 0 ชิ้น</strong> (<code>WH03</code> และที่เก็บ <code>B03</code>) สรุปจำนวนเป็นขวด แล้วทอนหน่วยจากใหญ่ไปเล็กตามลำดับ ลัง แพ็ค และขวด WH01 ขาด 38 ขวด คิดอัตราส่วนขาด <code>9.67</code> บาทต่อขวด
           </p>
@@ -6762,7 +6767,7 @@
             <td><code>66</code>, <code>68</code></td>
             <td class="adj">ปรับปรุงสต็อก (เพิ่ม <code>66</code> / ลด <code>68</code>)</td>
             <td class="center adj">+1 / -1</td>
-            <td><a href="../inventory/stock-balances.html#stock-3">รหัส 66 เมื่อ <code>qty &gt; 0</code></a> ในวิธีปกติที่ไม่ล็อกทุน ใบที่ <code>inquiry_type = 1</code> ใช้มูลค่าที่บันทึกมาในใบ ใบประเภทอื่นใช้ต้นทุนที่กรอกในใบ ถ้าไม่ได้กรอกใช้ต้นทุนเฉลี่ย หรือใช้ต้นทุนล่าสุดเมื่อจำนวนคงเหลือเป็นศูนย์<br>ตัวอย่าง BC ข้อ 20 ไม่ได้กรอกทุน จึงตั้งชั้น FIFO ใหม่ด้วยค่าเฉลี่ยก่อนปรับ <code>1,220 ÷ 11 ≈ 110.91</code> บาทต่อชิ้น ปรับลดตัดชั้นเก่าสุด หากเป็นรายการปรับเฉพาะมูลค่า ให้หักจากชั้นแรกที่มีมูลค่า หรือพักยอดตาม<a href="itemcalcindex.html#doc-rules">กฎข้อ 3.3</a> เมื่อจำนวนเป็นศูนย์หรือติดลบ ส่วน NRV ใช้บัญชีค่าเผื่อแยกใน GL</td>
+            <td><a href="../inventory/stock-balances.html#stock-3">รหัส 66 เมื่อ <code>qty &gt; 0</code></a> ในวิธีปกติที่ไม่ล็อกทุน ใบที่ <code>inquiry_type = 1</code> ใช้มูลค่าที่บันทึกมาในใบ ใบประเภทอื่นใช้ต้นทุนที่กรอกในใบ ถ้าไม่ได้กรอกใช้ต้นทุนเฉลี่ย หรือใช้ต้นทุนล่าสุดเมื่อจำนวนคงเหลือเป็นศูนย์<br>ตัวอย่าง BC ข้อ 20 ไม่ได้กรอกทุน จึงตั้งชั้น FIFO ใหม่ด้วยค่าเฉลี่ยก่อนปรับ <code>1,220 ÷ 11 ≈ 110.91</code> บาทต่อชิ้น ปรับลดตัดชั้นเก่าสุด หากเป็นรายการปรับเฉพาะมูลค่า <code>66</code> บวกเข้าชั้นที่รับล่าสุด <code>68</code> หักจากชั้นแรกที่ยังมีของเหลือ หรือพักยอดตาม<a href="itemcalcindex.html#doc-rules">กฎข้อ 3.3</a> เมื่อจำนวนเป็นศูนย์หรือติดลบ ส่วน NRV ใช้บัญชีค่าเผื่อแยกใน GL</td>
           </tr>
           <tr class="row-trf">
             <td><code>72</code> / <code>70</code></td>
