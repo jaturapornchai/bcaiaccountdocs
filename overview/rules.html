@@ -14,7 +14,7 @@
   - เพิ่มข้อย่อย : คัดลอกบรรทัด <li>...</li> แล้ววางต่อท้าย
   - เพิ่มกฎ      : คัดลอกทั้งก้อน <article> ... </article> แล้ววางตรงไหนก็ได้
   - ลบ           : ลบบรรทัด หรือลบทั้งก้อน
-  แก้เสร็จแล้วรัน: python -X utf8 check_docs.py
+  แก้เสร็จแล้วรัน: python -B -X utf8 check_docs.py
 -->
   <nav class="docs-path" aria-label="ตำแหน่งในคู่มือ"><a href="../index.html">คู่มือทั้งหมด</a><span aria-hidden="true">/</span><span>กฎสำหรับ AI และนักพัฒนา</span></nav>
   <header>
@@ -356,7 +356,7 @@
             <li>ถ้าฟีเจอร์หลักไม่มีในรุ่น Standard เมนูย่อย รายงาน และตัวเลือกในเมนู <code>1004</code> ของฟีเจอร์นั้นต้องไม่มีในรุ่น Standard ด้วย</li>
             <li>ยอดสรุปที่หัวตารางต้องตรงกับจำนวนแถวจริง</li>
             <li>ทุกไฟล์มีลิงก์เปิดถึงได้และใช้งานจริง ไม่เก็บไฟล์กำพร้า (ไม่มีลิงก์ไปหา) หรือไฟล์ที่ไม่ได้ใช้</li>
-            <li>ก่อนบอกว่าแก้เอกสารเสร็จ ให้รัน <code>python -X utf8 check_docs.py</code> ต้องขึ้น <code>PASS: ALL CHECKS PASSED (0 FAILURES)</code></li>
+            <li>ก่อนบอกว่าแก้เอกสารเสร็จ ให้รัน <code>python -B -X utf8 check_docs.py</code> ต้องขึ้น <code>PASS: ALL CHECKS PASSED (0 FAILURES)</code></li>
           </ul>
         </article>
 

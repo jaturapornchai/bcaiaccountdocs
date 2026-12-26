@@ -10371,7 +10371,7 @@
 <tr><td class="center">2</td><td>ทั้งสองวิธี</td><td>ภาษีซื้อยังไม่ถึงกำหนด</td><td></td><td>total_vat_value</td><td><a href="itemcalcindex.html#nonrefundable-vat">ไม่รวมภาษีที่ขอคืนไม่ได้</a></td></tr>
 <tr><td class="center">—</td><td>ทั้งสองวิธี</td><td>ส่วนลดรับจากการซื้อ (กลับส่วนลดท้ายบิลของใบคืน)</td><td>total_discount</td><td></td><td><a href="#purchase-base">หลักยอดใบซื้อ</a> ยอดศูนย์ไม่ลง</td></tr>
 <tr><td class="center">1802</td><td>Perpetual</td><td><a href="itemcalcindex.html#return-gl">ผลต่างราคาส่งคืนก่อน VAT</a> <code>gl_diff_1802 = sum_amount_exclude_vat − SUM(sum_of_cost)</code></td><td>ถ้า <code>gl_diff_1802 &lt; 0</code> ใช้ค่าสัมบูรณ์</td><td>ถ้า <code>gl_diff_1802 &gt; 0</code> ใช้ยอดผลต่าง</td><td>PIA · นับเฉพาะรายการที่คุมสต็อกทั้งสองยอด · ศูนย์ไม่ลงผลต่าง</td></tr>
-<tr><td class="center">104</td><td>Perpetual</td><td>ต้นทุนขาย/ผลต่างต้นทุน (PL · <a href="itemcalcindex.html#value-only-cases">ลดเกินมูลค่าที่เหลือ</a>)</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>ถ้า PL &lt; 0: |SUM(profit_lost_cost_amount)|</td><td>Perpetual PL</td></tr>
+<tr><td class="center">104</td><td>Perpetual</td><td>ต้นทุนขาย/ผลต่างต้นทุน (PL · <a href="itemcalcindex.html#value-only-cases">ลดเกินมูลค่าที่เหลือ</a> หรือ<a href="itemcalcindex.html#return-to-zero">ส่งคืนจนของหมด</a>)</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>ถ้า PL &lt; 0: |SUM(profit_lost_cost_amount)|</td><td>Perpetual PL</td></tr>
 <tr><td class="center">105</td><td>Perpetual</td><td>สินค้าคงเหลือ (คู่ปรับยอดจาก PL)</td><td>ถ้า PL &lt; 0: |SUM(profit_lost_cost_amount)|</td><td>ถ้า PL &gt; 0: SUM(profit_lost_cost_amount)</td><td>Perpetual PL</td></tr>
 </tbody></table></div>
 <h4 id="gl-rule-315">ตั้งหนี้ซื้อจากการรับสินค้า (trans_flag = 315)</h4>
