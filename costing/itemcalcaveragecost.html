@@ -23,7 +23,7 @@
     </p>
     <ul>
       <li>ใช้ตัวตั้งและตัวหารแปลงทุกบรรทัดเป็นหน่วยต้นทุน <code>base_qty = qty × stand_value ÷ divide_value</code> เก็บจำนวนเป็นเศษส่วนเต็ม คำนวณมูลค่าก่อนหารหาต้นทุนต่อหน่วย แล้วจึงปัด</li>
-      <li>เรียงรายการตามวันและเวลาคำนวณ (<code>doc_date_calc, doc_time_calc</code>) ถ้าปิด <code>inbound_first</code> ให้เรียงตามเวลา (<a href="#ex-27">ตัวอย่าง 27</a>) ถ้าเปิดให้รับเข้าทั้งวันก่อนแล้วจึงจ่าย (<a href="#ex-12">ตัวอย่าง 12</a>) ใบโอนคู่เดียวกันคำนวณ <code>72</code> ก่อน <code>70</code> ตรงกับ<a href="../inventory/stock-balances.html#stock-3">คู่มือสต็อก หัวข้อ 4.3</a></li>
+      <li>เรียงรายการตามวันและเวลาคำนวณ (<code>doc_date_calc, doc_time_calc</code>) ถ้าปิด <code>inbound_first</code> ให้เรียงตามเวลา (<a href="#ex-27">ตัวอย่าง 27</a>) ถ้าเปิดให้รับเข้าทั้งวันก่อนแล้วจึงจ่าย (<a href="#ex-12">ตัวอย่าง 12</a>) ยกเว้น<a href="itemcalcindex.html#return-same-day">ใบรับคืนวันเดียวกับใบต้นทาง</a> ใบโอนคู่เดียวกันคำนวณ <code>72</code> ก่อน <code>70</code> ตรงกับ<a href="../inventory/stock-balances.html#stock-3">คู่มือสต็อก หัวข้อ 4.3</a></li>
       <li>เลือกคิดต้นทุนได้ 2 แบบ คือ <strong>ต้นทุนรวมทุกคลัง</strong> (<code>cost_by_wh = false</code>) และ <strong>ต้นทุนแยกตามคลัง</strong> (<code>cost_by_wh = true</code>)</li>
     </ul>
     <div class="gl-nav">
@@ -4216,7 +4216,7 @@
           <aside class="ok">
             <strong>กรณีพิเศษเพิ่มเติม: ซื้อและขายวันเดียวกัน + เวลาเดียวกัน (เช่น 15/9/69 เวลา 10:30 · บิลขาย <code>IV6909-020</code> vs บิลซื้อ <code>PU6909-015</code>)</strong>
             เมื่อวันและเวลาคำนวณเท่ากัน <code>calc_flag DESC</code> ทำให้บิลซื้อ (+1) อยู่ก่อนบิลขาย (−1)
-            แม้เลขที่บิลขายจะเรียงก่อนบิลซื้อ ใช้ลำดับนี้ทั้งเมื่อ <code>ignore_all_case</code> เป็น <code>false</code> และ <code>true</code> ยกเว้นใบโอนคู่เดียวกันให้คำนวณ <code>72</code> ก่อน <code>70</code> เสมอ ดู<a href="itemcalcindex.html#cost-order">ลำดับรายการและโอนคลัง</a>
+            แม้เลขที่บิลขายจะเรียงก่อนบิลซื้อ ใช้ลำดับนี้ทั้งเมื่อ <code>ignore_all_case</code> เป็น <code>false</code> และ <code>true</code> ยกเว้นใบโอนคู่เดียวกันและใบรับคืน ตาม<a href="itemcalcindex.html#same-time-order">กฎเวลาเท่ากัน</a>
           </aside>
           <div>
             <strong>สรุปยอดคงเหลือรวม (ทั้งหมด)</strong>
@@ -4824,7 +4824,7 @@
           <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: ต้นทุนเฉลี่ย (0)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">สต็อกติดลบ / โป๊ว / PL</span><span class="tag-pill t-feat">เปิดตัวเลือกรับเข้าก่อนจ่าย</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
           <p>สถานการณ์ต่อเนื่อง <code>2/1/70</code> และ <code>5/1/70</code>: ตอนเช้าขายออกไปก่อน ส่วนใบรับซื้อเพิ่งบันทึกตอนบ่าย ตัวเลือก<strong>รับเข้าก่อนจ่าย</strong>จะนำรายการรับเข้าของวันเดียวกันมาคำนวณก่อนรายการขาย ยอดสต็อกจึงไม่ติดลบระหว่างวันเพียงเพราะบันทึกใบรับช้า (ส่วนกรณีขายติดลบค้างข้ามปี <code>-12</code> ชิ้น ดูการเทียบสองแบบใน <a href="#ex-32">ตัวอย่างที่ 32</a>)</p>
 
-          <aside class="ok" style="margin:6px 0"><strong>ตัวเลือกบริษัทสำหรับต้นทุนเฉลี่ย</strong> เปิดตัวเลือก <code>erp_option.inbound_first</code> เพื่อคำนวณรับเข้าก่อนจ่ายในวันเดียวกัน ค่าเริ่มต้นปิด เมื่อปิดจะเรียงตามเวลาแบบตัวอย่าง 27 เมื่อเปิดจะเรียงตามวันที่คำนวณ ภายในวันให้รับเข้าก่อน ตามด้วยคู่โอน 72 → 70 แล้วจึงจ่ายออก แต่ละกลุ่มยังเรียงตามเวลาเดิมและไม่แก้เวลาในเอกสาร หลังเปลี่ยนตัวเลือกให้คำนวณต้นทุนใหม่สำหรับสินค้าที่ได้รับผล <br>สำหรับผู้เขียนโปรแกรม ส่ง <code>{"op":"save","inboundFirst":true}</code> ไปที่ <code>/process/workflow/feature-options</code> โดยใช้คีย์ <code>inboundFirst</code> ค่า <code>false</code> คือปิด</aside>
+          <aside class="ok" style="margin:6px 0"><strong>ตัวเลือกบริษัทสำหรับต้นทุนเฉลี่ย</strong> เปิดตัวเลือก <code>erp_option.inbound_first</code> เพื่อคำนวณรับเข้าก่อนจ่ายในวันเดียวกัน ค่าเริ่มต้นปิด เมื่อปิดจะเรียงตามเวลาแบบตัวอย่าง 27 เมื่อเปิดจะเรียงตามวันที่คำนวณ ภายในวันให้รับเข้าก่อนจ่ายตาม<a href="itemcalcindex.html#return-same-day">ลำดับกลาง</a> ซึ่งบอกตำแหน่งของใบโอนและใบรับคืนวันเดียวกันไว้ด้วย โดยไม่แก้เวลาในเอกสาร หลังเปลี่ยนตัวเลือกให้คำนวณต้นทุนใหม่สำหรับสินค้าที่ได้รับผล <br>สำหรับผู้เขียนโปรแกรม ส่ง <code>{"op":"save","inboundFirst":true}</code> ไปที่ <code>/process/workflow/feature-options</code> โดยใช้คีย์ <code>inboundFirst</code> ค่า <code>false</code> คือปิด</aside>
 
           <p><strong>ตารางการเคลื่อนไหว (2 วันต่อเนื่อง 2/1/70 และ 5/1/70 · เรียงรับเข้าก่อนขาย · 10 บรรทัด)</strong></p>
           <div class="bc-ref-table-wrap"><table>

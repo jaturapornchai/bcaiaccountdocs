@@ -201,20 +201,28 @@ const closePaper = (index: number, { code }: Period): PropDef =>
 const reversePaper = (index: number, { code }: Period): PropDef =>
   ({ id: `reverse${index}`, kind: "paper", title: `กลับ ${code}`, code: "JVR", color: "#a8622a", slot: 0.55, stack: index });
 
+/** เหตุผลของต้นทุนขายในงวดที่ปิด งวดที่มีแต่ซื้อยังมีต้นทุนขายได้ เมื่อราคาซื้อจริงต่างจากราคามาตรฐาน */
+function closeWhy(income: bigint, cost: bigint, { name }: Period): string {
+  if (income) return "ซื้อมาเท่าไร หักของที่ยังเหลือ ส่วนที่หายไปคือต้นทุนของที่ขาย ตัวอย่างนี้ไม่มีของยกมา จึงไม่มีบรรทัดตัดยอดต้นงวด";
+  if (cost) return `เดือน ${name} ยังไม่ได้ขาย ต้นทุนขาย ${formatBaht(cost)} บาทคือผลต่างระหว่างราคาซื้อจริงกับราคามาตรฐาน เพราะแบบสิ้นงวดไม่แยกผลต่างนี้ออกมา`;
+  return `เดือน ${name} มีแต่ซื้อ ยังไม่ได้ขาย ของที่ซื้อทั้งหมดจึงยังเป็นสินค้าคงเหลือ และต้นทุนขายเป็นศูนย์`;
+}
+
+/** ยอดสะสมที่งวดก่อนลงไปแล้ว */
+interface Closed { cost: bigint; profit: bigint }
+
 /** ปิดงวด: ต้นทุนขาย = ต้นงวด + ซื้อสุทธิ − ปลายงวด ตัวอย่างนี้ไม่มีของยกมาต้นปี */
-function closeStep(book: Book, period: Period, index: number, closed: bigint): Step {
+function closeStep(book: Book, period: Period, index: number, closed: Closed): Step {
   const { value, bought, income } = book;
   const cost = calc("ต้นงวด + ซื้อ − ปลายงวด", `${formatBaht(zero)} + ${formatBaht(bought)} − ${formatBaht(value)}`, "บาท", T.cost);
-  const profit = income ? [calc("ยอดขาย − ต้นทุนขาย", `${formatBaht(income)} − ${formatBaht(cost.result)}`, "บาท", T.profit)] : [];
+  const profit = income || cost.result ? [calc("ยอดขาย − ต้นทุนขาย", `${formatBaht(income)} − ${formatBaht(cost.result)}`, "บาท", T.profit)] : [];
   return {
     id: `close${index + 1}`, title: `ปิดงวด ${period.name}`, manual: CLOSING,
     what: `${period.closed} ออกใบ JV-COGS-M${period.code} นำมูลค่าในสต็อกการ์ด ${formatBaht(value)} บาทเข้าบัญชีสินค้าคงเหลือ แล้วจึงรู้ต้นทุนขาย`,
-    why: income
-      ? "ซื้อมาเท่าไร หักของที่ยังเหลือ ส่วนที่หายไปคือต้นทุนของที่ขาย ตัวอย่างนี้ไม่มีของยกมา จึงไม่มีบรรทัดตัดยอดต้นงวด"
-      : `เดือน ${period.name} มีแต่ซื้อ ยังไม่ได้ขาย ของที่ซื้อทั้งหมดจึงยังเป็นสินค้าคงเหลือ และต้นทุนขายเป็นศูนย์`,
+    why: closeWhy(income, cost.result, period),
     focus: ["warehouse", "accounting"],
     moves: [{ prop: `close${index}`, to: "accounting", start: 0.2, duration: 1.9 }],
-    quantity: { cogs: cost.result - closed, profit: income ? income - cost.result : 0n },
+    quantity: { cogs: cost.result - closed.cost, profit: income - cost.result - closed.profit },
     calc: [running(T.ledger, 0n, value, "บาท"), cost, ...profit],
     gl: [{ account: "goods", side: "Dr", amount: value }, { account: "change", side: "Cr", amount: value }],
   };
@@ -239,11 +247,12 @@ export function outcome(method: CostMethod, sampleId: SampleId, posting: Posting
   const sample = SAMPLES[sampleId];
   const book: Book = { method, posting, sample, lots: [], gaps: [], stock: 0n, value: 0n, bought: 0n, income: 0n, cost: 0n };
   const periods = posting === "periodic" ? sample.periods : [];
-  let closed = 0n;
+  let closed: Closed = { cost: 0n, profit: 0n };
   const close = (after: Period["after"]) => periods.flatMap((period, index) => {
     if (period.after !== after) return [];
     const steps = [closeStep(book, period, index, closed), reverseStep(book, period, index)];
-    closed = book.bought - book.value;
+    const cost = book.bought - book.value;
+    closed = { cost, profit: book.income - cost };
     return steps;
   });
   const steps = [

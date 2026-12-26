@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { formatBaht } from "../lib/money.ts";
-import { buildCostFlow } from "./cost.ts";
+import { buildCostFlow, outcome } from "./cost.ts";
 import { METHODS, SAMPLES } from "./cost-data.ts";
 import type { CostMethod } from "./cost-data.ts";
 import { expectTiles, readManual } from "./testkit.ts";
@@ -74,19 +74,31 @@ for (const method of IDS) {
       const last = SAMPLES[sample].periods.length;
       const cost = formatBaht(bought - BigInt(left.replace(/[,.]/g, "")));
       // ก่อนปิดงวดสุดท้ายมีต้นทุนได้เฉพาะของงวดที่ปิดไปแล้ว คือผลต่างราคาซื้อเดือนกุมภาพันธ์ของวิธีมาตรฐาน
-      const earlier = method === "standard" && sample === "multi" ? "30.00" : "0.00";
-      expectTiles(flow, `sell${SAMPLES[sample].sales.length}`, { ต้นทุนขาย: earlier, กำไรขั้นต้น: "0.00" });
-      expectTiles(flow, `close${last}`, { สินค้าคงเหลือในบัญชี: left, ต้นทุนขาย: cost });
+      const early = method === "standard" && sample === "multi";
+      expectTiles(flow, `sell${SAMPLES[sample].sales.length}`, {
+        ต้นทุนขาย: early ? "30.00" : "0.00", กำไรขั้นต้น: early ? "-30.00" : "0.00",
+      });
+      const { profit } = outcome(method, sample, "periodic");
+      expectTiles(flow, `close${last}`, { สินค้าคงเหลือในบัญชี: left, ต้นทุนขาย: cost, กำไรขั้นต้น: formatBaht(profit) });
       expectTiles(flow, `reverse${last}`, { สินค้าคงเหลือในบัญชี: "0.00", มูลค่าในสต็อกการ์ด: left });
     }
   });
 }
 
+test("ปิดงวดที่มีแต่ซื้อ: คำอธิบายตรงกับต้นทุนขายที่คำนวณได้", () => {
+  for (const method of IDS) {
+    const { why } = buildCostFlow(method, "multi", "periodic").steps.find((step) => step.id === "close1")!;
+    if (method === "standard") assert.match(why, /ต้นทุนขาย 30\.00 บาทคือผลต่างระหว่างราคาซื้อจริงกับราคามาตรฐาน/);
+    else assert.match(why, /ต้นทุนขายเป็นศูนย์/);
+  }
+});
+
 test("ใบปิดงวดและใบกลับรายการใช้เลขและวันที่ตามคู่มือปิดงวด", () => {
   const rows = manualRows("accounting/periodclose.html", "ex-5-1").join(" ");
-  const steps = buildCostFlow("average", "single", "periodic").steps;
-  const texts = steps.filter((step) => /^(close|reverse)/.test(step.id)).map((step) => step.what);
-  assert.deepEqual(texts.map((text) => text.match(/JVR?-COGS-M\d+/)?.[0]), ["JV-COGS-M6901", "JVR-COGS-M6901"]);
+  const codes = (sample: "single" | "multi") => buildCostFlow("average", sample, "periodic").steps
+    .filter((step) => /^(close|reverse)/.test(step.id)).map((step) => step.what.match(/JVR?-COGS-M\d+/)?.[0]);
+  assert.deepEqual(codes("single"), ["JV-COGS-M6901", "JVR-COGS-M6901"]);
+  assert.deepEqual(codes("multi"), ["JV-COGS-M6902", "JVR-COGS-M6902", "JV-COGS-M6903", "JVR-COGS-M6903"]);
   const page = readManual("accounting/periodclose.html");
   for (const code of ["JV-COGS-M6901", "JVR-COGS-M6901"]) assert.ok(page.includes(code), code);
   assert.ok(rows.length > 0);

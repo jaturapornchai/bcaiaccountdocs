@@ -121,8 +121,8 @@ export const SAMPLES: Record<SampleId, Sample> = {
       },
     ],
     periods: [
-      { after: "buying", code: "2602", closed: "28/02/69", reversed: "01/03/69", name: "ก.พ.", next: "มี.ค." },
-      { after: "selling", code: "2603", closed: "31/03/69", reversed: "01/04/69", name: "มี.ค.", next: "เม.ย." },
+      { after: "buying", code: "6902", closed: "28/02/69", reversed: "01/03/69", name: "ก.พ.", next: "มี.ค." },
+      { after: "selling", code: "6903", closed: "31/03/69", reversed: "01/04/69", name: "มี.ค.", next: "เม.ย." },
     ],
     names: (method) => {
       if (method === "lot" || method === "fefo") return ["LOT-01", "LOT-02"];
