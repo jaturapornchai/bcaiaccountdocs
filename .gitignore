@@ -1,7 +1,2 @@
 .DS_Store
 /uat_bcaiaccountdocs.sqlite3*
-/flow-motion/node_modules/
-/flow-motion/.next/
-/flow-motion/out/
-/flow-motion/next-env.d.ts
-/flow-motion/*.tsbuildinfo

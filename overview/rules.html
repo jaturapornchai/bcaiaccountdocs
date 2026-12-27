@@ -24,42 +24,19 @@
   <main>
     <section id="ai-rules" aria-labelledby="ai-rules-title">
       <h2 id="ai-rules-title">กฎมาตรฐานเอกสารและข้อมูลกลางสำหรับ AI และนักพัฒนา</h2>
-      <p>เอกสารชุดนี้คือแหล่งอ้างอิงหลัก (Source of Truth) สำหรับเขียนโปรแกรม BC Ai Account หน้านี้คือกฎฉบับเต็ม ส่วน <code>AGENTS.md</code> มีเฉพาะข้อที่ใช้ทุกงาน ไม่ต้องอ่านทั้งหน้า เลือกหัวข้อที่ตรงกับงานจาก<a href="#read-map">แผนที่การอ่าน</a></p>
+      <p>เอกสารชุดนี้คือแหล่งอ้างอิงหลัก (Source of Truth) สำหรับเขียนโปรแกรม BC Ai Account หน้านี้คือกฎฉบับเต็ม ส่วน <code>AGENTS.md</code> มีเฉพาะข้อที่ใช้ทุกงาน ไม่ต้องอ่านทั้งหน้า เลือกหัวข้อที่ตรงกับงานจาก<a href="../index.html#topics">สารบัญตามงาน</a></p>
 
       <div class="grid-1">
         <!-- ───── กฎ ───── -->
         <article id="read-map">
-          <h3>แผนที่การอ่าน: เปิดเฉพาะหัวข้อที่ใช้</h3>
+          <h3>วิธีอ่านคู่มือ: เปิดเฉพาะหัวข้อที่ใช้</h3>
           <ul>
-            <li>ไม่ต้องอ่านทั้งชุดหรือทั้งหน้า เลือกแถวที่ตรงกับงานจากตาราง แล้วอ่านเฉพาะหัวข้อนั้น</li>
+            <li>เริ่มที่<a href="../index.html#topics">สารบัญตามงาน</a> เลือกเรื่องที่ตรงกับงาน แล้วอ่านเฉพาะหัวข้อนั้น</li>
+            <li>AI อ่านเป็นข้อความล้วนได้ด้วย <code>python -B -X utf8 read_docs.py</code> จะได้สารบัญนี้ ใส่ที่อยู่ เช่น <code>flow/po.html#receive</code> ต่อท้ายเพื่ออ่านหัวข้อ ท้ายหัวข้อจะบอกเรื่องที่ควรอ่านต่อและหัวข้อที่อ้างถึงเรื่องนี้ ถ้าไม่รู้ว่าอยู่ตรงไหนให้ค้นด้วย <code>--find คำค้น</code></li>
             <li>ถ้าสงสัย ข้อมูลไม่พอ หรือเรื่องนั้นโยงไปหัวข้ออื่น กลับมาอ่านเพิ่มได้เสมอ ไม่ต้องเดาจากส่วนที่อ่านไปแล้ว</li>
             <li>เรื่องเงิน ภาษี บัญชี และสต็อก ให้อ่านหัวข้อนั้นจนจบก่อนแก้ เพื่อไม่พลาดข้อยกเว้น</li>
             <li>หน้าต้นทุนแต่ละวิธีใหญ่กว่า 1 MB ไม่ควรเปิดทั้งไฟล์ อ่านหัวข้อสูตร (<code>#formula</code>) ก่อน แล้วเปิดตัวอย่างทีละข้อ (<code>#ex-1</code>, <code>#ex-2</code>, …)</li>
-            <li>ดูรายชื่อหัวข้อและเลขบรรทัดของหน้าใดก็ได้ด้วย <code>grep -no ' id="[^"]*"' ชื่อไฟล์</code> แล้วอ่านจากบรรทัดนั้นถึงก่อนหัวข้อระดับเดียวกันถัดไป เพื่อให้ได้หัวข้อย่อยข้างในครบด้วย</li>
           </ul>
-          <div class="bc-ref-table-wrap"><table>
-            <thead><tr><th scope="col">กำลังทำเรื่อง</th><th scope="col">เปิดหัวข้อนี้</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">รหัสเอกสารและเมนู</th><td><a href="../index.html#trans-flags">ตารางรหัสเอกสาร</a> · <a href="../inventory/stock-balances.html#flags">รหัสที่มีผลต่อสต็อก</a> ถ้ารู้รหัสเมนูงานซื้อ ขาย หรือคลัง เปิดหัวข้อ <code>#menu-</code> ตามด้วยรหัสได้เลย เช่น <a href="../flow/inventory.html#menu-2040"><code>#menu-2040</code></a> โอนสินค้า หรือ <a href="../flow/so.html#menu-4013"><code>#menu-4013</code></a> ขายสินค้า</td></tr>
-              <tr><th scope="row">รหัส ชื่อช่องข้อมูล เงิน และผลต่างทางบัญชี</th><td><a href="#codes">รหัส</a> · <a href="#cost-types">วิธีต้นทุนและสินค้าที่นับสต็อก</a> · <a href="#fields">ช่องข้อมูล</a> · <a href="#money">เงินและการปัดเศษ</a></td></tr>
-              <tr><th scope="row">วันที่ เวลา และเขตเวลาของสาขา</th><td><a href="#date-time">เก็บเป็น UTC+0 แสดงตามเวลาของสาขา</a></td></tr>
-              <tr><th scope="row">งานซื้อ</th><td><a href="../flow/po.html#pr">ขอซื้อ</a> · <a href="../flow/po.html#po">สั่งซื้อ</a> · <a href="../flow/po.html#receive">รับสินค้าและตั้งหนี้</a> · <a href="../flow/po.html#receipt-price-diff">ราคาในบิลไม่ตรงกับใบรับ</a> · <a href="../flow/po.html#pay">ชำระเงิน</a> · <a href="../flow/po.html#check">ตรวจผลหลังบันทึก</a> · <a href="../flow/po.html#return-or-cancel">ส่งคืน ปรับยอด ยกเลิก</a></td></tr>
-              <tr><th scope="row">งานขาย</th><td><a href="../flow/so.html#sq">เสนอราคา</a> · <a href="../flow/so.html#so">สั่งขาย</a> · <a href="../flow/so.html#sale">ขายและเปิดบิล</a> · <a href="../flow/so.html#pos-full-invoice">ใบกำกับเต็มรูปแทนบิลหน้าร้าน</a> · <a href="../flow/so.html#pos-backoffice-cancel">ยกเลิกบิลหน้าร้าน</a> · <a href="../flow/so.html#collect">รับชำระ</a> · <a href="../flow/so.html#special">มัดจำ รับคืน เพิ่มหนี้ ยกเลิก</a> · <a href="../flow/so.html#money-status">เช็ค คาดการณ์เงินสด วงเงินเครดิต ค่าคอมมิชชั่น</a></td></tr>
-              <tr><th scope="row">งานคลัง</th><td><a href="../flow/inventory.html#fg">รับสินค้าสำเร็จรูป</a> · <a href="../flow/inventory.html#issue">เบิกและรับคืน</a> · <a href="../flow/inventory.html#over-request">จำนวนเกินใบที่อ้างถึง</a> · <a href="../flow/inventory.html#transfer">โอน</a> · <a href="../flow/inventory.html#adjust">ปรับปรุงสต็อก</a> · <a href="../flow/inventory.html#stock-count">ตรวจนับ</a> · <a href="../flow/inventory.html#cancel">ยกเลิก</a></td></tr>
-              <tr><th scope="row">ยอดสต็อก</th><td><a href="../inventory/stock-balances.html#stock">คงเหลือและมูลค่า</a> · <a href="../inventory/stock-balances.html#outstanding">ค้างรับ ค้างจอง ค้างส่ง</a> · <a href="../inventory/stock-balances.html#availability">ยอดขายได้และจุดสั่งซื้อ</a> · <a href="../inventory/stock-balances.html#opening">ยอดยกมา</a></td></tr>
-              <tr><th scope="row">สินค้าและหน่วยนับ</th><td><a href="../inventory/stock.html#item-kinds">ประเภทสินค้า</a> · <a href="../inventory/stock.html#consignment">สินค้าฝากขาย</a> · <a href="../inventory/stock.html#examples">หลายหน่วยนับ</a> · <a href="../inventory/stock.html#parallel-unit">หน่วยนับขนาน</a></td></tr>
-              <tr><th scope="row">คำนวณต้นทุน</th><td><a href="../costing/itemcalcindex.html#stock-rules">กฎกลางทั้ง 6 วิธี</a> · <a href="../costing/itemcalcindex.html#base-rules">กฎพื้นฐานที่ใช้คู่กัน</a> · <a href="../costing/itemcalcindex.html#unit-zero">ยอดศูนย์ ติดลบ ขายก่อนซื้อ</a> · <a href="../costing/itemcalcindex.html#doc-rules">กฎตามประเภทเอกสาร</a> · <a href="../costing/itemcalcindex.html#gl-rules">กฎลงบัญชีของต้นทุน</a> · <a href="../costing/itemcalcindex.html#tables">ตารางและช่องข้อมูล</a> · <a href="../costing/itemcalcusecases.html">ค้นตัวอย่าง 223 กรณี</a> · <a href="../costing/itemcalcindex.html#catalog">เลือกตัวอย่างของแต่ละวิธี</a></td></tr>
-              <tr><th scope="row">เอกสารลงบัญชีอย่างไร</th><td><a href="../costing/itemcalcaveragecost.html#gl-rule-PU">ซื้อ</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-PI">รับสินค้า</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-PA">เพิ่มหนี้ซื้อ</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-PT">ส่งคืนผู้ขาย</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-PIA">ส่งคืนจากการรับ</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-315">ตั้งหนี้จากการรับ</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-317">ลดหนี้จากใบตั้งหนี้</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-316">เพิ่มหนี้จากใบตั้งหนี้</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-SI">ขาย</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-SA">เพิ่มหนี้ขาย</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-ST">รับคืนขาย</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-IO">เบิก</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-IR">รับคืนเบิก</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-IF">รับสินค้าสำเร็จรูป</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-IA">ปรับเพิ่ม</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-IS">ปรับลด</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-IM">โอนคลัง</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-SB">ยอดยกมา</a> · <a href="../costing/itemcalcaveragecost.html#gl-rule-standard">ทุนมาตรฐาน (ต่างจากวิธีอื่น)</a></td></tr>
-              <tr><th scope="row">ปิดงวด ล็อกงวด ยกเลิกข้ามวันหรือข้ามเดือน</th><td><a href="../accounting/periodclose.html#rules">กฎปิดงวด</a> · <a href="../accounting/periodclose.html#cancel-date-rules">กฎยกเลิกและคืนสถานะ</a></td></tr>
-              <tr><th scope="row">สาขาและงบประมาณ</th><td><a href="../accounting/branch-accounting.html#branch">บัญชีสาขา</a> · <a href="../accounting/budget.html#budget-return">คืนงบประมาณ</a> · <a href="../accounting/budget.html#budget-use">ยอดใช้งบและห้ามเกินงบ</a></td></tr>
-              <tr><th scope="row">ไฟล์ส่งสรรพากร ภาษีบริการต่างประเทศ เงินกู้กรรมการ เช่าซื้อ เงินเดือน Marketplace กระทบยอดธนาคาร ปฏิทินผู้บริหาร</th><td><a href="../accounting/other-tasks.html">งานบัญชีและภาษีอื่น</a></td></tr>
-              <tr><th scope="row">หน้าจอและรายงาน</th><td><a href="#ux-ui">กฎหน้าจอ</a> · <a href="global.html#languages">ภาษาที่รองรับ</a> · <a href="#ux-report">รายงานและ PDF</a> · <a href="#ux-accept">ตรวจรับหน้าจอ</a></td></tr>
-              <tr><th scope="row">กติกาธุรกิจและระบบ</th><td><a href="#business-guards">ส่วนลด POS เครดิต อนุมัติ</a> · <a href="../accounting/budget.html#approval-level">ผู้อนุมัติตามวงเงิน</a> · <a href="#rule-editions">สิทธิ์ของแต่ละรุ่น</a> · <a href="#rule-database">ฐานข้อมูล</a> · <a href="#system-log">Log</a> · <a href="#backend">Backend</a> · <a href="#command-key">กดบันทึกซ้ำ</a> · <a href="#summary-rights">สิทธิ์ดูยอดรวม</a></td></tr>
-              <tr><th scope="row">ทดสอบ</th><td><a href="#test-steps">ลำดับทดสอบ</a> · <a href="#test-evidence">หลักฐาน</a> · <a href="#test-stop">จุดหยุด</a></td></tr>
-              <tr><th scope="row">ก่อนสรุปหรือตอบทุกครั้ง</th><td><a href="#no-guess">ห้ามเดา ต้องมีหลักฐานจากฐานข้อมูลหรือรายงาน</a></td></tr>
-              <tr><th scope="row">คู่มือไม่ชัด หรือไม่รู้จักคำ</th><td><a href="#ai-unclear">วิธีทำงานเมื่อไม่ชัดเจน</a> · <a href="#terms">คำศัพท์</a></td></tr>
-            </tbody>
-          </table></div>
         </article>
 
         <article id="ai-role">
@@ -105,14 +82,28 @@
             <li>รหัส ชื่อช่องข้อมูล และสูตรที่โปรแกรมใช้ ยังเก็บไว้ให้ถูกต้อง โดยมีคำอธิบายที่คนเข้าใจนำหน้า</li>
             <li>ข้อความเดิมที่อ่านยากหรือบังคับเกินไป ปรับให้ง่ายขึ้นได้ โดยความหมายของกฎและตัวเลขไม่เปลี่ยน</li>
             <li>เขียนให้อ่านแยกหัวข้อได้: หนึ่งหัวข้อจบเรื่องเดียว มี <code>id</code> ให้ลิงก์ถึง และขึ้นต้นด้วยข้อสรุปก่อนรายละเอียด</li>
-            <li>กฎเรื่องหนึ่งเขียนไว้ที่เดียว หน้าอื่นใส่ลิงก์แทนการคัดลอก แก้กฎเดิมก่อนเพิ่มกฎใหม่ ถ้าเพิ่มหัวข้อหลักใหม่ ให้เพิ่มแถวใน<a href="#read-map">แผนที่การอ่าน</a>ด้วย</li>
+            <li>กฎเรื่องหนึ่งเขียนไว้ที่เดียว หน้าอื่นใส่ลิงก์แทนการคัดลอก แก้กฎเดิมก่อนเพิ่มกฎใหม่ ถ้าเพิ่มหัวข้อหลักใหม่ ให้เพิ่มลิงก์ใน<a href="../index.html#topics">สารบัญตามงาน</a>ด้วย</li>
           </ul>
+        </article>
+
+        <article id="spec-driven">
+          <h3>พัฒนาตามสเปก (Spec-Driven Development)</h3>
+          <p>สเปกคือหัวข้อในคู่มือที่บอกว่าผู้ใช้ควรได้ผลอะไร อ้างด้วย <code>ไฟล์.html#หัวข้อ</code> ตั้งแต่กำหนดขอบเขตจนถึงตรวจรับงาน โปรเจกต์นี้ใช้ <code>$bc-spec-kit</code> ใน Codex โดยปรับ<a href="https://github.github.io/spec-kit/quickstart.html">ขั้นตอนของ GitHub Spec Kit</a> ให้ใช้คู่มือเดิมเป็นสเปกฉบับเดียว</p>
+          <ol>
+            <li><b>กำหนดขอบเขต</b> อ่าน<a href="#read-map">หัวข้อที่เกี่ยวข้อง</a> ระบุว่าใครทำอะไร เพื่ออะไร และส่วนไหนคงเดิม ถ้าเปลี่ยนพฤติกรรม ให้แก้<a href="#doc-style">หัวข้อที่กำหนดกฎนั้น</a>ก่อน ถ้าโค้ดทำผิดจากกฎที่ชัดอยู่แล้ว ให้คงกฎเดิมและเพิ่มกรณีทดสอบที่จับปัญหาได้</li>
+            <li><b>เขียนเกณฑ์ตรวจรับ</b> ระบุ “เริ่มจาก … เมื่อ … ผลที่คาด …” ให้เห็นสิ่งที่เปลี่ยนและสิ่งที่คงเดิมในแต่ละขั้น ลองทั้งกรณีปกติและกรณีที่ถึงหรือเกินขีดจำกัด หากข้อกำหนดขัดกันหรือขาดหลักฐาน ให้ทำตาม<a href="#ai-unclear">วิธีจัดการข้อที่ยังไม่ชัด</a></li>
+            <li><b>วางแผนและตรวจความครบถ้วน</b> แยกงานตามเกณฑ์ตรวจรับ ระบุไฟล์ที่เกี่ยวข้องและวิธีตรวจแต่ละข้อ ก่อนลงมือให้ดูว่ามีข้อไหนขัดกัน ยังไม่มีวิธีทดสอบ หรือมีงานเกินขอบเขต การตรวจว่าสเปกชัดเจนยังไม่ยืนยันว่าผลจริงถูกต้อง</li>
+            <li><b>ลงมือทีละเรื่อง</b> ใช้ตัวอย่างในคู่มือเขียนหรือปรับชุดทดสอบก่อน แล้วแก้เฉพาะส่วนที่เกี่ยวข้อง</li>
+            <li><b>ตรวจรับและส่งต่อ</b> รายงานหัวข้อ กรณีทดสอบ ผลที่คาด ผลจริง และหลักฐานที่ตรวจซ้ำได้ แยกผลตรวจคู่มือและ<a href="#test-steps">โปรแกรมบัญชี</a>ออกจากกัน ส่วนที่<a href="#no-guess">ยังไม่ได้ตรวจ</a>ให้บอกว่าขาดอะไร</li>
+          </ol>
+          <p><b>ลองตรวจโดยไม่แก้ไฟล์</b> พิมพ์ <code>$bc-spec-kit analyze flow/po.html#partial-example</code> ในแชตของโปรเจกต์ เพื่อเทียบ<a href="../flow/po.html#partial-example">กรณีรับและยกเลิกบางส่วน</a>กับแผนและชุดทดสอบที่มีอยู่</p>
+          <p><b>ตัวอย่างที่ตรวจซ้ำได้</b> ดูยอดก่อนและหลังตั้งหนี้แต่ละครั้ง แล้วรัน <code>python -B -X utf8 check_docs.py</code> เพื่อตรวจยอดค้างรับและสต็อกในตารางทีละขั้น</p>
         </article>
 
         <article id="ai-unclear">
           <h3>วิธีทำงานของ AI เมื่อข้อกำหนดไม่ชัดเจน</h3>
           <ul>
-            <li>คู่มือชุดนี้คือแหล่งอ้างอิงหลัก ก่อนเขียนโปรแกรมให้อ่านหัวข้อที่เกี่ยวข้องจากไฟล์ปัจจุบัน โดยเลือกจาก<a href="#read-map">แผนที่การอ่าน</a></li>
+            <li>คู่มือชุดนี้คือแหล่งอ้างอิงหลัก ก่อนเขียนโปรแกรมให้อ่านหัวข้อที่เกี่ยวข้องจากไฟล์ปัจจุบัน ตาม<a href="#read-map">วิธีอ่านคู่มือ</a></li>
             <li>ถ้าคู่มือขาดหรือขัดกัน ห้ามเดา และห้ามแก้คู่มือจากโปรเจกต์โปรแกรม ไม่ต้องให้เจ้าของเลือกกฎในแชต ให้เตรียม Prompt (ข้อความคำสั่งพร้อมใช้) สำหรับปรับคู่มือมาเลย</li>
             <li>Prompt เขียนเป็นภาษาไทย ให้ลุงจืดนำไปใช้ในโปรเจกต์เอกสารได้ทันที โดยมีครบ:
               <ul>
@@ -263,7 +254,7 @@
             <li>เพิ่มหนี้ซื้อ (<code>14</code>), ส่งคืนผู้ขาย (<code>16</code>) และส่งคืนจากการรับสินค้า (<code>311</code>) ถ้าเป็นการปรับมูลค่าอย่างเดียว (<code>inquiry_type IN (1, 3)</code>) ไม่นับจำนวน (<code>qty = 0</code>)</li>
             <li>เพิ่มหนี้ซื้อจากใบตั้งหนี้ (<code>316</code>) เพิ่มทุนสินค้าทุกใบ แต่ไม่นับจำนวน (<code>qty = 0</code>) ส่วนวิธีมาตรฐานลงผลต่างราคาซื้อแทน ดู<a href="../costing/itemcalcaveragecost.html#gl-rule-316">กฎและคู่บัญชี</a></li>
             <li>เพิ่มหนี้ขาย (<code>46</code>) เมื่อ <code>inquiry_type &lt;&gt; 0</code> และรับคืน/ลดหนี้ขาย (<code>48</code>) เมื่อ <code>inquiry_type &gt; 1</code> ไม่กระทบสต็อก และไม่นำไปคิดต้นทุน</li>
-            <li>โอนคลังคู่เดียวกัน คิดฝั่งโอนออก (<code>72</code>) ก่อนฝั่งโอนเข้า (<code>70</code>) เสมอ</li>
+            <li>โอนคลังคู่เดียวกัน คิดฝั่งโอนออก (<code>72</code>) ก่อนฝั่งโอนเข้า (<code>70</code>) เสมอ ถ้ามีหลายคู่ที่เวลาเดียวกัน ดู<a href="../costing/itemcalcindex.html#transfer-pairs">ลำดับระหว่างคู่</a></li>
           </ul>
         </article>
 
@@ -303,7 +294,7 @@
               <ul>
                 <li>ตัวตั้ง (<code>stand_value &gt; 0</code>) และตัวหาร (<code>divide_value &gt; 0</code>) ของหน่วยนับต้องมากกว่าศูนย์ทั้งคู่</li>
                 <li>ช่องที่ว่าง (<code>NULL</code>) ให้นับเป็นศูนย์ด้วย <code>COALESCE(..., 0)</code></li>
-                <li>ห้ามแก้ ยกเลิก หรือคืนสถานะเอกสารในงวดที่ล็อกแล้ว (<code>doc_date &lt;= lock_date</code>) โดยเทียบด้วย<a href="#date-time">วันที่ของสาขา</a> การยกเลิกและคืนสถานะต้องตรวจงวดของวันที่ยกเลิกด้วย ถ้าเปิดอยู่ทั้งสองงวด <a href="../accounting/periodclose.html#cancel-date-rules">ยกเลิกข้ามเดือนได้</a> ถ้าจำเป็นต้องแก้งวดที่ล็อก ผู้มีสิทธิ์<a href="../accounting/periodclose.html#unlock-period">ปลดล็อกก่อน</a></li>
+                <li>ห้ามแก้ อนุมัติ ยกเลิกอนุมัติ ยกเลิก หรือคืนสถานะเอกสารในงวดที่ล็อกแล้ว (<code>doc_date &lt;= lock_date</code>) โดยเทียบด้วย<a href="#date-time">วันที่ของสาขา</a> การยกเลิกและคืนสถานะต้องตรวจงวดของวันที่ยกเลิกด้วย ถ้าเปิดอยู่ทั้งสองงวด <a href="../accounting/periodclose.html#cancel-date-rules">ยกเลิกข้ามเดือนได้</a> ถ้าจำเป็นต้องแก้งวดที่ล็อก ผู้มีสิทธิ์<a href="../accounting/periodclose.html#unlock-period">ปลดล็อกก่อน</a></li>
                 <li>เมื่อคำนวณใหม่ ให้เริ่มจากยอดที่เก็บไว้ตอนปิดงวด (<code>ic_period_snapshot</code>) และคิดเฉพาะเอกสารที่ <code>doc_date &gt; lock_date</code> รวม<a href="../accounting/periodclose.html#cancel-effective">ผลกลับของใบที่ยกเลิกหลังวันล็อก</a></li>
                 <li>เปลี่ยนสถานะหัวเอกสารและรายการพร้อมกันในชุดคำสั่งเดียว (ทรานแซกชัน) โดยใช้เลขเอกสาร (<code>doc_no</code>) คู่กับ <code>trans_flag</code> เสมอ</li>
               </ul>

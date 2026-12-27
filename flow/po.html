@@ -43,6 +43,9 @@
     .notice { background: var(--warn-bg); border-left: 4px solid var(--warn-border); color: var(--warn-text);
       border-radius: 5px; padding: 10px 14px; }
     .reports { margin: 12px 0; padding: 0; list-style: none; }
+    #partial-example { margin-block: 14px; }
+    #partial-example table { font-size: .94em; margin-block: 12px; }
+    #partial-example th.num, #partial-example code { white-space: nowrap; }
     .reports li { padding: 9px 0; border-top: 1px solid var(--border); }
     .reports li:last-child { padding-bottom: 0; }
     details { padding: 10px 16px; }
@@ -64,6 +67,8 @@
       .steps, .routes { display: grid; grid-template-columns: 1fr; }
       .steps a::after { content: "↓" !important; margin-left: auto; }
       article { padding: 14px; }
+      #partial-example { padding-inline: 8px; }
+      #partial-example :is(th, td) { padding-inline: 3px; }
       h2 { font-size: 1.3em; }
     }
     @media print {
@@ -100,7 +105,6 @@
     </div>
     <h1>ขั้นตอนการจัดซื้อ</h1>
     <p>รุ่น Standard ให้เริ่มที่ <a href="#po">ขั้นที่ 2 ใบสั่งซื้อ (3003)</a> ส่วน Professional และ Enterprise เริ่มจากใบเสนอซื้อ (PR) ได้ เมื่อออกใบสั่งซื้อ (PO) แล้ว เลือกวิธีรับสินค้าตามเวลาที่ได้รับบิลจากผู้จำหน่าย</p>
-    <p><a href="../flow-motion/#purchase">ดูขั้นตอนนี้เป็นภาพเคลื่อนไหว</a> กดเดินหน้าทีละขั้น แล้วดูยอดที่เปลี่ยนได้ในจอเดียว</p>
     <nav class="steps" aria-label="ไปยังขั้นตอน">
       <a href="#pr"><span>1</span>ขอซื้อ</a>
       <a href="#po"><span>2</span>สั่งซื้อ</a>
@@ -287,7 +291,23 @@
           <li><b>ลงบิลซื้อแล้วหรือยัง</b><br>กรณี 3011 ดู 3049 รายงานการซื้อสินค้า/ตั้งหนี้ กรณีแยกรับและตั้งหนี้ ให้เทียบ 3052 รายงานรับสินค้า กับ 3054 รายงานตั้งหนี้จากการรับสินค้า</li>
         </ul>
         <p><b>ตัวอย่างรับครบ</b> เมื่อออก PO จำนวน 10 หน่วย แล้วดึงไปรับผ่าน 3011 ครบ 10 หน่วย ยอดค้างรับจะเหลือ 0 หน่วย PO ใบนี้จึงไม่ปรากฏให้ดึงซ้ำใน 3011 แต่ยังติดตามได้จากรายงานสถานะใบสั่งซื้อ</p>
-        <p><b>ตัวอย่างรับและยกเลิกบางส่วน</b> สั่ง 10 หน่วย รับ 4 หน่วย เหลือค้างรับ 6 หน่วย จากนั้นยกเลิก 2 หน่วยในบรรทัดเดิม เหลือ <code>10 − 4 − 2 = 4</code> หน่วย ใบนี้มีใบรับแล้ว จึงยกเลิกทั้งใบไม่ได้ ยกเลิกได้เฉพาะยอดที่ยังค้างรับ เมื่อปิดรับเกิน ให้รับเพิ่มได้ไม่เกิน 4 หน่วย ตั้งหนี้จากใบรับเดิมแล้วค้างรับยังเท่าเดิม</p>
+        <article id="partial-example">
+          <h3>ตัวอย่างรับและยกเลิกบางส่วน</h3>
+          <p>เริ่มจากยอดค้างรับและสต็อกเป็นศูนย์ ปิดการรับเกินใบสั่งซื้อ แล้วทำรายการกับสินค้าในบรรทัดเดิม สองช่องท้ายแสดงยอดหลังทำแต่ละรายการ หน่วยนับเดียวกันทุกแถว</p>
+          <table aria-label="ยอดหลังทำแต่ละรายการ หน่วยนับเดียวกันทุกแถว">
+            <thead><tr><th scope="col">รายการ</th><th scope="col" class="num">จำนวน</th><th scope="col" class="num">ค้างรับ</th><th scope="col" class="num">ในคลัง</th></tr></thead>
+            <tbody>
+              <tr data-step="po"><td>สั่งซื้อ</td><td class="num">10</td><td class="num">10</td><td class="num">0</td></tr>
+              <tr data-step="receive"><td>รับครั้งแรก</td><td class="num">4</td><td class="num">6</td><td class="num">4</td></tr>
+              <tr data-step="cancel"><td>ยกเลิกบางส่วน</td><td class="num">2</td><td class="num">4</td><td class="num">4</td></tr>
+              <tr data-step="bill"><td>ตั้งหนี้จากใบรับแรก</td><td class="num">4</td><td class="num">4</td><td class="num">4</td></tr>
+              <tr data-step="receive2"><td>รับครั้งที่สอง</td><td class="num">4</td><td class="num">0</td><td class="num">8</td></tr>
+              <tr data-step="bill2"><td>ตั้งหนี้จากใบรับที่สอง</td><td class="num">4</td><td class="num">0</td><td class="num">8</td></tr>
+            </tbody>
+          </table>
+          <p>หลังรับครั้งแรก <a href="#order-cancel">ยกเลิกทั้งใบไม่ได้</a> เพราะมีใบรับแล้ว เมื่อหักส่วนที่ยกเลิกออกจากยอดค้างรับ จะรับเพิ่มได้ไม่เกิน <code>10 − 4 − 2 = 4</code> หน่วย สังเกตว่า<a href="#partial">การตั้งหนี้จากใบรับ</a>ทั้งสองครั้งไม่เปลี่ยนยอดค้างรับหรือจำนวนในคลัง</p>
+          <p>เทียบยอดหลังแต่ละรายการกับ<a href="#check">รายงานที่ใช้ตรวจ</a></p>
+        </article>
         <article>
           <h3 id="find-source">ค้นหาเอกสารต้นทางไม่เจอ ต้องตรวจอะไรบ้าง</h3>
           <ul>

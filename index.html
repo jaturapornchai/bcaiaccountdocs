@@ -6,43 +6,45 @@
   <title>คู่มือแยกตามระบบ | BC Ai Account</title>
   <script src="assets/theme.js"></script>
   <link rel="stylesheet" href="assets/global.css" />
+  <link rel="stylesheet" href="assets/home.css" />
 </head>
 <body class="docs-home">
-  <header>
-    <h1>คู่มือ BC Ai Account</h1>
-    <p>เลือกอ่านตามระบบ หรือค้นตัวอย่างจากทั้ง 6 วิธีคำนวณต้นทุนของ BC</p>
-  </header>
-  <section id="motion" aria-labelledby="motion-title">
-    <h2 id="motion-title">ดูเป็นภาพเคลื่อนไหว</h2>
-    <a class="guide-link" href="flow-motion/#purchase">งานซื้อ <span>5 แบบ · ขอซื้อถึงจ่ายเงิน</span></a>
-    <a class="guide-link" href="flow-motion/#sales">งานขาย <span>5 แบบ · เสนอราคาถึงรับเงิน</span></a>
-    <a class="guide-link" href="flow-motion/#cost">คำนวณต้นทุน <span>6 วิธี · คิดให้ดูทีละบรรทัด</span></a>
-  </section>
-  <section id="rules" aria-labelledby="rules-title">
-    <h2 id="rules-title">กฎสำหรับ AI และนักพัฒนา</h2>
-    <a class="guide-link" href="overview/rules.html#read-map">แผนที่การอ่านสำหรับ AI <span>เปิดเฉพาะหัวข้อที่ใช้</span></a>
-    <a class="guide-link" href="overview/rules.html#ai-rules">กฎมาตรฐานเอกสารและข้อมูลกลาง <span>แหล่งอ้างอิงหลัก · รหัส · ฟิลด์ · การลงบัญชี · ตรวจรับ</span></a>
-    <a class="guide-link" href="overview/rules.html#testing">ขั้นตอนการทดสอบโปรแกรม <span>8 วิธี · ตรวจทีละขั้น</span></a>
-    <a class="guide-link" href="overview/rules.html#ux-ui">กฎการออกแบบ UX/UI <span>หน้าจอ · ตาราง · รายงาน</span></a>
-  </section>
+  <div class="home-hero">
+    <header>
+      <h1>คู่มือ <span>BC Ai Account</span></h1>
+      <h2 class="home-spec"><a lang="en" href="overview/rules.html#spec-driven">Spec-driven development</a></h2>
+      <p>กำหนดผลที่ต้องการในคู่มือก่อนพัฒนา แล้วใช้เป็นเกณฑ์ตรวจรับงาน</p>
+      <p>เลือกอ่านตามระบบ หรือค้นตัวอย่างจากทั้ง 6 วิธีคำนวณต้นทุนของ BC</p>
+      <div class="home-start">
+        <a class="home-find" href="costing/itemcalcusecases.html">ค้นตัวอย่างต้นทุน</a>
+        <a href="#topics">สารบัญตามงาน</a>
+      </div>
+    </header>
+    <section id="quick-guides" aria-labelledby="quick-guides-title">
+      <h2 id="quick-guides-title">เปิดคู่มือตามงาน</h2>
+      <img src="assets/home-scene.svg" width="888" height="488" alt="สินค้าออกจากโรงงานผู้ขาย เข้าเก็บในคลัง แล้วส่งต่อไปที่ร้านค้า" />
+      <a class="guide-link" href="flow/po.html">งานซื้อ <span>ขอซื้อถึงจ่ายเงิน</span></a>
+      <a class="guide-link" href="costing/itemcalcindex.html">คำนวณต้นทุน <span>กฎและตัวอย่างทั้ง 6 วิธี</span></a>
+      <a class="guide-link" href="flow/so.html">งานขาย <span>เสนอราคาถึงรับเงิน</span></a>
+    </section>
+  </div>
   <main aria-label="คู่มือแยกตามระบบ">
     <section id="costing">
       <h2>ต้นทุนสินค้า</h2>
-      <a class="guide-link" href="costing/itemcalcindex.html">มาตรฐานกลางสต็อกและวิธีคำนวณต้นทุนทั้ง 6 ของ BC</a>
-      <a class="guide-link" href="accounting/branch-accounting.html">คำนวณต้นทุนรวมทุกคลังและแยกคลัง <span>เทียบบิลเดียวกัน</span></a>
-      <a class="guide-link guide-search" href="costing/itemcalcusecases.html">ค้นตัวอย่างตามสินค้า วิธีต้นทุน และคลัง <span>223 ตัวอย่าง</span></a>
-      <h3>คู่มือแต่ละวิธี</h3>
-      <a class="guide-link" href="costing/itemcalcaveragecost.html">ต้นทุนเฉลี่ยเคลื่อนไหว <span>33 ตัวอย่าง</span></a>
-      <a class="guide-link" href="costing/itemcalcfifo.html">เข้าก่อน ออกก่อน (FIFO) <span>33 ตัวอย่าง</span></a>
-      <a class="guide-link" href="costing/itemcalccustomlotnumber.html">เลือกล็อตเอง (LOT) <span>40 ตัวอย่าง</span></a>
-      <a class="guide-link" href="costing/itemcalcfefo.html">หมดอายุก่อน ออกก่อน (FEFO) <span>38 ตัวอย่าง</span></a>
-      <a class="guide-link" href="costing/itemcalcserial.html">ระบุรายชิ้น (Serial) <span>40 ตัวอย่าง</span></a>
-      <a class="guide-link" href="costing/itemcalcstandardcost.html">ต้นทุนมาตรฐานและผลต่างราคา <span>39 ตัวอย่าง</span></a>
-    </section>
-    <section id="overview">
-      <h2>ภาพรวมระบบ</h2>
-      <a class="guide-link" href="overview/global.html">เป้าหมายและขอบเขตการใช้งาน</a>
-      <a class="guide-link" href="#trans-flags">ตารางรหัสเอกสาร trans_flag มาตรฐาน <span>คลัง ขาย เจ้าหนี้ ลูกหนี้ เงินสด ธนาคาร</span></a>
+      <div class="cost-start">
+        <a class="guide-link" href="costing/itemcalcindex.html">มาตรฐานกลางสต็อกและวิธีคำนวณต้นทุนทั้ง 6 ของ BC</a>
+        <a class="guide-link" href="accounting/branch-accounting.html">คำนวณต้นทุนรวมทุกคลังและแยกคลัง <span>เทียบบิลเดียวกัน</span></a>
+      </div>
+      <div class="cost-methods">
+        <h3>คู่มือแต่ละวิธี</h3>
+        <a class="guide-link" style="--pic:0" href="costing/itemcalcaveragecost.html">ต้นทุนเฉลี่ยเคลื่อนไหว <span>33 ตัวอย่าง</span></a>
+        <a class="guide-link" style="--pic:1" href="costing/itemcalcfifo.html">เข้าก่อน ออกก่อน (FIFO) <span>33 ตัวอย่าง</span></a>
+        <a class="guide-link" style="--pic:2" href="costing/itemcalccustomlotnumber.html">เลือกล็อตเอง (LOT) <span>40 ตัวอย่าง</span></a>
+        <a class="guide-link" style="--pic:3" href="costing/itemcalcfefo.html">หมดอายุก่อน ออกก่อน (FEFO) <span>38 ตัวอย่าง</span></a>
+        <a class="guide-link" style="--pic:4" href="costing/itemcalcserial.html">ระบุรายชิ้น (Serial) <span>40 ตัวอย่าง</span></a>
+        <a class="guide-link" style="--pic:5" href="costing/itemcalcstandardcost.html">ต้นทุนมาตรฐานและผลต่างราคา <span>39 ตัวอย่าง</span></a>
+        <a class="guide-link guide-search" href="costing/itemcalcusecases.html">ค้นตัวอย่างตามสินค้า วิธีต้นทุน และคลัง <span>223 ตัวอย่าง</span></a>
+      </div>
     </section>
     <section id="inventory">
       <h2>สินค้าและสต็อก</h2>
@@ -63,6 +65,45 @@
       <a class="guide-link" href="accounting/branch-accounting.html#branch">ลงบัญชีสาขาเมื่อใช้คลังร่วมกัน <span>ตัวอย่างเดบิตและเครดิต</span></a>
       <a class="guide-link" href="accounting/periodclose.html">ประมวลผล GL และปิดบัญชี <span>สร้างรายการบัญชี → รอตรวจ → ผ่านรายการ → ปิดงวดและสิ้นปี</span></a>
       <a class="guide-link" href="costing/itemcalcaveragecost.html#gl-ex12-walkthrough">ตัวอย่างลงบัญชีรายเอกสารข้ามปี</a>
+    </section>
+    <section id="overview">
+      <h2>ภาพรวมระบบ</h2>
+      <a class="guide-link" href="overview/global.html">เป้าหมายและขอบเขตการใช้งาน</a>
+      <a class="guide-link" href="#trans-flags">ตารางรหัสเอกสาร trans_flag มาตรฐาน <span>คลัง ขาย เจ้าหนี้ ลูกหนี้ เงินสด ธนาคาร</span></a>
+    </section>
+    <section id="rules" aria-labelledby="rules-title">
+      <h2 id="rules-title">กฎสำหรับ AI และนักพัฒนา</h2>
+      <a class="guide-link" href="overview/rules.html#read-map">วิธีอ่านคู่มือสำหรับ AI <span>เปิดเฉพาะหัวข้อที่ใช้</span></a>
+      <a class="guide-link" href="overview/rules.html#ai-rules">กฎมาตรฐานเอกสารและข้อมูลกลาง <span>แหล่งอ้างอิงหลัก · รหัส · ฟิลด์ · การลงบัญชี · ตรวจรับ</span></a>
+      <a class="guide-link" href="overview/rules.html#testing">ขั้นตอนการทดสอบโปรแกรม <span>8 วิธี · ตรวจทีละขั้น</span></a>
+      <a class="guide-link" href="overview/rules.html#ux-ui">กฎการออกแบบ UX/UI <span>หน้าจอ · ตาราง · รายงาน</span></a>
+    </section>
+    <section id="topics" aria-labelledby="topics-title">
+      <h2 id="topics-title">สารบัญตามงาน</h2>
+      <div class="topic"><h3>รหัสเอกสารและเมนู</h3><p><a href="#trans-flags">ตารางรหัสเอกสาร</a> · <a href="inventory/stock-balances.html#flags">รหัสที่มีผลต่อสต็อก</a> ถ้ารู้รหัสเมนูงานซื้อ ขาย หรือคลัง เปิดหัวข้อ <code>#menu-</code> ตามด้วยรหัสได้เลย เช่น <a href="flow/inventory.html#menu-2040"><code>#menu-2040</code></a> โอนสินค้า หรือ <a href="flow/so.html#menu-4013"><code>#menu-4013</code></a> ขายสินค้า</p></div>
+      <div class="topic"><h3>รหัส ชื่อช่องข้อมูล เงิน และผลต่างทางบัญชี</h3><p><a href="overview/rules.html#codes">รหัส</a> · <a href="overview/rules.html#cost-types">วิธีต้นทุนและสินค้าที่นับสต็อก</a> · <a href="overview/rules.html#fields">ช่องข้อมูล</a> · <a href="overview/rules.html#money">เงินและการปัดเศษ</a></p></div>
+      <div class="topic"><h3>วันที่ เวลา และเขตเวลาของสาขา</h3><p><a href="overview/rules.html#date-time">เก็บเป็น UTC+0 แสดงตามเวลาของสาขา</a></p></div>
+      <div class="topic"><h3>งานซื้อ</h3><p><a href="flow/po.html#pr">ขอซื้อ</a> · <a href="flow/po.html#po">สั่งซื้อ</a> · <a href="flow/po.html#receive">รับสินค้าและตั้งหนี้</a> · <a href="flow/po.html#receipt-price-diff">ราคาในบิลไม่ตรงกับใบรับ</a> · <a href="flow/po.html#pay">ชำระเงิน</a> · <a href="flow/po.html#check">ตรวจผลหลังบันทึก</a> · <a href="flow/po.html#partial-example">ตัวอย่างรับและยกเลิกบางส่วน</a> · <a href="flow/po.html#return-or-cancel">ส่งคืน ปรับยอด ยกเลิก</a></p></div>
+      <div class="topic"><h3>งานขาย</h3><p><a href="flow/so.html#sq">เสนอราคา</a> · <a href="flow/so.html#so">สั่งขาย</a> · <a href="flow/so.html#sale">ขายและเปิดบิล</a> · <a href="flow/so.html#pos-full-invoice">ใบกำกับเต็มรูปแทนบิลหน้าร้าน</a> · <a href="flow/so.html#pos-backoffice-cancel">ยกเลิกบิลหน้าร้าน</a> · <a href="flow/so.html#collect">รับชำระ</a> · <a href="flow/so.html#special">มัดจำ รับคืน เพิ่มหนี้ ยกเลิก</a> · <a href="flow/so.html#money-status">เช็ค คาดการณ์เงินสด วงเงินเครดิต ค่าคอมมิชชั่น</a></p></div>
+      <div class="topic"><h3>งานคลัง</h3><p><a href="flow/inventory.html#fg">รับสินค้าสำเร็จรูป</a> · <a href="flow/inventory.html#issue">เบิกและรับคืน</a> · <a href="flow/inventory.html#over-request">จำนวนเกินใบที่อ้างถึง</a> · <a href="flow/inventory.html#transfer">โอน</a> · <a href="flow/inventory.html#adjust">ปรับปรุงสต็อก</a> · <a href="flow/inventory.html#stock-count">ตรวจนับ</a> · <a href="flow/inventory.html#cancel">ยกเลิก</a></p></div>
+      <div class="topic"><h3>ยอดสต็อก</h3><p><a href="inventory/stock-balances.html#stock">คงเหลือและมูลค่า</a> · <a href="inventory/stock-balances.html#outstanding">ค้างรับ ค้างจอง ค้างส่ง</a> · <a href="inventory/stock-balances.html#availability">ยอดขายได้และจุดสั่งซื้อ</a> · <a href="inventory/stock-balances.html#opening">ยอดยกมา</a> · <a href="inventory/stock-balances.html#flow-check-fields">ช่องสถานะที่คำสั่งตรวจ Flow ปรับ</a></p></div>
+      <div class="topic"><h3>สินค้าและหน่วยนับ</h3><p><a href="inventory/stock.html#item-kinds">ประเภทสินค้า</a> · <a href="inventory/stock.html#consignment">สินค้าฝากขาย</a> · <a href="inventory/stock.html#examples">หลายหน่วยนับ</a> · <a href="inventory/stock.html#parallel-unit">หน่วยนับขนาน</a> · <a href="inventory/stock.html#unit-cost">หน่วยต้นทุน</a> · <a href="inventory/stock.html#stock-cases">รายการซื้อขายที่ควรทดสอบ</a></p></div>
+      <div class="topic"><h3>คำนวณต้นทุน</h3><p><a href="costing/itemcalcindex.html#stock-rules">กฎกลางทั้ง 6 วิธี</a> · <a href="costing/itemcalcindex.html#base-rules">กฎพื้นฐานที่ใช้คู่กัน</a> · <a href="costing/itemcalcindex.html#unit-zero">ยอดศูนย์ ติดลบ ขายก่อนซื้อ</a> · <a href="costing/itemcalcindex.html#doc-rules">กฎตามประเภทเอกสาร</a> · <a href="costing/itemcalcindex.html#gl-rules">กฎลงบัญชีของต้นทุน</a> · <a href="costing/itemcalcindex.html#tables">ตารางและช่องข้อมูล</a> · <a href="costing/itemcalcusecases.html">ค้นตัวอย่าง 223 กรณี</a> · <a href="costing/itemcalcindex.html#catalog">เลือกตัวอย่างของแต่ละวิธี</a></p></div>
+      <div class="topic"><h3>สูตรของแต่ละวิธีต้นทุน</h3><p><a href="costing/itemcalcaveragecost.html#formula">เฉลี่ยเคลื่อนไหว</a> · <a href="costing/itemcalcfifo.html#formula">FIFO</a> · <a href="costing/itemcalccustomlotnumber.html#formula">LOT</a> · <a href="costing/itemcalcfefo.html#formula">FEFO</a> · <a href="costing/itemcalcserial.html#formula">Serial</a> · <a href="costing/itemcalcstandardcost.html#formula">ทุนมาตรฐาน</a></p></div>
+      <div class="topic"><h3>ต้นทุนกรณีเฉพาะ</h3><p><a href="costing/itemcalcindex.html#transfer-pairs">ใบโอนหลายคู่</a> · <a href="costing/itemcalcindex.html#return-locked-sale">รับคืนจากใบขายที่ล็อกทุน</a> · <a href="costing/itemcalcindex.html#lock-sale-split">ล็อกทุนที่ตัดหลายชั้น</a> · <a href="costing/itemcalcindex.html#locked-shortage">ส่วนขาดค้างจากงวดที่ล็อก</a> · <a href="costing/itemcalcindex.html#option-defaults">ตัวเลือกและค่าเริ่มต้น</a></p></div>
+      <div class="topic"><h3>เอกสารลงบัญชีอย่างไร</h3><p><a href="costing/itemcalcaveragecost.html#gl-rule-PU">ซื้อ</a> · <a href="costing/itemcalcaveragecost.html#gl-rule-PI">รับสินค้า</a> · <a href="costing/itemcalcaveragecost.html#gl-rule-PA">เพิ่มหนี้ซื้อ</a> · <a href="costing/itemcalcaveragecost.html#gl-rule-PT">ส่งคืนผู้ขาย</a> · <a href="costing/itemcalcaveragecost.html#gl-rule-PIA">ส่งคืนจากการรับ</a> · <a href="costing/itemcalcaveragecost.html#gl-rule-315">ตั้งหนี้จากการรับ</a> · <a href="costing/itemcalcaveragecost.html#gl-rule-317">ลดหนี้จากใบตั้งหนี้</a> · <a href="costing/itemcalcaveragecost.html#gl-rule-316">เพิ่มหนี้จากใบตั้งหนี้</a> · <a href="costing/itemcalcaveragecost.html#gl-rule-SI">ขาย</a> · <a href="costing/itemcalcaveragecost.html#gl-rule-SA">เพิ่มหนี้ขาย</a> · <a href="costing/itemcalcaveragecost.html#gl-rule-ST">รับคืนขาย</a> · <a href="costing/itemcalcaveragecost.html#gl-rule-IO">เบิก</a> · <a href="costing/itemcalcaveragecost.html#gl-rule-IR">รับคืนเบิก</a> · <a href="costing/itemcalcaveragecost.html#gl-rule-IF">รับสินค้าสำเร็จรูป</a> · <a href="costing/itemcalcaveragecost.html#gl-rule-IA">ปรับเพิ่ม</a> · <a href="costing/itemcalcaveragecost.html#gl-rule-IS">ปรับลด</a> · <a href="costing/itemcalcaveragecost.html#gl-rule-IM">โอนคลัง</a> · <a href="costing/itemcalcaveragecost.html#gl-rule-SB">ยอดยกมา</a> · <a href="costing/itemcalcaveragecost.html#gl-rule-standard">ทุนมาตรฐาน (ต่างจากวิธีอื่น)</a></p></div>
+      <div class="topic"><h3>ปิดงวด ล็อกงวด และสิ้นปี</h3><p><a href="accounting/periodclose.html#rules">กฎปิดงวด</a> · <a href="accounting/periodclose.html#steps-flow">7 ขั้นตอน</a> · <a href="accounting/periodclose.html#screens-spec">หน้าที่ของ 6 หน้าจอ</a> · <a href="accounting/periodclose.html#gl-processing">จากเอกสารถึงแยกประเภท</a> · <a href="accounting/periodclose.html#adjustments">ปรับปรุงสิ้นงวดและกลับรายการ</a> · <a href="accounting/periodclose.html#cogs-close">ปิดต้นทุนขาย</a> · <a href="accounting/periodclose.html#cogs-by-branch">ปิดต้นทุนขายแยกสาขา</a> · <a href="accounting/periodclose.html#snapshot-rows">ภาพยอดตอนล็อกงวด</a> · <a href="accounting/periodclose.html#cutoff-diff">ปรับผลต่างงวดเก่า</a> · <a href="accounting/periodclose.html#year-end-close">ปิดบัญชีสิ้นปี</a> · <a href="accounting/periodclose.html#year-end-reclose">แก้รายการหลังปิดสิ้นปี</a></p></div>
+      <div class="topic"><h3>ยกเลิกและคืนสถานะ</h3><p><a href="accounting/periodclose.html#cancel-date-rules">กฎทั้งหมด</a> · <a href="accounting/periodclose.html#cancel-effective">วันที่ยกเลิกและวันมีผล</a> · <a href="accounting/periodclose.html#cancel-checks">ตรวจก่อนยกเลิกหรือคืนสถานะ</a> · <a href="accounting/periodclose.html#cancel-effects">ผลเมื่อยกเลิกคนละวัน</a> · <a href="accounting/periodclose.html#cancel-value-diff">ผลต่างมูลค่า</a> · <a href="accounting/periodclose.html#cancel-restore">ขั้นตอนคืนสถานะ</a> · <a href="accounting/periodclose.html#cancel-reports">รายงานแสดงใบที่ยกเลิกอย่างไร</a> · <a href="accounting/periodclose.html#locked-ref-status">ใบในงวดล็อกที่ถูกอ้างถึง</a></p></div>
+      <div class="topic"><h3>ภาษี</h3><p><a href="accounting/periodclose.html#closed-tax-month">เดือนภาษีของงวด</a> · <a href="accounting/periodclose.html#cancel-tax">ยกเลิกเอกสารภาษี</a> · <a href="accounting/periodclose.html#cancel-credit-note">ใบลดหนี้เมื่อยกเลิกข้ามเดือน</a> · <a href="accounting/periodclose.html#pp36-input-vat">ภ.พ.36 เป็นภาษีซื้อ</a> · <a href="accounting/periodclose.html#pos-late-vat">ภาษีขายของบิล POS ที่ส่งช้า</a> · <a href="accounting/other-tasks.html#foreign-service">บริการต่างประเทศ</a> · <a href="accounting/other-tasks.html#tax-files">ไฟล์ส่งสรรพากร</a> · <a href="accounting/other-tasks.html#car-limit">รถยนต์นั่ง</a> · <a href="accounting/other-tasks.html#blank-rate">ช่องอัตราที่ว่าง</a></p></div>
+      <div class="topic"><h3>บิล POS ที่ขายออฟไลน์</h3><p><a href="accounting/periodclose.html#pos-offline-rules">รับบิลเข้าระบบ</a> · <a href="accounting/periodclose.html#pos-late-post">บิลที่ส่งช้าเข้างวดที่ล็อกแล้ว</a></p></div>
+      <div class="topic"><h3>สาขา</h3><p><a href="accounting/branch-accounting.html#combined">คำนวณรวมทุกคลัง</a> · <a href="accounting/branch-accounting.html#separate">คำนวณแยกคลัง</a> · <a href="accounting/branch-accounting.html#branch">บัญชีสาขาเมื่อใช้คลังร่วมกัน</a> · <a href="accounting/branch-accounting.html#entries">ตัวอย่างลงสมุดรายวัน</a> · <a href="accounting/branch-accounting.html#branch-options">สำนักงานใหญ่แห่งเดียวหรือ 3 สาขา</a> · <a href="accounting/branch-accounting.html#check">ตรวจก่อนปิดงวด</a> · <a href="accounting/branch-accounting.html#branch-96">ฝึกลงบัญชี 96 กรณี</a></p></div>
+      <div class="topic"><h3>งบประมาณ</h3><p><a href="accounting/budget.html#budget-use">ยอดใช้งบและห้ามเกินงบ</a> · <a href="accounting/budget.html#budget-return">คืนงบประมาณ</a> · <a href="accounting/budget.html#budget-example">ตัวอย่างซื้อปีแรก คืนปีถัดไป</a> · <a href="accounting/budget.html#approval-level">ผู้อนุมัติตามวงเงิน</a></p></div>
+      <div class="topic"><h3>เงินกู้ เงินเดือน เช่าซื้อ ธนาคาร Marketplace</h3><p><a href="accounting/other-tasks.html#director-loan">เงินกู้กรรมการ</a> · <a href="accounting/other-tasks.html#hire-purchase">เช่าซื้อและจ่ายล่วงหน้า</a> · <a href="accounting/other-tasks.html#payroll">เงินเดือน</a> · <a href="accounting/other-tasks.html#marketplace">Marketplace</a> · <a href="accounting/other-tasks.html#bank-reconcile">กระทบยอดธนาคาร</a> · <a href="accounting/other-tasks.html#executive-calendar">ปฏิทินผู้บริหาร</a></p></div>
+      <div class="topic"><h3>หน้าจอและรายงาน</h3><p><a href="overview/rules.html#ux-ui">กฎหน้าจอ</a> · <a href="overview/global.html#languages">ภาษาที่รองรับ</a> · <a href="overview/rules.html#ux-report">รายงานและ PDF</a> · <a href="overview/rules.html#ux-accept">ตรวจรับหน้าจอ</a></p></div>
+      <div class="topic"><h3>กติกาธุรกิจและระบบ</h3><p><a href="overview/rules.html#business-guards">ส่วนลด POS เครดิต อนุมัติ</a> · <a href="accounting/budget.html#approval-level">ผู้อนุมัติตามวงเงิน</a> · <a href="overview/rules.html#rule-editions">สิทธิ์ของแต่ละรุ่น</a> · <a href="overview/rules.html#rule-database">ฐานข้อมูล</a> · <a href="overview/rules.html#system-log">Log</a> · <a href="overview/rules.html#backend">Backend</a> · <a href="overview/rules.html#command-key">กดบันทึกซ้ำ</a> · <a href="overview/rules.html#summary-rights">สิทธิ์ดูยอดรวม</a></p></div>
+      <div class="topic"><h3>พัฒนาและทดสอบ</h3><p><a href="overview/rules.html#spec-driven">พัฒนาตามสเปกด้วย BC Spec Kit</a> · <a href="overview/rules.html#read-map">วิธีอ่านคู่มือ</a> · <a href="overview/rules.html#test-steps">ลำดับทดสอบ</a> · <a href="overview/rules.html#test-evidence">หลักฐาน</a> · <a href="overview/rules.html#test-stop">จุดหยุด</a></p></div>
+      <div class="topic"><h3>ก่อนสรุปหรือตอบทุกครั้ง</h3><p><a href="overview/rules.html#no-guess">ห้ามเดา ต้องมีหลักฐานจากฐานข้อมูลหรือรายงาน</a></p></div>
+      <div class="topic"><h3>คู่มือไม่ชัด หรือไม่รู้จักคำ</h3><p><a href="overview/rules.html#ai-unclear">วิธีทำงานเมื่อไม่ชัดเจน</a> · <a href="overview/rules.html#terms">คำศัพท์</a></p></div>
     </section>
   </main>
   <section id="trans-flags" aria-labelledby="trans-flags-title">

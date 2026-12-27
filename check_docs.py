@@ -15,8 +15,7 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parent
-# flow-motion เป็นแอป Next.js ไม่ใช่หน้าคู่มือ มีชุดทดสอบของตัวเอง (npm test)
-SKIP_PARTS = {".git", ".github", "__pycache__", "node_modules", "flow-motion"}
+SKIP_PARTS = {".git", ".github", "__pycache__", "node_modules"}
 COST_FILES = [
     "itemcalcaveragecost.html",
     "itemcalcfifo.html",
@@ -78,7 +77,7 @@ def parse_money(cell_html):
 
 
 # ---------------------------------------------------------------------------
-# [7] Regression 7 กลุ่ม: ตรวจทั้งข้อความกฎและคำนวณตัวเลขในหน้าเอกสารซ้ำด้วย Decimal
+# [7] Regression: ตรวจทั้งข้อความกฎและคำนวณตัวเลขในหน้าเอกสารซ้ำด้วย Decimal
 # ---------------------------------------------------------------------------
 STOCK_DOC = "inventory/stock-balances.html"
 NEG_STOCK_PILLS = ("สต็อกติดลบ / โป๊ว / PL", "ล็อตติดลบ · ไม่ตัด LOT อื่น")
@@ -429,6 +428,40 @@ def check_booking_scope():
     return bad
 
 
+def check_partial_purchase():
+    """ตรวจยอดค้างรับและสต็อกจากตารางในคู่มือทีละขั้น"""
+    ref = "flow/po.html#partial-example"
+    page, anchor = ref.split("#")
+    example = element_by_id(read_doc(page), anchor)
+    rows = list(table_rows(example))
+    if len(rows) != 7 or rows[0] != ["รายการ", "จำนวน", "ค้างรับ", "ในคลัง"]:
+        return [f"{ref} ตารางขาดขั้นหรือหัวคอลัมน์ไม่ตรง"]
+    for row in rows[1:]:
+        if len(row) != 4 or not all(re.fullmatch(r"[0-9]+", cell) for cell in row[1:]):
+            return [f"{ref} อ่านจำนวนไม่ได้: {row}"]
+
+    order, first, cancel, bill, second, bill2 = (Decimal(row[1]) for row in rows[1:])
+    left = order - first - cancel
+    if min(first, cancel, left) <= 0 or (bill, second, bill2) != (first, left, second):
+        return [f"{ref} ตรวจจำนวนรับ ยกเลิก และตั้งหนี้แต่ละครั้ง: {rows[1:]}"]
+    formula = re.search(r"<code>(.*?)</code>", example, re.S)
+    if not formula or plain(formula.group(1)) != f"{order} - {first} - {cancel} = {left}":
+        return [f"{ref} สูตรค้างรับหลังยกเลิกไม่ตรงกับตาราง"]
+
+    expected = [
+        ("สั่งซื้อ", order, Decimal(0)),
+        ("รับครั้งแรก", order - first, first),
+        ("ยกเลิกบางส่วน", left, first),
+        ("ตั้งหนี้จากใบรับแรก", left, first),
+        ("รับครั้งที่สอง", Decimal(0), first + second),
+        ("ตั้งหนี้จากใบรับที่สอง", Decimal(0), first + second),
+    ]
+    for row, (name, pending, stock) in zip(rows[1:], expected):
+        if (row[0], Decimal(row[2]), Decimal(row[3])) != (name, pending, stock):
+            return [f"{ref} {name} ควรค้างรับ {pending} ในคลัง {stock} พบ {row}"]
+    return []
+
+
 REGRESSIONS = [
     ("FEFO วันหมดอายุว่าง", check_fefo_null_last),
     ("ปิดสถานะรายสินค้า", check_doc_success),
@@ -437,14 +470,37 @@ REGRESSIONS = [
     ("ตัวกรองติดลบ", check_negative_filter),
     ("ผังและยอดงานขาย", check_sales_flow),
     ("ขอบเขตสูตรจอง", check_booking_scope),
+    ("ยอดรับและยกเลิกบางส่วน", check_partial_purchase),
 ]
+
+
+def check_skill_links(id_sets):
+    """ตรวจทางเข้าจากกฎโปรเจกต์และลิงก์จาก Skill กลับมาหาคู่มือ"""
+    folder = ".agents/skills/bc-spec-kit"
+    skill = f"{folder}/SKILL.md"
+    ui = f"{folder}/agents/openai.yaml"
+    missing = [file for file in (skill, ui, "AGENTS.md") if not (ROOT / file).is_file()]
+    if missing:
+        return [f"ไม่พบ {file}" for file in missing]
+
+    text = read_doc(skill)
+    bad = []
+    if skill not in read_doc("AGENTS.md") or "$bc-spec-kit" not in read_doc(ui):
+        bad.append("ตรวจชื่อและที่อยู่ Skill ใน AGENTS.md และ agents/openai.yaml")
+    entry = "overview/rules.html#spec-driven"
+    if entry not in text or entry not in element_by_id(read_doc("index.html"), "topics"):
+        bad.append(f"ตรวจลิงก์จาก Skill และสารบัญไปยัง {entry}")
+    for page, anchor in sorted(set(re.findall(r"([\w/-]+\.html)#([\w-]+)", text))):
+        if anchor not in id_sets.get(page, set()):
+            bad.append(f"{skill} อ้างหัวข้อที่ไม่มี {page}#{anchor}")
+    return bad
 
 
 def main():
     fails = []
 
     # 1. Python syntax check (in-memory, no __pycache__)
-    for py_name in ("preview.py",):
+    for py_name in ("preview.py", "read_docs.py"):
         py_path = ROOT / py_name
         if py_path.exists():
             try:
@@ -658,11 +714,15 @@ def main():
         fails.append(f"Mixed bool/int options: {mixed_opts}")
     print(f"[6] Option bool/int consistency: {'PASS' if not mixed_opts else f'FAIL {mixed_opts}'}")
 
-    # 7. Regression 7 กลุ่ม
+    # 7. Regression
     for no, (name, check) in enumerate(REGRESSIONS, 1):
         found = check()
         fails.extend(f"7.{no} {name}: {x}" for x in found)
         print(f"[7.{no}] {name}: {'PASS' if not found else f'FAIL ({len(found)})'}")
+
+    skill_errors = check_skill_links(id_sets)
+    fails.extend(skill_errors)
+    print(f"[8] BC Spec Kit links: {'PASS' if not skill_errors else 'FAIL'}")
 
     if fails:
         print("\nFAIL:")

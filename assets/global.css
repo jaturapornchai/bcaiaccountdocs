@@ -1508,7 +1508,7 @@ tr.row-trf.gl-row-expanded td:first-child {
 }
 
 
-/* สารบัญตามระบบและทางกลับจากหน้าคู่มือ */
+/* ทางกลับจากหน้าคู่มือ (หน้าแรกอยู่ใน home.css) */
 .docs-path {
   display: flex;
   flex-wrap: wrap;
@@ -1519,42 +1519,4 @@ tr.row-trf.gl-row-expanded td:first-child {
   padding-block: 4px 9px;
 }
 .docs-path a { color: var(--primary); font-weight: 600; text-underline-offset: 3px; }
-.docs-home { margin: 0 auto; padding: clamp(12px, 3vw, 40px) 16px; font-size: 15px; }
-.docs-home header { padding: 20px 24px; margin: 0 0 16px; }
-.docs-home header h1 { font-size: clamp(23px, 3vw, 30px); line-height: 1.4; }
-.docs-home header p { margin-top: 6px; }
-.docs-home main { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
-.docs-home section {
-  padding: 18px 22px;
-  margin: 0;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
-.docs-home > section { margin: 16px 0; }
-.docs-home #costing { grid-row: span 3; }
-.docs-home h2 { margin: 0 0 6px; font-size: 20px; padding: 0; border: none; color: var(--text); }
-.docs-home h3 { margin: 19px 0 3px; font-size: 14px; color: var(--text-muted); }
-.guide-link {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  justify-content: space-between;
-  padding: 11px 0;
-  color: var(--primary);
-  text-decoration: none;
-  font-weight: 600;
-}
-.guide-link + .guide-link { border-top: 1px solid var(--border); }
-.guide-link span { color: var(--text-muted); white-space: nowrap; font-size: 13px; font-weight: 400; }
-.docs-home .guide-search { background: var(--primary-soft); padding: 12px; border: 0; border-radius: 6px; }
-.guide-link:hover, .guide-link:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
-.docs-home section:target { outline: 2px solid var(--primary); }
-@media (max-width: 760px) {
-  .docs-home main { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .guide-link span { white-space: normal; }
-  .docs-home header, .docs-home section { padding: 14px; }
-  .docs-home .guide-search { display: block; }
-  .guide-search span { display: block; margin-top: 4px; }
-}
 @media print { .docs-path { display: none; } }

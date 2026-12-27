@@ -1,0 +1,4 @@
+interface:
+  display_name: "BC Spec Kit"
+  short_description: "กำหนดสเปก วางแผน และตรวจรับคู่มือ BC Ai Account"
+  default_prompt: "ใช้ $bc-spec-kit ทบทวนงานใน BC Ai Account จากหัวข้อคู่มือที่เกี่ยวข้อง สรุปเกณฑ์ตรวจรับ ผลกระทบ และหลักฐานที่ต้องใช้ก่อนลงมือ"

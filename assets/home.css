@@ -1,0 +1,130 @@
+/* หน้าแรกของคู่มือเท่านั้น ใช้ตัวแปรสีจาก global.css ทองเหลืองใช้กับสิ่งที่ถูกหยิบหรือยอดรวม */
+:root { --brass: #8a5a06; --brass-line: #d3a04a; --brass-soft: #fdf6e7; --lift: 0 1px 1px rgb(14 27 23 / .04), 0 24px 48px -30px rgb(14 27 23 / .32); }
+@media screen {
+  :root[data-theme="dark"] { --brass: #f0c377; --brass-line: #a8792c; --brass-soft: #2a2110; --lift: 0 24px 48px -28px rgb(0 0 0 / .8); }
+}
+.docs-home { padding: 24px 0 64px; font-size: 16px; line-height: 1.6; }
+.docs-home a { color: var(--primary); }
+.docs-home :is(a, button):focus-visible { outline: 3px solid var(--brass-line); outline-offset: 2px; }
+.docs-home section { margin: 0; padding: 0; background: none; border: 0; border-radius: 0; }
+.docs-home h2 { margin: 0; font-size: 26px; line-height: 1.4; border: 0; padding: 0; color: var(--text); text-wrap: balance; }
+.docs-home h3 { margin: 0; font-size: 16px; line-height: 1.5; color: var(--text-muted); }
+.docs-home section:target h2 { text-decoration: underline 3px var(--brass-line); text-underline-offset: 8px; }
+
+/* ส่วนเปิดหน้า: ของเข้า เก็บในคลัง แล้วขายออก */
+.home-hero {
+  position: relative; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; gap: 16px 24px;
+  padding: 36px 44px 28px 60px; border-radius: 22px; color: #eef5f1; box-shadow: var(--lift);
+  background: radial-gradient(60% 80% at 68% 40%, #1f5a4d 0%, transparent 100%), #0c2a24;
+}
+.home-hero header { padding: 0; margin: 0; background: none; border: 0; }
+.home-hero .docs-heading { display: block; margin: 0; }
+.home-hero h1 { font-size: clamp(38px, 4vw, 72px); line-height: 1.22; font-weight: 700; margin: 0; }
+.home-hero h1 span { white-space: nowrap; }
+.home-hero .home-spec { margin-top: 18px; font-size: clamp(18px, 2vw, 24px); }
+.home-spec a { color: #eabb68; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.home-spec a:hover { color: #f5cf87; }
+.home-hero .home-spec + p { margin: 8px 0 0; color: #eef5f1; text-wrap: balance; }
+.home-hero header p { max-width: 30em; margin: 18px 0 28px; font-size: 19px; line-height: 1.65; color: #b9d0c7; text-wrap: pretty; }
+.home-hero .docs-theme { position: absolute; top: 22px; right: 24px; z-index: 1; border-color: rgb(255 255 255 / .16); background: rgb(4 19 15 / .5); }
+.home-hero .docs-theme button { color: #b9d0c7; }
+.home-hero .docs-theme button:hover { color: #fff; background: rgb(255 255 255 / .1); }
+.home-hero .docs-theme button[aria-pressed="true"] { color: #0c2a24; background: #eef5f1; }
+.home-start { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+.home-start a { color: #eef5f1; font-weight: 600; text-underline-offset: 5px; text-decoration-color: rgb(255 255 255 / .4); }
+.home-start a:hover { text-decoration-color: currentColor; }
+.home-start .home-find { padding: 13px 24px; border-radius: 10px; color: #2b1c02; background: #eabb68; text-decoration: none; transition: background .2s; }
+.home-start .home-find:hover { background: #f5cf87; }
+
+#quick-guides { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#quick-guides h2 { grid-column: 1 / -1; font-size: 18px; color: #b9d0c7; font-weight: 600; }
+#quick-guides img { grid-column: 1 / -1; display: block; width: 100%; height: auto; max-height: 56vh; }
+#quick-guides .guide-link { justify-items: center; text-align: center; padding: 12px 10px; border: 0; border-radius: 12px; color: #fff; font-size: 20px; }
+#quick-guides .guide-link span { color: #b9d0c7; }
+#quick-guides .guide-link:hover { background: rgb(255 255 255 / .09); }
+
+/* ลิงก์ในทุกหมวด: ชื่อเรื่องก่อน รายละเอียดอยู่ใต้ชื่อ */
+.guide-link { display: grid; align-content: start; padding: 13px 14px; border-top: 1px solid var(--border); font-weight: 600; line-height: 1.5; text-decoration: none; transition: background .2s; }
+.docs-home .guide-link { color: var(--text); }
+.guide-link span { font-size: 14px; font-weight: 400; color: var(--text-muted); text-wrap: pretty; }
+.docs-home .guide-link:hover { color: var(--primary); background: var(--primary-soft); }
+
+.docs-home main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 48px; margin-top: 40px; }
+.docs-home main > section > h2 { padding: 0 14px 12px; border-bottom: 3px solid var(--primary); }
+.docs-home main > section > h2 + .guide-link { border-top: 0; }
+.docs-home main > :is(#overview, #rules) { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+.docs-home main > #rules { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 16px; }
+:is(#overview, #rules) > h2 { grid-column: 1 / -1; }
+:is(#overview, #rules) .guide-link { border-top: 0; padding-block: 16px; }
+
+/* ต้นทุน: ทางเข้ากลาง ต่อด้วยหกวิธี ปิดด้วยยอดรวมเส้นคู่แบบสมุดบัญชี */
+.docs-home #costing { grid-column: 1 / -1; padding: 36px 44px; background: var(--card); border-radius: 22px; box-shadow: var(--lift); }
+.docs-home main > #costing > h2 { padding: 0 0 14px; border: 0; font-size: 32px; }
+.cost-start { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin-bottom: 28px; }
+.cost-start .guide-link { border-bottom: 1px solid var(--border); }
+.cost-methods { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.cost-methods h3 { grid-column: 1 / -1; }
+.cost-methods .guide-link { border: 0; border-radius: 14px; padding: 16px 18px; background: var(--muted-bg); }
+.cost-methods .guide-link:not(.guide-search)::before {
+  content: ""; justify-self: center; width: min(100%, 210px); aspect-ratio: 200 / 130; margin-bottom: 10px;
+  background: url("home-methods.svg") 0 calc(var(--pic) * 20%) / 100% auto no-repeat; transition: translate .3s;
+}
+.cost-methods .guide-link:hover::before { translate: 0 -4px; }
+.cost-methods .guide-link span { font-variant-numeric: tabular-nums; }
+.cost-methods .guide-search { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 20px; margin-top: 12px; padding: 14px 18px; border-radius: 0; background: none; border-top: 1px solid var(--text); border-bottom: 4px double var(--text); }
+.docs-home .cost-methods .guide-search span { font-size: 18px; font-weight: 700; color: var(--brass); }
+
+/* สารบัญตามงาน: ชื่องานซ้าย หัวข้อที่เปิดได้ขวา */
+.docs-home #topics { grid-column: 1 / -1; scroll-margin-top: 16px; }
+.topic { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 4px 32px; padding: 14px; border-bottom: 1px solid var(--border); }
+.docs-home .topic h3 { color: var(--text); }
+.topic p { max-width: 120ch; margin: 0; line-height: 1.9; color: var(--text-muted); }
+.topic a { display: inline-block; text-underline-offset: 4px; text-decoration-color: var(--border); }
+.topic a:hover { text-decoration-color: currentColor; }
+
+.docs-home #trans-flags { margin-top: 64px; scroll-margin-top: 16px; }
+#trans-flags > p { max-width: 110ch; margin: 8px 0 18px; color: var(--text-muted); }
+#trans-flags table { width: 100%; margin: 0; font-size: 15px; line-height: 1.75; background: var(--card); }
+#trans-flags :is(th, td) { padding: 12px 16px; text-align: left; vertical-align: top; }
+#trans-flags tbody th { white-space: nowrap; }
+#trans-flags ul { max-width: 110ch; margin: 22px 0; padding-left: 22px; }
+#trans-flags li { margin: 8px 0; }
+#trans-flags li::marker { color: var(--brass-line); }
+
+@media (max-width: 1500px) { .cost-methods { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1100px) {
+  .home-hero { grid-template-columns: minmax(0, 1fr); padding: 40px 32px 24px; }
+  .home-hero header { padding-right: 130px; }
+  .docs-home #costing { padding: 28px; }
+  .docs-home main > #rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .docs-home { padding: 12px 0 40px; }
+  .home-hero { padding: 20px 18px 14px; border-radius: 16px; }
+  .home-hero header { padding: 0; }
+  .home-hero .docs-heading { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 14px; }
+  .home-hero .docs-theme { position: static; align-self: flex-end; }
+  .home-hero header p { font-size: 17px; margin: 12px 0 20px; }
+  #quick-guides { margin-top: 12px; }
+  #quick-guides .guide-link { padding-inline: 4px; font-size: 16px; }
+  #quick-guides .guide-link span { font-size: 13px; }
+  .docs-home main { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 24px; }
+  .docs-home main > section > h2 { padding-inline: 4px; }
+  .docs-home main > section > .guide-link { padding-inline: 4px; }
+  .docs-home #costing { padding: 22px 16px; border-radius: 16px; }
+  .cost-start { grid-template-columns: minmax(0, 1fr); }
+  .docs-home main > #costing > h2 { font-size: 26px; }
+  .cost-methods { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cost-methods .guide-link { padding: 12px; }
+  .docs-home main > :is(#overview, #rules) { grid-template-columns: minmax(0, 1fr); }
+  :is(#overview, #rules) .guide-link + .guide-link { border-top: 1px solid var(--border); }
+  .topic { grid-template-columns: minmax(0, 1fr); padding-inline: 4px; }
+  .topic p { line-height: 2.1; }
+  #trans-flags :is(th, td) { padding: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .docs-home * { transition: none !important; } }
+@media print {
+  .home-hero { display: block; color: #000; background: none; padding: 0; }
+  #quick-guides img, .home-start, .cost-methods .guide-link::before { display: none; }
+  .home-hero h1, .home-hero .home-spec a, .home-hero .home-spec + p, .home-hero header p, #quick-guides h2, #quick-guides .guide-link, #quick-guides .guide-link span { color: #000; }
+}
