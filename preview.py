@@ -9,8 +9,8 @@ ROOT = Path(__file__).resolve().parent
 PORT = 8765
 URL = f"http://localhost:{PORT}/"
 PAGE = re.compile(r"(?:index|(?:accounting|costing|flow|inventory|overview)/[a-z0-9_-]+)\.html")
-ASSETS = {"assets/global.css", "assets/theme.js", "assets/home.css", "assets/home-scene.svg", "assets/home-methods.svg"}
-TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml"}
+ASSETS = {"assets/global.css", "assets/theme.js", "assets/home.css", "assets/readme-cover.webp", "assets/home-methods.svg"}
+TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".webp": "image/webp"}
 
 
 def allowed(name):
