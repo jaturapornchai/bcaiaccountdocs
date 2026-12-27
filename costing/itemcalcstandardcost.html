@@ -10,10 +10,10 @@
 </head>
 
 <body>
-  <nav class="docs-path" aria-label="ตำแหน่งในคู่มือ"><a href="../index.html">คู่มือทั้งหมด</a><span aria-hidden="true">/</span><a href="itemcalcindex.html">ต้นทุนสินค้า</a></nav>
+  <nav class="docs-path" aria-label="ตำแหน่งในสเปก"><a href="../index.html">สเปกทั้งหมด</a><span aria-hidden="true">/</span><a href="itemcalcindex.html">ต้นทุนสินค้า</a></nav>
   <header>
     <h1>วิธีคำนวณต้นทุนมาตรฐาน (Standard Cost · <code>ic_standard_cost</code> &amp; PPV)</h1>
-    <p class="note"><strong>มาตรฐาน BC Ai Account</strong> ต้นทุนมาตรฐานใช้รหัส <code>cost_type = 5</code> ตรงกันทั้งโปรแกรมคำนวณต้นทุน <a href="itemcalcindex.html#stock-rules">คู่มือต้นทุนกลาง</a> และ <a href="../inventory/stock-balances.html#stock-4">คู่มือสต็อก</a> ปัดเศษแบบ <code>RoundHalfUp</code> ทั้งต้นทุนสินค้า (เลือกได้ 0–6 ตำแหน่ง ตัวอย่างหน้านี้ใช้ 2) และบัญชีแยกประเภท (2 ตำแหน่ง) ผังบัญชีผลต่างต้นทุนผลิต (60) แยกจากผลต่างราคาซื้อ (PPV) ดู<a href="itemcalcindex.html#unit-cost">การใช้ตัวตั้งและตัวหารเพื่อคำนวณมูลค่าก่อนปัด</a></p>
+    <p class="note"><strong>มาตรฐาน BC Ai Account</strong> ต้นทุนมาตรฐานใช้รหัส <code>cost_type = 5</code> ตรงกันทั้งโปรแกรมคำนวณต้นทุน <a href="itemcalcindex.html#stock-rules">สเปกต้นทุนกลาง</a> และ <a href="../inventory/stock-balances.html#stock-4">สเปกสต็อก</a> ปัดเศษแบบ <code>RoundHalfUp</code> ทั้งต้นทุนสินค้า (เลือกได้ 0–6 ตำแหน่ง ตัวอย่างหน้านี้ใช้ 2) และบัญชีแยกประเภท (2 ตำแหน่ง) ผังบัญชีผลต่างต้นทุนผลิต (60) แยกจากผลต่างราคาซื้อ (PPV) ดู<a href="itemcalcindex.html#unit-cost">การใช้ตัวตั้งและตัวหารเพื่อคำนวณมูลค่าก่อนปัด</a></p>
     <p class="note"><strong>วิธีอ่านตาราง</strong> คู่บัญชีแสดงผลหลังผ่านรายการ ทั้ง <a href="../accounting/periodclose.html#gl-processing">Batch และ Automatic</a> สร้างรายการไว้รอตรวจสอบ ดู<a href="itemcalcindex.html#physical-pick">ขอบเขตชั้นต้นทุนและจุดหยิบจริง</a> ก่อนใช้ยอดคลังและที่เก็บในตัวอย่าง</p>
     <p>
       หน้านี้อธิบายการคำนวณต้นทุนด้วย <strong>ราคาต้นทุนมาตรฐานคงที่ตามช่วงเวลา (<code>ic_standard_cost</code>)</strong>
@@ -4702,7 +4702,7 @@
   <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: ต้นทุนมาตรฐาน (BC 5)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">สต็อกติดลบ / โป๊ว / PL</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
   <p>
             ตัวอย่าง BC นี้ปิด <code>inbound_first</code> จึงตรวจตามลำดับเวลาในตาราง หากเวลาเท่ากัน ตัวอย่าง BC ให้รับก่อนจ่าย และให้ขาโอน 72 มาก่อน 70 ของใบเดียวกัน
-            ลำดับรายการและโหมด <code>inbound_first</code> / <code>ignore_all_case</code> ใช้มาตรฐานเดียวกับ<a href="../inventory/stock-balances.html#stock-3">คู่มือสต็อก หัวข้อ 4.3</a> และ<a href="itemcalcindex.html#stock-rules">itemcalcindex.html</a>
+            ลำดับรายการและโหมด <code>inbound_first</code> / <code>ignore_all_case</code> ใช้มาตรฐานเดียวกับ<a href="../inventory/stock-balances.html#stock-3">สเปกสต็อก หัวข้อ 4.3</a> และ<a href="itemcalcindex.html#stock-rules">itemcalcindex.html</a>
             ทั้งสองโหมดขายเวลา <code>09:00</code> และ <code>11:00</code> ก่อนซื้อเวลา <code>14:00</code> และ <code>16:00</code> ยอดขายแบบฝึกหัดครั้งละ 720.00 บาท ตัดต้นทุนมาตรฐานครั้งละ <code>4 × 135.00 = 540.00</code> บาท คงเหลือปลายวัน <code>3 × 135.00 = 405.00</code> บาทเท่ากัน
           </p>
   <aside class="ok" style="margin:6px 0">

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>คู่มือแยกตามระบบ | BC Ai Account</title>
+  <title>Spec Driven Development | BC Ai Account</title>
   <script src="assets/theme.js"></script>
   <link rel="stylesheet" href="assets/global.css" />
   <link rel="stylesheet" href="assets/home.css" />
@@ -11,9 +11,8 @@
 <body class="docs-home">
   <div class="home-hero">
     <header>
-      <h1>คู่มือ <span>BC Ai Account</span></h1>
-      <h2 class="home-spec"><a lang="en" href="overview/rules.html#spec-driven">Spec-driven development</a></h2>
-      <p>กำหนดผลที่ต้องการในคู่มือก่อนพัฒนา แล้วใช้เป็นเกณฑ์ตรวจรับงาน</p>
+      <h1><a class="home-spec" lang="en" href="overview/rules.html#spec-driven">Spec Driven Development</a> <span>BC Ai Account</span></h1>
+      <p>เขียนสเปกก่อนพัฒนา แล้วใช้ผลที่กำหนดไว้เป็นเกณฑ์ตรวจรับงาน</p>
       <p>เลือกอ่านตามระบบ หรือค้นตัวอย่างจากทั้ง 6 วิธีคำนวณต้นทุนของ BC</p>
       <div class="home-start">
         <a class="home-find" href="costing/itemcalcusecases.html">ค้นตัวอย่างต้นทุน</a>
@@ -21,14 +20,14 @@
       </div>
     </header>
     <section id="quick-guides" aria-labelledby="quick-guides-title">
-      <h2 id="quick-guides-title">เปิดคู่มือตามงาน</h2>
-      <img src="assets/readme-cover.webp" width="2172" height="724" alt="เส้นทางสินค้าจากโรงงานผ่านคลังไปยังร้านค้าบนหน้าคู่มือ พร้อมรายการตรวจรับงาน" />
+      <h2 id="quick-guides-title">เปิดสเปกตามงาน</h2>
+      <img src="assets/readme-cover.webp" width="2172" height="724" alt="โรงงาน คลังสินค้า และร้านค้าบนหน้าหนังสือที่เปิดอยู่ พร้อมรายการตรวจรับงาน" />
       <a class="guide-link" href="flow/po.html">งานซื้อ <span>ขอซื้อถึงจ่ายเงิน</span></a>
       <a class="guide-link" href="costing/itemcalcindex.html">คำนวณต้นทุน <span>กฎและตัวอย่างทั้ง 6 วิธี</span></a>
       <a class="guide-link" href="flow/so.html">งานขาย <span>เสนอราคาถึงรับเงิน</span></a>
     </section>
   </div>
-  <main aria-label="คู่มือแยกตามระบบ">
+  <main aria-label="สเปกแยกตามระบบ">
     <section id="costing">
       <h2>ต้นทุนสินค้า</h2>
       <div class="cost-start">
@@ -36,7 +35,7 @@
         <a class="guide-link" href="accounting/branch-accounting.html">คำนวณต้นทุนรวมทุกคลังและแยกคลัง <span>เทียบบิลเดียวกัน</span></a>
       </div>
       <div class="cost-methods">
-        <h3>คู่มือแต่ละวิธี</h3>
+        <h3>สเปกแต่ละวิธี</h3>
         <a class="guide-link" style="--pic:0" href="costing/itemcalcaveragecost.html">ต้นทุนเฉลี่ยเคลื่อนไหว <span>33 ตัวอย่าง</span></a>
         <a class="guide-link" style="--pic:1" href="costing/itemcalcfifo.html">เข้าก่อน ออกก่อน (FIFO) <span>33 ตัวอย่าง</span></a>
         <a class="guide-link" style="--pic:2" href="costing/itemcalccustomlotnumber.html">เลือกล็อตเอง (LOT) <span>40 ตัวอย่าง</span></a>
@@ -73,7 +72,7 @@
     </section>
     <section id="rules" aria-labelledby="rules-title">
       <h2 id="rules-title">กฎสำหรับ AI และนักพัฒนา</h2>
-      <a class="guide-link" href="overview/rules.html#read-map">วิธีอ่านคู่มือสำหรับ AI <span>เปิดเฉพาะหัวข้อที่ใช้</span></a>
+      <a class="guide-link" href="overview/rules.html#read-map">วิธีอ่านสเปกสำหรับ AI <span>เปิดเฉพาะหัวข้อที่ใช้</span></a>
       <a class="guide-link" href="overview/rules.html#ai-rules">กฎมาตรฐานเอกสารและข้อมูลกลาง <span>แหล่งอ้างอิงหลัก · รหัส · ฟิลด์ · การลงบัญชี · ตรวจรับ</span></a>
       <a class="guide-link" href="overview/rules.html#testing">ขั้นตอนการทดสอบโปรแกรม <span>8 วิธี · ตรวจทีละขั้น</span></a>
       <a class="guide-link" href="overview/rules.html#ux-ui">กฎการออกแบบ UX/UI <span>หน้าจอ · ตาราง · รายงาน</span></a>
@@ -101,14 +100,14 @@
       <div class="topic"><h3>เงินกู้ เงินเดือน เช่าซื้อ ธนาคาร Marketplace</h3><p><a href="accounting/other-tasks.html#director-loan">เงินกู้กรรมการ</a> · <a href="accounting/other-tasks.html#hire-purchase">เช่าซื้อและจ่ายล่วงหน้า</a> · <a href="accounting/other-tasks.html#payroll">เงินเดือน</a> · <a href="accounting/other-tasks.html#marketplace">Marketplace</a> · <a href="accounting/other-tasks.html#bank-reconcile">กระทบยอดธนาคาร</a> · <a href="accounting/other-tasks.html#executive-calendar">ปฏิทินผู้บริหาร</a></p></div>
       <div class="topic"><h3>หน้าจอและรายงาน</h3><p><a href="overview/rules.html#ux-ui">กฎหน้าจอ</a> · <a href="overview/global.html#languages">ภาษาที่รองรับ</a> · <a href="overview/rules.html#ux-report">รายงานและ PDF</a> · <a href="overview/rules.html#ux-accept">ตรวจรับหน้าจอ</a></p></div>
       <div class="topic"><h3>กติกาธุรกิจและระบบ</h3><p><a href="overview/rules.html#business-guards">ส่วนลด POS เครดิต อนุมัติ</a> · <a href="accounting/budget.html#approval-level">ผู้อนุมัติตามวงเงิน</a> · <a href="overview/rules.html#rule-editions">สิทธิ์ของแต่ละรุ่น</a> · <a href="overview/rules.html#rule-database">ฐานข้อมูล</a> · <a href="overview/rules.html#system-log">Log</a> · <a href="overview/rules.html#backend">Backend</a> · <a href="overview/rules.html#command-key">กดบันทึกซ้ำ</a> · <a href="overview/rules.html#summary-rights">สิทธิ์ดูยอดรวม</a></p></div>
-      <div class="topic"><h3>พัฒนาและทดสอบ</h3><p><a href="overview/rules.html#spec-driven">พัฒนาตามสเปกด้วย BC Spec Kit</a> · <a href="overview/rules.html#read-map">วิธีอ่านคู่มือ</a> · <a href="overview/rules.html#test-steps">ลำดับทดสอบ</a> · <a href="overview/rules.html#test-evidence">หลักฐาน</a> · <a href="overview/rules.html#test-stop">จุดหยุด</a></p></div>
+      <div class="topic"><h3>พัฒนาและทดสอบ</h3><p><a href="overview/rules.html#spec-driven">พัฒนาตามสเปกด้วย BC Spec Kit</a> · <a href="overview/rules.html#read-map">วิธีอ่านสเปก</a> · <a href="overview/rules.html#test-steps">ลำดับทดสอบ</a> · <a href="overview/rules.html#test-evidence">หลักฐาน</a> · <a href="overview/rules.html#test-stop">จุดหยุด</a></p></div>
       <div class="topic"><h3>ก่อนสรุปหรือตอบทุกครั้ง</h3><p><a href="overview/rules.html#no-guess">ห้ามเดา ต้องมีหลักฐานจากฐานข้อมูลหรือรายงาน</a></p></div>
-      <div class="topic"><h3>คู่มือไม่ชัด หรือไม่รู้จักคำ</h3><p><a href="overview/rules.html#ai-unclear">วิธีทำงานเมื่อไม่ชัดเจน</a> · <a href="overview/rules.html#terms">คำศัพท์</a></p></div>
+      <div class="topic"><h3>สเปกไม่ชัด หรือไม่รู้จักคำ</h3><p><a href="overview/rules.html#ai-unclear">วิธีทำงานเมื่อไม่ชัดเจน</a> · <a href="overview/rules.html#terms">คำศัพท์</a></p></div>
     </section>
   </main>
   <section id="trans-flags" aria-labelledby="trans-flags-title">
     <h2 id="trans-flags-title">ตารางรหัสเอกสารมาตรฐาน (<code>trans_flag</code>)</h2>
-    <p>เลขสี่หลักคือเมนู BC ตัวเลขหลังลูกศรคือ <code>trans_flag</code> (คนละชุดกับ <b>GL Action Code</b> เช่น <code>101/103</code> ในคู่มือปิดงวดและต้นทุน)</p>
+    <p>เลขสี่หลักคือเมนู BC ตัวเลขหลังลูกศรคือ <code>trans_flag</code> (คนละชุดกับ <b>GL Action Code</b> เช่น <code>101/103</code> ในสเปกปิดงวดและต้นทุน)</p>
     <div class="bc-ref-table-wrap"><table>
       <thead><tr><th scope="col">ระบบ</th><th scope="col">เมนู → รหัสเอกสาร</th></tr></thead>
       <tbody>
@@ -123,8 +122,8 @@
     </table></div>
     <ul>
       <li>ตารางนี้เป็นที่เก็บหลักของรหัสเอกสาร หน้าอื่นที่ใช้รหัสเดียวกันต้องตรงกับตารางนี้</li>
-      <li><b>รหัสที่คู่มือใช้แต่ยังไม่มีเมนูกำกับ</b> ได้แก่ <code>25</code> รับคืนเงินมัดจำซื้อ <code>54</code> ยอดยกมา <code>55</code> ยกเลิกยอดยกมา <code>93</code> หนี้ยกมา <code>95</code> เพิ่มหนี้ยกมา <code>124</code> ขอโอน <code>125</code> ยกเลิกขอโอน และ<a href="flow/so.html#cheque-status">รหัสเช็คกับค่าธรรมเนียมบัตร</a> <code>410–461</code> ส่วนใบเงินมัดจำฝั่งขาย 3006 จ่ายเงินล่วงหน้า และ 4026 ยกเลิกใบขาย มีเมนูแล้วแต่ยังไม่มีรหัสเอกสาร ทั้งสองกลุ่มให้ตรวจจากฐานข้อมูลจริงก่อน ห้ามเดา</li>
-      <li><b>รหัสใบยกเลิกของงานคลัง</b> <code>57–73</code> ดู<a href="inventory/stock-balances.html#flags-3">รหัสเพิ่มเติม</a> ส่วนใบยกเลิกชนิดอื่นที่ไม่อยู่ในตารางนี้ คู่มือยังไม่มีรหัส ให้ตรวจจากฐานข้อมูลจริงก่อน ห้ามเดา</li>
+      <li><b>รหัสที่สเปกใช้แต่ยังไม่มีเมนูกำกับ</b> ได้แก่ <code>25</code> รับคืนเงินมัดจำซื้อ <code>54</code> ยอดยกมา <code>55</code> ยกเลิกยอดยกมา <code>93</code> หนี้ยกมา <code>95</code> เพิ่มหนี้ยกมา <code>124</code> ขอโอน <code>125</code> ยกเลิกขอโอน และ<a href="flow/so.html#cheque-status">รหัสเช็คกับค่าธรรมเนียมบัตร</a> <code>410–461</code> ส่วนใบเงินมัดจำฝั่งขาย 3006 จ่ายเงินล่วงหน้า และ 4026 ยกเลิกใบขาย มีเมนูแล้วแต่ยังไม่มีรหัสเอกสาร ทั้งสองกลุ่มให้ตรวจจากฐานข้อมูลจริงก่อน ห้ามเดา</li>
+      <li><b>รหัสใบยกเลิกของงานคลัง</b> <code>57–73</code> ดู<a href="inventory/stock-balances.html#flags-3">รหัสเพิ่มเติม</a> ส่วนใบยกเลิกชนิดอื่นที่ไม่อยู่ในตารางนี้ สเปกยังไม่ระบุรหัส ให้ตรวจจากฐานข้อมูลจริงก่อน ห้ามเดา</li>
       <li><b><code>144</code> ใบกำกับเต็มรูปแทนบิลหน้าร้าน</b> ไม่มีเมนูของตัวเอง ออกและยกเลิกด้วย<a href="flow/so.html#pos-full-invoice-button">ปุ่มในเมนู 4013</a> จากบิลหน้าร้านที่เปิดอยู่</li>
       <li><b>เอกสารยกเลิก</b> <code>7</code>, <code>39</code> และ <code>37</code> มีรายการสินค้าเมื่อยกเลิกบางส่วน (<code>cancel_type = 2</code>) ส่วน <code>55</code> ดูเฉพาะหัว ดู<a href="inventory/stock-balances.html#outstanding">เกณฑ์ยอดค้าง</a></li>
     </ul>

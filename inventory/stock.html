@@ -10,7 +10,7 @@
 </head>
 
 <body>
-  <nav class="docs-path" aria-label="ตำแหน่งในคู่มือ"><a href="../index.html">คู่มือทั้งหมด</a><span aria-hidden="true">/</span><span>สินค้าและสต็อก</span></nav>
+  <nav class="docs-path" aria-label="ตำแหน่งในสเปก"><a href="../index.html">สเปกทั้งหมด</a><span aria-hidden="true">/</span><span>สินค้าและสต็อก</span></nav>
   <header>
     <h1>ระบบสินค้า (<code>ic_inventory</code>)</h1>
     <p>
@@ -417,7 +417,7 @@
         <tbody>
           <tr>
             <td><strong>สินค้าทั่วไป</strong></td>
-            <td><code>item_type = 0</code> เลือกวิธีต้นทุน <code>cost_type = 0..5</code> ตาม <a href="stock-balances.html#stock-4">ตารางวิธีต้นทุน</a> และ <a href="../costing/itemcalcindex.html#catalog">คู่มือต้นทุนทั้ง 6 วิธี</a></td>
+            <td><code>item_type = 0</code> เลือกวิธีต้นทุน <code>cost_type = 0..5</code> ตาม <a href="stock-balances.html#stock-4">ตารางวิธีต้นทุน</a> และ <a href="../costing/itemcalcindex.html#catalog">สเปกต้นทุนทั้ง 6 วิธี</a></td>
             <td>คำนวณตามวิธีที่เลือก โดย FIFO ตัดตามลำดับรับเข้า ส่วน FEFO ตัดตามวันหมดอายุใกล้สุดก่อน ถ้าวันหมดอายุเท่ากันให้ใช้ลำดับรับเข้า</td>
           </tr>
           <tr>
@@ -449,7 +449,7 @@
         </ul>
       </aside>
       <p>ถ้าต้องการตรวจย้อนเลข <code>serial_number</code> ในทะเบียนและเอกสาร Serial ให้เทียบกับเลขที่ระบุใน <code>ic_trans_detail.lot_number_1</code> และเลขแต่ละชิ้นใน <code>ic_trans_detail_lot.lot_number</code> ถ้ารายการเดียวแยกเป็นหลายชิ้น ให้ตรวจทีละแถวย่อย</p>
-      <p>ตัวอย่างขายเกินจำนวน ใช้เลขรอรับ หรือจ่ายข้ามคลังใน <a href="../costing/itemcalcserial.html#ex-26">คู่มือต้นทุน Serial</a> มีไว้แสดงวิธีคำนวณ เมื่อเปิดคุมเลขจริง ต้องมีเครื่องนั้นในคลังต้นทางก่อนจึงจ่ายได้ ส่วนการรับคืนใช้เลขเดิมตามประวัติได้<br />คู่มือนี้ไม่ได้กำหนดเพิ่มเติมว่าตัวเลือกอนุญาตเลขซ้ำใช้ได้ในขอบเขตใด</p>
+      <p>ตัวอย่างขายเกินจำนวน ใช้เลขรอรับ หรือจ่ายข้ามคลังใน <a href="../costing/itemcalcserial.html#ex-26">สเปกต้นทุน Serial</a> มีไว้แสดงวิธีคำนวณ เมื่อเปิดคุมเลขจริง ต้องมีเครื่องนั้นในคลังต้นทางก่อนจึงจ่ายได้ ส่วนการรับคืนใช้เลขเดิมตามประวัติได้<br />สเปกนี้ไม่ได้กำหนดเพิ่มเติมว่าตัวเลือกอนุญาตเลขซ้ำใช้ได้ในขอบเขตใด</p>
 
       <h3 id="stock-cases">2. รายการซื้อขายจริงที่ควรทดสอบ</h3>
       <div class="bc-ref-table-wrap"><table>

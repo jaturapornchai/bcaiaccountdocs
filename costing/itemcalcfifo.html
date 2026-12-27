@@ -10,10 +10,10 @@
 </head>
 
 <body>
-  <nav class="docs-path" aria-label="ตำแหน่งในคู่มือ"><a href="../index.html">คู่มือทั้งหมด</a><span aria-hidden="true">/</span><a href="itemcalcindex.html">ต้นทุนสินค้า</a></nav>
+  <nav class="docs-path" aria-label="ตำแหน่งในสเปก"><a href="../index.html">สเปกทั้งหมด</a><span aria-hidden="true">/</span><a href="itemcalcindex.html">ต้นทุนสินค้า</a></nav>
   <header>
     <h1>วิธีคำนวณต้นทุนเข้าก่อน-ออกก่อน (<code>cost_type = 1</code> · FIFO — First-In, First-Out)</h1>
-    <p class="note"><strong>มาตรฐาน BC Ai Account</strong> ทุกตารางใช้รหัสและกฎมาตรฐานเดียวกับ<a href="itemcalcindex.html#stock-rules">คู่มือต้นทุนกลาง</a> และ <a href="../inventory/stock-balances.html#stock">คู่มือสต็อก</a> ปัดเศษแบบ <code>RoundHalfUp</code> ทั้งต้นทุนสินค้า (กำหนดทศนิยมได้ 0–6 ตำแหน่ง) และบัญชีแยกประเภท GL (ล็อก 2 ตำแหน่ง) ดู<a href="itemcalcindex.html#unit-cost">การใช้ตัวตั้งและตัวหารเพื่อคำนวณมูลค่าก่อนปัด</a></p>
+    <p class="note"><strong>มาตรฐาน BC Ai Account</strong> ทุกตารางใช้รหัสและกฎมาตรฐานเดียวกับ<a href="itemcalcindex.html#stock-rules">สเปกต้นทุนกลาง</a> และ <a href="../inventory/stock-balances.html#stock">สเปกสต็อก</a> ปัดเศษแบบ <code>RoundHalfUp</code> ทั้งต้นทุนสินค้า (กำหนดทศนิยมได้ 0–6 ตำแหน่ง) และบัญชีแยกประเภท GL (ล็อก 2 ตำแหน่ง) ดู<a href="itemcalcindex.html#unit-cost">การใช้ตัวตั้งและตัวหารเพื่อคำนวณมูลค่าก่อนปัด</a></p>
     <p class="note"><strong>วิธีอ่านตาราง</strong> คู่บัญชีแสดงผลหลังผ่านรายการ ทั้ง <a href="../accounting/periodclose.html#gl-processing">Batch และ Automatic</a> สร้างรายการไว้รอตรวจสอบ ดู<a href="itemcalcindex.html#physical-pick">ขอบเขตชั้นต้นทุนและจุดหยิบจริง</a> ก่อนใช้ยอดคลังและที่เก็บในตัวอย่าง</p>
     <p>
       หน้านี้อธิบายการคิดต้นทุนแบบเข้าก่อน-ออกก่อน (FIFO) จากรายการสินค้าใน <code>ic_trans_detail</code> ที่ยังไม่ถูกยกเลิก (<code>last_status = 0</code> ส่วนใบที่ยกเลิกคนละวันใช้<a href="../accounting/periodclose.html#cancel-effective">ลำดับวันที่ยกเลิก</a>)
@@ -22,7 +22,7 @@
     </p>
     <ul>
       <li>ใช้ตัวตั้งและตัวหารแปลงทุกบรรทัดเป็นหน่วยต้นทุน <code>base_qty = qty × stand_value ÷ divide_value</code> เก็บจำนวนเป็นเศษส่วนเต็ม คำนวณมูลค่าก่อนหารหาต้นทุนต่อหน่วย แล้วจึงปัด</li>
-      <li>เรียงรายการตามวันและเวลาคำนวณ (<code>doc_date_calc, doc_time_calc</code>) ถ้าปิด <code>inbound_first</code> จะคิดตามเวลาจริง ถ้าเปิดจะคิดรายการรับเข้าก่อนรายการจ่ายของวันเดียวกัน ดู <a href="#ex-27">ตัวอย่าง 27</a> และ<a href="../inventory/stock-balances.html#stock-3">คู่มือสต็อก หัวข้อ 4.3</a> ซึ่งใช้กฎเดียวกัน</li>
+      <li>เรียงรายการตามวันและเวลาคำนวณ (<code>doc_date_calc, doc_time_calc</code>) ถ้าปิด <code>inbound_first</code> จะคิดตามเวลาจริง ถ้าเปิดจะคิดรายการรับเข้าก่อนรายการจ่ายของวันเดียวกัน ดู <a href="#ex-27">ตัวอย่าง 27</a> และ<a href="../inventory/stock-balances.html#stock-3">สเปกสต็อก หัวข้อ 4.3</a> ซึ่งใช้กฎเดียวกัน</li>
       <li>เลือกคิดต้นทุนได้ 2 แบบ คือ <strong>คิว FIFO รวมทุกคลัง</strong> (<code>cost_by_wh = false</code>) และ <strong>คิว FIFO แยกตามคลัง</strong> (<code>cost_by_wh = true</code>)</li>
     </ul>
     <aside class="ok" style="margin:8px 0 0">
@@ -5077,7 +5077,7 @@
   <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: FIFO (1)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">สต็อกติดลบ / โป๊ว / PL</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
   <p>
             ตัวอย่าง BC นี้ปิด <code>inbound_first</code> จึงตรวจตามลำดับเวลาในตาราง หากเวลาเท่ากัน ตัวอย่าง BC ให้รับก่อนจ่าย และให้ขาโอน 72 มาก่อน 70 ของใบเดียวกัน
-            ลำดับรายการและโหมด <code>inbound_first</code> / <code>ignore_all_case</code> ใช้มาตรฐานเดียวกับ<a href="../inventory/stock-balances.html#stock-3">คู่มือสต็อก หัวข้อ 4.3</a> และ<a href="itemcalcindex.html#stock-rules">itemcalcindex.html</a>
+            ลำดับรายการและโหมด <code>inbound_first</code> / <code>ignore_all_case</code> ใช้มาตรฐานเดียวกับ<a href="../inventory/stock-balances.html#stock-3">สเปกสต็อก หัวข้อ 4.3</a> และ<a href="itemcalcindex.html#stock-rules">itemcalcindex.html</a>
             ดังนั้นเมื่อขายตอน <code>09:00</code> และซื้อตอน <code>14:00</code> ในวันเดียวกัน ผลของ 2 โหมดจะต่างกันดังนี้:
           </p>
   <aside class="ok" style="margin:6px 0">
@@ -5386,7 +5386,7 @@
         </table></div>
       </div>
     </div>
-  <div class="result">จุดตรวจปรับมูลค่า <code>qty = 0</code> ตามกติกาในคู่มือ: <b>แบบ 28.1</b> ยอดพักสุทธิ <code>+50 − 30 = +20.00</code> นำไปบวกล็อตใหม่เป็น <code>1,220.00</code> (<code>122.00/ชิ้น</code>) · <b>แบบ 28.2</b> ยอดติดลบ <code>-240</code> บวกยอดปรับ <code>+20 = -220</code> เมื่อซื้อเข้า <code>1,000 − PL 60 = 720.00</code> (<code>720 ÷ 7 ≈ 102.86 บาทต่อชิ้น</code>)</div><p class="note">PU6912-602 รับทั้งหมด 10 ชิ้น 1,000.00 บาท ใช้ 3 ชิ้น 300.00 บาทปิดส่วนขาด เหลือทุนซื้อ 7 ชิ้น 700.00 บาท บวกมูลค่าพัก 20.00 บาทครั้งเดียว</p>
+  <div class="result">จุดตรวจปรับมูลค่า <code>qty = 0</code> ตามกติกาในสเปก: <b>แบบ 28.1</b> ยอดพักสุทธิ <code>+50 − 30 = +20.00</code> นำไปบวกล็อตใหม่เป็น <code>1,220.00</code> (<code>122.00/ชิ้น</code>) · <b>แบบ 28.2</b> ยอดติดลบ <code>-240</code> บวกยอดปรับ <code>+20 = -220</code> เมื่อซื้อเข้า <code>1,000 − PL 60 = 720.00</code> (<code>720 ÷ 7 ≈ 102.86 บาทต่อชิ้น</code>)</div><p class="note">PU6912-602 รับทั้งหมด 10 ชิ้น 1,000.00 บาท ใช้ 3 ชิ้น 300.00 บาทปิดส่วนขาด เหลือทุนซื้อ 7 ชิ้น 700.00 บาท บวกมูลค่าพัก 20.00 บาทครั้งเดียว</p>
 </article>
 
         <article id="ex-29" data-item-type="single" data-cost-type="fifo" data-wh-mode="all" data-features="special">
@@ -6796,7 +6796,7 @@
         </aside>
         <aside class="warn">
           <strong>ข้อควรระวังในการใช้งาน FIFO (<code>cost_type = 1</code>)</strong>
-          1. คำนวณใบโอนขาออก <code>72</code> ก่อนขาเข้า <code>70</code> เสมอ เพราะขาเข้าใช้มูลค่าล็อตจากขาออก ตรงกับ<a href="../inventory/stock-balances.html#stock-3">คู่มือสต็อก หัวข้อ 4.3</a><br />
+          1. คำนวณใบโอนขาออก <code>72</code> ก่อนขาเข้า <code>70</code> เสมอ เพราะขาเข้าใช้มูลค่าล็อตจากขาออก ตรงกับ<a href="../inventory/stock-balances.html#stock-3">สเปกสต็อก หัวข้อ 4.3</a><br />
           2. การคีย์เอกสารซื้อย้อนหลัง หรือ<a href="../accounting/periodclose.html#cancel-date-rules">ยกเลิกและคืนสถานะบิลเก่า</a> อาจทำให้ชั้นต้นทุนของบิลขายที่ตามมาเปลี่ยนไปด้วย จึงต้อง <b>ประมวลผลสต็อก/ต้นทุนใหม่</b> (<code>RebuildStock</code>)<br />
           3. เอกสาร <code>14, 16, 311</code> ที่ <code>inquiry_type IN (1, 3)</code> ปรับเฉพาะมูลค่า (<code>qty = 0</code>) เหมือนกันทั้งยอดคงเหลือ รายงาน และการคำนวณต้นทุน ส่วน <code>316</code> <a href="itemcalcaveragecost.html#gl-rule-316">ปรับเฉพาะมูลค่าทุกใบ</a>
         </aside>

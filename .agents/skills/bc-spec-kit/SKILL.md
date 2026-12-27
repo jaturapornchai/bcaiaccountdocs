@@ -1,6 +1,6 @@
 ---
 name: bc-spec-kit
-description: ใช้เมื่อกำหนดหรือทบทวนสเปก BC Ai Account ใน bcaiaccountdocs วางแผน แยกงาน แก้ข้อกำหนดในคู่มือ และตรวจรับตาม GitHub Spec Kit ใช้ได้ทั้งงานใหม่และบั๊ก ข้ามงานค้นคำ อ่านหัวข้อ หรือเกลาภาษาอย่างเดียว เว้นแต่เรียกโดยตรง
+description: ใช้เมื่อกำหนดหรือทบทวนสเปก BC Ai Account ใน bcaiaccountdocs วางแผน แยกงาน แก้ข้อกำหนด และตรวจรับตาม GitHub Spec Kit ใช้ได้ทั้งงานใหม่และบั๊ก ข้ามงานค้นคำ อ่านหัวข้อ หรือเกลาภาษาอย่างเดียว เว้นแต่เรียกโดยตรง
 ---
 
 # BC Spec Kit
@@ -38,6 +38,6 @@ description: ใช้เมื่อกำหนดหรือทบทวน�
 
 ใช้รายการสั้นต่อกรณี `หัวข้อ → เริ่มจาก / เมื่อ / ผลที่คาด → ไฟล์และงาน → วิธีตรวจ → ผลจริงกับหลักฐาน → ผ่าน / ไม่ผ่าน / ยังไม่ได้ตรวจ`
 เช่น `flow/po.html#partial-example` ตรวจยอดทีละแถวด้วย `check_partial_purchase()` ใน `check_docs.py`
-แยกผลตรวจคู่มือและโปรแกรมบัญชี หากกระทบโปรแกรมให้แนบ prompt ตาม `AGENTS.md` ให้ฝั่งโปรแกรมตรวจของจริงก่อนแก้และส่งหลักฐานตาม `overview/rules.html#test-evidence` และ `overview/rules.html#walk-forward`
+แยกผลตรวจสเปกและโปรแกรมบัญชี หากกระทบโปรแกรมให้แนบ prompt ตาม `AGENTS.md` ให้ฝั่งโปรแกรมตรวจของจริงก่อนแก้และส่งหลักฐานตาม `overview/rules.html#test-evidence` และ `overview/rules.html#walk-forward`
 
 ดัดแปลงจาก [GitHub Spec Kit](https://github.com/github/spec-kit) ตาม [ขั้นตอน SDD](https://github.github.io/spec-kit/quickstart.html) และ [หน้าที่ของแต่ละขั้น](https://github.github.io/spec-kit/reference/agentic-sdd.html)

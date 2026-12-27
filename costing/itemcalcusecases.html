@@ -100,14 +100,14 @@
 </head>
 
 <body>
-  <nav class="docs-path" aria-label="ตำแหน่งในคู่มือ"><a href="../index.html">คู่มือทั้งหมด</a><span aria-hidden="true">/</span><a href="itemcalcindex.html">ต้นทุนสินค้า</a></nav>
+  <nav class="docs-path" aria-label="ตำแหน่งในสเปก"><a href="../index.html">สเปกทั้งหมด</a><span aria-hidden="true">/</span><a href="itemcalcindex.html">ต้นทุนสินค้า</a></nav>
   <header>
     <h1>ค้นตัวอย่างต้นทุน BC Ai Account ทั้ง 223 กรณี</h1>
     <p>
-      ทุกตัวอย่างในคู่มือทั้ง 6 ไฟล์ค้นได้จาก <strong>ประเภทสินค้า ประเภทต้นทุน และการแยกหรือรวมคลัง</strong> พร้อมเงื่อนไขพิเศษ เช่น เลือกสินค้าคุม Serial ได้ 8 ตัวอย่าง ส่วนวิธีต้นทุน Serial มี 40 ตัวอย่าง
-      ใช้ตัวกรองหลายแบบร่วมกันได้ แล้ว<strong>คลิกชื่อตัวอย่างเพื่อเปิดกรณีนั้น</strong> จึงไม่ต้องอ่านคู่มือทั้งไฟล์
+      ตัวอย่างจากสเปกทั้ง 6 วิธีค้นได้จาก <strong>ประเภทสินค้า ประเภทต้นทุน และการแยกหรือรวมคลัง</strong> พร้อมเงื่อนไขพิเศษ เช่น เลือกสินค้าคุม Serial ได้ 8 ตัวอย่าง ส่วนวิธีต้นทุน Serial มี 40 ตัวอย่าง
+      ใช้ตัวกรองหลายแบบร่วมกันได้ แล้ว<strong>คลิกชื่อตัวอย่างเพื่อเปิดกรณีนั้น</strong> จึงไม่ต้องอ่านสเปกทั้งไฟล์
     </p>
-    <p>รหัสวิธีต้นทุนในตัวกรองตรงกับมาตรฐานกลาง BC Ai Account (<a href="../inventory/stock-balances.html#stock-4">คู่มือสต็อก หัวข้อ 4.4</a> และ <a href="itemcalcindex.html#stock-rules">itemcalcindex.html</a>) ทั้งหมด: <code>0</code> เฉลี่ยเคลื่อนไหว · <code>1</code> FIFO · <code>2</code> ระบุล็อต · <code>3</code> FEFO · <code>4</code> Serial · <code>5</code> ต้นทุนมาตรฐาน</p>
+    <p>รหัสวิธีต้นทุนในตัวกรองตรงกับมาตรฐานกลาง BC Ai Account (<a href="../inventory/stock-balances.html#stock-4">สเปกสต็อก หัวข้อ 4.4</a> และ <a href="itemcalcindex.html#stock-rules">itemcalcindex.html</a>) ทั้งหมด: <code>0</code> เฉลี่ยเคลื่อนไหว · <code>1</code> FIFO · <code>2</code> ระบุล็อต · <code>3</code> FEFO · <code>4</code> Serial · <code>5</code> ต้นทุนมาตรฐาน</p>
     <p>ตัวกรอง <strong>ติดลบ / โป๊ว / PL</strong> รวมผลต่างจากการล็อกต้นทุนด้วย แม้จำนวนคงเหลือเป็นบวก หากมีเฉพาะผลต่างราคาซื้อ (PPV) เช่น ต้นทุนมาตรฐานข้อ 33 จะไม่อยู่ในกลุ่มนี้ ส่วน <strong>ของแถม / FX / VAT-POS</strong> รวมบรรทัดแถมในบิลซื้อ เช่น ข้อ 23 รับฟรี 1 แพ็ค (6 ขวด) ส่วนการรับเข้าโดยไม่กรอกต้นทุนเพียงอย่างเดียวยังสรุปว่าเป็นของแถมไม่ได้</p>
     <p><a href="../accounting/branch-accounting.html#branch-96">ฝึกลงบัญชีสาขา 96 กรณี</a> ใช้บิลขายจากข้อ 21, 22, 3 และ 23 ของทั้ง 6 วิธี ตัวเลข 223 กรณีในสารบัญนับเฉพาะตัวอย่างต้นทุนต้นทาง</p>
     <div class="uc-row" style="margin-top:8px">
@@ -1002,7 +1002,7 @@
             </tr>
             <tr data-item-type="single" data-cost-type="avg" data-wh-mode="all" data-features="neg valonly split" data-search="ตัวอย่างที่ 28 : ปรับปรุงเฉพาะมูลค่า ( qty = 0 · 66 / 68 ) ตอนสต็อก 0 และติดลบ (สะสมมูลค่าต่อเนื่องตามกฎตัวอย่าง bc) สินค้า: หน่วยนับเดียว ต้นทุน: ต้นทุนเฉลี่ย (0) คลัง: รวมคลัง (cost_by_wh = false) สต็อกติดลบ / โป๊ว / pl ปรับมูลค่า (qty=0) แตกบรรทัด (+) neg valonly split 12, 44, 66, 68 itemcalcaveragecost.html">
               <td class="center"><a class="uc-link" data-local="itemcalcaveragecost.html#ex-28" data-web="/manual/reference/moving-average-cost#ex-28" href="itemcalcaveragecost.html#ex-28"><strong>Ex 28</strong></a></td>
-              <td><a class="uc-link" data-local="itemcalcaveragecost.html#ex-28" data-web="/manual/reference/moving-average-cost#ex-28" href="itemcalcaveragecost.html#ex-28"><strong>ตัวอย่างที่ 28 :</strong> ปรับปรุงเฉพาะมูลค่า ( qty = 0 · 66 / 68 ) ตอนสต็อก 0 และติดลบ (สะสมมูลค่าต่อเนื่องตามกติกาในคู่มือ)</a></td>
+              <td><a class="uc-link" data-local="itemcalcaveragecost.html#ex-28" data-web="/manual/reference/moving-average-cost#ex-28" href="itemcalcaveragecost.html#ex-28"><strong>ตัวอย่างที่ 28 :</strong> ปรับปรุงเฉพาะมูลค่า ( qty = 0 · 66 / 68 ) ตอนสต็อก 0 และติดลบ (สะสมมูลค่าต่อเนื่องตามกติกาในสเปก)</a></td>
               <td><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span></td>
               <td class="center"><span class="tag-pill t-cost">ต้นทุน: ต้นทุนเฉลี่ย (0)</span></td>
               <td class="center"><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span></td>

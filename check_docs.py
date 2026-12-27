@@ -429,7 +429,7 @@ def check_booking_scope():
 
 
 def check_partial_purchase():
-    """ตรวจยอดค้างรับและสต็อกจากตารางในคู่มือทีละขั้น"""
+    """ตรวจยอดค้างรับและสต็อกจากตารางในสเปกทีละขั้น"""
     ref = "flow/po.html#partial-example"
     page, anchor = ref.split("#")
     example = element_by_id(read_doc(page), anchor)
@@ -475,7 +475,7 @@ REGRESSIONS = [
 
 
 def check_skill_links(id_sets):
-    """ตรวจทางเข้าจากกฎโปรเจกต์และลิงก์จาก Skill กลับมาหาคู่มือ"""
+    """ตรวจทางเข้าจากกฎโปรเจกต์และลิงก์จาก Skill กลับมาหาสเปก"""
     folder = ".agents/skills/bc-spec-kit"
     skill = f"{folder}/SKILL.md"
     ui = f"{folder}/agents/openai.yaml"

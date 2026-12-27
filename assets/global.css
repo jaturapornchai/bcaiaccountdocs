@@ -1508,7 +1508,7 @@ tr.row-trf.gl-row-expanded td:first-child {
 }
 
 
-/* ทางกลับจากหน้าคู่มือ (หน้าแรกอยู่ใน home.css) */
+/* ทางกลับจากหน้าสเปก (หน้าแรกอยู่ใน home.css) */
 .docs-path {
   display: flex;
   flex-wrap: wrap;

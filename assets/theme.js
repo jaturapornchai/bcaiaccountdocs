@@ -41,7 +41,7 @@
     switcher = document.createElement("div");
     switcher.className = "docs-theme";
     switcher.setAttribute("role", "group");
-    switcher.setAttribute("aria-label", "โหมดสีคู่มือ");
+    switcher.setAttribute("aria-label", "โหมดสี");
     ["light", "dark"].forEach(function (mode) {
       var button = document.createElement("button");
       button.type = "button";

@@ -351,15 +351,15 @@
   @media print { .flow-page .sources { display:block; } }
 </style></head>
 <body class="flow-page" id="top">
-  <nav class="docs-path" aria-label="ตำแหน่งในคู่มือ">
-    <a href="../index.html">คู่มือทั้งหมด</a><span aria-hidden="true">/</span>
+  <nav class="docs-path" aria-label="ตำแหน่งในสเปก">
+    <a href="../index.html">สเปกทั้งหมด</a><span aria-hidden="true">/</span>
     <a href="../inventory/stock-balances.html">สต็อกและยอดค้าง</a><span aria-hidden="true">/</span>
     <span>ระบบขาย</span>
   </nav>
   <header>
     <div class="mast">
-      <span class="brand">BC Ai Account &nbsp; / &nbsp; คู่มือขั้นตอนการทำงาน</span>
-      <button id="print" type="button" onclick="window.print()">พิมพ์คู่มือ</button>
+      <span class="brand">BC Ai Account &nbsp; / &nbsp; Spec Driven Development</span>
+      <button id="print" type="button" onclick="window.print()">พิมพ์สเปก</button>
     </div>
     <h1>ขั้นตอนการขายสินค้าและบริการ (Sales)</h1>
     <p class="note">มาตรฐาน BC Ai Account · ดู<a href="#L206">ตารางรหัสเมนูและ <code>trans_flag</code></a></p>
@@ -747,7 +747,7 @@
         </div>
         <p>ถ้าเก็บเงินจากลูกค้าก่อนส่งของ ใช้ <span class="menu">4008</span> <b>รับเงินล่วงหน้า</b> หรือ <span class="menu">4011</span> <b>รับเงินมัดจำ</b><br>ตอนออกบิลขายที่ <b>4013</b> ให้เปิดแท็บ <b>ใช้เงินมัดจำ</b> ตรวจลูกค้าและยอดคงเหลือก่อน แล้วจึงนำมาตัดยอด คู่บัญชีตอนตัดมัดจำดู<a href="../costing/itemcalcaveragecost.html#sale-base">หลักยอดใบขาย</a><br>ถ้าคืนเงินให้ลูกค้าโดยไม่ขาย ใช้ <span class="menu">4009</span> <b>คืนเงินรับล่วงหน้า</b> หรือ <span class="menu">4012</span> <b>คืนเงินมัดจำ</b></p>
         <p id="deposit-date"><b>เงินมัดจำที่ลงวันที่หลังบิล</b> นำมาตัดบิลนั้นไม่ได้ เพราะ ณ วันที่ของบิลยังไม่ได้รับเงิน ใช้ได้เฉพาะใบมัดจำที่ลงวันที่ไม่หลังวันที่ของบิล ถ้ารับเงินหลังออกบิลแล้ว ให้บันทึกเป็นการรับชำระหนี้ที่ 6023 ฝั่งซื้อใช้กฎเดียวกันและจ่ายที่ 5016</p>
-        <p class="hint">รหัสเอกสารและคู่บัญชีของใบรับและใบคืนเงินมัดจำยังไม่มีหลักฐานในคู่มือ ให้ตรวจจากฐานข้อมูลจริงก่อนเขียนโปรแกรม ห้ามเดา</p>
+        <p class="hint">รหัสเอกสารและคู่บัญชีของใบรับและใบคืนเงินมัดจำยังไม่มีหลักฐานในสเปก ให้ตรวจจากฐานข้อมูลจริงก่อนเขียนโปรแกรม ห้ามเดา</p>
 
         <h3 id="sale-return"><span class="menu">4014</span> รับคืนสินค้า/ลดหนี้ขาย</h3>
         <div class="fx-row">
@@ -861,7 +861,7 @@
         </table></div>
         <ul>
           <li>ยอดเงิน สมุดบัญชี และคู่ค้าต้องตรงกับเช็ค</li>
-            <li>เช็คที่สถานะ <code>1</code> แล้วธนาคารปฏิเสธก่อนบันทึกเช็คผ่าน คู่มือยังไม่กำหนดวิธีบันทึก ห้ามเดา</li>
+            <li>เช็คที่สถานะ <code>1</code> แล้วธนาคารปฏิเสธก่อนบันทึกเช็คผ่าน สเปกยังไม่กำหนดวิธีบันทึก ห้ามเดา</li>
           <li>ห้ามแก้หรือยกเลิกเมื่อมีรายการถัดไป ให้ยกเลิกรายการถัดไปก่อน</li>
           <li>รายการในนาทีเดียวกันเรียงตามที่บันทึกก่อน</li>
           <li id="cheque-closed-period"><b>นำฝากในเดือนที่ปิดงวดแล้ว</b> บันทึกเช็คผ่านในเดือนถัดไปได้ โดยใบเช็คผ่านลงวันที่ในเดือนที่ยังเปิด ไม่แก้ใบนำฝากและยอดของเดือนที่ปิด เปลี่ยนเฉพาะสถานะปัจจุบันของเช็ค</li>
@@ -915,7 +915,7 @@
   </main>
 
   <footer>
-    <span>BC Ai Account · <a href="../inventory/stock-balances.html">สต็อกและยอดค้าง</a> · <a href="../index.html">คู่มือทั้งหมด</a></span>
+    <span>BC Ai Account · <a href="../inventory/stock-balances.html">สต็อกและยอดค้าง</a> · <a href="../index.html">สเปกทั้งหมด</a></span>
     <a href="#top">กลับด้านบน ↑</a>
   </footer>
 </body>

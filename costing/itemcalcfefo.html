@@ -10,10 +10,10 @@
 </head>
 
 <body>
-  <nav class="docs-path" aria-label="ตำแหน่งในคู่มือ"><a href="../index.html">คู่มือทั้งหมด</a><span aria-hidden="true">/</span><a href="itemcalcindex.html">ต้นทุนสินค้า</a></nav>
+  <nav class="docs-path" aria-label="ตำแหน่งในสเปก"><a href="../index.html">สเปกทั้งหมด</a><span aria-hidden="true">/</span><a href="itemcalcindex.html">ต้นทุนสินค้า</a></nav>
   <header>
     <h1>วิธีคำนวณต้นทุน FEFO ตามวันหมดอายุ (<code>cost_type = 3</code> · First-Expired, First-Out)</h1>
-    <p class="note"><strong>มาตรฐาน BC Ai Account</strong> วิธี FEFO (<code>cost_type = 3</code>) ใช้กฎมาตรฐานเดียวกับ<a href="itemcalcindex.html#stock-rules">คู่มือต้นทุนกลาง</a> และ <a href="../inventory/stock-balances.html#stock">คู่มือสต็อก</a> คือตัดล็อตที่หมดอายุก่อนออกก่อน (<code>date_expire ASC NULLS LAST</code>) ล็อตที่ไม่มีวันหมดอายุอยู่ท้ายคิว และใบรับโอน 70 ใช้เลขล็อตที่รับโอนมา ปัดเศษแบบ <code>RoundHalfUp</code> ทั้งต้นทุนสินค้า (เลือกได้ 0–6 ตำแหน่ง ตัวอย่างหน้านี้ใช้ 2) และบัญชีแยกประเภท (2 ตำแหน่ง) ดู<a href="itemcalcindex.html#unit-cost">การใช้ตัวตั้งและตัวหารเพื่อคำนวณมูลค่าก่อนปัด</a></p>
+    <p class="note"><strong>มาตรฐาน BC Ai Account</strong> วิธี FEFO (<code>cost_type = 3</code>) ใช้กฎมาตรฐานเดียวกับ<a href="itemcalcindex.html#stock-rules">สเปกต้นทุนกลาง</a> และ <a href="../inventory/stock-balances.html#stock">สเปกสต็อก</a> คือตัดล็อตที่หมดอายุก่อนออกก่อน (<code>date_expire ASC NULLS LAST</code>) ล็อตที่ไม่มีวันหมดอายุอยู่ท้ายคิว และใบรับโอน 70 ใช้เลขล็อตที่รับโอนมา ปัดเศษแบบ <code>RoundHalfUp</code> ทั้งต้นทุนสินค้า (เลือกได้ 0–6 ตำแหน่ง ตัวอย่างหน้านี้ใช้ 2) และบัญชีแยกประเภท (2 ตำแหน่ง) ดู<a href="itemcalcindex.html#unit-cost">การใช้ตัวตั้งและตัวหารเพื่อคำนวณมูลค่าก่อนปัด</a></p>
     <p class="note"><strong>วิธีอ่านตาราง</strong> คู่บัญชีแสดงผลหลังผ่านรายการ ทั้ง <a href="../accounting/periodclose.html#gl-processing">Batch และ Automatic</a> สร้างรายการไว้รอตรวจสอบ ดู<a href="itemcalcindex.html#physical-pick">ขอบเขตชั้นต้นทุนและจุดหยิบจริง</a> ก่อนใช้ยอดคลังและที่เก็บในตัวอย่าง</p>
     <p>
       หน้านี้อธิบายการคิดต้นทุนแบบ <strong>หมดอายุก่อน-ออกก่อน (FEFO)</strong> จากรายการสินค้าใน <code>ic_trans_detail</code> ที่ยังไม่ถูกยกเลิก (<code>last_status = 0</code> ส่วนใบที่ยกเลิกคนละวันใช้<a href="../accounting/periodclose.html#cancel-effective">ลำดับวันที่ยกเลิก</a>)
@@ -21,7 +21,7 @@
       คำนวณด้วยเลขเศษส่วนเต็ม (<code>*big.Rat</code>) จึงไม่คลาดเคลื่อนจากการปัดระหว่างทาง และใช้ร่วมกับทะเบียนคุมวันหมดอายุและการขอทำลายสินค้าตาม ป.79/2541 ได้
     </p>
     <ul>
-      <li><strong>ลำดับตัดจ่าย FEFO</strong> ตัดล็อตที่หมดอายุใกล้ที่สุดก่อน (<code>date_expire ASC NULLS LAST</code>) ถ้าวันหมดอายุเท่ากัน ตัดล็อตที่รับก่อน ส่วนล็อตที่ยังไม่มีวันหมดอายุอยู่ท้ายคิว ทุกคู่มือใช้ลำดับนี้ตรงกัน</li>
+      <li><strong>ลำดับตัดจ่าย FEFO</strong> ตัดล็อตที่หมดอายุใกล้ที่สุดก่อน (<code>date_expire ASC NULLS LAST</code>) ถ้าวันหมดอายุเท่ากัน ตัดล็อตที่รับก่อน ส่วนล็อตที่ยังไม่มีวันหมดอายุอยู่ท้ายคิว สเปกทุกหน้าใช้ลำดับเดียวกัน</li>
       <li><strong>ตัดข้ามหลายล็อต</strong> บันทึกทุกรายการแยกล็อตลง <code>ic_trans_detail_lot</code> ตัวอย่าง 1–32 ใช้เลขเอกสารเดิมในตารางชั้นต้นทุน ส่วนตารางที่แยกบิลหลายแถวในตัวอย่าง 33–38 ใช้ <code>+</code> หน้าเลขเอกสารตั้งแต่ล็อตที่สอง</li>
       <li>เลือกคิดต้นทุนได้ทั้งแบบรวมทุกคลัง (<code>cost_by_wh = false</code>) และแยกตามคลัง (<code>cost_by_wh = true</code>) เมื่อโอนสินค้า (<code>72 → 70</code>) วันผลิตและวันหมดอายุ (<code>mfd_date / date_expire</code>) ตามล็อตไปคลังปลายทางด้วย</li>
     </ul>
@@ -5068,7 +5068,7 @@
   <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: FEFO วันหมดอายุ (3)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">สต็อกติดลบ / โป๊ว / PL</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
   <p>
             ตัวอย่าง BC นี้ปิด <code>inbound_first</code> จึงตรวจตามลำดับเวลาในตาราง หากเวลาเท่ากัน ตัวอย่าง BC ให้รับก่อนจ่าย และให้ขาโอน 72 มาก่อน 70 ของใบเดียวกัน
-            ลำดับรายการและโหมด <code>inbound_first</code> / <code>ignore_all_case</code> ใช้มาตรฐานเดียวกับ<a href="../inventory/stock-balances.html#stock-3">คู่มือสต็อก หัวข้อ 4.3</a> และ<a href="itemcalcindex.html#stock-rules">itemcalcindex.html</a>
+            ลำดับรายการและโหมด <code>inbound_first</code> / <code>ignore_all_case</code> ใช้มาตรฐานเดียวกับ<a href="../inventory/stock-balances.html#stock-3">สเปกสต็อก หัวข้อ 4.3</a> และ<a href="itemcalcindex.html#stock-rules">itemcalcindex.html</a>
             ดังนั้นเมื่อขายตอน <code>09:00</code> และซื้อตอน <code>14:00</code> ในวันเดียวกัน ผลของ 2 โหมดจะต่างกันดังนี้:
           </p>
   <aside class="ok" style="margin:6px 0">

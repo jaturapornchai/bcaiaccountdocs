@@ -1,4 +1,4 @@
-"""อ่านคู่มือเฉพาะหัวข้อเป็นข้อความล้วน เพื่อให้ AI ใช้ context น้อย
+"""อ่านสเปกเฉพาะหัวข้อเป็นข้อความล้วน เพื่อให้ AI ใช้ context น้อย
 
   python -B -X utf8 read_docs.py                      สารบัญตามงาน
   python -B -X utf8 read_docs.py flow/po.html         หัวข้อในหน้านั้น พร้อมจำนวนตัวอักษร
@@ -158,7 +158,7 @@ def title(parts):
 
 
 def resolve(page, href):
-    """ที่อยู่ลิงก์เทียบจากโฟลเดอร์คู่มือ หรือ None ถ้าไม่ใช่หน้าคู่มือ"""
+    """ที่อยู่ลิงก์เทียบจากโฟลเดอร์สเปก หรือ None ถ้าไม่ใช่หน้าสเปก"""
     path, _, frag = href.partition("#")
     if ":" in path:
         return None

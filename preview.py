@@ -1,4 +1,4 @@
-"""เปิดคู่มือ BC Ai Account ในเครื่องด้วย python preview.py แล้วเข้า http://localhost:8765/"""
+"""เปิด Spec Driven Development ของ BC Ai Account ในเครื่องด้วย python preview.py แล้วเข้า http://localhost:8765/"""
 
 from pathlib import Path
 import re
@@ -57,7 +57,7 @@ class Preview(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     with ThreadingHTTPServer(("localhost", PORT), Preview) as server:
-        print(f"เปิดคู่มือที่ {URL}  กด Ctrl+C เพื่อหยุด", flush=True)
+        print(f"เปิด Spec Driven Development ที่ {URL}  กด Ctrl+C เพื่อหยุด", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

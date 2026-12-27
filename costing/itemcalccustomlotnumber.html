@@ -10,10 +10,10 @@
 </head>
 
 <body>
-  <nav class="docs-path" aria-label="ตำแหน่งในคู่มือ"><a href="../index.html">คู่มือทั้งหมด</a><span aria-hidden="true">/</span><a href="itemcalcindex.html">ต้นทุนสินค้า</a></nav>
+  <nav class="docs-path" aria-label="ตำแหน่งในสเปก"><a href="../index.html">สเปกทั้งหมด</a><span aria-hidden="true">/</span><a href="itemcalcindex.html">ต้นทุนสินค้า</a></nav>
   <header>
     <h1>วิธีคำนวณต้นทุน LOT กำหนดเอง (<code>cost_type = 2</code> · Custom Lot Number / Specific Identification)</h1>
-    <p class="note"><strong>มาตรฐาน BC Ai Account</strong> ทุกตารางใช้รหัสและกฎมาตรฐานเดียวกับ<a href="itemcalcindex.html#stock-rules">คู่มือต้นทุนกลาง</a> และ <a href="../inventory/stock-balances.html#stock">คู่มือสต็อก</a> ปัดเศษแบบ <code>RoundHalfUp</code> ทั้งต้นทุนสินค้า (กำหนดทศนิยมได้ 0–6 ตำแหน่ง) และบัญชีแยกประเภท GL (ล็อก 2 ตำแหน่ง) ดู<a href="itemcalcindex.html#unit-cost">การใช้ตัวตั้งและตัวหารเพื่อคำนวณมูลค่าก่อนปัด</a></p>
+    <p class="note"><strong>มาตรฐาน BC Ai Account</strong> ทุกตารางใช้รหัสและกฎมาตรฐานเดียวกับ<a href="itemcalcindex.html#stock-rules">สเปกต้นทุนกลาง</a> และ <a href="../inventory/stock-balances.html#stock">สเปกสต็อก</a> ปัดเศษแบบ <code>RoundHalfUp</code> ทั้งต้นทุนสินค้า (กำหนดทศนิยมได้ 0–6 ตำแหน่ง) และบัญชีแยกประเภท GL (ล็อก 2 ตำแหน่ง) ดู<a href="itemcalcindex.html#unit-cost">การใช้ตัวตั้งและตัวหารเพื่อคำนวณมูลค่าก่อนปัด</a></p>
     <p class="note"><strong>วิธีอ่านตาราง</strong> คู่บัญชีแสดงผลหลังผ่านรายการ ทั้ง <a href="../accounting/periodclose.html#gl-processing">Batch และ Automatic</a> สร้างรายการไว้รอตรวจสอบ ดู<a href="itemcalcindex.html#physical-pick">ขอบเขตชั้นต้นทุนและจุดหยิบจริง</a> ก่อนใช้ยอดคลังและที่เก็บในตัวอย่าง</p>
     <p>
       หน้านี้อธิบายการคำนวณต้นทุนเมื่อผู้ใช้ <strong>กำหนดหมายเลขล็อตเอง</strong> โปรแกรมอ่านรายการสินค้าจากตาราง
@@ -5041,7 +5041,7 @@
   <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: LOT กำหนดเอง (2)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">สต็อกติดลบ / โป๊ว / PL</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
   <p>
             ตัวอย่าง BC นี้ปิด <code>inbound_first</code> จึงตรวจตามลำดับเวลาในตาราง หากเวลาเท่ากัน ตัวอย่าง BC ให้รับก่อนจ่าย และให้ขาโอน 72 มาก่อน 70 ของใบเดียวกัน
-            ลำดับรายการและโหมด <code>inbound_first</code> / <code>ignore_all_case</code> ใช้มาตรฐานเดียวกับ<a href="../inventory/stock-balances.html#stock-3">คู่มือสต็อก หัวข้อ 4.3</a> และ<a href="itemcalcindex.html#stock-rules">itemcalcindex.html</a>
+            ลำดับรายการและโหมด <code>inbound_first</code> / <code>ignore_all_case</code> ใช้มาตรฐานเดียวกับ<a href="../inventory/stock-balances.html#stock-3">สเปกสต็อก หัวข้อ 4.3</a> และ<a href="itemcalcindex.html#stock-rules">itemcalcindex.html</a>
             ดังนั้นเมื่อขายตอน <code>09:00</code> และซื้อตอน <code>14:00</code> ในวันเดียวกัน ผลของ 2 โหมดจะต่างกันดังนี้:
           </p>
   <aside class="ok" style="margin:6px 0">
@@ -5347,7 +5347,7 @@
         </table></div>
       </div>
     </div>
-  <div class="result">จุดตรวจปรับมูลค่า <code>qty = 0</code> ตามกติกาในคู่มือ: <b>แบบ 28.1</b> ค้างสุทธิ <code>+50 − 30 = +20.00</code> ไปบวกล็อตใหม่เป็น <code>1,220.00</code> (<code>122.00/ชิ้น</code>) · <b>แบบ 28.2</b> ติดลบ <code>-240</code> + ปรับ <code>+20 = -220</code> → ซื้อ 1,000 − PL 60 = 720.00 บาท · เฉลี่ย 720 ÷ 7 ≈ 102.86 บาท/ชิ้น คูณกลับหลังปัดได้ 720.02 บาท ต่าง 0.02 บาท</div>
+  <div class="result">จุดตรวจปรับมูลค่า <code>qty = 0</code> ตามกติกาในสเปก: <b>แบบ 28.1</b> ค้างสุทธิ <code>+50 − 30 = +20.00</code> ไปบวกล็อตใหม่เป็น <code>1,220.00</code> (<code>122.00/ชิ้น</code>) · <b>แบบ 28.2</b> ติดลบ <code>-240</code> + ปรับ <code>+20 = -220</code> → ซื้อ 1,000 − PL 60 = 720.00 บาท · เฉลี่ย 720 ÷ 7 ≈ 102.86 บาท/ชิ้น คูณกลับหลังปัดได้ 720.02 บาท ต่าง 0.02 บาท</div>
 </article>
 
         <article id="ex-29" data-item-type="single" data-cost-type="lot" data-wh-mode="all" data-features="special">
