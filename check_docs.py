@@ -462,6 +462,74 @@ def check_partial_purchase():
     return []
 
 
+def check_locked_serial_return():
+    """ตรวจตัวอย่างคืนเบิกบางส่วนที่ปัดทุนต่อชิ้นก่อนคูณแล้วจะได้ยอดผิด"""
+    page = "costing/itemcalcindex.html"
+    case = plain(element_by_id(read_doc(page), "return-locked-issue"))
+    ref = f"{page}#return-locked-issue"
+    if not all(x in case for x in ("Serial", "trans_flag 56", "trans_flag 58",
+                                   "issue_return_real_cost = true", "เลขเครื่องเดิม")):
+        return [f"{ref} ตรวจใบเบิก ใบคืน ตัวเลือก และเลขเครื่อง"]
+    formula = re.search(r"(\d+\.\d{2}) ÷ (\d+) × (\d+) = (\d+\.\d{2})", case)
+    if not formula:
+        return [f"{ref} ขาดสูตรยอดล็อก ÷ จำนวนเบิก × จำนวนคืน"]
+    locked, issued, returned, amount = map(Decimal, formula.groups())
+    if not 0 < returned < issued or locked <= 0:
+        return [f"{ref} ต้องเป็นตัวอย่างคืนบางส่วนจากยอดล็อกที่มากกว่าศูนย์"]
+    cents = Decimal("0.01")
+    expected = (locked * returned / issued).quantize(cents, rounding=ROUND_HALF_UP)
+    if amount != expected:
+        return [f"{ref} ทุนรับคืนควรเป็น {expected} พบ {amount}"]
+    if amount == (locked / issued).quantize(cents, rounding=ROUND_HALF_UP) * returned:
+        return [f"{ref} ตัวอย่างแยกการปัดระหว่างทางกับปัดยอดสุดท้ายไม่ได้"]
+    return []
+
+
+def check_pos_inbox():
+    page = "accounting/periodclose.html"
+    post = element_by_id(read_doc(page), "pos-late-post")
+    labels = ("รอประมวลผล", "ลงบัญชีแล้ว", "ค้างหรือส่งไม่ผ่าน")
+    errors = []
+    post_text = plain(post)
+    for status, label in enumerate(labels):
+        if f"status = {status} {label}" not in post_text:
+            errors.append(f"{page}#pos-late-post ตรวจ pos_bill_inbox.status = {status} {label}")
+    for text in ("pos_bill_inbox", "payload.doc_date", "bill_guid", "#pos-late-vat",
+                 "so.html#full-invoice-late-bill"):
+        if text not in post:
+            errors.append(f"{page}#pos-late-post ไม่พบ {text}")
+    return errors
+
+
+def check_branch_cogs():
+    """ยอดต้นงวดและปลายงวดสองสาขาตรงกับบริษัท และ JV สมดุลรายสาขา"""
+    ref = "accounting/periodclose.html#cogs-by-branch-example"
+    page, anchor = ref.split("#")
+    rows = list(table_rows(element_by_id(read_doc(page), anchor)))
+    if len(rows) < 4 or any(len(row) != 4 for row in rows):
+        return [f"{ref} ไม่พบตารางเดบิตและเครดิตแยกสาขา"]
+    amounts = defaultdict(Decimal)
+    opening = closing = debit = credit = Decimal("0")
+    for branch, name, dr, cr in rows[1:-1]:
+        left, right = parse_money(dr), parse_money(cr)
+        if not branch or left is None or right is None or min(left, right) != 0 or left == right:
+            return [f"{ref} ตรวจสาขาและยอดในบรรทัด {branch} {name}"]
+        amounts[branch] += left - right
+        debit += left
+        credit += right
+        if "ต้นงวด" in name:
+            opening += right
+        if "ปลายงวด" in name:
+            closing += left
+    if len(amounts) != 2 or any(amounts.values()):
+        return [f"{ref} ผลต่างเดบิตกับเครดิตรายสาขา {dict(amounts)}"]
+    if (opening, closing) != (Decimal("50000.00"), Decimal("60000.00")):
+        return [f"{ref} ยอดต้นงวด {opening} หรือปลายงวด {closing} ไม่ตรงตัวอย่าง 5.1A"]
+    if (debit, credit) != tuple(map(parse_money, rows[-1][2:])):
+        return [f"{ref} ยอดรวมทั้งใบควรเป็นเดบิต {debit} เครดิต {credit}"]
+    return []
+
+
 REGRESSIONS = [
     ("FEFO วันหมดอายุว่าง", check_fefo_null_last),
     ("ปิดสถานะรายสินค้า", check_doc_success),
@@ -471,6 +539,9 @@ REGRESSIONS = [
     ("ผังและยอดงานขาย", check_sales_flow),
     ("ขอบเขตสูตรจอง", check_booking_scope),
     ("ยอดรับและยกเลิกบางส่วน", check_partial_purchase),
+    ("ทุนคืนเบิก Serial จากใบเบิกล็อกทุน", check_locked_serial_return),
+    ("สถานะบิล POS", check_pos_inbox),
+    ("ต้นทุนขายแยกสาขา", check_branch_cogs),
 ]
 
 
@@ -675,6 +746,8 @@ def main():
         "14_311_type1": r"14 และ 311 ประเภท 1",
         "periodic_101_103": r"ข้าม Action 101/103|ข้าม Action 101 และ 103",
         "typo_tee_jai": r"ทีจ่าย",
+        "period_gate": r"checkOpenPeriod|doc_date\s*(?:&gt;|&lt;=?|>|<=?)\s*lock_date|เฉพาะงวดเปิด|ต้องปลดล็อกงวด|และการล็อกงวด",
+        "forced_close": r"ปิดครั้งเดียวทั้งบริษัทใน JV|ปิดต้นทุนขายครั้งเดียวทั้งบริษัท|กลับรายการอัตโนมัติ|Period Close Wizard",
         "removed_spec": r"spec\.html",
     }
     banned_hits = []

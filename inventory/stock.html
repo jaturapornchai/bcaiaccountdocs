@@ -18,9 +18,9 @@
       หน่วยนับขนาน (<code>unit_type = 2</code>) และหลายหน่วย+ขนาน (<code>unit_type = 3</code>)
     </p>
     <ul>
-      <li>ทั้งยอดคงเหลือและการคำนวณต้นทุนใช้ <a href="stock-balances.html#stock">เกณฑ์คำนวณสต็อกและต้นทุน</a> มาตรฐานเดียวของ BC Ai Account คือนับเฉพาะสินค้าคุมสต็อก <code>item_type IN (0, 4, 6)</code> ในเอกสารที่ยังใช้งาน (<code>last_status = 0</code>) และไม่ใช่สำเนา (<code>is_doc_copy = 0</code>)<br>ไม่นับใบกำกับเต็มรูปแทนบิล POS (144) และรายการขายหน้าร้านที่ <code>is_pos = 1</code> และ <code>doc_ref</code> ไม่ว่าง ส่วนใบรับคืนหน้าร้านยังนับ<br>ตรวจ<a href="stock-balances.html#opening">สถานะทั้งหัวและรายการ</a>เสมอ เมื่อยกเลิกยอดยกมา <code>54</code> หรือเอกสารใด ให้ตัดผลของใบนั้นตาม<a href="../accounting/periodclose.html#cancel-date-rules">กฎยกเลิกและคืนสถานะ</a> ใบที่ยกเลิกคนละวันยังนับถึงวันก่อนยกเลิก ถ้าข้อมูลที่นำเข้ามีสถานะไม่ตรงกัน ให้<a href="stock-balances.html#processing-3">ตรวจและแก้สถานะในงวดเปิดก่อนคำนวณใหม่</a>
+      <li>ทั้งยอดคงเหลือและการคำนวณต้นทุนใช้ <a href="stock-balances.html#stock">เกณฑ์คำนวณสต็อกและต้นทุน</a> มาตรฐานเดียวของ BC Ai Account คือนับเฉพาะสินค้าคุมสต็อก <code>item_type IN (0, 4, 6)</code> ในเอกสารที่ยังใช้งาน (<code>last_status = 0</code>) และไม่ใช่สำเนา (<code>is_doc_copy = 0</code>)<br>ไม่นับใบกำกับเต็มรูปแทนบิล POS (144) และรายการขายหน้าร้านที่ <code>is_pos = 1</code> และ <code>doc_ref</code> ไม่ว่าง ส่วนใบรับคืนหน้าร้านยังนับ<br>ตรวจ<a href="stock-balances.html#opening">สถานะทั้งหัวและรายการ</a>เสมอ เมื่อยกเลิกยอดยกมา <code>54</code> หรือเอกสารใด ให้ตัดผลของใบนั้นตาม<a href="../accounting/periodclose.html#cancel-date-rules">กฎยกเลิกและคืนสถานะ</a> ใบที่ยกเลิกคนละวันยังนับถึงวันก่อนยกเลิก ถ้าข้อมูลที่นำเข้ามีสถานะไม่ตรงกัน ให้<a href="stock-balances.html#processing-3">ตรวจและแก้สถานะก่อนคำนวณใหม่</a>
         </li><li>เมื่อแก้รายการย้อนหลัง มีสามเรื่องที่ต้องปรับแยกกัน คือสถานะเอกสาร จำนวน และต้นทุน ระบบจะทำให้อัตโนมัติหรือไม่ขึ้นกับการตั้งค่า ต้นทุนอาจรออยู่ในคิวหรือปิดการประมวลผลไว้ ดู <a href="stock-balances.html#processing">ลำดับประมวลผล</a>
-        </li><li>ถ้าปิดงวดแล้ว ให้ใช้ยอดยกมาจากงวดที่ล็อก และคำนวณต่อเฉพาะเอกสารหลังวันล็อก <code>doc_date &gt; lock_date</code> รวม<a href="../accounting/periodclose.html#cancel-effective">ผลกลับของใบที่ยกเลิกหลังวันล็อก</a> ดู <a href="../accounting/periodclose.html">กฎการปิดงวด</a>
+          </li><li>คำนวณตาม<a href="../accounting/periodclose.html#snapshot-rows">ลำดับเอกสารตั้งแต่ต้น</a> รวมยอดยกมาที่มีผลครั้งเดียว
       </li>
     </ul>
   </header>
@@ -485,7 +485,7 @@
           <tr>
             <td><strong>คีย์ย้อนหลัง / ขายก่อนซื้อ</strong></td>
             <td>เปิดขายวันที่ 10 (ติดลบชั่วคราว) แล้วมาบันทึกซื้อวันที่ 5 ทีหลัง (<code>ic_trans_detail</code>)</td>
-            <td>คำนวณ <code>balance_qty</code> และต้นทุนใหม่ตั้งแต่เอกสารแรก ถ้าล็อกงวดแล้ว ให้เริ่มจากยอดปิดงวดแล้วคิดต่อเฉพาะ <code>doc_date &gt; lock_date</code> รวม<a href="../accounting/periodclose.html#cancel-effective">ผลกลับของใบที่ยกเลิกหลังวันล็อก</a><br />
+          <td>คำนวณ <code>balance_qty</code> และต้นทุนใหม่ตาม<a href="../accounting/periodclose.html#snapshot-rows">วิธีคำนวณตั้งแต่ต้น</a> รวม<a href="../accounting/periodclose.html#cancel-effective">ผลกลับของใบที่ยกเลิกคนละวัน</a><br />
               เรียงลำดับตาม <a href="stock-balances.html#stock-3">หัวข้อ 4.3</a> และเก็บเลขที่เอกสารกับบรรทัดของขาโอนทั้งสองไว้ เพราะขาเข้า 70 อ้างต้นทุนจากขาออก 72 ของคู่เดียวกัน การอ้างต้นทุนนี้ไม่เปลี่ยนลำดับการอ่านเอกสาร ซึ่งยังเรียงตามที่กำหนด
             </td>
           </tr>

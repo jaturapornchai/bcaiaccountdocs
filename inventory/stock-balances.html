@@ -485,7 +485,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding-top:20px;marg
 <td class="plus" style="text-align:right">+1</td>
 </tr>
 <tr>
-<td>ยกเลิกโดยตรง (วันที่เอกสารและวันที่ยกเลิกอยู่ในงวดเปิด)</td>
+<td>ยกเลิกโดยตรง</td>
 <td style="text-align:right">1</td>
 <td style="text-align:right">1</td>
 <td>1 (ปรับพร้อมหัวเอกสาร)</td>
@@ -499,7 +499,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding-top:20px;marg
 <td class="plus" style="text-align:right">+1</td>
 </tr>
 <tr>
-<td>เรียกคืนเอกสาร (วันที่เอกสารและวันที่ยกเลิกอยู่ในงวดเปิด) ถ้ายกเลิกโดยตรงด้วย <code>is_cancel = 1</code> ต้องไม่มีหัว 55 ที่ยังมีผลอ้างถึง ถ้ายกเลิกด้วยใบ 55 ให้เปลี่ยนใบ 55 นั้นเป็น <code>last_status = 1</code> และเก็บไว้ ในการบันทึกครั้งเดียวกัน</td>
+<td>เรียกคืนเอกสาร ถ้ายกเลิกโดยตรงด้วย <code>is_cancel = 1</code> ต้องไม่มีหัว 55 ที่ยังมีผลอ้างถึง ถ้ายกเลิกด้วยใบ 55 ให้เปลี่ยนใบ 55 นั้นเป็น <code>last_status = 1</code> และเก็บไว้ ในการบันทึกครั้งเดียวกัน</td>
 <td style="text-align:right">0</td>
 <td style="text-align:right">0</td>
 <td>0 (ปรับพร้อมหัวเอกสาร)</td>
@@ -521,28 +521,28 @@ footer{display:flex;justify-content:space-between;gap:20px;padding-top:20px;marg
 <tbody>
 <tr>
 <td>ยกเลิกโดยตรง</td>
-<td>กดปุ่มยกเลิกบนหน้าจอ (<a href="../overview/rules.html#ux-input">ไม่มีปุ่มลัดบนเว็บ</a>) โปรแกรมต้อง<a href="../accounting/periodclose.html#cancel-checks">ตรวจสิทธิ์ งวด เอกสารอ้างอิง และสินค้า</a>ให้ผ่านก่อน โดยวันที่เอกสารและวันที่ยกเลิกต้องอยู่ในงวดเปิดทั้งคู่ (<code>checkOpenPeriod</code>) แล้วขอคำยืนยัน จากนั้นตั้ง <code>is_cancel = 1</code> ที่หัว และตั้ง <code>last_status = 1</code> ทั้งหัวเอกสารและรายการสินค้า (จับคู่ด้วย <code>doc_no</code> และ <code>trans_flag</code>) บันทึกประวัติพร้อมวันที่ยกเลิก แล้วประมวลผลสต็อกและต้นทุนใหม่</td>
+<td>กดปุ่มยกเลิกบนหน้าจอ (<a href="../overview/rules.html#ux-input">ไม่มีปุ่มลัดบนเว็บ</a>) โปรแกรมต้อง<a href="../accounting/periodclose.html#cancel-checks">ตรวจสิทธิ์ เอกสารอ้างอิง และสินค้า</a>ให้ผ่านก่อน แล้วขอคำยืนยัน จากนั้นตั้ง <code>is_cancel = 1</code> ที่หัว และตั้ง <code>last_status = 1</code> ทั้งหัวเอกสารและรายการสินค้า (จับคู่ด้วย <code>doc_no</code> และ <code>trans_flag</code>) บันทึกประวัติพร้อมวันที่ยกเลิก แล้วประมวลผลสต็อกและต้นทุนใหม่</td>
 </tr>
 <tr>
 <td>เรียกคืน (คืนสถานะ)</td>
-<td>กดปุ่มเรียกคืนบนหน้าจอ โปรแกรมต้อง<a href="../accounting/periodclose.html#cancel-checks">ตรวจรายการเดียวกับการยกเลิก</a> ว่าวันที่เอกสารและวันที่ยกเลิกอยู่ในงวดเปิด และสินค้ายังพอ แล้วขอคำยืนยัน จากนั้นทำตามวิธีที่ใบนั้นถูกยกเลิก<br><strong>ยกเลิกโดยตรง</strong> (<code>is_cancel = 1</code>) ต้องไม่มีหัว 55 ที่ยังมีผลอ้างถึง แล้วตั้ง <code>is_cancel = 0</code> ที่หัว และตั้ง <code>last_status = 0</code> ทั้งหัวเอกสารและรายการสินค้า<br><strong>ยกเลิกด้วยใบ 55</strong> ตั้ง <code>last_status = 0</code> ทั้งหัวและรายการของใบ 54 และเปลี่ยนใบ 55 นั้นเป็น <code>last_status = 1</code> ในการบันทึกครั้งเดียวกัน เก็บใบ 55 ไว้ ห้ามลบ และไม่ตั้ง <code>is_cancel</code> ที่ใบ 55 (<a href="../accounting/periodclose.html#cancel-restore">ขั้นตอนคืนสถานะ</a>)<br>ทั้งสองแบบบันทึกประวัติการเรียกคืน แล้วประมวลผลสต็อกและต้นทุนใหม่</td>
+<td>กดปุ่มเรียกคืนบนหน้าจอ โปรแกรมต้อง<a href="../accounting/periodclose.html#cancel-checks">ตรวจรายการเดียวกับการยกเลิก</a> รวมถึงสินค้าที่ต้องมีพอ แล้วขอคำยืนยัน จากนั้นทำตามวิธีที่ใบนั้นถูกยกเลิก<br><strong>ยกเลิกโดยตรง</strong> (<code>is_cancel = 1</code>) ต้องไม่มีหัว 55 ที่ยังมีผลอ้างถึง แล้วตั้ง <code>is_cancel = 0</code> ที่หัว และตั้ง <code>last_status = 0</code> ทั้งหัวเอกสารและรายการสินค้า<br><strong>ยกเลิกด้วยใบ 55</strong> ตั้ง <code>last_status = 0</code> ทั้งหัวและรายการของใบ 54 และเปลี่ยนใบ 55 นั้นเป็น <code>last_status = 1</code> ในการบันทึกครั้งเดียวกัน เก็บใบ 55 ไว้ ห้ามลบ และไม่ตั้ง <code>is_cancel</code> ที่ใบ 55 (<a href="../accounting/periodclose.html#cancel-restore">ขั้นตอนคืนสถานะ</a>)<br>ทั้งสองแบบบันทึกประวัติการเรียกคืน แล้วประมวลผลสต็อกและต้นทุนใหม่</td>
 </tr>
 <tr>
 <td>ตรวจสถานะตามช่วงเอกสาร</td>
-<td>ปรับ <code>last_status</code> ของหัวเอกสารและรายการสินค้า (รวม <code>54</code>) ให้ตรงกันเฉพาะงวดเปิด โดยจับคู่ทั้ง <code>doc_no</code> และ <code>trans_flag</code></td>
+<td>ปรับ <code>last_status</code> ของหัวเอกสารและรายการสินค้า (รวม <code>54</code>) ให้ตรงกัน โดยจับคู่ทั้ง <code>doc_no</code> และ <code>trans_flag</code></td>
 </tr>
 <tr>
 <td>ตรวจสอบ Flow การอ้างอิงเอกสาร</td>
-<td>แก้ข้อมูลนำเข้าที่หัวถูกยกเลิกแล้ว (<code>is_cancel = 1</code> หรือ <code>last_status = 1</code>) โดยปรับรายการสินค้าที่ตรงทั้ง <code>doc_no</code> และ <code>trans_flag</code> เป็น <code>last_status = 1</code> ตามหัว เฉพาะงวดเปิด<br>ใบ <code>54</code> ที่มีหัว <code>55</code> ซึ่งยังมีผลอ้างถึง นับว่า<a href="#opening-1">ถูกยกเลิกแล้ว</a>เช่นกัน ให้ตั้ง <code>last_status = 1</code> ทั้งหัวและรายการของใบ <code>54</code></td>
+<td>แก้ข้อมูลนำเข้าที่หัวถูกยกเลิกแล้ว (<code>is_cancel = 1</code> หรือ <code>last_status = 1</code>) โดยปรับรายการสินค้าที่ตรงทั้ง <code>doc_no</code> และ <code>trans_flag</code> เป็น <code>last_status = 1</code> ตามหัว<br>ใบ <code>54</code> ที่มีหัว <code>55</code> ซึ่งยังมีผลอ้างถึง นับว่า<a href="#opening-1">ถูกยกเลิกแล้ว</a>เช่นกัน ให้ตั้ง <code>last_status = 1</code> ทั้งหัวและรายการของใบ <code>54</code></td>
 </tr>
 <tr>
 <td>คำนวณสต็อกใหม่</td>
-<td>ใช้เฉพาะเอกสารที่ทั้งหัวและรายการมี <code>last_status = 0</code> และ <code>is_doc_copy = 0</code> คำนวณยอดคงเหลือ ยอดค้าง และต้นทุนใหม่ เริ่มจากหลังวันล็อกงวด <code>lock_date</code><br>ในลำดับคำนวณต้นทุนและยอดย้อนหลัง ให้รวมใบที่ยกเลิกคนละวันถึงวันก่อนยกเลิก และผลกลับในวันที่ยกเลิก ตาม<a href="../accounting/periodclose.html#cancel-effective">วันมีผล</a></td>
+<td>ใช้เฉพาะเอกสารที่ทั้งหัวและรายการมี <code>last_status = 0</code> และ <code>is_doc_copy = 0</code> คำนวณยอดคงเหลือ ยอดค้าง และต้นทุนใหม่ ตาม<a href="../accounting/periodclose.html#snapshot-rows">วิธีคำนวณตั้งแต่ต้น</a><br>ในลำดับคำนวณต้นทุนและยอดย้อนหลัง ให้รวมใบที่ยกเลิกคนละวันถึงวันก่อนยกเลิก และผลกลับในวันที่ยกเลิก ตาม<a href="../accounting/periodclose.html#cancel-effective">วันมีผล</a></td>
 </tr>
 </tbody>
 </table></div>
 <div class="bc-ref-table-wrap"><table id="flow-check-fields">
-<caption>ฟิลด์สถานะที่คำสั่งตรวจ Flow ปรับได้ (เปลี่ยนจาก 0 เป็น 1 ทางเดียว เฉพาะงวดเปิด)</caption>
+<caption>ฟิลด์สถานะที่คำสั่งตรวจ Flow ปรับได้ (เปลี่ยนจาก 0 เป็น 1 ทางเดียว ทุกงวด)</caption>
 <thead>
 <tr><th scope="col">ฟิลด์</th><th scope="col">คำสั่งตรวจ Flow เปลี่ยนเป็น 1 เมื่อ</th><th scope="col">กลับจาก 1 เป็น 0 ได้อย่างไร</th></tr>
 </thead>
@@ -555,7 +555,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding-top:20px;marg
 <p>คำสั่งตรวจ Flow ปรับเฉพาะสถานะ ไม่คำนวณยอด ยอดค้างจองและค้างส่งที่เปลี่ยนตามสถานะจึงปรับเมื่อรันคำนวณสต็อกใหม่ครั้งถัดไปเท่านั้น ถ้าต้องใช้ยอดทันที ให้รันคำนวณสต็อกใหม่ต่อจากคำสั่งนี้</p>
 <p>ตามปกติจะแก้ไขยอดยกมา 54 ไม่ได้ เมื่อ <code>used_status</code>, <code>used_status_2</code>, <code>doc_success</code> หรือ <code>last_status</code> มีค่า 1 หรือเมื่อหัวเป็นสำเนา <code>is_doc_copy = 1</code> ประวัติการยกเลิกและการเรียกคืนเก็บที่ตาราง <code>ic_trans_revision</code> และ <code>erp_record_audit_log</code> เป็นคนละส่วนกับ <code>is_cancel</code> และ <code>calc_flag</code> ของเอกสาร</p>
 <p>ผลคำนวณที่ระบบเขียนเอง เช่น <code>void_profit_lost_cost_amount</code>, <code>line_calc_basis</code> และ <code>ic_trans_detail_check</code> ไม่ใช่ข้อมูลดิบ ดูความหมายที่<a href="../accounting/periodclose.html#calc-fields">ที่เก็บผลประมวลผล</a></p>
-<p>ยกเว้น<a href="../accounting/periodclose.html#locked-ref-status">สถานะของใบเดิมที่ใบใหม่ในงวดเปิดอ้างถึง</a> ทุกคำสั่งที่ปรับสถานะต้องตรวจว่าทั้งวันที่เอกสารและวันที่ยกเลิกอยู่หลังวันล็อก (<code>lock_date</code>) ตาม<a href="../accounting/periodclose.html#rules">กฎล็อกงวด</a> และจับคู่ด้วย <code>doc_no</code> คู่กับ <code>trans_flag</code> เสมอ ห้ามใช้ <code>doc_no</code> อย่างเดียว เพราะอาจไปปรับเอกสารคนละประเภทที่เลขที่ตรงกัน ก่อนเปรียบเทียบทุกครั้งต้องแปลงช่องว่าง (<code>NULL</code>) เป็นศูนย์ด้วย <code>COALESCE(..., 0)</code></p>
+<p>เมื่อเอกสารที่อ้างถึงกันเปลี่ยน ให้ดู<a href="../accounting/periodclose.html#locked-ref-status">การปรับสถานะของใบต้นทาง</a> แยกจากคำสั่งตรวจ Flow ทุกคำสั่งที่ปรับสถานะต้องจับคู่ด้วย <code>doc_no</code> คู่กับ <code>trans_flag</code> เสมอ ห้ามใช้ <code>doc_no</code> อย่างเดียว เพราะอาจไปปรับเอกสารคนละประเภทที่เลขที่ตรงกัน ก่อนเปรียบเทียบทุกครั้งต้องแปลงช่องว่าง (<code>NULL</code>) เป็นศูนย์ด้วย <code>COALESCE(..., 0)</code></p>
 </section>
 <section id="stock">
 <h2><span class="num">04</span>จำนวนคงเหลือ มูลค่าสต็อก และต้นทุน</h2>
@@ -777,7 +777,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding-top:20px;marg
 <li><strong>การโอน</strong> เมื่อขาออก 72 และขาเข้า 70 มีจำนวนฐานเท่ากันและบันทึกครบคู่ จำนวนรวมบริษัทคงเดิม <strong>ต่างคลัง</strong> คลังต้นทางลดและปลายทางเพิ่มเท่ากัน <strong>คลังเดียวกัน</strong> เปลี่ยนเฉพาะจำนวนแต่ละที่เก็บ ยอดรวมคลังเดิมคงที่ ดู<a href="../flow/inventory.html#warehouse-moves">ใบโอนข้อ 1 และ 5</a></li>
 </ul>
 <p>รายงานคงเหลือใช้<a href="#stock-filter">ตัวกรองเดียวกับยอดรวม</a> นับรายการถึงวันสิ้นสุดรายงานตามวันที่เอกสาร <code>doc_date</code> ส่วน <code>doc_date_calc</code> ใช้เรียงลำดับคำนวณต้นทุนเท่านั้น และใช้คลังหรือที่เก็บตามที่เลือก ใบที่ถูกยกเลิกหลังวันสิ้นสุดรายงานยังต้องนับอยู่ ตาม<a href="../accounting/periodclose.html#cancel-effective">วันมีผล</a></p>
-<p id="restore-68-serial"><strong>คืนสถานะใบปรับลด <code>68</code> หลังหมายเลขเครื่องเดิมถูกขายและรับคืนแล้ว</strong> คง <code>doc_date</code> เดิม ส่วน <code>doc_date_calc</code> เป็นวันที่คืนสถานะ ใช้เรียงลำดับคำนวณต้นทุนเท่านั้น รายงานสต็อกทุกฉบับรวมถึงรายงานหมายเลขเครื่อง วันที่ลงบัญชี และการล็อกงวด ใช้ <code>doc_date</code> ตอนตรวจหมายเลขเครื่อง ให้ดูว่าเครื่องอยู่ที่เดิม ณ วันที่คืนสถานะ การขายที่รับคืนแล้วจึงไม่ขวาง ส่วนจำนวนรวมของสินค้ายังตรวจทุกวันตาม <code>doc_date</code> ถ้าวันใดติดลบ ให้ปฏิเสธ ก่อนคืนสถานะยังต้องผ่าน<a href="../accounting/periodclose.html#cancel-checks">ข้อตรวจก่อนคืนสถานะ</a>ครบทุกข้อ</p>
+<p id="restore-68-serial"><strong>คืนสถานะใบปรับลด <code>68</code> หลังหมายเลขเครื่องเดิมถูกขายและรับคืนแล้ว</strong> คง <code>doc_date</code> เดิม ส่วน <code>doc_date_calc</code> เป็นวันที่คืนสถานะ ใช้เรียงลำดับคำนวณต้นทุนเท่านั้น รายงานสต็อกทุกฉบับรวมถึงรายงานหมายเลขเครื่องและวันที่ลงบัญชีใช้ <code>doc_date</code> ตอนตรวจหมายเลขเครื่อง ให้ดูว่าเครื่องอยู่ที่เดิม ณ วันที่คืนสถานะ การขายที่รับคืนแล้วจึงไม่ขวาง ส่วนจำนวนรวมของสินค้ายังตรวจทุกวันตาม <code>doc_date</code> ถ้าวันใดติดลบ ให้ปฏิเสธ ก่อนคืนสถานะยังต้องผ่าน<a href="../accounting/periodclose.html#cancel-checks">ข้อตรวจก่อนคืนสถานะ</a>ครบทุกข้อ</p>
 <p id="qty-precision"><strong>จำนวนคงเหลือที่หารไม่ลงตัว</strong> ให้รวมทุกบรรทัดก่อน แล้วปัดผลรวมครั้งเดียวที่ทศนิยม 15 หลัก ห้ามปัดรายบรรทัด ส่วนหน้าจอและรายงานแสดงตามจำนวนทศนิยมที่บริษัทตั้งไว้ เช่น <code>1/3 + 2/6 + 3/9 − 1</code> ต้องเหลือ 0 พอดี และซื้อ 3 ขาย 1/3 ช่อง <code>ic_inventory.balance_qty</code> เก็บ <code>2.666666666666667</code></p>
 <p id="stock-value">ใช้สูตรเดียวกันทุกกลุ่ม รวมถึงยอดยกมา <code>trans_flag = 54</code> แยกคำนวณจำนวนและมูลค่าตามเกณฑ์ในตาราง</p>
 <pre><code class="language-text">จำนวนคงเหลือในหน่วยฐาน = จำนวนเริ่มต้น + ผลรวมจำนวนสุทธิแบบเศษส่วนเต็มหลังจุดเริ่มต้น
@@ -790,7 +790,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding-top:20px;marg
 <ul>
 <li>รวมจำนวนฐานทุกแถวก่อนโดยไม่ปัดเศษ แล้วแปลงเป็นหน่วยแสดงและปัด <code>RoundHalfUp</code> ครั้งเดียว เช่น <a href="stock.html">8 แผ่นต่อกล่อง</a> ยกมา 1 แผ่นสองแถวได้ <code>1/8 + 1/8 = 0.25</code> กล่องที่สองตำแหน่ง เท่ากับยกมา 2 แผ่นแถวเดียว</li>
 <li id="avg-not-positive">ถ้าจำนวนคงเหลือเป็นศูนย์ ให้แสดงต้นทุนเฉลี่ยเป็นศูนย์ แต่ยังเก็บมูลค่าที่พักไว้ ถ้าจำนวนติดลบ ห้ามหารใหม่ ให้ใช้อัตราก่อนติดลบต่อไปจนกว่าจะรับของเข้ามาปิดส่วนที่ขาด ส่วนวิธีมาตรฐาน (<code>cost_type = 5</code>) แสดงอัตรามาตรฐานที่กำหนดไว้ทั้งสองกรณี ดู<a href="../costing/itemcalcindex.html#unit-zero">กฎยอดคงเหลือ</a></li>
-<li>ใช้ต้นทุนที่เลือกตามฝั่งรับหรือจ่ายของรายการเพียงครั้งเดียว รายการปรับเฉพาะมูลค่าให้นับผลที่วิธีต้นทุนนั้นคำนวณได้แม้จำนวนเป็นศูนย์ ยอดเริ่มต้นมีสองแบบ ถ้ารวมยอดยกมาทั้งหมด ให้เริ่มจำนวนและมูลค่าจากศูนย์ ถ้าเริ่มจากภาพยอดที่เก็บไว้ตอนล็อกงวด <code>ic_period_snapshot</code> (<a href="../accounting/periodclose.html#snapshot-rows">ข้อมูลที่ต้องเก็บแต่ละแถว</a>) ให้รวมเฉพาะ <code>doc_date &gt; lock_date</code> และ<a href="../accounting/periodclose.html#cancel-effective">ผลกลับของใบเก่าที่ยกเลิกหลังวันล็อก</a> ห้ามรวมยอดยกมาซ้ำ เมื่อเปลี่ยนอัตราต้นทุนมาตรฐาน ให้รวม<a href="../costing/itemcalcstandardcost.html#ex-34">ผลปรับอัตรามาตรฐาน</a>ครั้งเดียว ถ้ายอดที่เก็บไว้ตอนล็อกงวดรวมผลนี้แล้ว ห้ามบวกซ้ำ</li>
+          <li>ใช้ต้นทุนที่เลือกตามฝั่งรับหรือจ่ายของรายการเพียงครั้งเดียว รายการปรับเฉพาะมูลค่าให้นับผลที่วิธีต้นทุนนั้นคำนวณได้แม้จำนวนเป็นศูนย์ เริ่มจำนวนและมูลค่าที่ศูนย์ แล้วรวม<a href="../accounting/periodclose.html#snapshot-rows">เอกสารตั้งแต่ต้นและยอดยกมาที่มีผล</a> เมื่อเปลี่ยนอัตราต้นทุนมาตรฐาน ให้รวม<a href="../costing/itemcalcstandardcost.html#ex-34">ผลปรับอัตรามาตรฐาน</a>ครั้งเดียว</li>
 <li>หักเฉพาะ PL ที่ปรับสต็อกตามเครื่องหมายจริง เช่น <a href="../costing/itemcalcaveragecost.html#ex-6">รับปิดติดลบ</a> <code>1,200 − 960 = 240</code> บาท หรือ<a href="../costing/itemcalcfifo.html#ex-9">จ่ายล็อกทุน</a> <code>1,920 − 250 − (−10) = 1,680</code> บาท ใช้ผลต่างของแต่ละชุดแยกกัน ถ้าไม่มี PL ให้ใช้ศูนย์ (<code>COALESCE(profit_lost_cost_amount, 0)</code> เฉพาะส่วนที่เป็น PL) ห้ามนำ PPV ผลต่างผลิต ผลต่างราคาส่งคืน หรือ<a href="../costing/itemcalcindex.html#lock-receipt-pl">PL ของใบซื้อที่ล็อกทุน</a>มาปรับสต็อกซ้ำ ดู<a href="../costing/itemcalcindex.html#stock-rules">กฎต้นทุน</a></li>
 <li>ก่อนแสดงผล ให้แปลงจากหน่วยฐานเป็นหน่วยมาตรฐานด้วยอัตรา <code>stand_value ÷ divide_value</code> ใน <code>ic_unit_use</code> โดยหารจำนวนฐานด้วยอัตรานี้ และคูณต้นทุนเฉลี่ยต่อหน่วยฐานด้วยอัตราเดียวกัน ก่อนแปลงต้องตรวจ <code>stand_value &gt; 0</code> และ <code>divide_value &gt; 0</code> หน่วยฐานใช้ 1 ต่อ 1 ส่วนมูลค่ารวมไม่แปลงซ้ำ</li>
 <li><code>average_cost_end</code> คืออัตราต้นทุนคงเหลือหลังรายการนั้น = <code>มูลค่าคงเหลือ ÷ จำนวนคงเหลือ</code> ณ จุดนั้น (เมื่อจำนวนมากกว่าศูนย์ ถ้าเป็นศูนย์หรือติดลบใช้<a href="#avg-not-positive">กฎข้างบน</a>) คูณอัตราส่วนหน่วยที่แสดง ห้ามใช้ <code>ic_trans_detail.average_cost</code> ของบรรทัดล่าสุดแทน เพราะเป็นทุนของบรรทัดนั้น ไม่ใช่ทุนเฉลี่ยของยอดคงเหลือ ตัวอย่าง ยกมา 10 ชิ้น × 100.00 แล้วซื้อ 10 ชิ้น × 110.00 → คงเหลือ 20 ชิ้น มูลค่า <code>2,100.00</code> บาท โดย <code>average_cost</code> ของบรรทัดซื้อ = <code>110.00</code> แต่ <code>average_cost_end</code> = <code>2,100.00 ÷ 20 = 105.00</code> บาท</li>
@@ -799,7 +799,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding-top:20px;marg
 <li id="std-rate-movement">มูลค่าที่เปลี่ยนเพราะเริ่มใช้<a href="../costing/itemcalcindex.html#standard-revalue">อัตราต้นทุนมาตรฐานใหม่</a> แสดงในช่องปรับปรุงเพิ่มหรือปรับปรุงลดของรายงานสรุปการเคลื่อนไหว ไม่มีจำนวนสินค้า</li>
 </ul>
 <h3 id="stock-3">4.3 ต้นทุนและผลต่อรายการถัดไป</h3>
-<p>ใช้<a href="#stock-filter">ตัวกรองหัวและรายการ</a> คัดข้อมูลรายสินค้าจากชุดเอกสารสต็อก เฉพาะรายการ <code>item_type IN (0, 4, 6)</code>, <code>last_status = 0</code> และ <code>is_doc_copy = 0</code> ไม่นับใบกำกับเต็มรูปแทน POS (<code>144</code>), รายการขายหน้าร้านที่ <code>is_pos = 1</code> และ <code>doc_ref</code> ไม่ว่าง (ใบรับคืนหน้าร้านยังนับเข้าสต็อก), บริการ (<code>1</code>) และตัวแม่ของสินค้าชุด (<code>3</code> ตัดเฉพาะส่วนประกอบลูก) เมื่อล็อกงวดแล้ว ให้เริ่มจากภาพยอดที่เก็บไว้ตอนล็อกงวด <code>ic_period_snapshot</code> ณ <code>lock_date</code> และคำนวณต่อเฉพาะ <code>doc_date &gt; lock_date</code> ถ้าวันที่ขอดูอยู่ก่อนวันล็อก ให้เริ่มจากภาพยอดของงวดก่อนหน้าหรือรวมจากต้น ห้ามใช้ภาพยอดที่ใหม่กว่าวันที่ขอดู<br>ใบที่ยกเลิกคนละวันยังอยู่ในลำดับตามวันที่เอกสาร แล้วกลับต้นทุนเดิมและผลต่างเดิมของใบในวันที่ยกเลิก รวมผลกลับของใบเก่าที่ยกเลิกหลังวันล็อกด้วย ดู<a href="../accounting/periodclose.html#cancel-date-rules">กฎยกเลิกและคืนสถานะ</a></p>
+<p>ใช้<a href="#stock-filter">ตัวกรองหัวและรายการ</a> คัดข้อมูลรายสินค้าจากชุดเอกสารสต็อก เฉพาะรายการ <code>item_type IN (0, 4, 6)</code>, <code>last_status = 0</code> และ <code>is_doc_copy = 0</code> ไม่นับใบกำกับเต็มรูปแทน POS (<code>144</code>), รายการขายหน้าร้านที่ <code>is_pos = 1</code> และ <code>doc_ref</code> ไม่ว่าง (ใบรับคืนหน้าร้านยังนับเข้าสต็อก), บริการ (<code>1</code>) และตัวแม่ของสินค้าชุด (<code>3</code> ตัดเฉพาะส่วนประกอบลูก) คำนวณ<a href="../accounting/periodclose.html#snapshot-rows">ตั้งแต่เอกสารแรก</a> ถึงวันที่ขอดู<br>ใบที่ยกเลิกคนละวันยังอยู่ในลำดับตามวันที่เอกสาร แล้วกลับต้นทุนเดิมและผลต่างเดิมของใบในวันที่ยกเลิก ดู<a href="../accounting/periodclose.html#cancel-date-rules">กฎยกเลิกและคืนสถานะ</a></p>
 <div aria-label="ตารางที่ 12 4.3 ต้นทุนและผลต่อรายการถัดไป" class="grid n2 table-12" role="region" tabindex="0"><table><colgroup><col style="width:32%"/><col style="width:68%"/></colgroup>
 <thead>
 <tr>
@@ -830,7 +830,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding-top:20px;marg
 </tr>
 </tbody>
 </table></div>
-<p><strong>ลำดับของรายการและโหมดขายก่อนซื้อ</strong> เรียงตามวันและเวลาคำนวณ (<code>doc_date_calc, doc_time_calc</code>) ส่วนลำดับภายในวันเลือกด้วย <code>inbound_first</code>: ค่าเริ่มต้น <code>0</code> = เรียงตามเวลาเอกสาร, <code>1</code> = รับเข้าก่อนจ่ายภายในวันเดียวกัน (ใบรับคืน <code>48, 58</code> ที่คืนวันเดียวกับใบต้นทาง เรียงตาม<a href="../costing/itemcalcindex.html#return-same-day">เวลาของตัวเองหลังใบต้นทาง</a>) ใบโอนคู่เดียวกันต้องคำนวณขาออก <code>72</code> ก่อนขาเข้า <code>70</code> เสมอ เพื่อให้ <code>70</code> รับต้นทุนจริงจาก <code>72</code> ถ้ามีหลายคู่ที่เวลาเดียวกัน ดู<a href="../costing/itemcalcindex.html#transfer-pairs">ลำดับระหว่างคู่</a> <a href="../costing/itemcalcindex.html#same-time-order">เวลาเท่ากันให้รับก่อนจ่าย</a> ถ้าขายก่อนซื้อ ให้เลือกวิธีคิดด้วย <code>ignore_all_case</code>: <code>false</code> = ดึงใบรับถัดไปมาคำนวณก่อนทีละใบ <a href="../costing/itemcalcindex.html#pull-forward">จนพอตัดบิลขายปัจจุบันหรือไม่มีใบรับในงวดเปิดเหลือ</a> (<code>PL = 0</code> ยกเว้น<a href="../costing/itemcalcindex.html#locked-shortage">ส่วนขาดที่ค้างจากงวดที่ล็อก</a>), <code>true</code> = เรียงตามวันจริงและรับรู้ผลต่างปิดยอดติดลบ <code>PL</code> เมื่อซื้อเข้ามาปิดส่วนที่ขาด ดู<a href="../costing/itemcalcindex.html#unit-zero">กฎข้อ 3.2</a></p>
+<p><strong>ลำดับของรายการและโหมดขายก่อนซื้อ</strong> เรียงตามวันและเวลาคำนวณ (<code>doc_date_calc, doc_time_calc</code>) ส่วนลำดับภายในวันเลือกด้วย <code>inbound_first</code>: ค่าเริ่มต้น <code>0</code> = เรียงตามเวลาเอกสาร, <code>1</code> = รับเข้าก่อนจ่ายภายในวันเดียวกัน (ใบรับคืน <code>48, 58</code> ที่คืนวันเดียวกับใบต้นทาง เรียงตาม<a href="../costing/itemcalcindex.html#return-same-day">เวลาของตัวเองหลังใบต้นทาง</a>) ใบโอนคู่เดียวกันต้องคำนวณขาออก <code>72</code> ก่อนขาเข้า <code>70</code> เสมอ เพื่อให้ <code>70</code> รับต้นทุนจริงจาก <code>72</code> ถ้ามีหลายคู่ที่เวลาเดียวกัน ดู<a href="../costing/itemcalcindex.html#transfer-pairs">ลำดับระหว่างคู่</a> <a href="../costing/itemcalcindex.html#same-time-order">เวลาเท่ากันให้รับก่อนจ่าย</a> ถ้าขายก่อนซื้อ ให้เลือกวิธีคิดด้วย <code>ignore_all_case</code>: <code>false</code> = ดึงใบรับถัดไปมาคำนวณก่อนทีละใบ <a href="../costing/itemcalcindex.html#pull-forward">จนพอตัดบิลขายปัจจุบันหรือไม่มีใบรับที่เข้าเงื่อนไขเหลือ</a> (<code>PL = 0</code> แม้มี<a href="../costing/itemcalcindex.html#locked-shortage">ส่วนขาดข้ามเดือน</a>), <code>true</code> = เรียงตามวันจริงและรับรู้ผลต่างปิดยอดติดลบ <code>PL</code> เมื่อซื้อเข้ามาปิดส่วนที่ขาด ดู<a href="../costing/itemcalcindex.html#unit-zero">กฎข้อ 3.2</a></p>
 <p><strong>ความถูกต้องของหน่วย</strong> ก่อนคำนวณต้องตรวจทั้ง <code>stand_value &gt; 0</code> และ <code>divide_value &gt; 0</code> ตรวจ <code>stand_value</code> อย่างเดียวไม่พอ เพราะถ้าตัวหาร <code>divide_value = 0</code> จะเกิดการหารด้วยศูนย์</p>
 <h3 id="stock-4">4.4 วิธีคิดต้นทุนและการตัดล็อต</h3>
 <div aria-label="ตารางที่ 13 4.4 วิธีคิดต้นทุนและการตัดล็อต" class="grid n2 table-13" role="region" tabindex="0"><table><colgroup><col style="width:28%"/><col style="width:72%"/></colgroup>
@@ -1447,7 +1447,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding-top:20px;marg
 </ol>
 <p>ก่อนประมวลผลครบ หน้าจอที่อ่านรายการโดยตรงอาจแสดงผลต่างจากหน้าจอที่อ่านยอดสรุป เพราะการแก้สถานะรายการอย่างเดียวยังไม่ทำให้ยอดสรุปและต้นทุนที่บันทึกไว้เปลี่ยนตาม</p>
 <h3 id="processing-3">7.3 ตรวจสถานะยอดยกมาจากข้อมูลนำเข้า</h3>
-<p>ถ้านำเข้ายอดยกมา <code>54</code> ที่หัวยกเลิกแล้วแต่รายการยังใช้งาน ให้หยุดใช้ยอดนั้นก่อน ใช้คำสั่งตรวจ Flow เฉพาะงวดเปิด จับคู่ <code>doc_no</code> และ <code>trans_flag</code> แล้วปรับสถานะรายการเป็น <code>1</code> ตามหัว จากนั้นสั่งคำนวณใหม่และตรวจผลตามตาราง ซึ่งเป็นยอดตั้งแต่<a href="../accounting/periodclose.html#cancel-effective">วันมีผลของการยกเลิก</a>เป็นต้นไป ถ้าหาวันที่ยกเลิกไม่ได้ ให้แจ้งเป็นรายการที่ต้องตรวจ ห้ามเดาวันที่ ถ้าอยู่ในงวดที่ล็อก ห้ามแก้ข้อมูลเดิมขณะที่ยังล็อก ให้ผู้ใช้เลือกวิธีแก้ตาม<a href="../accounting/periodclose.html#locked-fix">กฎแก้รายการผิดของงวดที่ล็อก</a></p>
+<p>ถ้านำเข้ายอดยกมา <code>54</code> ที่หัวยกเลิกแล้วแต่รายการยังใช้งาน ให้หยุดใช้ยอดนั้นก่อน ใช้คำสั่งตรวจ Flow จับคู่ <code>doc_no</code> และ <code>trans_flag</code> แล้วปรับสถานะรายการเป็น <code>1</code> ตามหัว จากนั้นสั่งคำนวณใหม่และตรวจผลตามตาราง ซึ่งเป็นยอดตั้งแต่<a href="../accounting/periodclose.html#cancel-effective">วันมีผลของการยกเลิก</a>เป็นต้นไป ถ้าหาวันที่ยกเลิกไม่ได้ ให้แจ้งเป็นรายการที่ต้องตรวจ ห้ามเดาวันที่</p>
 <div aria-label="ตารางที่ 27 7.3 ตรวจผลหลังซ่อมสถานะยอดยกมา 54 ที่ยกเลิก" class="grid n2 table-27" role="region" tabindex="0"><table><colgroup><col style="width:30%"/><col style="width:70%"/></colgroup>
 <thead>
 <tr>
@@ -1466,7 +1466,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding-top:20px;marg
 </tr>
 <tr>
 <td>ต้นทุนทั้ง 6 วิธี (เฉลี่ย, FIFO, LOT, FEFO, Serial, มาตรฐาน)</td>
-<td>คำนวณใหม่จากรายการหลังวันล็อก ไม่รวมยอดยกมาที่ถูกยกเลิกตั้งแต่วันมีผล</td>
+<td>คำนวณใหม่ตั้งแต่ต้น ไม่รวมยอดยกมาที่ถูกยกเลิกตั้งแต่วันมีผล</td>
 </tr>
 <tr>
 <td>ต้นทุนขาย เบิก และโอน</td>
@@ -1490,7 +1490,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding-top:20px;marg
 </tr>
 </tbody>
 </table></div>
-<p>ถ้าหัวใช้งานแต่รายการเป็น <code>1</code> ให้ตรวจประวัติและเงื่อนไข<a href="#opening">เรียกคืนในงวดเปิด</a>ก่อน เพราะคำสั่งตรวจ Flow ไม่เปิดใช้งานรายการแทนผู้ใช้ ยอดจะถูกนับอีกครั้งเมื่อหัวและรายการกลับเป็น <code>0</code> และประมวลผลใหม่แล้วเท่านั้น</p>
+<p>ถ้าหัวใช้งานแต่รายการเป็น <code>1</code> ให้ตรวจประวัติและเงื่อนไข<a href="#opening">เรียกคืน</a>ก่อน เพราะคำสั่งตรวจ Flow ไม่เปิดใช้งานรายการแทนผู้ใช้ ยอดจะถูกนับอีกครั้งเมื่อหัวและรายการกลับเป็น <code>0</code> และประมวลผลใหม่แล้วเท่านั้น</p>
 </section>
 <section id="acceptance">
 <h2><span class="num">08</span>กรณีตรวจรับสำหรับโครงการใหม่</h2>
@@ -1511,7 +1511,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding-top:20px;marg
 </tr>
 <tr>
 <td>02</td>
-<td>ยกเลิก 54 โดยตรง โดยวันที่เอกสารและวันที่ยกเลิกอยู่ในงวดเปิด</td>
+<td>ยกเลิก 54 โดยตรง</td>
 <td>หัวและรายการ 54 ปรับเป็น <code>last_status = 1</code> สำเร็จพร้อมกันหรือไม่บันทึกเลย (transaction) และไม่นับในยอดปัจจุบัน ถ้ายกเลิกคนละวัน ยอดก่อนวันยกเลิกยังรวม 54</td>
 </tr>
 <tr>
@@ -1522,7 +1522,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding-top:20px;marg
 <tr>
 <td>04</td>
 <td>ใช้คำสั่งตรวจสอบ Flow การอ้างอิงเอกสารกับข้อมูลนำเข้าที่หัว 54 เป็น 1 แต่รายการเป็น 0</td>
-<td>รายการ 54 ที่ตรงทั้ง <code>doc_no</code> และ <code>trans_flag</code> ในงวดเปิดเปลี่ยนเป็น 1 ตัวคูณและจำนวนเดิมคงอยู่</td>
+<td>รายการ 54 ที่ตรงทั้ง <code>doc_no</code> และ <code>trans_flag</code> เปลี่ยนเป็น 1 ตัวคูณและจำนวนเดิมคงอยู่</td>
 </tr>
 <tr>
 <td>05</td>
@@ -1531,7 +1531,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding-top:20px;marg
 </tr>
 <tr>
 <td>06</td>
-<td>เรียกคืน 54 สองกรณีแยกกัน (ก) ยกเลิกโดยตรงด้วย <code>is_cancel = 1</code> และไม่มีหัว 55 ที่ยังมีผลอ้างอยู่ (ข) ยกเลิกด้วยใบ 55 ซึ่งต้องเปลี่ยนใบ 55 เป็น <code>last_status = 1</code> พร้อมกันและยังเก็บไว้ ทั้งสองกรณีวันที่เอกสารและวันที่ยกเลิกอยู่ในงวดเปิด</td>
+<td>เรียกคืน 54 สองกรณีแยกกัน (ก) ยกเลิกโดยตรงด้วย <code>is_cancel = 1</code> และไม่มีหัว 55 ที่ยังมีผลอ้างอยู่ (ข) ยกเลิกด้วยใบ 55 ซึ่งต้องเปลี่ยนใบ 55 เป็น <code>last_status = 1</code> พร้อมกันและยังเก็บไว้</td>
 <td>หัวและรายการ 54 กลับเป็น <code>last_status = 0</code> พร้อมกัน และนำยอดยกมากลับเข้าสต็อก/ต้นทุนตามวันที่เดิมครั้งเดียวเมื่อประมวลผล</td>
 </tr>
 <tr>
@@ -1612,7 +1612,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding-top:20px;marg
 <tr>
 <td>22</td>
 <td>นำเข้าข้อมูลเก่าที่มีหัว 55 ที่ยังมีผลอ้าง 54 แต่หัว 54 ยังเป็น 0 และ <code>is_cancel = 0</code></td>
-<td>ใช้คำสั่งตรวจสถานะและตรวจ Flow ในงวดเปิด แล้วหัวและรายการ 54 เป็น 1 ตรงกันก่อนประมวลผลสต็อก</td>
+<td>ใช้คำสั่งตรวจสถานะและตรวจ Flow แล้วหัวและรายการ 54 เป็น 1 ตรงกันก่อนประมวลผลสต็อก</td>
 </tr>
 <tr>
 <td>23</td>
@@ -1646,13 +1646,13 @@ footer{display:flex;justify-content:space-between;gap:20px;padding-top:20px;marg
 </tr>
 <tr>
 <td>29</td>
-<td>ทำกรณี 28 อีกครั้งโดยล็อกงวด พ.ย. หรือ ธ.ค. ก่อนยกเลิก และก่อนคืนสถานะ</td>
-<td>ปฏิเสธทั้งสองคำสั่ง สถานะ ยอด ต้นทุน หนี้ ภาษี GL และประวัติคงเดิมทุกค่า</td>
+<td>ทำกรณี 28 ซ้ำกับเอกสารเก่าที่เคยมีวันล็อกครอบคลุม พ.ย. หรือ ธ.ค. สิทธิ์ สินค้า และเอกสารที่อ้างถึงเหมือนเดิม</td>
+<td>ยกเลิกและคืนสถานะได้ ผลเท่ากับกรณี 28 ทุกขั้น ไม่มีขั้นปลดล็อก</td>
 </tr>
 <tr>
 <td>30</td>
-<td>ยกเลิกวันที่ 2 ธ.ค. ตามกรณี 28 แล้วล็อกถึง 30 พ.ย. จากนั้นคำนวณสต็อกใหม่</td>
-<td>ยอดที่เก็บ ณ วันล็อก 21 ชิ้น รวมผลกลับ 3 ชิ้นแล้ววันที่ 2 ธ.ค. เป็น 24 ชิ้น คืนสถานะไม่ได้ จนกว่าผู้มีสิทธิ์จะ<a href="../accounting/periodclose.html#unlock-period">ปลดล็อกงวด</a></td>
+<td>มีภาพยอดเก่า ณ 30 พ.ย. จำนวน 21 ชิ้น ยกเลิกใบขายวันที่ 2 ธ.ค. ตามกรณี 28 แล้วคำนวณใหม่สองครั้ง</td>
+            <td>ทั้งสองครั้งได้ 21 ชิ้น ณ 30 พ.ย. และ 24 ชิ้น ณ 2 ธ.ค. นับผลกลับ 3 ชิ้นครั้งเดียว เมื่อคืนสถานะแล้วเหลือ 21 ชิ้น ภาพยอดเก่าคงเดิมและไม่ถูกบวกซ้ำ</td>
 </tr>
 <tr>
 <td>31</td>
