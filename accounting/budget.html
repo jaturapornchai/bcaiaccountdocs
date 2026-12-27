@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/global.css" />
 </head>
 <body>
-  <nav class="docs-path" aria-label="ตำแหน่งในสเปก"><a href="../index.html">สเปกทั้งหมด</a><span aria-hidden="true">/</span><span>คุมงบประมาณ</span></nav>
+  <nav class="docs-path" aria-label="ตำแหน่งในสเปก"><a href="../index.html">สเปกทั้งหมด</a><span aria-hidden="true">/</span><span>คุมงบประมาณ</span><a class="ai-guide" href="../overview/rules.html#ai-unclear">AI ใช้เฉพาะสเปกนี้ ถ้าขาดหรือสงสัยให้ส่ง Prompt ถามลุงจืด</a></nav>
   <header>
     <h1>คุมงบประมาณแผนก/โครงการ (เมนู 1096)</h1>
     <p>เลข <code>16</code> (ส่งคืนผู้ขาย), <code>311</code> (ส่งคืนจากการรับสินค้า), <code>315</code> (ตั้งหนี้ซื้อจากการรับสินค้า), <code>317</code> (ลดหนี้ซื้อจากใบตั้งหนี้) ในหน้านี้คือรหัสประเภทเอกสาร (<code>trans_flag</code> ดูตารางหลักที่ <a href="../index.html#trans-flags">index.html#trans-flags</a>)</p>
@@ -48,7 +48,7 @@
           <ul>
             <li>ยกเลิกใบ <code>12</code> หรือ <code>315</code> ยอดใช้จริงของใบนั้นลดลงในวันที่ยกเลิก</li>
             <li>ยกเลิกใบ <code>16</code> หรือ <code>317</code> ยอดงบที่ใบนั้นเคยคืนกลับไปเป็นยอดใช้จริงในวันที่ยกเลิก</li>
-            <li id="budget-return-stored">ใบ <code>16</code> และ <code>317</code> ต้องเก็บยอดคืนงบแยกตามปี แผนก และโครงการไว้ตอนบันทึก โปรแกรมยังไม่มีที่เก็บ ชื่อตารางและช่องยังไม่กำหนด</li>
+            <li id="budget-return-stored">ใบ <code>16</code> และ <code>317</code> ต้องเก็บยอดคืนงบแยกตามปี แผนก และโครงการไว้ตอนบันทึก สเปกยังไม่ระบุชื่อตารางและช่องเก็บยอด ให้<a href="../overview/rules.html#ai-unclear">ส่ง Prompt ถามลุงจืด</a></li>
             <li>ใช้ปี แผนก โครงการ และยอดเดิมที่ใบนั้นบันทึกไว้ ไม่คำนวณสัดส่วนใหม่ การคืนสถานะเอาผลกลับนี้ออก วันมีผลใช้<a href="periodclose.html#cancel-date-rules">กฎการยกเลิกและคืนสถานะ</a></li>
           </ul>
         </article>

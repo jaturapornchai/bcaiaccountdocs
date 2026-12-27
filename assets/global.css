@@ -1519,4 +1519,8 @@ tr.row-trf.gl-row-expanded td:first-child {
   padding-block: 4px 9px;
 }
 .docs-path a { color: var(--primary); font-weight: 600; text-underline-offset: 3px; }
+.docs-path .ai-guide { margin-inline-start: auto; text-wrap: balance; }
+@media (max-width: 680px) {
+  .docs-path .ai-guide { flex-basis: 100%; margin-inline-start: 0; }
+}
 @media print { .docs-path { display: none; } }

@@ -10,7 +10,7 @@
 </head>
 
 <body>
-  <nav class="docs-path" aria-label="ตำแหน่งในสเปก"><a href="../index.html">สเปกทั้งหมด</a><span aria-hidden="true">/</span><a href="itemcalcindex.html">ต้นทุนสินค้า</a></nav>
+  <nav class="docs-path" aria-label="ตำแหน่งในสเปก"><a href="../index.html">สเปกทั้งหมด</a><span aria-hidden="true">/</span><a href="itemcalcindex.html">ต้นทุนสินค้า</a><a class="ai-guide" href="../overview/rules.html#ai-unclear">AI ใช้เฉพาะสเปกนี้ ถ้าขาดหรือสงสัยให้ส่ง Prompt ถามลุงจืด</a></nav>
   <header>
     <h1>วิธีคำนวณต้นทุนเฉลี่ย (<code>cost_type = 0</code> · Moving Average Cost)</h1>
     <p class="note"><strong>มาตรฐาน BC Ai Account</strong> ทุกตารางใช้รหัสและกฎมาตรฐานเดียวกับ<a href="itemcalcindex.html#stock-rules">สเปกต้นทุนกลาง</a> และ <a href="../inventory/stock-balances.html#stock">สเปกสต็อก</a> ปัดเศษแบบ <code>RoundHalfUp</code> ทั้งต้นทุนสินค้า (กำหนดทศนิยมได้ 0–6 ตำแหน่ง) และบัญชีแยกประเภท GL (ล็อก 2 ตำแหน่ง) ดู<a href="itemcalcindex.html#unit-cost">การใช้ตัวตั้งและตัวหารเพื่อคำนวณมูลค่าก่อนปัด</a></p>
@@ -8625,7 +8625,7 @@
 
         <!-- ตัวอย่างที่ 27 -->
         <article id="ex-27" data-item-type="single" data-cost-type="avg" data-wh-mode="all" data-features="neg">
-          <h3>ตัวอย่างที่ 27 : ภายในวันเดียวกัน — ขายเช้า (<code>09:00 / 11:00</code>) ซื้อบ่าย (<code>14:00 / 16:00</code>) · ปิดรับเข้าก่อนจ่าย <code>inbound_first = 0</code> (เรียงตามเวลา <code>doc_time</code>)</h3>
+          <h3>ตัวอย่างที่ 27 : ภายในวันเดียวกัน — ขายเช้า (<code>09:00 / 11:00</code>) ซื้อบ่าย (<code>14:00 / 16:00</code>) · ปิดรับเข้าก่อนจ่าย <code>inbound_first = 0</code> (เรียงตามเวลาเอกสารของสาขา)</h3>
           <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: ต้นทุนเฉลี่ย (0)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><span class="tag-pill t-feat">สต็อกติดลบ / โป๊ว / PL</span><span class="tag-pill t-feat">ปิดตัวเลือกรับเข้าก่อนจ่าย</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
           <p>
             ตัวอย่าง BC นี้ปิด <code>inbound_first</code> จึงตรวจตามลำดับเวลาในตาราง หากเวลาเท่ากัน ตัวอย่าง BC ให้รับก่อนจ่าย และให้ขาโอน 72 มาก่อน 70 ของใบเดียวกัน
@@ -8965,7 +8965,7 @@
               </tr>
               <tr>
                 <td class="center">4</td><td class="center">5/12/69</td><td class="center"><code>TAX6912-001</code></td>
-                <td>ออกใบกำกับเต็มรูปแทน <code>POS6912-001</code> (<code>144</code>) อ้างเลขและวันที่บิลขายเดิม ใบต้นทางต้องยังใช้งาน สาขา ยอดเงิน ภาษี และรายละเอียดสินค้าตรงกัน ตรวจ <code>is_doc_copy = 1</code> ทั้งหัวและรายการ ไม่ตัดสต็อกหรือลงบัญชีและภาษีขายซ้ำ</td>
+                <td>ออกใบกำกับเต็มรูปแทน <code>POS6912-001</code> (<code>144</code>) อ้างเลขบิลและใช้<a href="../flow/so.html#full-invoice-time">วันที่กับเวลาขายเดิม</a> ใบต้นทางต้องยังใช้งาน สาขา ยอดเงิน ภาษี และรายละเอียดสินค้าตรงกัน ตรวจ <code>is_doc_copy = 1</code> ทั้งหัวและรายการ ไม่ตัดสต็อกหรือลงบัญชีและภาษีขายซ้ำ</td>
                 <td class="center">ชิ้น</td><td class="center">WH01</td><td class="center">A01</td>
                 <td class="center">-</td><td class="center">(ข้าม 6)</td><td class="center">-</td><td class="num">0.00</td>
                 <td class="num">14</td><td class="num cost">110.00</td><td class="num">1,540.00</td>
@@ -10304,7 +10304,7 @@
 <li><b>ตัวอย่างตัดเงินมัดจำ</b> สินค้า 1,000.00 ตัดมัดจำก่อน VAT 200.00 ซึ่งลงภาษีซื้อไว้แล้วตอนจ่ายมัดจำ VAT 7% ได้ Dr. สินค้า 1,000.00 + Dr. ภาษีซื้อ 56.00 = Cr. เงินมัดจำ 200.00 + Cr. เจ้าหนี้ 856.00</li>
 <li><b>บิลที่ราคารวม VAT</b> ถอด VAT ออกจากราคาสินค้า ส่วนลดท้ายบิล และเงินมัดจำที่รวม VAT ด้วยอัตราเดียวกันก่อน แล้วจึงใส่ในสูตร เช่น สินค้า 1,070.00 ส่วนลดท้ายบิล 53.50 ได้สินค้า 1,000.00 ส่วนลด 50.00 ยอดก่อน VAT 950.00 ภาษี 66.50 รวม 1,016.50</li>
 <li><b>ส่วนลดชำระเงิน</b> (<code>discount_payment</code>) ลงเฉพาะบิลที่จ่ายเงินพร้อมบิล และต้องหักออกจากยอดเงินสดหรือธนาคารที่จ่าย ไม่เช่นนั้นเครดิตจะเกินเดบิต</li>
-<li><b>ชื่อฟิลด์และรหัสที่ต้องตรวจจากฐานข้อมูลจริงก่อนใช้</b> <code>discount</code> ในสูตรกับ <code>total_discount</code> ในบรรทัดส่วนลด หมายถึงส่วนลดท้ายบิลยอดเดียวกัน <code>VAT2</code> คือบิลที่ใช้ <code>total_value</code> แทนสูตรข้างต้น ส่วนเลข 5/6/7 และ 23 ในวงเล็บคือ <code>GL Action</code> ของช่องทางจ่ายเงินและภาษีซื้อยังไม่ถึงกำหนด ยังไม่มีหลักฐานว่าแต่ละรหัสเก็บค่าใด ห้ามเดา</li>
+<li><b>ชื่อฟิลด์และรหัสที่ยังต้อง<a href="../overview/rules.html#ai-unclear">ส่ง Prompt ถามลุงจืด</a></b> <code>discount</code> ในสูตรกับ <code>total_discount</code> ในบรรทัดส่วนลด หมายถึงส่วนลดท้ายบิลยอดเดียวกัน <code>VAT2</code> คือบิลที่ใช้ <code>total_value</code> แทนสูตรข้างต้น ส่วนเลข 5/6/7 และ 23 ในวงเล็บคือ <code>GL Action</code> ของช่องทางจ่ายเงินและภาษีซื้อยังไม่ถึงกำหนด ยังไม่มีหลักฐานว่าแต่ละรหัสเก็บค่าใด ห้ามเดา</li>
 <li><b>ตัวอย่างตรวจ</b> สินค้า 1,000.00 ส่วนลดท้ายบิล 50.00 ไม่มีเงินล่วงหน้า VAT 7% ได้ Dr. สินค้า 1,000.00 + Dr. ภาษีซื้อ 66.50 = Cr. ส่วนลดรับ 50.00 + Cr. เจ้าหนี้ 1,016.50</li>
 <li><b>ภาษีซื้อที่ขอคืนไม่ได้</b> ไม่ลงบรรทัดภาษีซื้อ ให้รวมในบรรทัดสินค้าหรือค่าใช้จ่ายของรายการนั้น ใช้กับทุกตารางฝั่งซื้อ รวมใบเพิ่มหนี้และใบส่งคืน ดู<a href="itemcalcindex.html#nonrefundable-vat">วิธีคิดและตัวอย่าง</a></li>
 <li><b>ใบเพิ่มหนี้และใบส่งคืนที่มีส่วนลดท้ายบิล</b> ใช้หลักเดียวกัน บรรทัดสินค้าใช้ยอดก่อนหักส่วนลดท้ายบิล แล้วลงส่วนลดรับแยกบรรทัด ใบเพิ่มหนี้ (<code>14</code>, <code>316</code>) ลงเครดิต ใบส่งคืนและลดหนี้ (<code>16</code>, <code>311</code>) ลงเดบิต<br>ตัวอย่างตรวจ ส่งคืนสินค้า 1,000.00 ส่วนลดท้ายบิล 50.00 VAT 7% ทุนที่ตัดเท่ายอดคืน ได้ Dr. เจ้าหนี้ 1,016.50 + Dr. ส่วนลดรับ 50.00 = Cr. สินค้า 1,000.00 + Cr. ภาษีซื้อ 66.50</li>

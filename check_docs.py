@@ -4,6 +4,7 @@
 """
 
 from collections import defaultdict
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, ROUND_HALF_UP
 from functools import lru_cache
 from html.parser import HTMLParser
@@ -15,7 +16,7 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parent
-SKIP_PARTS = {".git", ".github", "__pycache__", "node_modules"}
+SKIP_PARTS = {".git", ".github", ".claude", ".fix7", "__pycache__", "node_modules"}
 COST_FILES = [
     "itemcalcaveragecost.html",
     "itemcalcfifo.html",
@@ -485,6 +486,68 @@ def check_locked_serial_return():
     return []
 
 
+def check_document_datetime():
+    """อ่านตัวอย่างวันที่และเวลาที่แยกช่อง แล้วตรวจการแปลงข้ามปีของสาขา"""
+    ref = "overview/rules.html#date-time"
+    rule = element_by_id(read_doc("overview/rules.html"), "date-time")
+    errors = []
+    if not all(f"<code>{name}</code>" in rule for name in ("doc_date", "doc_time")):
+        errors.append(f"{ref} ต้องแยก doc_date และ doc_time ของเอกสาร")
+    for text in ("เอกสารทุกใบ", "แยกเป็น 2 ฟิลด์", "ไม่บันทึกเอกสาร", "00:00"):
+        if text not in plain(rule):
+            errors.append(f"{ref} ไม่พบเกณฑ์ {text}")
+    example = plain(element_by_id(rule, "doc-time-example"))
+    local = re.search(r"(\d{2}/\d{2}/\d{4}) เวลา (\d{2}:\d{2})", example)
+    stored = re.search(r"doc_date = (\d{4}-\d{2}-\d{2}) และ doc_time = (\d{2}:\d{2})", example)
+    if not local or not stored or "UTC+7" not in example:
+        return errors + [f"{ref} ตัวอย่างต้องมีคู่วันและเวลาของสาขาและ UTC"]
+    try:
+        local_dt = datetime.strptime(" ".join(local.groups()), "%d/%m/%Y %H:%M")
+        stored_dt = datetime.fromisoformat("T".join(stored.groups()))
+    except ValueError:
+        return errors + [f"{ref} ตัวอย่างมีวันที่หรือเวลาไม่ถูกต้อง"]
+    branch = timezone(timedelta(hours=7))
+    expected = local_dt.replace(tzinfo=branch).astimezone(timezone.utc)
+    if local_dt.year == stored_dt.year or stored_dt.replace(tzinfo=timezone.utc) != expected:
+        errors.append(f"{ref} ตัวอย่างข้ามปีควรเก็บวันที่ {expected:%Y-%m-%d} เวลา {expected:%H:%M}")
+    return errors
+
+
+def check_document_change_times():
+    """เวลาเพิ่มคงเดิม เวลาแก้ไขเปลี่ยนเมื่อบันทึกสำเร็จ และทั้งสองค่าเป็น UTC"""
+    ref = "overview/rules.html#document-change-times"
+    rules = read_doc("overview/rules.html")
+    protection = plain(element_by_id(rules, "rebuild-raw-data"))
+    if not all(term in protection for term in ("ห้ามแก้", "ข้อมูลดิบ", "Rebuild", "เขียนเฉพาะผลลัพธ์")):
+        return ["overview/rules.html#rule-database ตรวจข้อห้ามเขียนทับข้อมูลดิบเมื่อประมวลผลใหม่"]
+    example = element_by_id(rules, "document-change-times")
+    fields = ("date_time_create", "date_time_last_update", "datetimezone", "UTC+0")
+    if not all(f"<code>{name}</code>" in example for name in fields):
+        return [f"{ref} ตรวจฟิลด์วันเวลาเพิ่มและแก้ไขล่าสุด"]
+    actions = ("สร้าง", "แก้ไข", "บันทึกไม่สำเร็จ", "Rebuild")
+    rows = list(table_rows(example))
+    if len(rows) != 1 + len(actions) or any(len(row) != 3 for row in rows):
+        return [f"{ref} ตรวจตัวอย่างสร้าง แก้ไข บันทึกไม่สำเร็จ และ Rebuild"]
+    branch = timezone(timedelta(hours=7))
+    created = updated = None
+    for row, action in zip(rows[1:], actions):
+        if not row[0].startswith(action):
+            return [f"{ref} ไม่พบขั้น {action}"]
+        try:
+            local = datetime.strptime(row[0].removeprefix(action).strip(), "%d/%m/%Y %H:%M")
+            actual = tuple(datetime.fromisoformat(x.replace("Z", "+00:00")) for x in row[1:])
+        except ValueError:
+            return [f"{ref} อ่านวันเวลาของขั้น {action} ไม่ได้"]
+        event = local.replace(tzinfo=branch).astimezone(timezone.utc)
+        if action == "สร้าง":
+            created = updated = event
+        elif action == "แก้ไข":
+            updated = event
+        if any(x.utcoffset() != timedelta(0) for x in actual) or actual != (created, updated):
+            return [f"{ref} {action} ตรวจเวลาเพิ่มและแก้ไขล่าสุดใน UTC+0"]
+    return []
+
+
 def check_pos_inbox():
     page = "accounting/periodclose.html"
     post = element_by_id(read_doc(page), "pos-late-post")
@@ -494,10 +557,21 @@ def check_pos_inbox():
     for status, label in enumerate(labels):
         if f"status = {status} {label}" not in post_text:
             errors.append(f"{page}#pos-late-post ตรวจ pos_bill_inbox.status = {status} {label}")
-    for text in ("pos_bill_inbox", "payload.doc_date", "bill_guid", "#pos-late-vat",
+    for text in ("pos_bill_inbox", "payload.doc_date", "doc_time", "bill_guid", "#pos-late-vat",
                  "so.html#full-invoice-late-bill"):
         if text not in post:
             errors.append(f"{page}#pos-late-post ไม่พบ {text}")
+    if not re.search(r"ขาดวันหรือเวลาขาย[^.]*?status = 2", post_text):
+        errors.append(f"{page}#pos-late-post บิลที่ขาดวันหรือเวลาขายต้องค้าง")
+    invoice = plain(element_by_id(read_doc("flow/so.html"), "full-invoice-time"))
+    if "วันที่และเวลาขายบนใบอย่างย่อเดิม" not in invoice:
+        errors.append("flow/so.html#full-invoice-time ตรวจวันและเวลาต้นทางของใบเต็มรูป")
+    queue = plain(element_by_id(post, "pos-pending-period"))
+    if not all(s in queue for s in ("งวดปิด", "status = 2", "เปิดงวด", "ไม่ตัดสต็อก", "ไม่ลง GL")):
+        errors.append(f"{page}#pos-pending-period ตรวจรับเข้าคิวเมื่อยังลงบัญชีไม่ได้")
+    copy = plain(element_by_id(read_doc("flow/so.html"), "full-invoice-period"))
+    if not all(s in copy for s in ("ไม่ตรวจสถานะงวด", "is_doc_copy = 1", "ไม่ลง GL ซ้ำ")):
+        errors.append("flow/so.html#full-invoice-period ตรวจข้อยกเว้นของใบเต็มรูป")
     return errors
 
 
@@ -530,6 +604,175 @@ def check_branch_cogs():
     return []
 
 
+PERIOD_PAGE = "accounting/periodclose.html"
+REPORT_PAGE = "accounting/financial-statements.html"
+
+
+def example_date(text):
+    """วันที่ในตัวอย่างงวดใช้ พ.ศ. แปลงเป็น ค.ศ. ก่อนตรวจวันสิ้นเดือนและปีอธิกสุรทิน"""
+    day, month, year = map(int, text.split("/"))
+    return date(year - 543, month, day)
+
+
+def check_fiscal_periods():
+    """อ่านตารางจริง ตรวจเดือนแรกไม่เต็มเดือน การขึ้นปีใหม่ และการต่อรอบข้ามปี"""
+    ref = f"{PERIOD_PAGE}#fiscal-example"
+    page = read_doc(PERIOD_PAGE)
+    rule = plain(element_by_id(page, "account-period-overlap"))
+    for term in ("ไม่จำกัดปี", "สร้างงวดรายเดือน", "ทับกัน", "เลขงวดซ้ำ", "งวดใหม่เริ่มเปิด"):
+        if term not in rule:
+            return [f"{PERIOD_PAGE}#account-period-overlap ขาดเงื่อนไข {term}"]
+    rows = list(table_rows(element_by_id(page, "fiscal-example")))[1:]
+    if len(rows) != 7 or any(len(r) != 4 for r in rows):
+        return [f"{ref} ต้องเห็น 5 งวดแรกและอีก 2 ปีเต็ม"]
+    cursor = date(2026, 8, 15)
+    for pos, (year, label, start, end) in enumerate(rows):
+        try:
+            first, last = example_date(start), example_date(end)
+        except ValueError:
+            return [f"{ref} วันเริ่มหรือสิ้นสุดผิดที่ปี {year} งวด {label}"]
+        months = 1 if pos < 5 else 12
+        number = str(pos + 1) if months == 1 else "1–12"
+        if (year, label, first) != (str(cursor.year + 543), number, cursor):
+            return [f"{ref} ตรวจเลขงวดและวันต่อเนื่องที่ {year} งวด {label}"]
+        for _ in range(months):
+            cursor = (cursor.replace(day=28) + timedelta(days=4)).replace(day=1)
+        if last + timedelta(days=1) != cursor:
+            return [f"{ref} ปี {year} งวด {label} สิ้นสุดผิดวัน"]
+    off_year = plain(element_by_id(page, "fiscal-off-calendar"))
+    try:
+        dates = [example_date(s) for s in re.findall(r"\d{2}/\d{2}/\d{4}", off_year)]
+    except ValueError:
+        return [f"{ref} ตรวจวันที่รอบข้ามปีและวันอธิกสุรทิน"]
+    if dates != [date(2027, 8, 1), date(2028, 7, 31), date(2028, 2, 29), date(2028, 8, 1)]:
+        return [f"{ref} ตรวจตัวอย่างปีที่สิ้นสุดในเดือนกรกฎาคม"]
+    return []
+
+
+def check_period_controls():
+    """ตรวจขอบงวดปิดทั้งวันที่เดิมและวันที่ใหม่ รวมถึงกรณีไม่มีงวด"""
+    page = read_doc(PERIOD_PAGE)
+    ref = f"{PERIOD_PAGE}#period-controls"
+    controls = plain(element_by_id(page, "period-controls"))
+    for term in ("เปิดงวด", "ปิดงวด", "แจ้งเตือน", "ไม่บันทึก", "ไม่พบงวด", "ก่อนบันทึก", "API"):
+        if term not in controls:
+            return [f"{ref} ไม่พบ {term}"]
+    rows = list(table_rows(element_by_id(page, "period-save-cases")))[1:]
+    if not rows or any(len(r) != 3 for r in rows):
+        return [f"{ref} ไม่พบตารางทดสอบวันเดิมและวันใหม่"]
+    start, end = date(2026, 9, 1), date(2026, 9, 30)
+    seen = set()
+    for old, new, actual in rows:
+        try:
+            dates = [example_date(s) for s in (old, new) if s != "–"]
+        except ValueError:
+            return [f"{ref} อ่านวันที่ {old} หรือ {new} ไม่ได้"]
+        if not dates or new == "–":
+            return [f"{ref} ไม่ระบุวันที่จะบันทึก"]
+        if any(d < date(2026, 8, 15) or d > date(2028, 12, 31) for d in dates):
+            expected = "ไม่พบงวด"
+        elif any(start <= d <= end for d in dates):
+            expected = "งวดปิด"
+        else:
+            expected = "บันทึกได้"
+        if actual != expected:
+            return [f"{ref} {old} → {new} ควรเป็น {expected}"]
+        seen.add((old, new))
+    test_dates = ("14/08/2569", "31/08/2569", "01/09/2569", "30/09/2569", "01/10/2569", "01/01/2572")
+    required = {("–", day) for day in test_dates}
+    required.update({("31/08/2569", "01/09/2569"), ("30/09/2569", "01/10/2569")})
+    if required - seen:
+        return [f"{ref} ขาดกรณี {sorted(required - seen)}"]
+    return []
+
+
+def check_financial_statements():
+    """คำนวณจากรายการรายเดือนด้วย Decimal แยกยอดเคลื่อนไหวออกจากยอด ณ วันสิ้นงวด"""
+    ref = f"{REPORT_PAGE}#statement-example"
+    if not (ROOT / REPORT_PAGE).is_file():
+        return [f"{ref} ไม่พบหน้าสเปกงบการเงิน"]
+    report = read_doc(REPORT_PAGE)
+    rows = list(table_rows(element_by_id(report, "statement-example")))[1:]
+    if len(rows) != 12 or any(len(r) != 4 for r in rows):
+        return [f"{ref} ตรวจจำนวนแถวและคอลัมน์ของตัวอย่าง"]
+    values = [tuple(map(parse_money, row[1:])) for row in rows]
+    if any(n is None or not n.is_finite() for row in values for n in row):
+        return [f"{ref} ตัวเลขในตัวอย่างไม่ถูกต้อง"]
+    cash = ar = equity = Decimal("0")
+    for col in range(2):
+        capital, sale, credit, collect, paid = (row[col] for row in values[:5])
+        revenue, operating = sale + credit, sale + collect - paid
+        profit = revenue - paid
+        brought = cash
+        cash += capital + operating
+        ar += credit - collect
+        equity += capital + profit
+        expected = (revenue, profit, operating, brought, cash, ar, equity)
+        if tuple(row[col] for row in values[5:]) != expected or cash + ar != equity:
+            return [f"{ref} ตรวจงบเดือนที่ {col + 1} ควรได้ {expected}"]
+    for row, (first, second, total) in zip(rows, values):
+        if "ต้นงวด" in row[0]:
+            expected = first
+        elif "ปลายงวด" in row[0]:
+            expected = second
+        else:
+            expected = first + second
+        if total != expected:
+            return [f"{ref} {row[0]} คอลัมน์สะสมหรือยอด ณ วันสิ้นงวดควรเป็น {expected}"]
+    trial = first_number(plain(element_by_id(report, "trial-example-total")))
+    debit = cash + ar + values[4][2]
+    credit = values[0][2] + values[5][2]
+    if debit != credit or debit != trial:
+        return [f"{ref} งบทดลองก่อนปิดปี เดบิต {debit} เครดิต {credit} ตัวอย่าง {trial}"]
+    return []
+
+
+def check_statement_scope():
+    """ตรวจแบบงบของกิจการทั้งห้าประเภท รวมถึงข้อยกเว้นและช่วงเวลาเปรียบเทียบ"""
+    if not (ROOT / REPORT_PAGE).is_file():
+        return [f"{REPORT_PAGE} ไม่พบสเปกการเลือกแบบงบ"]
+    report = read_doc(REPORT_PAGE)
+    forms = list(table_rows(element_by_id(report, "dbd-forms")))[1:]
+    names = ("ห้างหุ้นส่วนจดทะเบียน", "บริษัทจำกัด", "บริษัทมหาชนจำกัด", "กฎหมายต่างประเทศ", "กิจการร่วมค้า")
+    if len(forms) != len(names) or any(len(r) != 2 for r in forms):
+        return [f"{REPORT_PAGE}#dbd-forms ตรวจตารางแบบ 1 ถึง 5"]
+    for i, (row, name) in enumerate(zip(forms, names), 1):
+        if row[0] != str(i) or name not in row[1]:
+            return [f"{REPORT_PAGE}#dbd-forms ตรวจประเภทกิจการสำหรับแบบ {i}"]
+    for anchor, terms in (
+        ("statement-forms", ("NPAEs", "PAEs", "แบบ 3", "กฎหมายเฉพาะ", "www.dbd.go.th")),
+        ("statement-periods", ("YTD", "ไตรมาส", "งวดก่อน", "15/08/2569", "01/01/2570")),
+        ("statement-types", ("งบทดลอง", "งบฐานะการเงิน", "งบกำไรขาดทุน", "งบกระแสเงินสด", "งบการเปลี่ยนแปลงส่วนของเจ้าของ", "หมายเหตุประกอบงบการเงิน")),
+        ("statement-design", ("ผังบัญชี", "แผนก", "สาขา", "เอกสารต้นทาง", "#rebuild-raw-data")),
+    ):
+        box = element_by_id(report, anchor)
+        for term in terms:
+            if term not in box:
+                return [f"{REPORT_PAGE}#{anchor} ไม่พบ {term}"]
+    return []
+
+
+def check_payroll_limits():
+    """ตรวจเพดานแต่ละช่วงและตัวอย่างปัดเงินสมทบรายคนตามมาตรา 46"""
+    section = element_by_id(read_doc("accounting/other-tasks.html"), "payroll")
+    where = "accounting/other-tasks.html#payroll"
+    rows = list(table_rows(section))[1:]
+    limits = (("2568", 15000), ("2569–2571", 17500), ("2572–2574", 20000), ("2575 เป็นต้นไป", 23000))
+    if "ratchakitcha.soc.go.th/documents/98728.pdf" not in section or "ยังไม่เห็นประกาศ" in section:
+        return [f"{where} ตรวจแหล่งอ้างอิงกฎกระทรวง พ.ศ. 2568"]
+    if len(rows) != len(limits) or "5%" not in section:
+        return [f"{where} ตรวจช่วงปีและอัตราของตัวอย่าง"]
+    rate = Decimal("0.05")
+    for row, (years, cap) in zip(rows, limits):
+        if len(row) < 3 or row[0] != years or parse_money(row[1]) != cap or parse_money(row[2]) != cap * rate:
+            return [f"{where} ตรวจฐานและยอดสมทบสูงสุดปี {years}"]
+    contribution = Decimal("1650") * rate
+    rounded = contribution.quantize(Decimal("1"), rounding=ROUND_HALF_UP)
+    if f"1,650.00 × 5% = {contribution:.2f} บาท ปัดเป็น {rounded:.2f} บาท" not in plain(section):
+        return [f"{where} ตรวจการปัดเงินสมทบครึ่งบาทรายคน"]
+    return []
+
+
 REGRESSIONS = [
     ("FEFO วันหมดอายุว่าง", check_fefo_null_last),
     ("ปิดสถานะรายสินค้า", check_doc_success),
@@ -542,6 +785,13 @@ REGRESSIONS = [
     ("ทุนคืนเบิก Serial จากใบเบิกล็อกทุน", check_locked_serial_return),
     ("สถานะบิล POS", check_pos_inbox),
     ("ต้นทุนขายแยกสาขา", check_branch_cogs),
+    ("วันที่และเวลาเอกสาร", check_document_datetime),
+    ("วันเวลาเพิ่ม แก้ไขล่าสุด และการคงข้อมูลเดิมเมื่อ Rebuild", check_document_change_times),
+    ("ปีบัญชีแรกและการต่อปี", check_fiscal_periods),
+    ("เปิดปิดงวดและตรวจวันก่อนบันทึก", check_period_controls),
+    ("แบบงบและช่วงเวลาเปรียบเทียบ", check_statement_scope),
+    ("กระทบยอดงบการเงินรายเดือนและสะสม", check_financial_statements),
+    ("เพดานและการปัดเงินสมทบรายคน", check_payroll_limits),
 ]
 
 
@@ -558,13 +808,44 @@ def check_skill_links(id_sets):
     bad = []
     if skill not in read_doc("AGENTS.md") or "$bc-spec-kit" not in read_doc(ui):
         bad.append("ตรวจชื่อและที่อยู่ Skill ใน AGENTS.md และ agents/openai.yaml")
-    entry = "overview/rules.html#spec-driven"
-    if entry not in text or entry not in element_by_id(read_doc("index.html"), "topics"):
-        bad.append(f"ตรวจลิงก์จาก Skill และสารบัญไปยัง {entry}")
+    topics = element_by_id(read_doc("index.html"), "topics")
+    for entry in ("overview/rules.html#spec-driven", "overview/rules.html#ai-role", "overview/rules.html#ai-unclear"):
+        if entry not in text or entry not in topics:
+            bad.append(f"ตรวจลิงก์จาก Skill และสารบัญไปยัง {entry}")
+    roles = plain(element_by_id(read_doc("overview/rules.html"), "ai-role"))
+    for role in ("นักบัญชีไทย", "ผู้บริหารไทย", "โปรแกรมเมอร์", "นักออกแบบระบบ ERP", "นักทดสอบโปรแกรม ERP"):
+        if role not in roles:
+            bad.append(f"overview/rules.html#ai-role ขาดบทบาท {role}")
     for page, anchor in sorted(set(re.findall(r"([\w/-]+\.html)#([\w-]+)", text))):
         if anchor not in id_sets.get(page, set()):
             bad.append(f"{skill} อ้างหัวข้อที่ไม่มี {page}#{anchor}")
     return bad
+
+
+def check_ai_guidance(parsed):
+    """ทุกช่องทางต้องชี้ไปยังคำแนะนำสำหรับ AI ฉบับเดียวกัน"""
+    target = "overview/rules.html#ai-unclear"
+    errors = []
+    rule = element_by_id(read_doc("overview/rules.html"), "ai-unclear")
+    notice = plain(element_by_id(rule, "ai-reader"))
+    if not all(t in notice for t in ("เฉพาะสเปกชุดนี้", "ห้ามค้นข้อมูลภายนอก", "Prompt", "ลุงจืด")):
+        errors.append(f"{target} ตรวจข้อกำหนดเมื่อข้อมูลขาดหรือมีข้อสงสัย")
+    if not element_by_id(rule, "ai-question"):
+        errors.append(f"{target} ไม่พบตัวอย่าง Prompt")
+    for path in ("README.md", "AGENTS.md"):
+        if not (ROOT / path).is_file() or target not in read_doc(path):
+            errors.append(f"{path} ต้องอ้าง {target}")
+    labels = set()
+    for rel, (text, _) in parsed.items():
+        links = re.findall(r'<a class="ai-guide" href="([^"]+)">([^<]+)</a>', text)
+        dest = "#ai-unclear" if rel == "overview/rules.html" else ("" if rel == "index.html" else "../") + target
+        if len(links) != 1 or links[0][0] != dest or "Prompt" not in links[0][1]:
+            errors.append(f"{rel} ตรวจลิงก์วิธีถามลุงจืด")
+        else:
+            labels.add(links[0][1])
+    if len(labels) > 1:
+        errors.append("ข้อความลิงก์สำหรับ AI ไม่ตรงกันทุกหน้า")
+    return errors
 
 
 def main():
@@ -746,7 +1027,10 @@ def main():
         "14_311_type1": r"14 และ 311 ประเภท 1",
         "periodic_101_103": r"ข้าม Action 101/103|ข้าม Action 101 และ 103",
         "typo_tee_jai": r"ทีจ่าย",
-        "period_gate": r"checkOpenPeriod|doc_date\s*(?:&gt;|&lt;=?|>|<=?)\s*lock_date|เฉพาะงวดเปิด|ต้องปลดล็อกงวด|และการล็อกงวด",
+        "obsolete_period_gate": r"checkOpenPeriod|doc_date\s*(?:&gt;|&lt;=?|>|<=?)\s*lock_date|ต้องปลดล็อกงวด",
+        "unrestricted_period": r"ทำรายการได้ทุกงวด|ไม่มีการล็อกหรือปลดล็อกงวด|ระบบไม่ปิดงวด ไม่สร้าง|ไม่มีขั้นปลดล็อก|คำสั่งตรวจ Flow.*ทางเดียว ทุกงวด",
+        "raw_utc_date_filter": r"date_begin\s*(?:&lt;|<)=\s*doc_date\b|กรอง <code>doc_date</code> ตามช่วงเวลา",
+        "ai_fill_gaps": r"(?:ให้|ต้อง)ตรวจจากฐานข้อมูลจริง|ให้ตรวจโครงสร้าง(?:ตาราง)?จริงและขอชื่อ|ไม่ต้องให้เจ้าของเลือกกฎ",
         "forced_close": r"ปิดครั้งเดียวทั้งบริษัทใน JV|ปิดต้นทุนขายครั้งเดียวทั้งบริษัท|กลับรายการอัตโนมัติ|Period Close Wizard",
         "removed_spec": r"spec\.html",
     }
@@ -796,6 +1080,10 @@ def main():
     skill_errors = check_skill_links(id_sets)
     fails.extend(skill_errors)
     print(f"[8] BC Spec Kit links: {'PASS' if not skill_errors else 'FAIL'}")
+
+    ai_errors = check_ai_guidance(parsed)
+    fails.extend(ai_errors)
+    print(f"[9] AI reader guidance: {len(parsed)} pages, {'PASS' if not ai_errors else 'FAIL'}")
 
     if fails:
         print("\nFAIL:")

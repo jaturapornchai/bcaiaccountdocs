@@ -17,6 +17,7 @@ FOLDERS = ("overview", "flow", "inventory", "costing", "accounting")
 VOID = {"area", "br", "col", "hr", "img", "input", "link", "meta", "source", "wbr"}
 SKIP = {"script", "style", "svg", "nav", "button", "head"}
 HEAD = re.compile(r"h[1-6]")
+AI_GUIDE = re.compile(r'<a class="ai-guide" href="[^"]+">[^<]+</a>')
 BLOCK = {"article", "section", "div", "details", "summary", "table", "thead", "tbody", "tfoot", "tr", "ul", "ol", "li",
          "p", "pre", "main", "header", "footer", "figure", "figcaption", "blockquote", "dl", "dt", "dd", "body",
          "h1", "h2", "h3", "h4", "h5", "h6"}
@@ -181,6 +182,13 @@ def outline(root):
             yield node.id, key, parts
 
 
+def reader_notice():
+    """ใช้ข้อความต้นฉบับแม้อ่านตรงเข้าหัวข้อหรือค้นคำ"""
+    page = "overview/rules.html"
+    note = next(n for n in load(page).walk() if n.id == "ai-reader")
+    return f"{render([note])} [{page}#ai-unclear]"
+
+
 def contents():
     topics = next(n for n in load("index.html").walk() if n.id == "topics")
     print("เปิดหัวข้อด้วย python -B -X utf8 read_docs.py ที่อยู่ในวงเล็บเหลี่ยม เช่น flow/po.html#receive")
@@ -206,9 +214,11 @@ def backlinks(target):
     found = []
     for page in pages()[1:]:
         text = (ROOT / page).read_text(encoding="utf-8")
+        if name == "ai-unclear":
+            text = AI_GUIDE.sub("", text)
         if f'#{name}"' not in text:
             continue
-        for node in load(page).walk():
+        for node in Tree(text).root.walk():
             if node.tag == "a" and node.href and node.href.endswith("#" + name) and resolve(page, node.href) == target:
                 up = node.up
                 while up and not up.id:
@@ -253,18 +263,26 @@ def show(target, whole=False):
 
 def find(word):
     word = tidy(word).lower()
+    found = False
     for page in pages():
-        if word not in (ROOT / page).read_text(encoding="utf-8").lower():
+        # ไม่นับลิงก์กฎสำหรับ AI ที่มีทุกหน้าเป็นผลค้นหา
+        text = AI_GUIDE.sub("", (ROOT / page).read_text(encoding="utf-8"))
+        if word not in text.lower():
             continue
-        hits = [(key, label, tidy(render(parts)).lower().count(word)) for key, label, parts in outline(load(page))]
+        found = True
+        hits = [(key, label, tidy(render(parts)).lower().count(word)) for key, label, parts in outline(Tree(text).root)]
         hits = [h for h in hits if h[2]]
         print(f"{page} " + (" · ".join(f"#{k} {t} ({c})" for k, t, c in hits[:12]) or "พบนอกหัวข้อ"))
         if len(hits) > 12:
             print(f"  อีก {len(hits) - 12} หัวข้อในหน้านี้ ใช้คำที่เจาะจงขึ้น")
+    if not found:
+        print("ไม่พบคำนี้ในสเปก หากยังขาดข้อมูล ให้ระบุงานที่ค้นและคำถามใน Prompt ถึงลุงจืด")
 
 
 if __name__ == "__main__":
     args = sys.argv[1:]
+    if not args or args[0].replace("\\", "/") not in ("overview/rules.html#ai-unclear", "overview/rules.html#ai-reader"):
+        print(reader_notice())
     if not args:
         contents()
     elif args[0] == "--find" and len(args) > 1:

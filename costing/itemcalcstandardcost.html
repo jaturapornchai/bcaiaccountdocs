@@ -10,7 +10,7 @@
 </head>
 
 <body>
-  <nav class="docs-path" aria-label="ตำแหน่งในสเปก"><a href="../index.html">สเปกทั้งหมด</a><span aria-hidden="true">/</span><a href="itemcalcindex.html">ต้นทุนสินค้า</a></nav>
+  <nav class="docs-path" aria-label="ตำแหน่งในสเปก"><a href="../index.html">สเปกทั้งหมด</a><span aria-hidden="true">/</span><a href="itemcalcindex.html">ต้นทุนสินค้า</a><a class="ai-guide" href="../overview/rules.html#ai-unclear">AI ใช้เฉพาะสเปกนี้ ถ้าขาดหรือสงสัยให้ส่ง Prompt ถามลุงจืด</a></nav>
   <header>
     <h1>วิธีคำนวณต้นทุนมาตรฐาน (Standard Cost · <code>ic_standard_cost</code> &amp; PPV)</h1>
     <p class="note"><strong>มาตรฐาน BC Ai Account</strong> ต้นทุนมาตรฐานใช้รหัส <code>cost_type = 5</code> ตรงกันทั้งโปรแกรมคำนวณต้นทุน <a href="itemcalcindex.html#stock-rules">สเปกต้นทุนกลาง</a> และ <a href="../inventory/stock-balances.html#stock-4">สเปกสต็อก</a> ปัดเศษแบบ <code>RoundHalfUp</code> ทั้งต้นทุนสินค้า (เลือกได้ 0–6 ตำแหน่ง ตัวอย่างหน้านี้ใช้ 2) และบัญชีแยกประเภท (2 ตำแหน่ง) ผังบัญชีผลต่างต้นทุนผลิต (60) แยกจากผลต่างราคาซื้อ (PPV) ดู<a href="itemcalcindex.html#unit-cost">การใช้ตัวตั้งและตัวหารเพื่อคำนวณมูลค่าก่อนปัด</a></p>
@@ -5743,7 +5743,7 @@
         <article id="ex-34" data-item-type="single" data-cost-type="std" data-wh-mode="all" data-features="">
           <h3 id="case-34">ตัวอย่างที่ 34 : เปลี่ยนงวดต้นทุนมาตรฐานข้ามไตรมาส (<code>date_begin..date_end</code>: Q1 @ 120.00 → Q2 @ 135.00) (กรณีเฉพาะทาง ต้นทุนมาตรฐาน (BC 5))</h3>
           <div class="case-tags"><span class="tag-pill t-item">สินค้า: หน่วยนับเดียว</span><span class="tag-pill t-cost">ต้นทุน: ต้นทุนมาตรฐาน (BC 5)</span><span class="tag-pill t-wh-all">คลัง: รวมคลัง (cost_by_wh = false)</span><a class="case-back-link" href="itemcalcusecases.html">← สารบัญกรณีใช้งาน</a></div>
-          <p>โปรแกรมเลือกแถวใน <code>ic_standard_cost</code> ที่ <code>date_begin &lt;= doc_date &lt;= date_end</code> เอกสารไตรมาส 1 จึงใช้ <code>120.00</code> และเอกสารไตรมาส 2 ใช้ <code>135.00</code> มูลค่าคงเหลือสิ้นงวดตีค่าตามมาตรฐานงวดใหม่ <code>135.00</code> จึงเกิดผลต่างจากการปรับมาตรฐาน (Revaluation) ระหว่างงวด</p>
+          <p>เลือกแถวใน <code>ic_standard_cost</code> ที่<a href="../overview/rules.html#date-time">วันที่เอกสารตามเวลาสาขา</a>อยู่ในช่วง <code>date_begin</code> ถึง <code>date_end</code> รวมวันแรกและวันสุดท้าย เอกสารไตรมาส 1 จึงใช้ <code>120.00</code> และเอกสารไตรมาส 2 ใช้ <code>135.00</code> มูลค่าคงเหลือสิ้นงวดตีค่าตามมาตรฐานงวดใหม่ <code>135.00</code> จึงเกิดผลต่างจากการปรับมาตรฐาน (Revaluation) ระหว่างงวด</p>
           <div>
             <strong>ตารางกำหนดต้นทุนมาตรฐาน (<code>ic_standard_cost</code>)</strong>
             <div class="bc-ref-table-wrap"><table>
