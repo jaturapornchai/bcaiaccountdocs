@@ -26,6 +26,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from owner_cases import DROPPED, OWNER  # noqa: E402
+from vat_types import GLOSS, Problem, Variants  # noqa: E402
 REPO = HERE.parents[2]  # flow-motion/cases/builder -> repo
 MAPPING = HERE / "mapping.md"
 TEXTS = HERE / "case_texts.txt"  # the "when" sentences and the open questions, editable
@@ -1042,6 +1043,8 @@ FACT_USED = set()
 
 
 def fact_of(case, n):
+    if "says" in case:  # a case worked out for another VAT type brings its own lines
+        return esc(case["says"][n], case["number"])
     key = (case["number"], n + 1)
     if case["number"] in DROPPED:
         return ""
@@ -1121,6 +1124,47 @@ def step_scripts(prefix, examples, cards):
     text = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     return (f'\n  <script type="application/json" id="fc-step-data">{text}</script>'
             )
+
+
+def is_taxed(raw):
+    return any(re.match("ภาษี(ซื้อ|ขาย)", ln["account"]) for e in raw["entries"] for ln in e["lines"])
+
+
+def vat_variants(examples, cards):
+    """{page: {example: its four VAT types}} for flow-motion/cases/prepare.ts; the pages themselves show the type of the story."""
+    maker, out = Variants(HERE), {}
+    for list_id, group in examples.items():
+        for ex in group:
+            number, raw = ex["number"], ex["raw"]
+            if list_id in CHOICES or number in DROPPED or not is_taxed(raw) or not maker.types(number, list_id):
+                continue
+            facts = [FACT[number, n] for n in range(1, len(raw["steps"]) + 1)]
+            try:
+                made, acts = maker.make(number, list_id, raw, facts, is_money)
+            except Problem as err:
+                raise DataError(f"{number}: {err}") from err
+            types = []
+            for kind, (new, results, bills, checks) in made.items():
+                item = {"name": kind, "gloss": GLOSS[kind], "results": [esc(r, number) for r in results], "bills": bills}
+                if kind != maker.origin(number):
+                    for step, act in zip(new["steps"], acts[1:]):
+                        step["detail"] = act
+                    for e in new["entries"]:
+                        if e["lines"]:  # the notes explain figures of the story; what a method skips is still said
+                            e["note"] = e["note"] if "กิจการที่ลงต้นทุนทุกบิลไม่ต้องทำ" in e["note"] else "แบบสิ้นงวดไม่ลงบัญชีรายวันจากเอกสารนี้" if PERIODIC_SILENT.search(e["note"]) else ""
+                        elif not e["note"] or any(old["lines"] for old in raw["entries"] if old["doc_no"] == e["doc_no"]):
+                            e["note"] = "ไม่ลงบัญชี เพราะไม่มีภาษี"
+                    case = {**normalise(new, number, cards[list_id]["kind"]), "says": results}
+                    item.update({**step_data(case), "expect": [esc(c, number) for c in checks]})
+                types.append(item)
+            out.setdefault(LINES[cards[list_id]["line"]], {})[number] = {"original": maker.origin(number), "acts": [esc(a, number) for a in acts], "types": types}
+    scenes = {eid for eid in OWNER if SCENES[OWNER[eid]["scene"]] and OWNER[eid]["scene"].split("/")[0] != "cost"}
+    for eid in scenes:
+        shown = f"{eid}-1" if (f"{eid}-1", 0) in maker.words else eid
+        out.setdefault(LINES[eid.split("-")[0]], {})[f"scene:{OWNER[eid]['scene']}"] = {"story": maker.word(shown, 0)}
+    extra = sorted(set(maker.words) - maker.used)
+    need(not extra, "vat_stories / vat_acts", f"lines that match no example: {extra[:5]}")
+    return out
 
 
 # ---------------------------------------------------------------- the pages
@@ -1696,6 +1740,13 @@ def main(argv):
         need(not extra, "step_facts", f"lines that match no step: {extra[:5]}")
         print("stray brackets removed from:", [t[-60:] for t in STRAY] or "none")
         if out is None:
+            folder = HERE.parent / "variants"
+            folder.mkdir(exist_ok=True)
+            variants = vat_variants(examples, cards)
+            for name in LINES.values():
+                text = json.dumps(variants.get(name, {}), ensure_ascii=False, separators=(",", ":"), default=str)
+                (folder / f"{name}.json").write_text(text + "\n", encoding="utf-8", newline="\n")
+            print(f"VAT types: {sum(len(v) for v in variants.values())} examples")
             counts = {p: len(v) for p, v in lines.items()}
             home = REPO / "index.html"
             total = re.compile(r"\d+ กรณี(?= · \d+ สายงาน)")  # the count in the hand-written links

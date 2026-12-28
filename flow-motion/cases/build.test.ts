@@ -15,10 +15,14 @@ import { DRIVE } from "./goods.ts";
 import type { Mode, UseCase, Value } from "./read.ts";
 import { readCaseHash, SYSTEMS } from "./systems.ts";
 import type { SystemId } from "./systems.ts";
+import { forVat, sceneActs, sceneResults, sceneTypes, split } from "./vat.ts";
 import { isStock } from "./tiles.ts";
 
 const MODES: Mode[] = ["perpetual", "periodic"];
 const load = (page: string) => JSON.parse(readFileSync(join(import.meta.dirname, "data", `${page}.json`), "utf8")) as UseCase[];
+/** ตัวอย่างหนึ่งพร้อมทุกประเภทภาษีที่สลับดูได้ */
+const shown = (examples: UseCase["examples"]) => examples.filter(({ scene }) => !scene)
+  .flatMap((example) => example.vat?.options.map(({ name, example: item }) => ({ type: ` ${name}`, example: item })) ?? [{ type: "", example }]);
 const satang = (text: string) => (/\./.test(text) ? baht(text.replace(/\.(\d)$/, ".$10")) : BigInt(text) * 100n);
 
 test("ทุกรหัสกรณีเปิดได้จากท้าย URL และรหัสของงานเดิมไม่ถูกแย่ง", () => {
@@ -41,7 +45,7 @@ test("กรณีที่ใช้ฉากของเจ้าของค�
 
 /** สิ่งที่คำอธิบายบอก ต้องมีอยู่จริงในคู่บัญชีของขั้นเดียวกัน */
 const CLAIMS: [said: RegExp, account: RegExp, side?: "Dr" | "Cr"][] = [
-  [/ยอดขาย(และภาษีขาย)?จึงเกิดขึ้น/, /ขาย|รายได้/, "Cr"],
+  [/ยอดขาย(และภาษีขาย)?จึงเกิดขึ้น/, /ขาย|รายได้|ไม่พบผังบัญชี/, "Cr"],
   [/ภาษีขายจึง(เกิดขึ้น|เพิ่ม)/, /^ภาษีขาย(?!.*ไม่ถึงกำหนด)/, "Cr"],
   [/ภาษีขายพักไว้/, /^ภาษีขายยังไม่ถึงกำหนด/, "Cr"],
   [/ภาษีขายลดลง/, /^ภาษีขาย/, "Dr"],
@@ -55,14 +59,14 @@ const CLAIMS: [said: RegExp, account: RegExp, side?: "Dr" | "Cr"][] = [
   [/รับล่วงหน้า ยัง|จ่ายล่วงหน้า ยัง/, /ล่วงหน้า/],
 ];
 test("คำอธิบายไม่ขัดกับคู่บัญชีของขั้นเดียวกัน", () => {
-  for (const [id, { page }] of Object.entries(SYSTEMS)) for (const source of load(page)) for (const example of source.examples.filter(({ scene }) => !scene)) {
+  for (const [id, { page }] of Object.entries(SYSTEMS)) for (const source of load(page)) for (const { example, type } of shown(source.examples)) {
     const flow = buildFlow(id as SystemId, source, example, "perpetual");
     example.steps.forEach((step, index) => {
       const lines = step.lines.perpetual ?? step.lines.periodic;
       if (!lines?.length) return;
       const why = flow.steps[index].why;
       for (const [said, account, side] of CLAIMS) {
-        if (said.test(why)) assert.ok(lines.some((line) => account.test(line.account) && (!side || line.side === side)), `${example.id} ขั้น ${index + 1}: ${why}`);
+        if (said.test(why)) assert.ok(lines.some((line) => account.test(line.account) && (!side || line.side === side)), `${example.id}${type} ขั้น ${index + 1}: ${why}`);
       }
     });
   }
@@ -70,8 +74,8 @@ test("คำอธิบายไม่ขัดกับคู่บัญช�
 
 for (const [id, { page }] of Object.entries(SYSTEMS)) {
   const system = id as SystemId;
-  for (const source of load(page)) for (const example of source.examples.filter(({ scene }) => !scene)) for (const mode of MODES) {
-    test(`${example.id} ${mode}`, () => {
+  for (const source of load(page)) for (const { example, type } of shown(source.examples)) for (const mode of MODES) {
+    test(`${example.id}${type} ${mode}`, () => {
       const flow = buildFlow(system, source, example, mode);
       assert.equal(flow.steps.length, example.steps.length + 1);
       const story = flow.steps.map((step) => step.what).join("\n");
@@ -233,4 +237,61 @@ test("ประเภทภาษีและทศนิยม: ทุนกั
     const cost = (mode: Mode) => example.steps.reduce((sum, _, step) => sum + line(example, step, mode, "ต้นทุนขาย"), 0n);
     assert.equal(cost("periodic") - cost("perpetual"), example.id === "ic-20-2" ? 1n : 0n, example.id);
   }
+});
+
+test("ประเภทภาษี: ราคาที่พิมพ์เท่ากัน ยอดก่อนภาษีบวกภาษีเท่ายอดรวม และแบบเดิมของเรื่องไม่เปลี่ยน", () => {
+  let count = 0;
+  for (const { page } of Object.values(SYSTEMS)) for (const source of load(page)) for (const { id, vat, steps, tiles } of source.examples) {
+    if (!vat) continue;
+    count += 1;
+    assert.equal(vat.acts.length, steps.length + 1, id);
+    assert.ok(vat.acts.every((act) => act && !/undefined|\s{2}/.test(act)), `${id}: ${vat.acts}`);
+    assert.ok(vat.options.some(({ name }) => name === vat.original) && vat.options.length >= 2, id);
+    const typed = vat.options.map(({ example }) => example.steps.map(({ bill }) => bill?.typed ?? "").join());
+    assert.equal(new Set(typed).size, 1, `${id} ราคาที่พิมพ์ต้องเท่ากันทุกประเภท`);
+    for (const { name, results, example } of vat.options) {
+      assert.equal(results.length, steps.length, `${id} ${name}`);
+      assert.ok(results.every(Boolean) && example.expect.length > 0, `${id} ${name}`);
+      assert.deepEqual(example.tiles, tiles, `${id} ${name} ช่องยอดต้องเหมือนกัน`);
+      assert.deepEqual(example.steps.map((step) => step.name), steps.map((step) => step.name));
+      if (name === vat.original) assert.deepEqual(example.steps.map(({ lines, values }) => ({ lines, values })), steps.map(({ lines, values }) => ({ lines, values })), id);
+      example.steps.forEach((step, index) => {
+        const lines = step.lines.perpetual ?? step.lines.periodic ?? [];
+        const tax = lines.filter(({ account }) => /^ภาษี(ซื้อ|ขาย)/.test(account));
+        if (name === "ภาษีศูนย์" || name === "ไม่กระทบภาษี") assert.equal(tax.length, 0, `${id} ${name} ขั้น ${index + 1} ยังมีภาษี`);
+        // ตัวเลขในบรรทัดผลต้องมีจริงในขั้นนั้น
+        if (!step.bill) return;
+        const known = new Set([0, ...lines.map(({ amount }) => Number(amount)), Number(step.bill.typed), ...lines.flatMap((a) => lines.flatMap((b) => [1, -1].map((sign) => Math.round((Number(a.amount) + sign * Number(b.amount)) * 100) / 100)))]);
+        for (const text of results[index].match(/\d[\d,]*(?:\.\d+)?/g) ?? []) assert.ok(known.has(Number(text.replaceAll(",", ""))), `${id} ${name} ขั้น ${index + 1}: ${results[index]}`);
+      });
+    }
+  }
+  assert.ok(count >= 90, `${count}`);
+});
+
+test("ประเภทภาษีในฉากของเจ้าของ: สมดุลทุกขั้น จบแล้วไม่มียอดค้างที่ไม่ควรมี และทุกขั้นมีกิจกรรมกับผล", () => {
+  for (const { page } of Object.values(SYSTEMS)) for (const source of load(page)) for (const { scene, neutral } of source.examples) {
+    if (!scene || !sceneTypes(scene).length) continue;
+    assert.ok(neutral, scene);
+    const flow = retell(buildOwner(readSelection(`#${scene}`), FIRST_VARIANT));
+    assert.ok(sceneActs(flow).every(Boolean), `${scene} ${sceneActs(flow)}`);
+    // แบบเดิมของเรื่องต้องได้ใจความเดิม และราคาต่อหน่วยที่พิมพ์ต้องไม่เปลี่ยนในทุกแบบ
+    const facts = ownerFacts(flow);
+    const price = (list: string[]) => list.flatMap((text) => text.match(/ละ [\d,.]+/g) ?? []);
+    sceneResults(flow, "แยกนอก", facts).forEach((text, index) => assert.ok(flow.steps[index].gl || text === facts[index], `${scene}: ${text}`));
+    for (const type of sceneTypes(scene)) assert.deepEqual(price(sceneResults(flow, type, facts)), price(facts), `${scene} ${type}`);
+    for (const type of sceneTypes(scene)) for (const mode of MODES) {
+      const made = forMode(forVat(flow, type), mode);
+      assert.ok(sceneResults(flow, type, ownerFacts(flow)).every(Boolean), scene);
+      made.steps.forEach((step, index) => {
+        assert.equal(sideTotal(step.gl ?? [], "Dr"), sideTotal(step.gl ?? [], "Cr"), `${scene} ${type} ${step.title}`);
+        for (const tile of made.tiles) {
+          const [now, was] = [tileValue(made, tile, index + 1), tileValue(flow, flow.tiles.find(({ label }) => label === tile.label) ?? tile, index + 1)];
+          assert.ok(now >= 0n, `${scene} ${type} ${tile.label} ติดลบ`);
+          if (mode === "perpetual" && !tile.label.startsWith("ภาษี")) assert.equal(now === 0n, was === 0n, `${scene} ${type} ${tile.label} ขั้น ${index + 1}`);
+        }
+      });
+    }
+  }
+  assert.deepEqual(split(28500n, "รวมใน"), { base: 26636n, vat: 1864n, total: 28500n });
 });

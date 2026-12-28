@@ -12,7 +12,7 @@ import { CalcSheet } from "./CalcSheet.tsx";
 import { useFlowChoice } from "./FlowChoice.tsx";
 import type { FixedScene } from "./FlowChoice.tsx";
 import { ResultPanel } from "./ResultPanel.tsx";
-import type { Method } from "./ResultPanel.tsx";
+import type { Choice, Method } from "./ResultPanel.tsx";
 import type { ViewControl } from "./scene/CameraRig.tsx";
 import type { ScreenSpots } from "./scene/Scene.tsx";
 import { SceneBoundary } from "./SceneBoundary.tsx";
@@ -73,7 +73,7 @@ export function Timeline({ flow, position, start = false, onPick }: TimelineProp
   );
 }
 
-function Caption({ flow, step, position, story }: { flow: Flow; step: Step | undefined; position: number; story?: string }) {
+function Caption({ flow, step, position, story, act }: { flow: Flow; step: Step | undefined; position: number; story?: string; act?: string }) {
   if (!step && story) {
     return (
       <div className="caption" aria-live="polite">
@@ -93,8 +93,8 @@ function Caption({ flow, step, position, story }: { flow: Flow; step: Step | und
   return (
     <div className="caption" aria-live="polite">
       <h2><small>ขั้นที่ {position} จาก {flow.steps.length}</small> {step.title} <a href={step.manual}>{step.menu}</a></h2>
-      <p>{step.what}</p>
-      <p className="why">{step.why}</p>
+      <p>{act ?? step.what}</p>
+      {!act && <p className="why">{step.why}</p>}
     </div>
   );
 }
@@ -135,7 +135,7 @@ const TURN = Math.PI / 5;
 const NO_FILES = "ยังไม่มีไฟล์เสียง สร้างได้ด้วยคำสั่ง npm run sounds";
 
 /** เปิดเป็นหน้าของกรณีใช้งานหนึ่งกรณี: ฉากกำหนดไว้แล้ว ใช้หัวข้อ เรื่องย่อ และตัวเลือกของกรณีนั้น */
-interface CaseView extends FixedScene { brand: ReactNode; picker: ReactNode; story: string; after: ReactNode; facts: (flow: Flow) => string[]; retell: (flow: Flow) => Flow; method: (flow: Flow) => Method | undefined }
+interface CaseView extends FixedScene { brand: ReactNode; picker: ReactNode; story: string; after: ReactNode; facts: (flow: Flow) => string[]; retell: (flow: Flow) => Flow; method: (flow: Flow) => Method | undefined; choice?: (flow: Flow) => Choice }
 
 export function FlowPlayer({ sounds, voices, view: caseView }: { sounds: SoundName[]; voices: string[]; view?: CaseView }) {
   const [voiceOn, setVoiceOn] = useSavedSwitch("bc-flow-voice");
@@ -165,6 +165,7 @@ export function FlowPlayer({ sounds, voices, view: caseView }: { sounds: SoundNa
   const view = useRef<ViewControl>(null);
   const [ready, setReady] = useState(false);
   const inCase = caseView !== undefined;
+  const choice = caseView?.choice?.(chosen);
   const onReady = useCallback(() => setReady(true), []);
   useEffect(() => setMotion(!prefersStill()), []);
 
@@ -236,7 +237,7 @@ export function FlowPlayer({ sounds, voices, view: caseView }: { sounds: SoundNa
             </div>
           </div>
           <Timeline flow={flow} position={position} start={inCase} onPick={(target) => go(target, true)} />
-          <Caption flow={flow} step={flow.steps[position - 1]} position={position} story={caseView?.story} />
+          <Caption flow={flow} step={flow.steps[position - 1]} position={position} story={choice?.acts[0] ?? caseView?.story} act={choice?.acts[position]} />
           <StepControls position={position} last={last} motion={motion} playing={player.playing} paused={player.paused} auto={auto}
             onRestart={restart} onBack={() => (position === 1 ? restart() : go(position - 1, false))} onNext={() => go(position + 1, true)}
             onResult={() => show(position, false, { quiet: true })} onReplay={() => go(position, true, false)}
@@ -245,7 +246,7 @@ export function FlowPlayer({ sounds, voices, view: caseView }: { sounds: SoundNa
         </section>
         <CalcSheet step={flow.steps[position - 1]} reveal={reveal} hidden={phase === "moving"} />
         <ResultPanel flow={flow} reveal={reveal} onPick={(tile) => say([tileLine(tile)])}
-          documents={caseView && { position, facts: caseView.facts(flow), story: caseView.story, method: caseView.method(chosen) }} />
+          documents={caseView && { position, facts: caseView.facts(flow), story: caseView.story, method: caseView.method(chosen), choice }} />
         <ValueFlight flow={flow} reveal={reveal} spots={spots} />
       </div>
     </main>

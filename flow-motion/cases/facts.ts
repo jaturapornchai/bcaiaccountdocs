@@ -49,6 +49,7 @@ const WORDS: Record<string, Partial<Pick<Step, "what" | "why">>> = {
 /** ฉากของเจ้าของในหน้ากรณีใช้งาน ใช้คำอธิบายขั้นอนุมัติของเรา ตัวเลขและภาพเหมือนเดิม */
 export const retell = (flow: Flow): Flow => ({ ...flow, steps: flow.steps.map((step) => ({ ...step, ...WORDS[step.id] })) });
 
+export const CHECK_FACT = CHECK;
 export const ownerFacts = ({ id, steps }: Flow): string[] => {
   const facts = OWNER_FACTS[id.split("-").slice(0, 2).join("-")] ?? {};
   return steps.map((step) => facts[step.id] ?? "");

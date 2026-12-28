@@ -1,5 +1,7 @@
 // อ่านกรณีใช้งานจากหน้าคู่มือ flow/cases-*.html โดยตรง ฉากกับคู่มือจึงใช้ตัวเลขและข้อความชุดเดียวกันเสมอ
 
+import type { Bill, VatType } from "./vat.ts";
+
 export type Mode = "perpetual" | "periodic";
 export interface Line { account: string; side: "Dr" | "Cr"; amount: string }
 /** balance = ยอดคงเหลือหลังจบขั้น, said = คู่มือบอกเป็นข้อความหรือบอกเฉพาะยอดของขั้นนี้ */
@@ -18,9 +20,16 @@ export interface CaseStep {
   /** คู่มือยังไม่ได้ระบุคู่บัญชีของขั้นนี้ */
   unposted: boolean;
   values: Value[];
+  /** บิลของขั้นนี้ เมื่อกรณีสลับประเภทภาษีได้ */
+  bill?: Bill;
 }
+/** ตัวอย่างเดียวกันเมื่อเลือกประเภทภาษีหนึ่งแบบ results = ผลของแต่ละขั้น */
+export interface VatOption { name: VatType; gloss: string; results: string[]; example: Example }
+export interface Vat { original: VatType; acts: string[]; options: VatOption[] }
 export interface Example {
   id: string;
+  /** รหัสตัวอย่างในหน้าคู่มือ ใช้จับคู่กับแฟ้มประเภทภาษี */
+  key?: string;
   title: string;
   story: string;
   tiles: CaseTile[];
@@ -31,6 +40,10 @@ export interface Example {
   option?: string;
   /** สิ่งที่ทำในแต่ละขั้น ใช้ข้อความเดียวกันทุกตัวเลือก ช่องแรกคือเรื่องย่อ */
   acts?: string[];
+  /** สลับประเภทภาษีได้ acts = กิจกรรมที่เหมือนกันทุกประเภท ช่องแรกคือเรื่องย่อ */
+  vat?: Vat;
+  /** เรื่องย่อที่ไม่ผูกกับประเภทภาษี ของฉากเจ้าของคู่มือ */
+  neutral?: string;
   /** ใช้ฉากมีเสียงของเจ้าของคู่มือ เช่น purchase/cash ฉากนั้นมีขั้นและตัวเลขของตัวเอง */
   scene?: string;
 }
@@ -90,10 +103,9 @@ const readTexts = (html: string, id: string): Example => ({
   tiles: [], opening: [], steps: [], expect: [],
 });
 
-function readExample(html: string, id: string, raw: RawCase): Example {
+function readSteps(id: string, raw: RawCase): Pick<Example, "tiles" | "opening" | "steps"> {
   const [first, ...steps] = raw.steps;
   return {
-    ...readTexts(html, id),
     tiles: raw.tiles.map(({ label, unit }) => ({ label: text(label), unit })),
     opening: first.t.map(readValue),
     steps: steps.map((step) => {
@@ -104,6 +116,13 @@ function readExample(html: string, id: string, raw: RawCase): Example {
         ...readPost(step.post, `${id} ${step.meta}`), values: step.t.map(readValue),
       };
     }),
+  };
+}
+
+function readExample(html: string, id: string, raw: RawCase): Example {
+  const [first] = raw.steps;
+  return {
+    ...readTexts(html, id), ...readSteps(id, raw),
     expect: items(html, "fc-see"),
     ...(first.act ? { acts: raw.steps.map(({ act }) => text(must(act, `${id} กิจกรรม`))) } : {}),
   };
@@ -118,7 +137,7 @@ export function readCases(html: string): UseCase[] {
       const scene = /^<div class="fc-ex fc-owner" data-scene="([^"]+)"/.exec(part)?.[1];
       const name = parts.length > 1 ? `${id}-${index + 1}` : id;
       const option = /^<div class="fc-ex"[^>]* data-option="([^"]+)"/.exec(part)?.[1];
-      return scene ? { ...readTexts(part, name), scene } : { ...readExample(part, name, must(data[own], `ข้อมูลของ ${own}`)), ...(option ? { option } : {}) };
+      return scene ? { ...readTexts(part, name), scene } : { ...readExample(part, name, must(data[own], `ข้อมูลของ ${own}`)), key: own, ...(option ? { option } : {}) };
     };
     const choice = /^<article[^>]* data-choice="([^"]+)"/.exec(article)?.[1];
     return {
@@ -132,4 +151,28 @@ export function readCases(html: string): UseCase[] {
   const read = cases.reduce((sum, item) => sum + item.examples.filter((example) => !example.scene).length, 0);
   if (read !== Object.keys(data).length) throw new Error(`อ่านได้ ${read} ตัวอย่าง จาก ${Object.keys(data).length}`);
   return cases;
+}
+
+type RawOption = Pick<VatOption, "name" | "gloss" | "results"> & Partial<RawCase> & { bills: (Bill | null)[]; expect?: string[] };
+/** แฟ้ม variants/ จาก builder: รหัสตัวอย่าง หรือ scene:<ฉากของเจ้าของ> */
+export type RawVariants = Record<string, { original: VatType; acts: string[]; types: RawOption[] } | { story: string }>;
+
+/** เติมประเภทภาษีแบบอื่นให้ตัวอย่างของกรณี keys = รหัสตัวอย่างในหน้าคู่มือ */
+export function addVat(cases: UseCase[], variants: RawVariants): UseCase[] {
+  let used = 0;
+  const made = cases.map((source): UseCase => ({
+    ...source, examples: source.examples.map((example): Example => {
+      const found = variants[example.scene ? `scene:${example.scene}` : example.key ?? ""];
+      if (!found) return example;
+      used += 1;
+      if ("story" in found) return { ...example, neutral: text(found.story) };
+      const options = found.types.map(({ name, gloss, results, bills, expect, ...raw }): VatOption => {
+        const own = raw.steps ? { ...example, ...readSteps(`${example.id} ${name}`, raw as RawCase), expect: expect!.map(text) } : example;
+        return { name, gloss, results: results.map(text), example: { ...own, steps: own.steps.map((step, index) => (bills[index] ? { ...step, bill: bills[index]! } : step)) } };
+      });
+      return { ...example, vat: { original: found.original, acts: found.acts.map(text), options } };
+    }),
+  }));
+  if (used !== Object.keys(variants).length) throw new Error(`ประเภทภาษีใช้ได้ ${used} จาก ${Object.keys(variants).length} ตัวอย่าง`);
+  return made;
 }

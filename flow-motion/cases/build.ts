@@ -1,7 +1,7 @@
 import { showOnScreen, stationsUsed } from "../flows/shared.ts";
 import type { Calc, Flow, GlLine, Move, PropDef, Stamp, StationId, Step, Tile } from "../flows/types.ts";
 import { calc, evaluate, running } from "../lib/calc.ts";
-import { baht, formatBaht, formatFine } from "../lib/money.ts";
+import { baht, formatBaht } from "../lib/money.ts";
 import { actFor } from "./acts.ts";
 import type { Act } from "./acts.ts";
 import { purchaseAct } from "./documents.ts";
@@ -11,6 +11,7 @@ import type { CaseStep, Example, Line, Mode, UseCase, Value } from "./read.ts";
 import { placeStations } from "./stage.ts";
 import { SYSTEMS } from "./systems.ts";
 import type { SystemId } from "./systems.ts";
+import { billLines, split, taxInside } from "./vat.ts";
 import { asTile, describeTile, isBank, isCash, isStock } from "./tiles.ts";
 import type { TilePlan } from "./tiles.ts";
 
@@ -57,6 +58,10 @@ function spokenValues(example: Example, index: number): string[] {
 
 /** จำนวน × ราคา ที่เขียนไว้ในคำอธิบาย ใช้เมื่อผลตรงกับยอดที่ลงบัญชีจริงเท่านั้น */
 function priceLine(step: CaseStep, lines: Line[]): Calc[] {
+  if (step.bill) {
+    const tax = lines.find((item) => /^ภาษี(ซื้อ|ขาย)/.test(item.account));
+    return billLines(step.bill, tax && baht(tax.amount));
+  }
   const found = /([\d,]+) [ก-๙]+ @ ([\d,]+) บาท/.exec(step.detail);
   if (!found) return [];
   const line = calc("จำนวน × ราคา", `${found[1]} × ${formatBaht(toBaht(found[2].replaceAll(",", "")))}`, "บาท");
@@ -65,20 +70,9 @@ function priceLine(step: CaseStep, lines: Line[]): Calc[] {
   const [top, bottom] = evaluate(formula);
   const taxed = lines.some((item) => /^ภาษี(ซื้อ|ขาย)/.test(item.account) && baht(item.amount) * bottom === top * 100n);
   if (taxed) return [line, calc("ภาษี 7%", formula, "บาท")];
-  return /รวมใน/.test(step.detail) ? [line, ...taxInside(line.result, lines)] : [line];
-}
-
-/** ภาษีรวมใน: ภาษี = ยอดรวม × 7 ÷ 107 ปัดครั้งเดียว ที่เหลือคือยอดก่อนภาษี จึงบวกกลับได้เท่ายอดรวมเสมอ */
-function taxInside(total: bigint, lines: Line[]): Calc[] {
-  const formula = `${formatBaht(total)} × 7 ÷ 107`;
-  const [top, bottom] = evaluate(formula);
-  const tax = (top * 200n + bottom) / (bottom * 2n);
-  if (!lines.some((item) => /^ภาษี(ซื้อ|ขาย)/.test(item.account) && baht(item.amount) === tax)) return [];
-  const exact = (top * 100n) % bottom === 0n;
-  return [
-    { label: "ภาษีที่อยู่ในราคา", formula, result: tax, unit: "บาท", ...(exact ? {} : { before: `${formatFine((top * 10000n) / bottom, 4)}…` }) },
-    calc("ยอดก่อนภาษี", `${formatBaht(total)} − ${formatBaht(tax)}`, "บาท"),
-  ];
+  const { vat } = split(line.result, "รวมใน");
+  const inside = /รวมใน/.test(step.detail) && lines.some((item) => /^ภาษี(ซื้อ|ขาย)/.test(item.account) && baht(item.amount) === vat);
+  return inside ? [line, ...taxInside(line.result)] : [line];
 }
 
 interface Papers { props: PropDef[]; latest: Map<string, string>; visits: Map<string, Set<StationId>> }
@@ -277,7 +271,15 @@ export function buildFlow(system: SystemId, source: UseCase, example: Example, m
   return timeTrips(flow);
 }
 
-function reason(system: SystemId, act: Act, step: CaseStep, carried: boolean, short: bigint[] | undefined, unpaid: boolean): string {
+/** บิลที่ไม่มีภาษี คำอธิบายกลางที่พูดถึงภาษีต้องตัดส่วนนั้นออก */
+const withoutTax = (why: string) => why.replace(/และ(ภาษีซื้อ|ภาษีขาย)(?=จึง|กลับ|ของ|ลด|เพิ่ม)/g, "").replace(/ภาษี(ซื้อ|ขาย)และ/g, "");
+function reason(...told: Parameters<typeof reasonOf>): string {
+  const [, , step] = told;
+  const lines = step.lines.perpetual ?? step.lines.periodic;
+  return lines && !lines.some(({ account }) => /^ภาษี(ซื้อ|ขาย)/.test(account)) ? withoutTax(reasonOf(...told)) : reasonOf(...told);
+}
+
+function reasonOf(system: SystemId, act: Act, step: CaseStep, carried: boolean, short: bigint[] | undefined, unpaid: boolean): string {
   const note = step.unposted ? "คู่มือยังไม่ระบุการลงบัญชีของขั้นนี้" : step.note;
   if (system === "pu") {
     const { special } = purchaseAct(step.doc);

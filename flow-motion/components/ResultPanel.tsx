@@ -228,7 +228,7 @@ interface CaseDocuments {
 }
 
 /** ตัวเลือกที่เปลี่ยนตัวเลขทั้งกรณี acts = กิจกรรมที่เหมือนกันทุกตัวเลือก results = ผลของตัวเลือกนี้ details = ที่มาของผล ช่องแรกคือก่อนเริ่ม */
-export interface Choice { switcher: ReactNode; acts: string[]; results: string[]; details: string[] }
+export interface Choice { switcher: ReactNode; acts: string[]; results: string[]; details?: string[] }
 
 /** วิธีลงบัญชีสินค้าที่เลือกอยู่ พร้อมข้อความของแต่ละขั้นว่าอีกวิธีลงต่างกันตรงไหน */
 export interface Method { switcher: ReactNode; notes: string[] }
@@ -245,7 +245,7 @@ export function ResultPanel({ flow, reveal, onPick, documents }: Omit<TileProps,
   return (
     <aside ref={panel} className="results" aria-label="ผลลัพธ์" data-spot={reveal.cue?.kind}>
       {documents && (documents.choice ? <ThisChoice flow={flow} {...documents} choice={documents.choice} /> : <ThisDocument flow={flow} {...documents} />)}
-      {documents?.choice?.details[documents.position] && <p className="outcome-detail">{documents.choice.details[documents.position]}</p>}
+      {documents?.choice?.details?.[documents.position] && <p className="outcome-detail">{documents.choice.details[documents.position]}</p>}
       <section className="summary">
         <h2>{tilesHeading(flow, step, reveal)}</h2>
         <Balances flow={flow} reveal={reveal} onPick={onPick} />

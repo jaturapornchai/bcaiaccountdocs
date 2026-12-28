@@ -5,8 +5,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { buildFlow as buildOwner, FIRST_VARIANT, readSelection } from "../flows/cases.ts";
 import { buildFlow } from "./build.ts";
-import { caseFacts, ownerFacts, retell } from "./facts.ts";
-import type { Example, Mode, UseCase } from "./read.ts";
+import { caseFacts, CHECK_FACT, ownerFacts, retell } from "./facts.ts";
+import { forVat, GLOSS, sceneActs, sceneResults, sceneTypes } from "./vat.ts";
+import type { VatType } from "./vat.ts";
+import type { Example, Mode, UseCase, VatOption } from "./read.ts";
 import { loadCases, SYSTEMS } from "./systems.ts";
 import type { SystemId } from "./systems.ts";
 import type { Flow } from "../flows/types.ts";
@@ -14,7 +16,7 @@ import { readReveal } from "../lib/reveal.ts";
 import type { Phase } from "../lib/reveal.ts";
 import type { SoundName } from "../lib/sound.ts";
 import { CalcSheet } from "../components/CalcSheet.tsx";
-import { CasePicker, ChoiceSwitch, Segment } from "./CasePicker.tsx";
+import { CasePicker, ChoiceSwitch, Segment, VatSwitch } from "./CasePicker.tsx";
 import { forMode, METHODS, methodNotes, otherMode, posts } from "./posting.ts";
 import { FlowPlayer, Timeline } from "../components/FlowPlayer.tsx";
 import { ResultPanel } from "../components/ResultPanel.tsx";
@@ -42,6 +44,30 @@ const MOTION_KEY = "bc-case-motion";
 const METHOD_KEY = "bc-case-posting";
 const isNarrow = () => matchMedia("(max-width: 1100px)").matches;
 
+const SAME = "ตัวเลขเหมือนกันทุกประเภทภาษี";
+/** ก่อนเริ่ม: บอกความหมายของประเภทที่เลือก และเหตุผลถ้ากรณีนี้มีไม่ครบสี่แบบ */
+function meaning(type: VatType, names: VatType[]): string {
+  const missing = names.length === 4 ? "" : names.includes("ภาษีศูนย์") ? " · ยังไม่มีแบบรวมใน เพราะยังต้องยืนยันวิธีหักเงินล่วงหน้า" : " · เรื่องนี้ต้องมีใบกำกับภาษี จึงมีสองแบบ";
+  return `${type}: ${GLOSS[type]}${missing}`;
+}
+
+function vatChoice(vat: NonNullable<Example["vat"]>, option: VatOption, switcher: ReactNode): Choice {
+  const acts = [...vat.acts, CHECK_FACT];
+  return {
+    switcher, acts,
+    results: [meaning(option.name, vat.options.map(({ name }) => name)), ...option.results.map((result, index) => (result === acts[index + 1] ? SAME : result)), option.example.expect[0]],
+  };
+}
+
+function sceneChoice(flow: Flow, type: VatType, names: VatType[], story: string, switcher: ReactNode): Choice {
+  const acts = sceneActs(flow);
+  const results = sceneResults(flow, type, ownerFacts(flow));
+  return {
+    switcher, acts: [story, ...acts],
+    results: [meaning(type, names), ...results.map((result, index) => (index === results.length - 1 ? "ยอดตรงกับบิลและรายการบัญชี" : flow.steps[index].gl ? result : SAME))],
+  };
+}
+
 /** กล่องกิจกรรมอยู่เหนือปุ่มสลับ ผลของตัวเลือกอยู่ใต้ปุ่ม ขั้นตรวจผลใช้ข้อแรกของสิ่งที่ควรเห็น */
 const choiceOf = (source: UseCase, example: Example, facts: string[]): Choice => ({
   switcher: <ChoiceSwitch source={source} example={example} />,
@@ -51,21 +77,21 @@ const choiceOf = (source: UseCase, example: Example, facts: string[]): Choice =>
   details: ["", ...example.steps.map(({ detail }) => detail.split(`(${example.option}) `).at(-1)!), ""],
 });
 
-function Caption({ flow, example, position }: { flow: Flow; example: Example; position: number }) {
+function Caption({ flow, example, acts, position }: { flow: Flow; example: Example; acts?: string[]; position: number }) {
   const step = flow.steps[position - 1];
   if (!step) {
     return (
       <div className="caption" aria-live="polite">
         <h2>เรื่องย่อ</h2>
-        <p className="story">{example.acts?.[0] ?? example.story}</p>
+        <p className="story">{acts?.[0] ?? example.story}</p>
       </div>
     );
   }
   return (
     <div className="caption" aria-live="polite">
       <h2><small>ขั้นที่ {position} จาก {flow.steps.length}</small> {step.title} {step.menu && <small>{step.menu}</small>}</h2>
-      <p>{example.acts ? example.acts[position] ?? step.what : step.what}</p>
-      {!example.acts && <p className="why">{step.why}</p>}
+      <p>{acts?.[position] ?? step.what}</p>
+      {!acts && <p className="why">{step.why}</p>}
     </div>
   );
 }
@@ -133,6 +159,7 @@ interface PlayerProps { system: SystemId; id: string; example: number; sounds: S
 export function CasePlayer({ system, id, example: number, sounds, voices }: PlayerProps) {
   const [loaded, setLoaded] = useState<{ system: SystemId; cases: UseCase[] } | null>(null);
   const [mode, setMode] = useMode();
+  const [picked, setPicked] = useState<{ id: string; type: VatType } | null>(null);
   useEffect(() => {
     let current = true;
     void loadCases(system).then((cases) => { if (current) setLoaded({ system, cases }); });
@@ -146,6 +173,9 @@ export function CasePlayer({ system, id, example: number, sounds, voices }: Play
   const switcher = posts(example) && (
     <Segment label="ลงบัญชีแบบ" value={mode} options={METHOD_OPTIONS} onChange={(value) => setMode(value as Mode)} />
   );
+  // ประเภทภาษีเป็นของบิลแต่ละใบ เปลี่ยนกรณีแล้วกลับไปแบบเดิมของเรื่อง
+  const pickVat = (type: VatType) => setPicked({ id: example.id, type });
+  const chosen = picked?.id === example.id ? picked.type : null;
   const parts = {
     brand: <Brand system={system} source={source} example={example} />,
     after: <Onward cases={cases} source={source} example={example} />,
@@ -153,14 +183,36 @@ export function CasePlayer({ system, id, example: number, sounds, voices }: Play
   };
   // กรณีที่ตรงกับฉากของเจ้าของคู่มือ ใช้ภาพและเสียงของเขาในหน้าแบบเดียวกัน ฉากต้นทุนเลือกดูได้ทั้ง 6 วิธี
   if (example.scene) {
+    const names = sceneTypes(example.scene);
+    const type = chosen ?? "แยกนอก";
+    const vat = names.length > 0 && {
+      choice: (flow: Flow) => sceneChoice(flow, type, names, example.neutral ?? example.story, <VatSwitch names={names} value={type} onChange={pickVat} />),
+      facts: (flow: Flow) => sceneResults(flow, type, ownerFacts(flow)),
+    };
     return <FlowPlayer key={example.id} sounds={sounds} voices={voices}
       view={{ ...parts, scene: example.scene, choose: example.scene === "cost/average", story: example.story, facts: ownerFacts,
-        posting: mode, retell: mode === "perpetual" ? retell : retellPeriodic, method: (flow) => ({ switcher, notes: ownerNotes(flow, mode) }) }} />;
+        posting: mode, retell: retellAs(mode, type), method: (flow) => ({ switcher, notes: ownerNotes(forVat(flow, type), mode) }), ...vat }} />;
   }
-  return <Player system={system} source={source} example={example} mode={mode} switcher={switcher} {...parts} />;
+  const { vat } = example;
+  if (vat) {
+    const option = vat.options.find(({ name }) => name === (chosen ?? vat.original))!;
+    const names = vat.options.map(({ name }) => name);
+    return <Player system={system} source={source} example={option.example} facts={[...option.results, CHECK_FACT]} mode={mode} switcher={switcher} {...parts}
+      choice={vatChoice(vat, option, <VatSwitch names={names} value={option.name} onChange={pickVat} />)} />;
+  }
+  const facts = caseFacts(example);
+  return <Player system={system} source={source} example={example} facts={facts} mode={mode} switcher={switcher} {...parts}
+    choice={source.choice ? choiceOf(source, example, facts) : undefined} />;
 }
 
-const retellPeriodic = (flow: Flow) => forMode(retell(flow), "periodic");
+/** ฟังก์ชันเดิมต่อวิธีลงบัญชีและประเภทภาษี ฉากจึงไม่ถูกสร้างใหม่ทุกครั้งที่จอขยับ */
+const made = new Map<string, (flow: Flow) => Flow>();
+function retellAs(mode: Mode, type: VatType): (flow: Flow) => Flow {
+  const key = `${mode} ${type}`;
+  const found = made.get(key) ?? ((flow: Flow) => forMode(forVat(retell(flow), type), mode));
+  made.set(key, found);
+  return found;
+}
 
 /** ฉากของเจ้าของคู่มืออีกวิธีหนึ่ง ฉากต้นทุนสร้างใหม่ด้วยวิธีนั้น ฉากซื้อขายแปลงจากฉากเดิม */
 function ownerNotes(flow: Flow, mode: Mode): string[] {
@@ -192,12 +244,12 @@ function Onward({ cases, source, example }: { cases: UseCase[]; source: UseCase;
   return <button type="button" className="primary" onClick={() => { location.hash = next.id; }}>{nextExample ? (nextExample.option ? `ดูแบบ${nextExample.option} ›` : "ตัวอย่างถัดไป ›") : "กรณีถัดไป ›"}</button>;
 }
 
-function Player({ system, source, example, mode, switcher, brand, picker, after }: CaseProps & { mode: Mode; switcher: ReactNode; brand: ReactNode; picker: ReactNode; after: ReactNode }) {
+function Player({ system, source, example, facts, choice: told, mode, switcher, brand, picker, after }: CaseProps & { facts: string[]; choice?: Choice; mode: Mode; switcher: ReactNode; brand: ReactNode; picker: ReactNode; after: ReactNode }) {
   const flow = useMemo(() => buildFlow(system, source, example, mode), [system, source, example, mode]);
-  const facts = useMemo(() => caseFacts(example), [example]);
   const method = useMemo(() => (switcher ? { switcher, notes: methodNotes(flow, buildFlow(system, source, example, otherMode(mode)), mode) } : undefined), [system, source, example, mode, flow, switcher]);
   const names = useMemo(() => example.steps.map(({ name }) => name), [example]);
-  const choice = useMemo(() => (source.choice ? choiceOf(source, example, facts) : undefined), [source, example, facts]);
+  // ที่มาของผลใช้คำอธิบายของขั้น ถ้ากรณีไม่ได้เขียนไว้เอง
+  const choice = told && { ...told, details: told.details ?? ["", ...flow.steps.slice(0, -1).map(({ why }) => why)] };
   const { motion, stopped, setMotion } = useMotion();
   const [theme, setTheme] = useDocsTheme();
   const { position, phase, beat, last, auto, show, setAuto, clock, paused, setPaused, playing } = useStepPlayer({ flow, motion, hold: false, onStep: nothing });
@@ -255,7 +307,7 @@ function Player({ system, source, example, mode, switcher, brand, picker, after 
             </div>
           </div>
           <Timeline flow={flow} position={position} start onPick={(target) => go(target, true)} />
-          <Caption flow={flow} example={example} position={position} />
+          <Caption flow={flow} example={example} acts={choice?.acts} position={position} />
           <StepControls position={position} last={last} motion={motion} playing={playing} paused={paused} auto={auto}
             onRestart={() => go(0, false)} onBack={() => go(position - 1, false)} onNext={() => go(position + 1, true)}
             onResult={() => show(position, false)} onReplay={() => go(position, true, false)} onPause={setPaused} onAuto={toggleAuto}

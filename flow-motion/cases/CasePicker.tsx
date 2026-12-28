@@ -1,4 +1,5 @@
 import type { Example, UseCase } from "./read.ts";
+import type { VatType } from "./vat.ts";
 import { loadCases, SYSTEMS } from "./systems.ts";
 import type { SystemId } from "./systems.ts";
 
@@ -50,6 +51,11 @@ export function CasePicker({ system, cases, source, example }: PickerProps) {
       )}
     </>
   );
+}
+
+/** ปุ่มประเภทภาษี ใช้ในทุกกรณีที่มีบิล เปลี่ยนแล้วอยู่ขั้นเดิม */
+export function VatSwitch({ names, value, onChange }: { names: VatType[]; value: VatType; onChange: (type: VatType) => void }) {
+  return <Segment label="ประเภทภาษี" value={value} options={names.map((name) => ({ value: name, text: name }))} onChange={(name) => onChange(name as VatType)} />;
 }
 
 /** ปุ่มสลับค่าของตัวเลือก เช่น ประเภทภาษี ขั้นและราคาที่พิมพ์เหมือนกันทุกแบบ ต่างกันที่ผล */
