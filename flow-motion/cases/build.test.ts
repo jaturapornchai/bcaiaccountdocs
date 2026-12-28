@@ -295,3 +295,25 @@ test("ประเภทภาษีในฉากของเจ้าขอ�
   }
   assert.deepEqual(split(28500n, "รวมใน"), { base: 26636n, vat: 1864n, total: 28500n });
 });
+
+test("ราคารวมภาษี: คิดภาษีก่อน ที่เหลือเป็นยอดก่อนภาษี จึงบวกกลับได้เท่ามูลค่าสุทธิทุกบิล", () => {
+  let bills = 0;
+  for (const { page } of Object.values(SYSTEMS)) for (const source of load(page)) for (const example of source.examples) {
+    for (const { name, example: item } of example.vat?.options ?? []) for (const [index, { bill, lines }] of item.steps.entries()) {
+      if (name !== "รวมใน" || !bill) continue;
+      bills += 1;
+      const all = lines.perpetual ?? lines.periodic!;
+      const typed = baht(bill.typed);
+      const sum = (test: RegExp) => all.filter(({ account }) => test.test(account)).reduce((total, { amount }) => total + baht(amount), 0n);
+      const [tax, off] = [sum(/^ภาษี(ซื้อ|ขาย)/), sum(/^เงินมัดจำ|^เงิน(จ่าย|รับ)ล่วงหน้า$/)];
+      const where = `${item.id} ขั้น ${index + 1}`;
+      if (!off || /มัดจำ/.test(item.steps[index].name) && !/หัก/.test(item.steps[index].name)) assert.equal(tax, split(typed, "รวมใน").vat, where);
+      const base = sum(/^(สินค้าคงเหลือ|ซื้อสินค้า|วัตถุดิบคงเหลือ)$/);
+      if (/^ซื้อสินค้า|^รับซื้อ/.test(item.steps[index].name) && base && !off) assert.equal(base + tax, typed, where);
+    }
+  }
+  assert.ok(bills > 180, `${bills}`);
+  // หักเงินล่วงหน้าที่ยังไม่มีใบกำกับ: ภาษีคิดจากส่วนที่เหลือ 5,000 ก่อน ที่เหลือทั้งหมดเป็นต้นทุน
+  const advance = load("purchase").find(({ id }) => id === "pu-09")!.examples[0].vat!.options.find(({ name }) => name === "รวมใน")!;
+  assert.equal(advance.results[1], "ทุน 9,672.90 + ภาษี 327.10 − ล่วงหน้า 5,000 = 5,000 บาท");
+});

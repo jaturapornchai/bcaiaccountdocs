@@ -4,7 +4,8 @@ Every amount of an example belongs to one of these classes:
   base    before VAT: goods bought, sales, expenses       tax    VAT, due or not due yet
   total   what is owed, paid or received                   held   withholding tax, a share of the base
   fixed   does not depend on the type: stock cost of what is sold, bank fees, payments made before the bill
-A bill is worked out from the typed amount and its last line closes the entry. A payment follows the running
+A bill is worked out from the typed amount: with VAT inside the price, VAT comes first and the rest is the amount
+before VAT, so both always add up to the net amount. The last line closes the entry. A payment follows the running
 balance of what it settles. build_cases.py then checks the result like any other case (debit = credit, running balances)."""
 import json
 import re
@@ -27,7 +28,6 @@ LEFT_OUT = {
 }
 SUBSET = {
     **dict.fromkeys(("tx-01", "tx-02", "tx-05", "tx-06", "tx-10", "sa-16", "sa-25", "pos-04", "cl-01-1", "pu-29"), TAXED),
-    "pu-09-1": (OUT, ZERO, NONE),  # typed prices with VAT inside, less an advance without VAT: the guide does not say how
 }
 # Stock cost that comes from a bill of the same example
 FROM_BILL = {"pd-05": D(2000), "ic-08": D(3500), "st-03": D(480)}
@@ -221,6 +221,9 @@ class Shift:
             raise Problem(f"step {n}: VAT {vat} is not 7% of the bill {lines}")
         new_vat = split(self.typed(taxable, vat), self.kind)[1]
         whole = split(self.typed(net, tax_on(net) if self.origin == OUT else vat), self.kind)[0]
+        if self.kind == IN:  # VAT first, the rest is the amount before VAT: no difference against the net amount
+            tax_paid = sum(size[i] - abs(fresh[i]) for i in used) if self.origin == OUT else D(0)
+            whole = self.typed(net, vat) - new_vat - tax_paid
         fresh[t], rest = side * new_vat, whole
         for i in goods[:-1]:
             part = cents(whole * size[i] / net)

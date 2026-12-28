@@ -47,7 +47,7 @@ const isNarrow = () => matchMedia("(max-width: 1100px)").matches;
 const SAME = "ตัวเลขเหมือนกันทุกประเภทภาษี";
 /** ก่อนเริ่ม: บอกความหมายของประเภทที่เลือก และเหตุผลถ้ากรณีนี้มีไม่ครบสี่แบบ */
 function meaning(type: VatType, names: VatType[]): string {
-  const missing = names.length === 4 ? "" : names.includes("ภาษีศูนย์") ? " · ยังไม่มีแบบรวมใน เพราะยังต้องยืนยันวิธีหักเงินล่วงหน้า" : " · เรื่องนี้ต้องมีใบกำกับภาษี จึงมีสองแบบ";
+  const missing = names.length === 4 ? "" : " · เรื่องนี้ต้องมีใบกำกับภาษี จึงมีสองแบบ";
   return `${type}: ${GLOSS[type]}${missing}`;
 }
 
