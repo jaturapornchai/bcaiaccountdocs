@@ -11,7 +11,7 @@ import type { SoundName } from "../lib/sound.ts";
 import { CalcSheet } from "./CalcSheet.tsx";
 import { useFlowChoice } from "./FlowChoice.tsx";
 import type { FixedScene } from "./FlowChoice.tsx";
-import { ChartLegend, DocChart } from "./DocChart.tsx";
+import { DocChart } from "./DocChart.tsx";
 import { DocStates } from "./DocStates.tsx";
 import { useChart, ViewSwitch } from "./ViewSwitch.tsx";
 import type { DocStatus, FlowDoc } from "../lib/chart.ts";
@@ -231,7 +231,7 @@ export function FlowPlayer({ sounds, voices, view: caseView }: { sounds: SoundNa
       <div className="board" ref={board} data-chart={chart} data-wide={chart && wide} data-look={phase === "moving" ? "scene" : phase === "reveal" ? "results" : "both"}>
         <section className="stage" aria-label="ภาพขั้นตอนงาน">
           <div className="scene">
-            {chart ? <><DocChart docs={caseView.docs} position={position} facts={caseView.facts(flow)} status={caseView.status} onPick={(target) => go(target, false)} /><ChartLegend wide={wide} onWide={setWide} /></> : <SceneBoundary>
+            {chart ? <DocChart docs={caseView.docs} position={position} facts={caseView.facts(flow)} status={caseView.status} onPick={(target) => go(target, false)} wide={wide} onWide={setWide} /> : <SceneBoundary>
               <Scene flow={flow} position={position} clock={player.clock} motion={motion} theme={theme}
                 spots={spots} labels={labels} view={view} onReady={onReady} />
               <SceneLabels flow={flow} position={position} labels={labels} onPick={(station) => say([stationLine(station)])} />

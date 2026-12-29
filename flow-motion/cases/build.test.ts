@@ -9,7 +9,7 @@ import { goodsBoxes, goodsPose, goodsTrips, paperPose } from "../lib/motion.ts";
 import { sideTotal, tileChange, tileValue } from "../lib/results.ts";
 import { playLength } from "../lib/reveal.ts";
 import { buildFlow, PERPETUAL_ONLY } from "./build.ts";
-import { layoutOf } from "../lib/chart.ts";
+import { bestLayout, CARD, cornerOf, fitOf, layoutOf, routeOf } from "../lib/chart.ts";
 import { costsOf, net, STOCK } from "../lib/costs.ts";
 import { caseFacts, ownerFacts, retell } from "./facts.ts";
 import { forMode, methodNotes, otherMode, posts } from "./posting.ts";
@@ -440,12 +440,12 @@ test("สถานะเอกสาร: จำนวนที่เหลือ
   assert.ok(checked > 50, `${checked}`);
 });
 
-test("Flow เอกสาร: ทุกใบมีกล่องเดียว ต้นทางอยู่ซ้ายเสมอ กล่องไม่ทับกัน", () => {
+test("Flow เอกสาร: ทุกใบมีกล่องเดียว ต้นทางอยู่ซ้ายเสมอ กล่องและเส้นไม่ทับกันทุกขนาดจอ", () => {
   let boxes = 0;
   for (const { page } of Object.values(SYSTEMS)) for (const source of load(page)) for (const example of source.examples) {
     const docs = example.flow!;
     assert.ok(docs, example.id);
-    const { spots, loose } = layoutOf(docs);
+    const { cells } = layoutOf(docs, 99);
     const numbers = docs.filter(({ doc, blocked }) => doc && !blocked).map(({ doc }) => doc);
     assert.equal(new Set(numbers).size, numbers.length, example.id);
     if (!example.scene) example.steps.forEach(({ doc }, index) => {
@@ -454,13 +454,28 @@ test("Flow เอกสาร: ทุกใบมีกล่องเดีย�
     });
     docs.forEach(({ from, name }, child) => {
       for (const { at, step } of from) {
-        assert.ok(spots[at].column < spots[child].column, `${example.id} ${name}`);
+        assert.ok(cells[at].column < cells[child].column, `${example.id} ${name}`);
         assert.ok((docs[at].steps[0] ?? 0) < step, `${example.id} ${name} อ้างใบที่ยังไม่ออก`);
       }
       boxes += 1;
     });
-    const taken = docs.flatMap((_, at) => (loose.includes(at) ? [] : [`${spots[at].column}/${spots[at].row}`]));
-    assert.equal(new Set(taken).size, taken.length, `${example.id} กล่องทับกัน`);
+    for (const room of [{ width: 700, height: 440 }, { width: 1150, height: 460 }, { width: 340, height: 270 }]) {
+      const made = bestLayout(docs, room);
+      const taken = made.cells.map(({ column, row }) => `${column}/${row}`);
+      assert.equal(new Set(taken).size, taken.length, `${example.id} กล่องทับกัน`);
+      if (docs.length && room.width === 700) assert.ok(fitOf(made.columns, made.rows, room) > 0.42, `${example.id} เล็กเกินไป`);
+      docs.forEach(({ from }, child) => from.forEach(({ at }) => {
+        const points = routeOf(made.cells, at, child);
+        points.slice(1).forEach(([x2, y2], index) => {
+          const [x1, y1] = points[index];
+          for (const cell of made.cells) {
+            const { x, y } = cornerOf(cell);
+            const under = Math.max(x1, x2) > x && Math.min(x1, x2) < x + CARD.width && Math.max(y1, y2) > y && Math.min(y1, y2) < y + CARD.height;
+            assert.ok(!under, `${example.id} เส้นลอดใต้กล่อง`);
+          }
+        });
+      }));
+    }
   }
   assert.ok(boxes > 700, `${boxes}`);
 });

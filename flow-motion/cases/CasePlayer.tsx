@@ -9,7 +9,7 @@ import { caseFacts, CHECK_FACT, ownerFacts, retell } from "./facts.ts";
 import { forVat, GLOSS, sceneActs, sceneResults, sceneTyped, sceneTypes } from "./vat.ts";
 import type { VatType } from "./vat.ts";
 import type { FlowDoc } from "../lib/chart.ts";
-import { ChartLegend, DocChart } from "../components/DocChart.tsx";
+import { DocChart } from "../components/DocChart.tsx";
 import { CostTable } from "../components/CostTable.tsx";
 import { useChart, ViewSwitch } from "../components/ViewSwitch.tsx";
 import { costsOf } from "../lib/costs.ts";
@@ -336,7 +336,7 @@ function Player({ system, source, example, facts, choice: told, mode, switcher, 
       <div className="board" ref={board} data-chart={chart} data-wide={chart && wide} data-look={phase === "moving" ? "scene" : phase === "reveal" ? "results" : "both"}>
         <section className="stage" aria-label="ภาพขั้นตอนงาน">
           <div className="scene">
-            {chart ? <><DocChart docs={example.flow ?? NO_DOCS} position={position} dates={dates} facts={facts} status={example.status} onPick={(target) => go(target, false)} /><ChartLegend wide={wide} onWide={setWide} /></> : <SceneBoundary>
+            {chart ? <DocChart docs={example.flow ?? NO_DOCS} position={position} dates={dates} facts={facts} status={example.status} onPick={(target) => go(target, false)} wide={wide} onWide={setWide} /> : <SceneBoundary>
               <Scene flow={flow} position={position} clock={clock} motion={motion} theme={theme}
                 spots={spots} labels={labels} view={view} onReady={nothing} />
               <SceneLabels flow={flow} position={position} labels={labels} onPick={nothing} />
