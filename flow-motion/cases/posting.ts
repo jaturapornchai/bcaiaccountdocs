@@ -53,6 +53,7 @@ export function methodNotes(flow: Flow, other: Flow, mode: Mode): string[] {
     const twin = other.steps.find(({ id }) => id === step.id);
     const there = twin?.gl ?? [];
     if (!here.length && !there.length) return "";
+    if (!here.length && names(other, there).some((name) => name.includes("ปัดเศษ"))) return `${SHORT[mode]}ไม่ต้องลงขั้นนี้ เพราะไม่มีเศษค้าง`;
     if (!here.length) return mode === "periodic" ? "แบบสิ้นงวดไม่ลงขั้นนี้ ต้นทุนไปคิดรวมตอนปิดงวด" : "แบบต่อเนื่องไม่ต้องลงขั้นนี้ ลงเฉพาะแบบสิ้นงวด";
     if (!there.length) return `${that}ไม่ลงขั้นนี้`;
     if (key(flow, here) === key(other, there)) return "ขั้นนี้สองแบบลงเหมือนกัน";

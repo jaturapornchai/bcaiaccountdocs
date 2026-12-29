@@ -230,12 +230,16 @@ test("ประเภทภาษีและทศนิยม: ทุนกั
   for (const example of [...find("purchase", "pu-31"), ...find("purchase", "pu-32"), ...find("purchase", "pu-33"), ...find("tax", "tx-11")]) {
     const at = example.steps.findIndex(({ lines }) => lines.perpetual);
     assert.equal(line(example, at, "perpetual", "สินค้าคงเหลือ"), line(example, at, "periodic", "ซื้อสินค้า"), example.id);
-    assert.equal(line(example, at, "perpetual", "สินค้าคงเหลือ") + line(example, at, "perpetual", "ภาษีซื้อ"), line(example, at, "perpetual", "เจ้าหนี้การค้า"), example.id);
+    assert.equal(line(example, at, "perpetual", "สินค้าคงเหลือ") + line(example, at, "perpetual", "ภาษีซื้อ"), line(example, at, "perpetual", "เจ้าหนี้การค้า") + line(example, at, "perpetual", "ผลต่างจากการปัดเศษ"), example.id);
+    assert.equal(line(example, at, "perpetual", "ผลต่างจากการปัดเศษ"), example.id.startsWith("tx-11") ? 1n : 0n, example.id);
   }
   // ต้นทุนขายที่ลงทุกบิล เท่ากับที่ลงครั้งเดียวตอนปิดงวด ยกเว้นเศษที่ตั้งใจแสดง
   for (const example of [...find("inventory", "ic-19"), ...find("inventory", "ic-20")]) {
     const cost = (mode: Mode) => example.steps.reduce((sum, _, step) => sum + line(example, step, mode, "ต้นทุนขาย"), 0n);
     assert.equal(cost("periodic") - cost("perpetual"), example.id === "ic-20-2" ? 1n : 0n, example.id);
+    // เศษที่ต่างกันต้องลงบัญชีผลต่างจากการปัดเศษครบ ไม่ค้างในบัญชีสินค้า
+    const rounding = example.steps.reduce((sum, _, step) => sum + line(example, step, "perpetual", "ผลต่างจากการปัดเศษ"), 0n);
+    assert.equal(cost("perpetual") + rounding, cost("periodic"), example.id);
   }
 });
 
