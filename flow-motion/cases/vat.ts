@@ -66,6 +66,7 @@ const SCENE_BILLS: Record<string, Record<string, { typed: string; name: string; 
   "sales-return": { sale: { typed: "285.00", name: "ยอดขาย" }, return: { typed: "142.50", name: "ลดยอดขาย" } },
   "sales-debit": { sale: { typed: "285.00", name: "ยอดขาย" }, return: { typed: "142.50", name: "ลดยอดขาย" }, debit: { typed: "19.00", name: "ยอดขาย" } },
 };
+export const sceneTyped = (flow: Flow, step: string): string | undefined => SCENE_BILLS[flow.id.split("-").slice(0, 2).join("-")]?.[step]?.typed;
 /** ฉากที่เรื่องต้องมีใบกำกับภาษี จึงไม่มีแบบที่ไม่มีภาษี */
 const TAXED_ONLY = ["purchase-noInvoice"];
 /** สิ่งที่ทำในแต่ละขั้นของฉาก ใช้ร่วมกันทุกประเภทภาษี */

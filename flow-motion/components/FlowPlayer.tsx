@@ -11,6 +11,10 @@ import type { SoundName } from "../lib/sound.ts";
 import { CalcSheet } from "./CalcSheet.tsx";
 import { useFlowChoice } from "./FlowChoice.tsx";
 import type { FixedScene } from "./FlowChoice.tsx";
+import { ChartLegend, DocChart } from "./DocChart.tsx";
+import { DocStates } from "./DocStates.tsx";
+import { useChart, ViewSwitch } from "./ViewSwitch.tsx";
+import type { DocStatus } from "../lib/chart.ts";
 import { ResultPanel } from "./ResultPanel.tsx";
 import type { Choice, Method } from "./ResultPanel.tsx";
 import type { ViewControl } from "./scene/CameraRig.tsx";
@@ -135,7 +139,7 @@ const TURN = Math.PI / 5;
 const NO_FILES = "ยังไม่มีไฟล์เสียง สร้างได้ด้วยคำสั่ง npm run sounds";
 
 /** เปิดเป็นหน้าของกรณีใช้งานหนึ่งกรณี: ฉากกำหนดไว้แล้ว ใช้หัวข้อ เรื่องย่อ และตัวเลือกของกรณีนั้น */
-interface CaseView extends FixedScene { brand: ReactNode; picker: ReactNode; story: string; after: ReactNode; facts: (flow: Flow) => string[]; retell: (flow: Flow) => Flow; method: (flow: Flow) => Method | undefined; choice?: (flow: Flow) => Choice }
+interface CaseView extends FixedScene { brand: ReactNode; picker: ReactNode; story: string; after: ReactNode; facts: (flow: Flow) => string[]; retell: (flow: Flow) => Flow; method: (flow: Flow) => Method | undefined; choice?: (flow: Flow) => Choice; status?: DocStatus; settings: ReactNode; costs: (flow: Flow, position: number) => ReactNode }
 
 export function FlowPlayer({ sounds, voices, view: caseView }: { sounds: SoundName[]; voices: string[]; view?: CaseView }) {
   const [voiceOn, setVoiceOn] = useSavedSwitch("bc-flow-voice");
@@ -149,8 +153,11 @@ export function FlowPlayer({ sounds, voices, view: caseView }: { sounds: SoundNa
   const flow = useMemo(() => retell?.(chosen) ?? chosen, [chosen, retell]);
   const [motion, setMotion] = useState(true);
   const [theme, setTheme] = useDocsTheme();
+  const [saved, setChart] = useChart();
+  const chart = saved && caseView !== undefined;
+  const [wide, setWide] = useState(false);
   const player = useStepPlayer({
-    flow, motion, hold: speaking,
+    flow, motion: motion && !chart, hold: speaking,
     onStep: (step, next) => {
       say(stepLines(step));
       if (next) prepare(stepLines(next));
@@ -215,38 +222,40 @@ export function FlowPlayer({ sounds, voices, view: caseView }: { sounds: SoundNa
           {hearing && !awake && <p className="sound-hint" role="status">แตะหน้าจอหนึ่งครั้งเพื่อเปิดเสียง</p>}
           <Switch label="เสียงบรรยาย" on={voiceOn} onChange={changeVoice} missing={voices.length ? undefined : NO_FILES} />
           <Switch label="เสียงประกอบ" on={soundOn} onChange={setSoundOn} missing={sounds.length ? undefined : NO_FILES} />
+          {inCase && <ViewSwitch chart={chart} onChange={(on) => { setAuto(false); show(position, false, { quiet: true }); setChart(on); }} />}
           <Switch label="ภาพเคลื่อนไหว" on={motion} onChange={changeMotion} />
           <Switch label="โหมดมืด" on={theme === "dark"} onChange={(on) => setTheme(on ? "dark" : "light")} />
         </div>
       </header>
       <div className="cases">{caseView?.picker}{cases}</div>
-      <div className="board" ref={board} data-look={phase === "moving" ? "scene" : phase === "reveal" ? "results" : "both"}>
+      <div className="board" ref={board} data-wide={chart && wide} data-look={phase === "moving" ? "scene" : phase === "reveal" ? "results" : "both"}>
         <section className="stage" aria-label="ภาพขั้นตอนงาน">
           <div className="scene">
-            <SceneBoundary>
+            {chart ? <><DocChart flow={flow} position={position} status={caseView.status} onPick={(target) => go(target, false)} /><ChartLegend wide={wide} onWide={setWide} /></> : <SceneBoundary>
               <Scene flow={flow} position={position} clock={player.clock} motion={motion} theme={theme}
                 spots={spots} labels={labels} view={view} onReady={onReady} />
               <SceneLabels flow={flow} position={position} labels={labels} onPick={(station) => say([stationLine(station)])} />
-            </SceneBoundary>
-            <StepArrows position={position} last={last} onGo={(target) => go(target, false)} />
-            <div className="view-controls" role="group" aria-label="หมุนภาพ">
+            </SceneBoundary>}
+            <div className="arrows" data-off={chart}><StepArrows position={position} last={last} onGo={(target) => go(target, false)} /></div>
+            {!chart && <div className="view-controls" role="group" aria-label="หมุนภาพ">
               <span>ลากบนภาพเพื่อหมุน</span>
               <button type="button" onClick={() => view.current?.turn(TURN)} aria-label="หมุนซ้าย">↶</button>
               <button type="button" onClick={() => view.current?.home()}>มุมเดิม</button>
               <button type="button" onClick={() => view.current?.turn(-TURN)} aria-label="หมุนขวา">↷</button>
-            </div>
+            </div>}
           </div>
           <Timeline flow={flow} position={position} start={inCase} onPick={(target) => go(target, true)} />
           <Caption flow={flow} step={flow.steps[position - 1]} position={position} story={choice?.acts[0] ?? caseView?.story} act={choice?.acts[position]} />
-          <StepControls position={position} last={last} motion={motion} playing={player.playing} paused={player.paused} auto={auto}
+          <StepControls position={position} last={last} motion={motion && !chart} playing={player.playing} paused={player.paused} auto={auto}
             onRestart={restart} onBack={() => (position === 1 ? restart() : go(position - 1, false))} onNext={() => go(position + 1, true)}
             onResult={() => show(position, false, { quiet: true })} onReplay={() => go(position, true, false)}
             onPause={player.setPaused} onAuto={toggleAuto}
             after={caseView?.after} />
         </section>
-        <CalcSheet step={flow.steps[position - 1]} reveal={reveal} hidden={phase === "moving"} />
+        {!chart && <CalcSheet step={flow.steps[position - 1]} reveal={reveal} hidden={phase === "moving"} />}
         <ResultPanel flow={flow} reveal={reveal} onPick={(tile) => say([tileLine(tile)])}
-          documents={caseView && { position, facts: caseView.facts(flow), story: caseView.story, method: caseView.method(chosen), choice }} />
+          documents={caseView && { position, facts: caseView.facts(flow), story: caseView.story, method: caseView.method(chosen), choice, settings: caseView.settings, costs: caseView.costs(chosen, position),
+            states: <DocStates items={caseView.status?.rows[Math.min(position, caseView.status.rows.length - 1)] ?? []} /> }} />
         <ValueFlight flow={flow} reveal={reveal} spots={spots} />
       </div>
     </main>

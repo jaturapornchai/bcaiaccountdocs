@@ -1,0 +1,87 @@
+/* ตัวเลือกของระบบ (flow/options.html) โหลดหลัง global.css และ flow-cases.css ใช้สีจากธีมเท่านั้น */
+.op-page [hidden] { display: none !important; }
+.op-bar { position: sticky; top: 0; z-index: 20; margin-bottom: 14px; padding: 8px 12px; background: var(--card); border: 1px solid var(--border); border-bottom: 3px solid var(--primary); border-radius: 10px; }
+.op-bar .fc-filter { margin: 0; }
+.op-page #op-status { margin: 6px 0 0; font-size: .92em; color: var(--ok-text); font-weight: 600; }
+.op-page #op-status:not([data-hits="0"]) { color: var(--warn-text); }
+#op-status button { font: inherit; margin-left: 8px; padding: 1px 12px; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 999px; cursor: pointer; }
+.op-layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 22px; align-items: start; }
+.op-index { position: sticky; top: 108px; max-height: calc(100vh - 120px); overflow-y: auto; font-size: .88em; }
+.op-page .op-index details { margin: 0 0 6px; padding: 6px 10px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; }
+.op-index summary { font-weight: 700; cursor: pointer; }
+.op-index summary span { color: var(--text-muted); font-weight: 500; }
+.op-page .op-index ul { list-style: none; margin: 4px 0 0; padding: 0; }
+.op-page .op-index li { margin: 0 0 3px; line-height: 1.45; }
+.op-index .op-in-group > b { color: var(--text-muted); font-size: .92em; }
+.op-index a { text-decoration: none; }
+.op-index a:hover { text-decoration: underline; }
+.op-index em { font-style: normal; font-size: .85em; color: var(--text-muted); white-space: nowrap; }
+.op-index em[data-changed="true"] { color: var(--warn-text); font-weight: 700; }
+.op-index > p a { display: block; margin: 4px 0; font-weight: 700; }
+.op-page .op-tab { margin-bottom: 30px; }
+.op-page .op-tab h2 { margin: 0; font-size: 1.35em; }
+.op-page .op-group > h3 { margin: 18px 0 8px; font-size: 1.05em; color: var(--text-muted); }
+.op-page .op { margin: 0 0 14px; padding: 14px 18px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+.op-page .op, .op-page .op-tab, .op-clashes tr { scroll-margin-top: 118px; }
+.op-page .op:target { box-shadow: 0 0 0 2px var(--primary); }
+.op[data-need="true"] { border-left: 5px solid var(--primary); }
+.op-page .op h4 { margin: 0; font-size: 1.12em; line-height: 1.5; }
+.op-page .op-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.op-tags button { font: inherit; font-size: .8em; padding: 0 10px; color: var(--primary); background: var(--primary-soft); border: 0; border-radius: 999px; cursor: pointer; }
+.op-unsure { font-size: .8em; padding: 0 10px; color: var(--warn-text); background: var(--warn-bg); border-radius: 999px; }
+.op-page .op-values { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+.op-page .op-values > li { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 2px 14px; margin: 0; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+.op-values > li:has(input:checked) { background: var(--primary-soft); }
+.op-values label { cursor: pointer; }
+.op-values label small { color: var(--text-muted); }
+.op-page .op-values p { margin: 0; }
+.op-page .op-ex { display: block; width: fit-content; margin: 3px 0 0; font-size: .9em; line-height: 1.5; text-decoration: none; }
+.op-ex:hover { text-decoration: underline; }
+.op-ex b { white-space: nowrap; }
+.op-page .op dl { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 5px 14px; margin: 10px 0 0; font-size: .92em; }
+.op-page .op dt { color: var(--text-muted); font-weight: 600; }
+.op-page .op dd { margin: 0; }
+.op-page .op dd > a:has(.fc-num) { display: block; width: fit-content; }
+.op-page .op dd ul { margin: 0; padding-left: 18px; }
+.op-page .op-ask, .op-page .op-now { margin: 10px 0 0; padding: 7px 12px; color: var(--warn-text); background: var(--warn-bg); border-left: 4px solid var(--warn-border); border-radius: 6px; font-size: .94em; }
+.op-page .op-now p { margin: 0; }
+.op-now span { display: block; }
+.op-page .op-need { margin: 0 0 14px; padding: 12px 18px; background: var(--primary-soft); border: 1px solid var(--primary); border-radius: 12px; }
+.op-page .op-need h2 { margin: 0 0 4px; font-size: 1.1em; }
+.op-page .op-need ul { margin: 0; padding-left: 20px; }
+.op-page .op-clashes { width: 100%; font-size: .92em; }
+.op-page .op-clashes :is(th, td) { vertical-align: top; text-align: left; }
+.op-clashes tr[data-on="true"] > * { background: var(--warn-bg); }
+.op-kind { white-space: nowrap; font-weight: 700; }
+[data-kind="bad"] .op-kind { color: var(--bad-text); }
+[data-kind="warn"] .op-kind { color: var(--warn-text); }
+[data-kind="mute"] .op-kind { color: var(--text-muted); }
+.op-page .op-pulls ul { margin: 0; padding-left: 18px; }
+.op-pulls em { padding: 0 8px; font-style: normal; font-size: .85em; color: var(--primary); background: var(--primary-soft); border-radius: 999px; }
+.op-page .op-pulls .op-pull-group th { color: var(--primary); background: var(--primary-soft); }
+.doc-status { padding: 1px 10px; font-style: normal; font-weight: 600; white-space: nowrap; color: var(--primary); background: var(--primary-soft); border-radius: 999px; }
+.doc-status:is([data-status="ดึงไปบางส่วน"], [data-status="ยกเลิกบางส่วน"]) { color: var(--warn-text); background: var(--warn-bg); }
+.doc-status[data-status="ดึงไปใช้แล้วทั้งหมด"] { color: var(--card); background: var(--primary); }
+.doc-status[data-status="ยกเลิก"] { color: var(--bad-text); background: var(--bad-bg); }
+.op-page .op-asks li { margin-bottom: 8px; }
+@media (max-width: 900px) {
+  .op-layout { grid-template-columns: minmax(0, 1fr); }
+  .op-index { position: static; max-height: none; }
+  .op-page .op-values > li, .op-page .op dl { grid-template-columns: minmax(0, 1fr); }
+  .op-bar .fc-filter { flex-wrap: nowrap; overflow-x: auto; }
+  .op-bar .fc-filter button { flex: none; }
+}
+@media print { .op-bar, .op-index { display: none; } .op-layout { display: block; } }
+
+/* เรื่องที่ค้างไว้คุยต่อ (flow/todo.html) */
+.todo-menu { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.todo-menu a { padding: 5px 14px; font-weight: 700; text-decoration: none; background: var(--card); border: 1px solid var(--border); border-radius: 999px; }
+.todo-menu span, .todo-page summary span { color: var(--text-muted); font-weight: 500; }
+.todo-page .op-tab > h2 { margin-bottom: 10px; }
+.todo-page .op h3 { margin: 0; font-size: 1.12em; line-height: 1.5; }
+.todo-page .op dl { font-size: 1em; }
+.todo-page .op dd :is(ol, ul), .todo-page .op-clashes ul { margin: 0; padding-left: 20px; }
+.todo-page .op details { margin: 10px 0 0; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; }
+.todo-page summary { font-weight: 700; cursor: pointer; }
+.todo-page .op-clashes th { width: 36%; font-weight: 500; }
+@media (max-width: 640px) { .todo-page .op dl { grid-template-columns: 1fr; } .todo-page .op dd { margin-bottom: 6px; } }

@@ -43,6 +43,8 @@
 .history thead th[data-long="true"] { white-space: normal; min-width: 4.8em; }
 .history tbody th { white-space: normal; min-width: 7.5em; }
 .history td { white-space: nowrap; }
+.costs tbody th small { display: block; font-weight: 400; opacity: .75; }
+.costs tfoot :is(th, td) { border-top: 2px solid currentColor; font-weight: 700; white-space: nowrap; }
 @media (min-width: 1101px) {
   .board:has(.history thead th:nth-child(6)) { grid-template-columns: minmax(0, 1.05fr) minmax(400px, 1fr); }
   .board:has(.history thead th:nth-child(8)) { grid-template-columns: minmax(0, 1fr) minmax(400px, 1.15fr); }
@@ -127,3 +129,66 @@
   .this-choice .this-doc { position: static; box-shadow: none; }
   .results:has(.this-choice) { scroll-padding-top: 190px; }
 }
+/* ตัวเลือกของระบบที่ตัวอย่างนี้ใช้ กดไปหน้าตัวเลือกได้ */
+.settings { display: grid; gap: 4px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 12px; font-size: .9rem; }
+.settings :is(h2, h3) { margin: 0; font-size: .84rem; font-weight: 600; color: var(--muted); }
+.settings ul { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 0; padding: 0; list-style: none; }
+.settings a { display: block; padding: 2px 10px; border-radius: 8px; background: var(--primary-soft); color: var(--text); text-decoration: none; }
+.settings a:hover { text-decoration: underline; }
+.settings a b { color: var(--primary); }
+/* สถานะเอกสาร */
+.doc-states { display: grid; gap: 4px; }
+.doc-states h2 { margin: 0; }
+.doc-states h2 a { margin-left: 6px; font-size: .8rem; font-weight: 500; }
+.doc-states ul { display: flex; flex-wrap: wrap; gap: 5px 8px; margin: 0; padding: 0; list-style: none; }
+.doc-states li { padding: 3px 8px; border: 1px solid var(--line); border-radius: 10px; font-size: .84rem; line-height: 1.6; }
+.doc-states li[data-changed="true"] { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.doc-states small { color: var(--muted); }
+.doc-status { display: inline-block; margin-left: 4px; padding: 0 8px; border-radius: 999px; font-size: .78rem; font-style: normal; font-weight: 600; color: var(--text); background: var(--primary-soft); white-space: nowrap; }
+.doc-status:is([data-status="ดึงไปบางส่วน"], [data-status="ยกเลิกบางส่วน"], [data-status="รออนุมัติ"]) { color: var(--gold); background: color-mix(in srgb, var(--gold) 14%, var(--card)); }
+.doc-status[data-status="ดึงไปใช้แล้วทั้งหมด"] { color: var(--card); background: var(--primary); }
+.doc-status:is([data-status="ยกเลิก"], [data-status="ไม่อนุมัติ"]) { color: #fff; background: #a13d2d; }
+/* สลับแบบสอนกับผังเอกสาร */
+.view-switch { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+.view-switch button { display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px; border: 0; border-radius: 999px; background: none; color: var(--text); font: inherit; font-size: .84rem; font-weight: 600; cursor: pointer; }
+.view-switch button[aria-pressed="true"] { color: var(--card); background: var(--primary); }
+.view-switch svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+/* ผังเอกสาร */
+.doc-chart { position: absolute; inset: 0 0 34px; overflow: auto; background: var(--card); }
+.chart-space { position: relative; min-width: 100%; }
+.chart-space svg { position: absolute; inset: 0; pointer-events: none; }
+.chart-lane { position: absolute; left: 0; min-width: 100%; border-bottom: 1px dashed var(--line); }
+.chart-lane:nth-child(even) { background: color-mix(in srgb, var(--primary) 4%, transparent); }
+.chart-lane b { position: sticky; left: 0; z-index: 4; display: flex; align-items: center; height: 100%; padding: 0 6px 0 9px; border-left: 5px solid; background: var(--card); font-size: .8rem; line-height: 1.3; }
+.chart-card { position: absolute; z-index: 2; display: flex; flex-direction: column; justify-content: center; gap: 0; padding: 2px 8px; overflow: hidden; border: 2px solid; border-radius: 10px; background: var(--card); color: var(--text); font: inherit; font-size: .8rem; line-height: 1.25; text-align: left; cursor: pointer; }
+.chart-card span { overflow: hidden; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.chart-card i { display: inline-block; min-width: 1.5em; margin-right: 5px; border-radius: 999px; background: var(--primary-soft); font-style: normal; text-align: center; }
+.chart-card small { overflow: hidden; color: var(--muted); font-size: .72rem; text-overflow: ellipsis; white-space: nowrap; }
+.chart-card .doc-status { align-self: flex-start; max-width: 100%; margin: 0; padding: 0 7px; overflow: hidden; font-size: .68rem; text-overflow: ellipsis; }
+.chart-card[data-state="now"] { box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 45%, transparent); }
+.chart-card[data-state="next"] { border-style: dashed; opacity: .45; }
+.chart-card[data-status="ยกเลิก"] span { text-decoration: line-through; }
+.chart-stop { position: absolute; z-index: 1; padding: 0 7px; border: 1px solid var(--primary); border-radius: 999px; background: var(--card); font-size: .7rem; line-height: 1.6; white-space: nowrap; transform: translate(-50%, -50%); }
+.chart-stop[data-kind="goods"] { border-color: #b7791f; }
+.chart-stop[data-kind="money"] { border-color: #2f7d32; }
+.chart-stop[data-state="next"] { display: none; }
+.chart-link, .chart-trip { fill: none; stroke: var(--primary); stroke-width: 2; }
+.chart-link[data-kind="next"] { stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 3 4; }
+.chart-link[data-kind="undo"] { stroke: #b4432f; stroke-dasharray: 6 4; }
+.chart-trip[data-kind="goods"] { stroke: #b7791f; stroke-dasharray: 7 4; }
+.chart-trip[data-kind="money"] { stroke: #2f7d32; stroke-dasharray: 2 4; }
+:is(.chart-link, .chart-trip)[data-state="next"] { display: none; }
+:is(.chart-link, .chart-trip)[data-state="done"] { opacity: .55; }
+.tip-paper { fill: var(--primary); } .tip-goods { fill: #b7791f; } .tip-money { fill: #2f7d32; } .tip-undo { fill: #b4432f; }
+.chart-legend { position: absolute; inset: auto 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; height: 34px; margin: 0; padding: 0 12px; overflow: hidden; background: var(--card); border-top: 1px solid var(--line); font-size: .78rem; }
+.chart-legend span::before { content: ""; display: inline-block; width: 22px; margin-right: 5px; vertical-align: 4px; border-top: 2px solid var(--primary); }
+.chart-legend [data-kind="goods"]::before { border-top: 2px dashed #b7791f; }
+.chart-legend [data-kind="money"]::before { border-top: 2px dotted #2f7d32; }
+.chart-legend [data-kind="undo"]::before { border-top: 2px dashed #b4432f; }
+.chart-legend em { margin-left: auto; color: var(--muted); font-style: normal; }
+.chart-legend button { padding: 2px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+.arrows[data-off="true"] { display: none; }
+.case-view .board.board[data-wide="true"] { grid-template-columns: minmax(0, 1fr); }
+.case-view .board[data-wide="true"] .results { display: none; }
+/* จอแคบผลลัพธ์อยู่ใต้ผังอยู่แล้ว จึงไม่มีปุ่มขยาย */
+@media (max-width: 1100px) { .chart-legend :is(em, button) { display: none; } }

@@ -225,6 +225,12 @@ interface CaseDocuments {
   story: string;
   method?: Method;
   choice?: Choice;
+  /** ตัวเลือกของระบบที่ต้องตั้ง แสดงตอนเริ่มและตอนตรวจผล */
+  settings?: ReactNode;
+  /** สถานะเอกสารหลังจบขั้นนี้ */
+  states?: ReactNode;
+  /** ต้นทุนเข้าออกของเอกสารที่กระทบสต็อก */
+  costs?: ReactNode;
 }
 
 /** ตัวเลือกที่เปลี่ยนตัวเลขทั้งกรณี acts = กิจกรรมที่เหมือนกันทุกตัวเลือก results = ผลของตัวเลือกนี้ details = ที่มาของผล ช่องแรกคือก่อนเริ่ม */
@@ -246,6 +252,8 @@ export function ResultPanel({ flow, reveal, onPick, documents }: Omit<TileProps,
     <aside ref={panel} className="results" aria-label="ผลลัพธ์" data-spot={reveal.cue?.kind}>
       {documents && (documents.choice ? <ThisChoice flow={flow} {...documents} choice={documents.choice} /> : <ThisDocument flow={flow} {...documents} />)}
       {documents?.choice?.details?.[documents.position] && <p className="outcome-detail">{documents.choice.details[documents.position]}</p>}
+      {(!step || step.checks) && documents?.settings}
+      {documents?.states}
       <section className="summary">
         <h2>{tilesHeading(flow, step, reveal)}</h2>
         <Balances flow={flow} reveal={reveal} onPick={onPick} />
@@ -254,6 +262,7 @@ export function ResultPanel({ flow, reveal, onPick, documents }: Omit<TileProps,
         <h2>เอกสารและยอดทุกขั้น</h2>
         <div className="history-box"><History flow={flow} reveal={reveal} facts={documents?.facts} /></div>
       </section>
+      {documents?.costs}
       <section className="entry">
         <h2>{entryHeading(step)}</h2>
         {documents?.method && !step?.checks && !step?.compare && (

@@ -331,3 +331,11 @@
 .fc-decide { margin-left: 6px; padding: 0 8px; border: 1px solid var(--warn-border); border-radius: 999px; background: var(--warn-bg); color: var(--warn-text); font-size: .8em; white-space: nowrap; }
 @media print { .fc-motion { display: none !important; } }
 .flow-cases .fc-from { margin: 8px 0 0; font-size: .9em; color: var(--text-muted); }
+
+/* ---------- options an example needs ---------- */
+.fc-options { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; margin: 0 0 10px; font-size: .88em; }
+.fc-opt-label { color: var(--text-muted); font-weight: 600; }
+.flow-cases .fc-opt { padding: 1px 10px; color: var(--text); background: var(--primary-soft); border-radius: 8px; text-decoration: none; }
+.flow-cases .fc-opt[data-value="*"] { background: none; border: 1px solid var(--border); }
+.flow-cases .fc-opt:hover { text-decoration: underline; }
+.fc-opt i { font-style: normal; color: var(--primary); }

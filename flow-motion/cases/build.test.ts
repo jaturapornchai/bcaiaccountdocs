@@ -6,9 +6,11 @@ import { buildFlow as buildOwner, FIRST_VARIANT, JOBS, readSelection } from "../
 import { cashStations, findStation } from "../lib/layout.ts";
 import { baht, formatBaht } from "../lib/money.ts";
 import { goodsBoxes, goodsPose, goodsTrips, paperPose } from "../lib/motion.ts";
-import { sideTotal, tileValue } from "../lib/results.ts";
+import { sideTotal, tileChange, tileValue } from "../lib/results.ts";
 import { playLength } from "../lib/reveal.ts";
 import { buildFlow, PERPETUAL_ONLY } from "./build.ts";
+import { chartOf } from "../lib/chart.ts";
+import { costsOf, net, STOCK } from "../lib/costs.ts";
 import { caseFacts, ownerFacts, retell } from "./facts.ts";
 import { forMode, methodNotes, otherMode, posts } from "./posting.ts";
 import { DRIVE } from "./goods.ts";
@@ -320,4 +322,125 @@ test("ราคารวมภาษี: คิดภาษีก่อน ท�
   // หักเงินล่วงหน้าที่ยังไม่มีใบกำกับ: ภาษีคิดจากส่วนที่เหลือ 5,000 ก่อน ที่เหลือทั้งหมดเป็นต้นทุน
   const advance = load("purchase").find(({ id }) => id === "pu-09")!.examples[0].vat!.options.find(({ name }) => name === "รวมใน")!;
   assert.equal(advance.results[1], "ทุน 9,672.90 + ภาษี 327.10 − ล่วงหน้า 5,000 = 5,000 บาท");
+});
+
+test("ตัวเลือกของระบบ: ทุกตัวอย่างบอกค่าตรงกับแฟ้มตัวเลือก และทุกลิงก์มีปลายทาง", () => {
+  const { tabs, uses } = JSON.parse(readFileSync(join(import.meta.dirname, "builder", "options.json"), "utf8")) as {
+    tabs: { options: { id: string; name: string }[] }[]; uses: Record<string, Record<string, string>>;
+  };
+  const names = new Map(tabs.flatMap(({ options }) => options.map(({ id, name }) => [id, name])));
+  const wiki = readFileSync(join(import.meta.dirname, "..", "..", "flow", "options.html"), "utf8");
+  let linked = 0;
+  for (const { page } of Object.values(SYSTEMS)) for (const source of load(page)) for (const { id, settings } of source.examples) {
+    const want = Object.entries(uses[id] ?? {});
+    assert.equal(settings.length, want.length, id);
+    for (const [op, value] of want) {
+      const item = settings.find((setting) => setting.id === op)!;
+      assert.equal(item.name, names.get(op), `${id} ${op}`);
+      assert.equal(item.value, value === "*" ? "" : value.includes("|") ? `เทียบ ${value.replaceAll("|", " กับ ")}` : value, `${id} ${op}`);
+      assert.ok(wiki.includes(`<article class="op" id="${op}"`) && wiki.includes(`data-ex="${id}"`), `${id} ${op}`);
+      linked += 1;
+    }
+  }
+  assert.equal(linked, Object.values(uses).reduce((sum, item) => sum + Object.keys(item).length, 0));
+});
+
+test("ใบเสนอซื้ออนุมัติได้รอบเดียว: ขอ = อนุมัติ + ยกเลิก และสั่งซื้อ = ทยอยรับครบ", () => {
+  const [{ steps, tiles }] = load("purchase").find(({ id }) => id === "pu-02")!.examples;
+  const at = (label: string) => steps.map(({ values }) => (values[tiles.findIndex((tile) => tile.label.startsWith(label))] as { balance: string }).balance);
+  assert.deepEqual(at("ยังไม่อนุมัติ"), ["10", "4", "0", "0", "0", "0", "0"]);
+  assert.deepEqual(at("ค้างรับ"), ["0", "0", "0", "6", "6", "2", "0"]);
+  assert.deepEqual(at("สต็อก"), ["0", "0", "0", "0", "0", "4", "6"]);
+  assert.equal(steps.filter(({ name }) => name === "อนุมัติใบเสนอซื้อ").length, 1);
+});
+
+test("ใบเสนอซื้อใบเดียวออกใบสั่งซื้อได้หลายใบ รวมกันไม่เกินที่ขอ", () => {
+  const [{ steps, tiles }] = load("purchase").find(({ id }) => id === "pu-34")!.examples;
+  const at = (label: string) => steps.map(({ values }) => (values[tiles.findIndex((tile) => tile.label.startsWith(label))] as { balance: string }).balance);
+  assert.deepEqual(at("ใบเสนอซื้อเหลือให้ดึง"), ["10", "4", "0", "0", "0"]);
+  assert.deepEqual(at("ค้างรับ"), ["0", "6", "10", "10", "0"]);
+  assert.deepEqual(at("สต็อก"), ["0", "0", "0", "0", "10"]);
+});
+
+test("ต้นทุนในสต็อกกับบัญชีสินค้าไม่ขัดกัน: ทุกกรณี ทุกประเภทภาษี ยอดสุทธิเท่ากัน", () => {
+  let compared = 0;
+  for (const [system, { page }] of Object.entries(SYSTEMS)) for (const source of load(page)) for (const { type, example } of shown(source.examples)) {
+    const card = buildFlow(system as SystemId, source, example, "perpetual");
+    const { rows, places } = costsOf(card, card, [], example.costs);
+    const cent = 10n ** BigInt(places - 2);
+    let gap = 0n;
+    for (const { cost, ledger, opening, why, position, quantity } of rows) {
+      const where = `${example.id}${type} ขั้น ${position}`;
+      if (cost && !opening) gap += net(cost);
+      if (ledger) gap -= net(ledger) * cent;
+      if (cost && !cost.in && !cost.out) assert.ok(why, `${where} ทุนเป็นศูนย์แต่ไม่มีเหตุผล`);
+      const told = example.costs?.[String(position)];
+      if (told && told.side !== "post") {
+        assert.equal(BigInt(told.count), quantity.in + quantity.out, `${where} จำนวนไม่ตรงช่องสต็อก`);
+        if (told.unit !== "0") assert.ok(JSON.stringify([example.story, example.steps]).replaceAll(",", "").includes(told.unit), `${where} เรื่องไม่ได้บอกทุน ${told.unit}`);
+      }
+      compared += 1;
+    }
+    assert.equal(gap, 0n, `${example.id}${type} สต็อกกับบัญชีต่างกัน ${gap}`);
+  }
+  assert.ok(compared > 500, `${compared}`);
+});
+
+test("ฉากของเจ้าของคู่มือ: ต้นทุนในสต็อกเท่ากับบัญชีสินค้าทุกแบบ ทุกประเภทภาษี", () => {
+  let compared = 0;
+  for (const [job, { kinds }] of Object.entries(JOBS)) for (const kind of Object.keys(kinds)) for (const start of ["quotation", "invoice"] as const) for (const sample of ["single", "multi"] as const) {
+    const base = buildOwner(readSelection(`#${job}/${kind}`), { ...FIRST_VARIANT, start, sample });
+    for (const type of ["แยกนอก", "รวมใน", "ภาษีศูนย์", "ไม่กระทบภาษี"] as const) {
+      const flow = job === "cost" ? base : forVat(base, type);
+      const { rows, places } = costsOf(flow, flow);
+      const gap = rows.reduce((sum, { cost, ledger }) => sum + (cost ? net(cost) : 0n) - (ledger ? net(ledger) * 10n ** BigInt(places - 2) : 0n), 0n);
+      assert.equal(gap, 0n, `${flow.id} ${type} ต่างกัน ${gap}`);
+      compared += rows.length;
+    }
+  }
+  assert.ok(compared > 100, `${compared}`);
+});
+
+test("ต้นทุนที่จ่ายออกตรงกฎเฉลี่ยเคลื่อนที่: มูลค่าคงเหลือ × จำนวนที่จ่าย ÷ จำนวนคงเหลือ", () => {
+  let checked = 0;
+  for (const [system, { page }] of Object.entries(SYSTEMS)) for (const source of load(page)) for (const { type, example } of shown(source.examples)) {
+    const flow = buildFlow(system as SystemId, source, example, "perpetual");
+    const counts = flow.tiles.filter(({ label, unit }) => STOCK.test(label) && !unit.startsWith("บาท"));
+    const worths = flow.tiles.filter(({ label }) => /^มูลค่า(?!คูปอง|สุทธิ|เพิ่ม|ค้าง)/.test(label));
+    if (counts.length !== worths.length) continue;
+    counts.forEach((count, at) => flow.steps.forEach((_, index) => {
+      const [out, held, worth] = [-tileChange(flow, count, index + 1), tileValue(flow, count, index), tileValue(flow, worths[at], index)];
+      if (out <= 0n) return;
+      const want = held <= 0n ? 0n : out === held ? worth : (worth * out * 2n + held) / (held * 2n);
+      assert.equal(-tileChange(flow, worths[at], index + 1), want, `${example.id}${type} ขั้น ${index + 1}`);
+      checked += 1;
+    }));
+  }
+  assert.ok(checked > 100, `${checked}`);
+});
+
+test("สถานะเอกสาร: จำนวนที่เหลือให้รับเท่ากับช่องค้างรับ และผังมีกล่องครบทุกขั้น", () => {
+  let checked = 0;
+  for (const [system, { page }] of Object.entries(SYSTEMS)) for (const source of load(page)) for (const example of source.examples) {
+    if (example.scene) continue;
+    const flow = buildFlow(system as SystemId, source, example, "perpetual");
+    const chart = chartOf(flow, example.steps.map(({ doc }) => doc), example.status);
+    assert.equal(chart.steps.length, example.steps.length, example.id);
+    for (const { row, trips } of chart.steps) assert.ok([row, ...trips.flatMap(({ from, to }) => [from, to])].every((at) => at >= 0 && at < chart.lanes.length), example.id);
+    for (const { from, to } of chart.links) assert.ok(from.step < to.step, example.id);
+    const { status } = example;
+    if (!status) continue;
+    assert.equal(status.rows.length, example.steps.length + 1, example.id);
+    const waiting = example.tiles.findIndex(({ label }) => /^ค้างรับจากใบสั่งซื้อ/.test(label));
+    if (waiting < 0 || example.id === "pu-25") continue;
+    example.steps.forEach(({ values }, index) => {
+      const orders = status.rows[index + 1].filter(({ doc }) => doc.startsWith("PO"));
+      const open = orders.some((item) => ["ยังไม่ถูกใช้", "ดึงไปบางส่วน"].includes(item.status));
+      assert.equal(open, (values[waiting] as { balance: string }).balance !== "0", `${example.id} ขั้น ${index + 1}`);
+      const [part] = orders.filter(({ left }) => left);
+      if (part && orders.length === 1) assert.equal(/เหลือ (\d+)/.exec(part.left!)![1], (values[waiting] as { balance: string }).balance, example.id);
+      checked += 1;
+    });
+  }
+  assert.ok(checked > 50, `${checked}`);
 });

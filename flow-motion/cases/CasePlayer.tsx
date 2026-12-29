@@ -6,9 +6,14 @@ import type { ReactNode } from "react";
 import { buildFlow as buildOwner, FIRST_VARIANT, readSelection } from "../flows/cases.ts";
 import { buildFlow } from "./build.ts";
 import { caseFacts, CHECK_FACT, ownerFacts, retell } from "./facts.ts";
-import { forVat, GLOSS, sceneActs, sceneResults, sceneTypes } from "./vat.ts";
+import { forVat, GLOSS, sceneActs, sceneResults, sceneTyped, sceneTypes } from "./vat.ts";
 import type { VatType } from "./vat.ts";
-import type { Example, Mode, UseCase, VatOption } from "./read.ts";
+import { ChartLegend, DocChart } from "../components/DocChart.tsx";
+import { CostTable } from "../components/CostTable.tsx";
+import { useChart, ViewSwitch } from "../components/ViewSwitch.tsx";
+import { costsOf } from "../lib/costs.ts";
+import { DocStates } from "../components/DocStates.tsx";
+import type { CaseStep, Example, Mode, Setting, UseCase, VatOption } from "./read.ts";
 import { loadCases, SYSTEMS } from "./systems.ts";
 import type { SystemId } from "./systems.ts";
 import type { Flow } from "../flows/types.ts";
@@ -76,6 +81,29 @@ const choiceOf = (source: UseCase, example: Example, facts: string[]): Choice =>
   // ส่วนหน้าของรายละเอียดบอกกิจกรรมซ้ำกับกล่อง จึงแสดงเฉพาะที่มาของผลหลังชื่อตัวเลือก
   details: ["", ...example.steps.map(({ detail }) => detail.split(`(${example.option}) `).at(-1)!), ""],
 });
+
+/** ราคาที่พิมพ์ในบิล ถ้าขั้นไม่ได้บอกไว้ อ่านจาก "10 ชิ้น @ 107 บาท" */
+function typedOf({ bill, detail }: CaseStep): string | undefined {
+  if (bill) return bill.typed;
+  const found = /([\d,]+) \S+ @ ([\d,]+(?:\.\d+)?) บาท/.exec(detail);
+  return found ? (Number(found[1].replaceAll(",", "")) * Number(found[2].replaceAll(",", ""))).toFixed(2) : undefined;
+}
+
+/** ตัวเลือกที่ต้องตั้งให้ได้ผลแบบตัวอย่างนี้ กดแล้วไปหน้าตัวเลือกพร้อมค่าของตัวอย่าง */
+function Settings({ example }: { example: Example }) {
+  const must = example.settings.filter(({ value }) => value);
+  const near = example.settings.filter(({ value }) => !value);
+  const link = ({ id, name, value }: Setting) => (
+    <li key={id}><a href={`../flow/options.html?ex=${example.id}#${id}`}>{value && <b>{value}</b>} {name}</a></li>
+  );
+  return (
+    <section className="settings">
+      <h2>{must.length ? "ตัวเลือกที่ต้องตั้ง" : "ไม่มีตัวเลือกที่ต้องตั้งเป็นพิเศษ"}</h2>
+      {must.length > 0 && <ul>{must.map(link)}</ul>}
+      {near.length > 0 && <><h3>ตัวเลือกที่เกี่ยวข้อง</h3><ul>{near.map(link)}</ul></>}
+    </section>
+  );
+}
 
 function Caption({ flow, example, acts, position }: { flow: Flow; example: Example; acts?: string[]; position: number }) {
   const step = flow.steps[position - 1];
@@ -191,6 +219,8 @@ export function CasePlayer({ system, id, example: number, sounds, voices }: Play
     };
     return <FlowPlayer key={example.id} sounds={sounds} voices={voices}
       view={{ ...parts, scene: example.scene, choose: example.scene === "cost/average", story: example.story, facts: ownerFacts,
+        status: example.status, settings: <Settings example={example} />,
+        costs: (flow, position) => <CostTable costs={sceneCosts(flow, type, mode)} position={position} periodic={mode === "periodic"} />,
         posting: mode, retell: retellAs(mode, type), method: (flow) => ({ switcher, notes: ownerNotes(forVat(flow, type), mode) }), ...vat }} />;
   }
   const { vat } = example;
@@ -213,6 +243,11 @@ function retellAs(mode: Mode, type: VatType): (flow: Flow) => Flow {
   made.set(key, found);
   return found;
 }
+
+const sceneCosts = (flow: Flow, type: VatType, mode: Mode) => {
+  const card = forVat(flow, type);
+  return costsOf(card, forMode(card, mode), flow.steps.map(({ id }) => sceneTyped(flow, id)));
+};
 
 /** ฉากของเจ้าของคู่มืออีกวิธีหนึ่ง ฉากต้นทุนสร้างใหม่ด้วยวิธีนั้น ฉากซื้อขายแปลงจากฉากเดิม */
 function ownerNotes(flow: Flow, mode: Mode): string[] {
@@ -251,10 +286,15 @@ function Player({ system, source, example, facts, choice: told, mode, switcher, 
   // ที่มาของผลใช้คำอธิบายของขั้น ถ้ากรณีไม่ได้เขียนไว้เอง
   const choice = told && { ...told, details: told.details ?? ["", ...flow.steps.slice(0, -1).map(({ why }) => why)] };
   const { motion, stopped, setMotion } = useMotion();
+  const [chart, setChart] = useChart();
+  const [wide, setWide] = useState(false);
   const [theme, setTheme] = useDocsTheme();
-  const { position, phase, beat, last, auto, show, setAuto, clock, paused, setPaused, playing } = useStepPlayer({ flow, motion, hold: false, onStep: nothing });
+  const { position, phase, beat, last, auto, show, setAuto, clock, paused, setPaused, playing } = useStepPlayer({ flow, motion: motion && !chart, hold: false, onStep: nothing });
   const board = useGuidedScroll(phase, position, beat);
   const reveal = useMemo(() => readReveal(flow, position, phase, beat), [flow, position, phase, beat]);
+  const costs = useMemo(() => costsOf(mode === "perpetual" ? flow : buildFlow(system, source, example, "perpetual"), flow, example.steps.map(typedOf), example.costs), [system, source, example, mode, flow]);
+  const states = example.status?.rows[Math.min(position, example.status.rows.length - 1)] ?? [];
+  const docs = useMemo(() => example.steps.map(({ doc }) => (doc === "ตั้งค่า / ตรวจสอบ" ? "" : doc)), [example]);
   const spots = useRef<ScreenSpots>({});
   const labels = useRef<LabelMap>(new Map());
   const view = useRef<ViewControl>(null);
@@ -281,6 +321,7 @@ function Player({ system, source, example, facts, choice: told, mode, switcher, 
       <header>
         {brand}
         <div className="switches">
+          <ViewSwitch chart={chart} onChange={(on) => { setAuto(false); show(position, false); setChart(on); }} />
           <Switch label="ภาพเคลื่อนไหว" on={motion} onChange={changeMotion} />
           <Switch label="โหมดมืด" on={theme === "dark"} onChange={(on) => setTheme(on ? "dark" : "light")} />
         </div>
@@ -290,31 +331,31 @@ function Player({ system, source, example, facts, choice: told, mode, switcher, 
         <p className="still" role="status">เครื่องนี้ตั้งค่าลดภาพเคลื่อนไหวไว้ จึงแสดงเป็นภาพนิ่ง
           <button type="button" onClick={() => changeMotion(true)}>เปิดภาพเคลื่อนไหว</button></p>
       )}
-      <div className="board" ref={board} data-look={phase === "moving" ? "scene" : phase === "reveal" ? "results" : "both"}>
+      <div className="board" ref={board} data-wide={chart && wide} data-look={phase === "moving" ? "scene" : phase === "reveal" ? "results" : "both"}>
         <section className="stage" aria-label="ภาพขั้นตอนงาน">
           <div className="scene">
-            <SceneBoundary>
+            {chart ? <><DocChart flow={flow} position={position} docs={docs} status={example.status} onPick={(target) => go(target, false)} /><ChartLegend wide={wide} onWide={setWide} /></> : <SceneBoundary>
               <Scene flow={flow} position={position} clock={clock} motion={motion} theme={theme}
                 spots={spots} labels={labels} view={view} onReady={nothing} />
               <SceneLabels flow={flow} position={position} labels={labels} onPick={nothing} />
-            </SceneBoundary>
-            <StepArrows position={position} last={last} onGo={(target) => go(target, false)} />
-            <div className="view-controls" role="group" aria-label="หมุนภาพ">
+            </SceneBoundary>}
+            <div className="arrows" data-off={chart}><StepArrows position={position} last={last} onGo={(target) => go(target, false)} /></div>
+            {!chart && <div className="view-controls" role="group" aria-label="หมุนภาพ">
               <span>ลากบนภาพเพื่อหมุน</span>
               <button type="button" onClick={() => view.current?.turn(TURN)} aria-label="หมุนซ้าย">↶</button>
               <button type="button" onClick={() => view.current?.home()}>มุมเดิม</button>
               <button type="button" onClick={() => view.current?.turn(-TURN)} aria-label="หมุนขวา">↷</button>
-            </div>
+            </div>}
           </div>
           <Timeline flow={flow} position={position} start onPick={(target) => go(target, true)} />
           <Caption flow={flow} example={example} acts={choice?.acts} position={position} />
-          <StepControls position={position} last={last} motion={motion} playing={playing} paused={paused} auto={auto}
+          <StepControls position={position} last={last} motion={motion && !chart} playing={playing} paused={paused} auto={auto}
             onRestart={() => go(0, false)} onBack={() => go(position - 1, false)} onNext={() => go(position + 1, true)}
             onResult={() => show(position, false)} onReplay={() => go(position, true, false)} onPause={setPaused} onAuto={toggleAuto}
             after={after} />
         </section>
-        <CalcSheet step={flow.steps[position - 1]} reveal={reveal} hidden={phase === "moving"} />
-        <ResultPanel flow={flow} reveal={reveal} onPick={nothing} documents={{ position, facts, names, story: example.story, method, choice }} />
+        {!chart && <CalcSheet step={flow.steps[position - 1]} reveal={reveal} hidden={phase === "moving"} />}
+        <ResultPanel flow={flow} reveal={reveal} onPick={nothing} documents={{ position, facts, names, story: example.story, method, choice, settings: <Settings example={example} />, states: <DocStates items={states} />, costs: <CostTable costs={costs} position={position} periodic={mode === "periodic"} /> }} />
         <ValueFlight flow={flow} reveal={reveal} spots={spots} />
       </div>
     </main>

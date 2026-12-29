@@ -1,0 +1,292 @@
+# สถานะเอกสารของแต่ละขั้น เขียนเฉพาะสิ่งที่เกิดกับเอกสาร ระบบคิดชื่อสถานะและจำนวนที่เหลือเอง (build_status.py)
+# ตัวอย่าง<TAB>ขั้น (0 = มีอยู่ก่อนเริ่ม)<TAB>คำสั่งคั่นด้วย ;
+# new ใบ [จำนวน] ออกเอกสาร | use ใบ [จำนวน หรือ some] ถูกดึงไปใช้ | cut ใบ จำนวน ยกเลิกบางส่วน | cancel ใบ ยกเลิกทั้งใบ
+# back ใบ [จำนวน] ใบที่ดึงไปถูกยกเลิก จึงคืนกลับ | wait / ok [จำนวน] / no ใบ รออนุมัติ อนุมัติ ไม่อนุมัติ | _ ในชื่อใบ = เว้นวรรค
+pu-01	1	new ใบเสนอซื้อ 10
+pu-01	2	ok ใบเสนอซื้อ
+pu-01	3	use ใบเสนอซื้อ; new ใบสั่งซื้อ 10
+pu-01	4	ok ใบสั่งซื้อ
+pu-01	5	use ใบสั่งซื้อ; new บิลซื้อ
+pu-01	6	use บิลซื้อ
+pu-02	1	new PR-002 10; wait PR-002
+pu-02	2	ok PR-002 6
+pu-02	3	cut PR-002 4
+pu-02	4	use PR-002 6; new PO-002 6; wait PO-002
+pu-02	5	ok PO-002
+pu-02	6	use PO-002 4
+pu-02	7	use PO-002 2
+pu-03	1	new PU-003
+pu-03	2	use PU-003; new DD-003
+pu-03	3	use DD-003
+pu-04	1	new ใบเสนอซื้อ 10
+pu-04	2	ok ใบเสนอซื้อ
+pu-04	3	use ใบเสนอซื้อ; new ใบสั่งซื้อ 10
+pu-04	4	ok ใบสั่งซื้อ
+pu-04	5	use ใบสั่งซื้อ
+pu-05-1	1	new ใบเสนอซื้อ 10
+pu-05-1	2	ok ใบเสนอซื้อ
+pu-05-1	3	use ใบเสนอซื้อ; new ใบสั่งซื้อ 10
+pu-05-1	4	ok ใบสั่งซื้อ
+pu-05-1	5	use ใบสั่งซื้อ; new ใบรับสินค้า 10
+pu-05-1	6	use ใบรับสินค้า; new ใบตั้งหนี้
+pu-05-1	7	use ใบตั้งหนี้
+pu-05-2	1	new PO-010 100
+pu-05-2	2	use PO-010 40; new PI-001 40
+pu-05-2	3	use PO-010 60; new PI-002 60
+pu-05-2	4	use PI-001; use PI-002; new PIU-001
+pu-05-2	5	use PIU-001
+pu-08	1	new PO-008 5
+pu-08	2	new PC-008
+pu-08	3	use PO-008; use PC-008; new PU-008
+pu-08	4	use PU-008
+pu-09-1	1	new PA-009
+pu-09-1	2	use PA-009; new PU-009
+pu-09-1	3	use PU-009
+pu-09-2	1	new PA-009B
+pu-09-2	2	use PA-009B; new PU-009B
+pu-09-2	3	use PU-009B
+pu-10	1	new PC-010
+pu-10	2	use PC-010
+pu-11	2	new PU-011B
+pu-11	3	use PU-011B
+pu-12	1	new PU-012
+pu-12	2	new CN-012
+pu-12	3	use PU-012; use CN-012
+pu-13	1	new PU-013
+pu-13	2	new CN-013
+pu-13	3	use PU-013; use CN-013
+pu-17	1	new PO-017 100
+pu-17	2	use PO-017; new PU-017
+pu-17	3	use PU-017; new DD-017
+pu-17	4	use DD-017
+pu-17	5	cancel DE-017; back DD-017
+pu-17	6	cancel DD-017; back PU-017
+pu-17	7	cancel PU-017; back PO-017
+pu-17	8	cancel PO-017
+pu-18	1	new PO-018 100
+pu-18	2	use PO-018 60
+pu-18	3	cut PO-018 40
+pu-21	1	new PR-021 15
+pu-21	2	cut PR-021 5
+pu-21	3	cut PR-021 10
+pu-22	1	new PC-022
+pu-22	2	cancel PC-022
+pu-23	1	new PO-023 100
+pu-23	2	use PO-023; new PI-023 100
+pu-23	3	use PI-023; new PIU-023
+pu-23	4	use PIU-023
+pu-23	5	cancel DE-023; back PIU-023
+pu-23	6	cancel PIU-023; back PI-023
+pu-23	7	cancel PI-023; back PO-023
+pu-24	1	new PU-024
+pu-24	2	new CN-024
+pu-24	3	cancel CN-024
+pu-25	1	new PO-025 10
+pu-25	3	use PO-025 12
+pu-27	1	new PU-W03A
+pu-27	2	new CN-W03
+pu-27	3	new PU-W03B
+pu-27	4	use PU-W03A; use CN-W03; use PU-W03B
+pu-30-1	1	new PR-030 10; wait PR-030
+pu-30-1	2	use PR-030; new PO-030 10; wait PO-030
+pu-30-1	3	use PO-030
+pu-30-2	1	new PR-031 10; wait PR-031
+pu-30-2	3	ok PR-031
+pu-30-2	4	use PR-031; new PO-031B 10; wait PO-031B
+pu-30-2	6	ok PO-031B
+pu-30-2	7	use PO-031B
+pu-31-1	1	new PO-041 10
+pu-31-1	2	use PO-041; new PU-041
+pu-31-1	3	use PU-041
+pu-31-2	1	new PO-042 10
+pu-31-2	2	use PO-042; new PU-042
+pu-31-2	3	use PU-042
+pu-31-3	1	new PO-043 10
+pu-31-3	2	use PO-043; new PU-043
+pu-31-3	3	use PU-043
+pu-31-4	1	new PO-044 10
+pu-31-4	2	use PO-044; new PU-044
+pu-31-4	3	use PU-044
+pu-34	1	new PR-034 10
+pu-34	2	use PR-034 6; new PO-034A 6
+pu-34	3	use PR-034 4; new PO-034B 4
+pu-34	5	use PO-034A; use PO-034B
+sa-01	1	new ใบเสนอราคา 2
+sa-01	2	ok ใบเสนอราคา
+sa-01	3	use ใบเสนอราคา; new ใบสั่งขาย 2
+sa-01	4	ok ใบสั่งขาย
+sa-01	5	use ใบสั่งขาย; new บิลขาย
+sa-01	6	use บิลขาย; new ใบวางบิล
+sa-01	7	use ใบวางบิล
+sa-02-1	1	new ใบเสนอราคา 1
+sa-02-1	2	ok ใบเสนอราคา
+sa-02-1	3	use ใบเสนอราคา; new ใบสั่งขาย 1
+sa-02-1	4	ok ใบสั่งขาย
+sa-02-1	5	use ใบสั่งขาย
+sa-04	1	new SI7001-005
+sa-04	2	use SI7001-005
+sa-05	1	new DP7001-001
+sa-05	2	use DP7001-001; new SI7001-006
+sa-05	3	use SI7001-006
+sa-06	1	new AD7001-001
+sa-06	2	use AD7001-001
+sa-07	1	new DP7001-002
+sa-07	2	use DP7001-002 some
+sa-07	3	new AD7001-002
+sa-07	4	use AD7001-002
+sa-11	1	new SI7001-012
+sa-11	2	use SI7001-012; new ED7001-002
+sa-11	3	use ED7001-002
+sa-11	4	cancel EE7001-005; back ED7001-002
+sa-11	5	cancel ED7001-002; back SI7001-012
+sa-11	6	cancel SI7001-012
+sa-18	1	new SO7001-005 10; wait SO7001-005
+sa-18	2	ok SO7001-005
+sa-18	3	cancel SO7001-005
+sa-18	4	new SO7001-014 6; wait SO7001-014
+sa-18	5	new SO7001-006 5; wait SO7001-006
+sa-18	6	no SO7001-006
+sa-18	7	cancel SO7001-006
+sa-19	1	new SR7001-001 50
+sa-19	2	cut SR7001-001 20
+sa-19	3	cut SR7001-001 30
+sa-19	4	new SR7001-002 10; wait SR7001-002
+sa-19	5	ok SR7001-002
+sa-20	1	new AD7001-003
+sa-20	2	cancel AD7001-003
+sa-20	3	new DP7001-003
+sa-20	4	cancel DP7001-003
+sa-20	5	new DP7001-004
+sa-20	6	use DP7001-004 some
+sa-20	7	cancel DR7001-002; back DP7001-004
+sa-21	1	new SA7001-003
+sa-21	2	new SA7001-004
+sa-21	3	cancel SA7001-003
+sa-21	4	cancel SA7001-004
+sa-25	1	new SI7001-090
+sa-25	2	use SI7001-090
+sa-26-1	1	new SS7001-030 10; wait SS7001-030
+sa-26-1	2	use SS7001-030
+sa-26-2	1	new SS7001-031 10; wait SS7001-031
+sa-26-2	3	ok SS7001-031
+sa-26-2	4	use SS7001-031
+sa-27-1	1	new SI7001-032
+sa-27-1	2	use SI7001-032
+sa-27-2	1	new SI7001-033
+sa-27-2	2	use SI7001-033
+sa-27-3	1	new SI7001-034
+sa-27-3	2	use SI7001-034
+sa-27-4	1	new SI7001-035
+sa-27-4	2	use SI7001-035
+ic-01	1	new RT7001-001 50
+ic-01	2	use RT7001-001
+ic-01	3	cancel IM7001-001; back RT7001-001
+ic-02	1	new RIO7001-001 30
+ic-02	2	use RIO7001-001
+ic-02	3	cancel IO7001-001; back RIO7001-001
+ic-03	1	new IO7001-001 30
+ic-03	2	use IO7001-001 5
+ic-05	1	new IS7001-002
+ic-05	3	cancel IS7001-002
+ic-12	1	new RIO7001-002 10
+ic-12	2	cancel RIO7001-002
+ic-12	3	new IO7001-006 30
+ic-12	4	use IO7001-006 5
+ic-12	5	cancel IR7001-002; back IO7001-006 5
+pd-03	1	new IF7001-030
+pd-03	2	cancel IF7001-030
+pos-05	1	new POS7001-040
+pos-05	2	cancel POS7001-040
+ap-01	1	new COB7001-001
+ap-01	2	new COB7001-002
+ap-01	3	new CCO7001-001
+ap-01	4	use COB7001-001; use COB7001-002; use CCO7001-001; new DD7001-001
+ap-01	5	use DD7001-001
+ap-02	0	new บิลซื้อ_ใบที่_1; new บิลซื้อ_ใบที่_2; new ใบลดหนี้
+ap-02	1	use บิลซื้อ_ใบที่_1; use บิลซื้อ_ใบที่_2; use ใบลดหนี้; new DD7001-001
+ap-02	3	use DD7001-001
+ap-03	1	new COB7001-001
+ap-03	2	use COB7001-001; new DD7001-001
+ap-03	3	use DD7001-001
+ap-04	0	new บิลซื้อ
+ap-04	1	use บิลซื้อ; new DD7001-001
+ap-04	2	use DD7001-001
+ap-04	5	cancel DE7001-001; back DD7001-001
+ap-04	6	cancel DD7001-001; back บิลซื้อ
+ap-05	1	new COB7001-001
+ap-05	2	new CDO7001-001
+ap-05	3	new CCO7001-001
+ap-05	4	cancel CCO7001-001
+ap-05	5	cancel CDO7001-001
+ap-05	6	cancel COB7001-001
+ap-07	1	new INV-69-1201
+ap-07	2	new DN-69-05
+ap-07	3	new CN-69-01
+ap-07	5	use INV-69-1201; use DN-69-05; use CN-69-01; new DD7001-001
+ap-07	6	use DD7001-001
+ar-01	1	new AOB7001-001
+ar-01	2	new RI7001-001
+ar-01	3	new ACO7001-001
+ar-01	4	use AOB7001-001; use RI7001-001; use ACO7001-001; new ED7001-001
+ar-01	5	use ED7001-001
+ar-04	0	new บิลขาย
+ar-04	1	use บิลขาย; new ED7001-001
+ar-04	2	use ED7001-001
+ar-04	7	cancel EE7001-001; back ED7001-001
+ar-04	8	cancel ED7001-001; back บิลขาย
+ar-06	1	new AOB7001-001
+ar-06	2	new ADO7001-001
+ar-06	3	new ACO7001-001
+ar-06	4	cancel ACO7001-001
+ar-06	5	cancel ADO7001-001
+ar-06	6	cancel AOB7001-001
+ar-07	1	new IV-69-0999
+ar-07	2	new DN-69-02
+ar-07	3	new CN-69-03
+ar-07	5	use IV-69-0999; use DN-69-02; use CN-69-03; new ED7001-001
+ar-07	6	use ED7001-001
+ar-09	0	new บิลขาย
+ar-09	1	use บิลขาย some
+ar-09	2	use บิลขาย
+cs-02	1	new PRM7001-003
+cs-02	2	cancel PRM7001-003
+cs-02	3	new PCD7001-002
+cs-02	4	cancel PCD7001-002
+cs-03	2	new EPO7001-002
+cs-03	3	use EPO7001-002
+cs-04-1	1	new OI7001-002
+cs-04-1	2	use OI7001-002; new ED7001-001
+cs-04-1	3	use ED7001-001
+cs-04-1	4	cancel EE7001-001; back ED7001-001
+cs-04-1	5	cancel ED7001-001; back OI7001-002
+cs-04-1	6	cancel OI7001-002
+cs-04-3	1	new OI7001-004
+cs-04-3	2	new OCN7001-003
+cs-04-3	3	new ODN7001-002
+cs-04-3	4	new EPO7001-004
+cs-04-3	5	new EPC7001-002
+cs-04-3	6	new EPD7001-002
+cs-04-3	7	cancel ODN7001-002
+cs-04-3	8	cancel OCN7001-003
+cs-04-3	9	cancel OI7001-004
+cs-04-3	10	cancel EPD7001-002
+cs-04-3	11	cancel EPC7001-002
+cs-04-3	12	cancel EPO7001-004
+st-05	1	new SS7001-001 10
+st-05	2	use SS7001-001; new SI7001-001
+st-05	3	cancel SI7001-001; back SS7001-001
+st-06	1	new SS7001-001
+st-06	2	new SS7001-002
+st-06	3	new SS7001-003
+st-06	4	cancel SS7001-003
+st-06	5	new SS7001-004
+st-06	6	cancel SS7001-002
+st-06	7	new SS7001-005
+gl-10	1	new JV7001-050
+gl-10	2	cancel JV7001-050
+tx-02-1	1	new ใบเสนอซื้อ 10
+tx-02-1	2	ok ใบเสนอซื้อ
+tx-02-1	3	use ใบเสนอซื้อ; new ใบสั่งซื้อ 10
+tx-02-1	4	ok ใบสั่งซื้อ
+tx-02-1	5	use ใบสั่งซื้อ; new บิลซื้อ
+tx-02-1	7	use บิลซื้อ

@@ -1,5 +1,7 @@
 // อ่านกรณีใช้งานจากหน้าคู่มือ flow/cases-*.html โดยตรง ฉากกับคู่มือจึงใช้ตัวเลขและข้อความชุดเดียวกันเสมอ
 
+import type { DocStatus } from "../lib/chart.ts";
+import type { GivenCosts } from "../lib/costs.ts";
 import type { Bill, VatType } from "./vat.ts";
 
 export type Mode = "perpetual" | "periodic";
@@ -23,6 +25,8 @@ export interface CaseStep {
   /** บิลของขั้นนี้ เมื่อกรณีสลับประเภทภาษีได้ */
   bill?: Bill;
 }
+/** ตัวเลือกของระบบที่ตัวอย่างนี้ใช้ value = ค่าที่ต้องตั้ง ถ้าว่างคือเกี่ยวข้องแต่ตั้งแบบไหนก็ได้ */
+export interface Setting { id: string; name: string; value: string }
 /** ตัวอย่างเดียวกันเมื่อเลือกประเภทภาษีหนึ่งแบบ results = ผลของแต่ละขั้น */
 export interface VatOption { name: VatType; gloss: string; results: string[]; example: Example }
 export interface Vat { original: VatType; acts: string[]; options: VatOption[] }
@@ -36,6 +40,11 @@ export interface Example {
   opening: Value[];
   steps: CaseStep[];
   expect: string[];
+  settings: Setting[];
+  /** สถานะของเอกสารหลังจบแต่ละขั้น มีเฉพาะตัวอย่างที่มีการดึงหรือยกเลิกเอกสาร */
+  status?: DocStatus;
+  /** ต้นทุนของขั้นที่ช่องยอดและบัญชีไม่ได้บอก */
+  costs?: GivenCosts;
   /** ชื่อบนปุ่มสลับ เช่น รวมใน มีเฉพาะกรณีที่ตัวอย่างคือค่าต่างๆ ของตัวเลือกเดียวกัน */
   option?: string;
   /** สิ่งที่ทำในแต่ละขั้น ใช้ข้อความเดียวกันทุกตัวเลือก ช่องแรกคือเรื่องย่อ */
@@ -95,12 +104,15 @@ const items = (html: string, box: string) => {
 };
 const readValue = ({ v, n }: RawTile): Value => (n === null ? { said: text(v) } : { balance: n });
 
+const SETTING = /<a class="fc-opt" href="options\.html#([\w-]+)"[^>]*>(?:<i[^>]*>.*?<\/i> <b>(.*?)<\/b> )?(.*?)<\/a>/g;
+
 /** ชื่อและเรื่องย่อ มีในทุกตัวอย่าง */
 const readTexts = (html: string, id: string): Example => ({
   id,
   title: text((/<h3>(.*?)<\/h3>/s.exec(html)?.[1] ?? "").replace(/<span class="fc-ex-label">.*?<\/span>/, "")),
   story: text(must(/<p class="fc-story"[^>]*>(.*?)<\/p>/s.exec(html), `${id} เรื่องย่อ`)[1]),
   tiles: [], opening: [], steps: [], expect: [],
+  settings: [...html.matchAll(SETTING)].map(([, op, value, name]) => ({ id: op, name: text(name), value: text(value ?? "") })),
 });
 
 function readSteps(id: string, raw: RawCase): Pick<Example, "tiles" | "opening" | "steps"> {
@@ -176,3 +188,8 @@ export function addVat(cases: UseCase[], variants: RawVariants): UseCase[] {
   if (used !== Object.keys(variants).length) throw new Error(`ประเภทภาษีใช้ได้ ${used} จาก ${Object.keys(variants).length} ตัวอย่าง`);
   return made;
 }
+
+/** เติมสถานะเอกสารและต้นทุนจาก builder ก่อนเติมประเภทภาษี สถานะไม่ขึ้นกับภาษี จึงเหมือนกันทุกแบบ */
+export const addStatus = (cases: UseCase[], all: Record<string, DocStatus>, costs: Record<string, GivenCosts>): UseCase[] => cases.map((source) => ({
+  ...source, examples: source.examples.map((example) => ({ ...example, ...(all[example.id] ? { status: all[example.id] } : {}), ...(costs[example.id] ? { costs: costs[example.id] } : {}) })),
+}));

@@ -25,6 +25,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import build_options  # noqa: E402
+import build_todo  # noqa: E402
+import build_status  # noqa: E402
 from owner_cases import DROPPED, OWNER  # noqa: E402
 from vat_types import GLOSS, Problem, Variants  # noqa: E402
 REPO = HERE.parents[2]  # flow-motion/cases/builder -> repo
@@ -46,8 +49,8 @@ TOP_REASON = {
 # Cases added after the list page was frozen, from the owner's own rule and guides
 ADDED = {"OWNER:IC-18": "ic-18", "USER:PU-30A": "pu-30", "USER:PU-30B": "pu-30", "USER:SA-26A": "sa-26", "USER:SA-26B": "sa-26",
          **{f"USER:PU-31{k}": "pu-31" for k in "ABCD"}, **{f"USER:PU-32{k}": "pu-32" for k in "AB"}, **{f"USER:SA-27{k}": "sa-27" for k in "ABCD"},
-         **{f"USER:IC-19{k}": "ic-19" for k in "ABCD"}, **{f"USER:IC-20{k}": "ic-20" for k in "AB"}, "USER:TX-11": "tx-11", "USER:PU-33": "pu-33"}
-ADDED_KIND = {"ic-18": "return-adjust", **dict.fromkeys(("pu-30", "sa-26", "pu-31", "pu-32", "sa-27", "ic-19", "ic-20"), "option"), "tx-11": "problem", "pu-33": "problem"}
+         **{f"USER:IC-19{k}": "ic-19" for k in "ABCD"}, **{f"USER:IC-20{k}": "ic-20" for k in "AB"}, "USER:TX-11": "tx-11", "USER:PU-33": "pu-33", "USER:PU-34": "pu-34"}
+ADDED_KIND = {"ic-18": "return-adjust", **dict.fromkeys(("pu-30", "sa-26", "pu-31", "pu-32", "sa-27", "ic-19", "ic-20"), "option"), "tx-11": "problem", "pu-33": "problem", "pu-34": "partial"}
 # Cases whose examples are one setting tried in turn: the animation shows a switch with these words instead of 1, 2, 3
 VAT_TYPES = ("ประเภทภาษี", ("แยกนอก", "รวมใน", "ภาษีศูนย์", "ไม่กระทบภาษี"))
 CHOICES = {"pu-31": VAT_TYPES, "sa-27": VAT_TYPES, "ic-19": VAT_TYPES,
@@ -742,6 +745,8 @@ STOCK_MARK = "เฉพาะแบบบันทึกต่อเนื่อ
 
 TEXT = {}
 VERSIONS = {}  # case id -> hash of what the reader sees
+DOCS = {}  # example id -> [(document number, document name)] in order
+SHOWN = {}  # example id as the animation numbers it -> (case title, page name, case id)
 
 
 def load_texts(cards):
@@ -870,7 +875,7 @@ def case_block(card, examples, text):
            f' data-top="{card["top"][0] if card["top"] else ""}" aria-labelledby="{cid}-title">'
            f'<h2 class="fc-title" id="{cid}-title"><span class="fc-num">{cid}</span> {esc(card["title"], cid)}</h2>'
            f'{flag}<p class="fc-when"><b>ใช้เมื่อ</b> {esc(text["when"].removeprefix("เมื่อ"), cid)}</p>']
-    head, parts = out[0], []
+    head, parts, told = out[0], [], []
     moved, more_see = [], []
     for k, c in enumerate(examples, 1):
         WEB_ONLY = c["web"]
@@ -879,6 +884,7 @@ def case_block(card, examples, text):
         table = steps_table(c, notes)
         if w in OWNER:
             parts.append(scene_part(w, heading(len(parts) + 1, OWNER[w]["head"])))
+            told.append([("", s["title"]) for s in SCENES[OWNER[w]["scene"]]["steps"]])
             out.append("".join(parts[-1]) + "</div>")
             if w in DROPPED:
                 continue
@@ -887,6 +893,7 @@ def case_block(card, examples, text):
         moved += [(w, c["web"], doc, note) for doc, note in notes]
         see = merged(raw["expect"])
         more_see += [(c["web"], t) for t in see[3:]]
+        told.append([("" if s["doc_no"] is None else s["doc_no"], s["doc_name"]) for s in raw["steps"]])
         eid = "" if w == cid else f' id="{w}"'
         title = heading(len(parts) + 1, OWNER[w]["own"] if w in OWNER else raw["title"])
         if cid in CHOICES:
@@ -941,6 +948,11 @@ def case_block(card, examples, text):
     block = "".join(out)
     version = hashlib.sha1(block.replace(BOTH, "").encode("utf-8")).hexdigest()[:8]
     VERSIONS[cid] = version
+    # after the hash: a new option must not undo the reader's review of a case
+    numbered = [cid if len(parts) == 1 else f"{cid}-{k}" for k in range(1, len(parts) + 1)]
+    DOCS.update(zip(numbered, told))
+    SHOWN.update((number, (card["title"], LINES[card["line"]], cid)) for number in numbered)
+    parts = [(start + build_options.example_line(number), inner) for number, (start, inner) in zip(numbered, parts)]
     shared = "".join(out[1 + len(parts):-1]) + f'<div class="fc-extra">{"".join(body)}</div>'
     block = list_entry(head, parts, shared, bool(questions))
     return block.replace(f' id="{cid}" data-kind=', f' id="{cid}" data-v="{version}" data-kind=', 1)
@@ -1262,7 +1274,13 @@ def home_block(counts, names):
             f'    <p>เลือกระบบ แล้วกดดูทีละขั้น เห็นเอกสาร สินค้า และเงินเดินทาง พร้อมยอดที่เปลี่ยน รวม {total} กรณี</p>\n'
             '    <div class="bc-ref-table-wrap"><table class="by-system">\n'
             '      <thead><tr><th scope="col">ระบบ</th><th scope="col">กรณีที่เจอจริง</th><th scope="col">ต้นฉบับของเจ้าของคู่มือ</th></tr></thead>\n'
-            f'      <tbody>{rows}\n      </tbody>\n    </table></div>\n  </section>')
+            f'      <tbody>{rows}\n      </tbody>\n    </table></div>\n  </section>\n'
+            '  <section id="options" aria-labelledby="options-title">\n    <h2 id="options-title">ตัวเลือกของระบบ (Option)</h2>\n'
+            f'    <a class="guide-link" href="flow/options.html">ดูว่าแต่ละตัวเลือกทำอะไร และตัวไหนขัดกัน <span>{len(build_options.OPTIONS)} ตัว · {len(build_options.DATA["tabs"])} หมวด</span></a>\n'
+            '    <a class="guide-link" href="flow/options.html#topic-1">เฉพาะเรื่องต้นทุน</a>\n'
+            '    <a class="guide-link" href="flow/options.html#topic-2">เฉพาะเรื่องอนุมัติ</a>\n  </section>\n'
+            '  <section id="todo" aria-labelledby="todo-title">\n    <h2 id="todo-title">เรื่องที่ค้างไว้คุยต่อ</h2>\n'
+            f'    <a class="guide-link" href="flow/todo.html">ดูรายการทั้งหมด <span>รอตัดสินใจ {build_todo.count(TEXT)[0]} เรื่อง · รออ่านตรวจ {build_todo.count(TEXT)[1]} กรณี</span></a>\n  </section>')
 
 
 def flow_block(names):
@@ -1514,6 +1532,9 @@ MOTION_SCRIPT = """
       if (el.dataset.scene) a.textContent += " (มีเสียง)";
       el.querySelector(".fc-story").insertAdjacentElement("afterend", a);
     });
+    Array.prototype.forEach.call(document.querySelectorAll(".fc-opt"), function (a) {
+      a.href = "options.html?ex=" + a.dataset.ex + a.hash;
+    });
     // the buttons moved the page: bring the chosen case back into view
     var target = location.hash && document.getElementById(location.hash.slice(1));
     if (target) target.scrollIntoView();
@@ -1533,6 +1554,15 @@ def head_of(title, description):
   <link rel="stylesheet" href="../assets/global.css">
   <link rel="stylesheet" href="../assets/flow-cases.css">
 </head>'''
+
+
+def option_head():
+    return with_options(head_of(f"ตัวเลือกของระบบ ({len(build_options.OPTIONS)} ตัว)", "ตัวเลือกของ BC Ai Account แยกตามหมวด พร้อมตัวอย่าง และตัวตรวจข้อขัดกัน"))
+
+
+def with_options(head):
+    css = '  <link rel="stylesheet" href="../assets/flow-cases.css">\n'
+    return head.replace(css, css + css.replace("flow-cases", "options"))
 
 
 def system_page(prefix, names, cards, examples, blocks):
@@ -1726,6 +1756,8 @@ def main(argv):
         for prefix, name in LINES.items():
             built[f"cases-{name}.html"] = system_page(prefix, names, lines[prefix], examples, blocks[prefix])
         built["usecases.html"] = menu_page(names, cards)
+        built["options.html"] = build_options.page(option_head(), SHOWN)
+        built["todo.html"] = build_todo.page(with_options(head_of("เรื่องที่ค้างไว้คุยต่อ", "เรื่องที่รอตัดสินใจ ยังทำไม่ครบ และรออ่านตรวจ")), SHOWN, cards, {p: (names[p], n) for p, n in LINES.items()}, TEXT)
         folder = out or REPO / "flow"
         for file, text in built.items():
             text = "\n".join(t.rstrip() for t in text.split("\n"))
@@ -1742,6 +1774,11 @@ def main(argv):
         if out is None:
             folder = HERE.parent / "variants"
             folder.mkdir(exist_ok=True)
+            states = build_status.load(DOCS)
+            (folder / "status.json").write_text(json.dumps(states, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
+            costs = build_status.load_costs(DOCS)
+            (folder / "costs.json").write_text(json.dumps(costs, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
+            print(f"document status: {len(states)} examples")
             variants = vat_variants(examples, cards)
             for name in LINES.values():
                 text = json.dumps(variants.get(name, {}), ensure_ascii=False, separators=(",", ":"), default=str)
