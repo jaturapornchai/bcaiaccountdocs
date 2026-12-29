@@ -9,7 +9,7 @@ import { goodsBoxes, goodsPose, goodsTrips, paperPose } from "../lib/motion.ts";
 import { sideTotal, tileChange, tileValue } from "../lib/results.ts";
 import { playLength } from "../lib/reveal.ts";
 import { buildFlow, PERPETUAL_ONLY } from "./build.ts";
-import { chartOf } from "../lib/chart.ts";
+import { layoutOf } from "../lib/chart.ts";
 import { costsOf, net, STOCK } from "../lib/costs.ts";
 import { caseFacts, ownerFacts, retell } from "./facts.ts";
 import { forMode, methodNotes, otherMode, posts } from "./posting.ts";
@@ -419,15 +419,10 @@ test("ต้นทุนที่จ่ายออกตรงกฎเฉล�
   assert.ok(checked > 100, `${checked}`);
 });
 
-test("สถานะเอกสาร: จำนวนที่เหลือให้รับเท่ากับช่องค้างรับ และผังมีกล่องครบทุกขั้น", () => {
+test("สถานะเอกสาร: จำนวนที่เหลือให้รับเท่ากับช่องค้างรับ", () => {
   let checked = 0;
-  for (const [system, { page }] of Object.entries(SYSTEMS)) for (const source of load(page)) for (const example of source.examples) {
+  for (const { page } of Object.values(SYSTEMS)) for (const source of load(page)) for (const example of source.examples) {
     if (example.scene) continue;
-    const flow = buildFlow(system as SystemId, source, example, "perpetual");
-    const chart = chartOf(flow, example.steps.map(({ doc }) => doc), example.status);
-    assert.equal(chart.steps.length, example.steps.length, example.id);
-    for (const { row, trips } of chart.steps) assert.ok([row, ...trips.flatMap(({ from, to }) => [from, to])].every((at) => at >= 0 && at < chart.lanes.length), example.id);
-    for (const { from, to } of chart.links) assert.ok(from.step < to.step, example.id);
     const { status } = example;
     if (!status) continue;
     assert.equal(status.rows.length, example.steps.length + 1, example.id);
@@ -443,4 +438,29 @@ test("สถานะเอกสาร: จำนวนที่เหลือ
     });
   }
   assert.ok(checked > 50, `${checked}`);
+});
+
+test("Flow เอกสาร: ทุกใบมีกล่องเดียว ต้นทางอยู่ซ้ายเสมอ กล่องไม่ทับกัน", () => {
+  let boxes = 0;
+  for (const { page } of Object.values(SYSTEMS)) for (const source of load(page)) for (const example of source.examples) {
+    const docs = example.flow!;
+    assert.ok(docs, example.id);
+    const { spots, loose } = layoutOf(docs);
+    const numbers = docs.filter(({ doc, blocked }) => doc && !blocked).map(({ doc }) => doc);
+    assert.equal(new Set(numbers).size, numbers.length, example.id);
+    if (!example.scene) example.steps.forEach(({ doc }, index) => {
+      if (/^(ตั้งค่า|MS-)/.test(doc)) return;
+      assert.equal(docs.filter(({ steps }) => steps.includes(index + 1)).length, 1, `${example.id} ขั้น ${index + 1}`);
+    });
+    docs.forEach(({ from, name }, child) => {
+      for (const { at, step } of from) {
+        assert.ok(spots[at].column < spots[child].column, `${example.id} ${name}`);
+        assert.ok((docs[at].steps[0] ?? 0) < step, `${example.id} ${name} อ้างใบที่ยังไม่ออก`);
+      }
+      boxes += 1;
+    });
+    const taken = docs.flatMap((_, at) => (loose.includes(at) ? [] : [`${spots[at].column}/${spots[at].row}`]));
+    assert.equal(new Set(taken).size, taken.length, `${example.id} กล่องทับกัน`);
+  }
+  assert.ok(boxes > 700, `${boxes}`);
 });

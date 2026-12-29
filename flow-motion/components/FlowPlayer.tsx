@@ -14,7 +14,7 @@ import type { FixedScene } from "./FlowChoice.tsx";
 import { ChartLegend, DocChart } from "./DocChart.tsx";
 import { DocStates } from "./DocStates.tsx";
 import { useChart, ViewSwitch } from "./ViewSwitch.tsx";
-import type { DocStatus } from "../lib/chart.ts";
+import type { DocStatus, FlowDoc } from "../lib/chart.ts";
 import { ResultPanel } from "./ResultPanel.tsx";
 import type { Choice, Method } from "./ResultPanel.tsx";
 import type { ViewControl } from "./scene/CameraRig.tsx";
@@ -139,7 +139,7 @@ const TURN = Math.PI / 5;
 const NO_FILES = "ยังไม่มีไฟล์เสียง สร้างได้ด้วยคำสั่ง npm run sounds";
 
 /** เปิดเป็นหน้าของกรณีใช้งานหนึ่งกรณี: ฉากกำหนดไว้แล้ว ใช้หัวข้อ เรื่องย่อ และตัวเลือกของกรณีนั้น */
-interface CaseView extends FixedScene { brand: ReactNode; picker: ReactNode; story: string; after: ReactNode; facts: (flow: Flow) => string[]; retell: (flow: Flow) => Flow; method: (flow: Flow) => Method | undefined; choice?: (flow: Flow) => Choice; status?: DocStatus; settings: ReactNode; costs: (flow: Flow, position: number) => ReactNode }
+interface CaseView extends FixedScene { brand: ReactNode; picker: ReactNode; story: string; after: ReactNode; facts: (flow: Flow) => string[]; retell: (flow: Flow) => Flow; method: (flow: Flow) => Method | undefined; choice?: (flow: Flow) => Choice; status?: DocStatus; docs: FlowDoc[]; settings: ReactNode; costs: (flow: Flow, position: number) => ReactNode }
 
 export function FlowPlayer({ sounds, voices, view: caseView }: { sounds: SoundName[]; voices: string[]; view?: CaseView }) {
   const [voiceOn, setVoiceOn] = useSavedSwitch("bc-flow-voice");
@@ -228,10 +228,10 @@ export function FlowPlayer({ sounds, voices, view: caseView }: { sounds: SoundNa
         </div>
       </header>
       <div className="cases">{caseView?.picker}{cases}</div>
-      <div className="board" ref={board} data-wide={chart && wide} data-look={phase === "moving" ? "scene" : phase === "reveal" ? "results" : "both"}>
+      <div className="board" ref={board} data-chart={chart} data-wide={chart && wide} data-look={phase === "moving" ? "scene" : phase === "reveal" ? "results" : "both"}>
         <section className="stage" aria-label="ภาพขั้นตอนงาน">
           <div className="scene">
-            {chart ? <><DocChart flow={flow} position={position} status={caseView.status} onPick={(target) => go(target, false)} /><ChartLegend wide={wide} onWide={setWide} /></> : <SceneBoundary>
+            {chart ? <><DocChart docs={caseView.docs} position={position} facts={caseView.facts(flow)} status={caseView.status} onPick={(target) => go(target, false)} /><ChartLegend wide={wide} onWide={setWide} /></> : <SceneBoundary>
               <Scene flow={flow} position={position} clock={player.clock} motion={motion} theme={theme}
                 spots={spots} labels={labels} view={view} onReady={onReady} />
               <SceneLabels flow={flow} position={position} labels={labels} onPick={(station) => say([stationLine(station)])} />

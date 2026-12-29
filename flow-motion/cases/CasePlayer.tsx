@@ -8,6 +8,7 @@ import { buildFlow } from "./build.ts";
 import { caseFacts, CHECK_FACT, ownerFacts, retell } from "./facts.ts";
 import { forVat, GLOSS, sceneActs, sceneResults, sceneTyped, sceneTypes } from "./vat.ts";
 import type { VatType } from "./vat.ts";
+import type { FlowDoc } from "../lib/chart.ts";
 import { ChartLegend, DocChart } from "../components/DocChart.tsx";
 import { CostTable } from "../components/CostTable.tsx";
 import { useChart, ViewSwitch } from "../components/ViewSwitch.tsx";
@@ -219,7 +220,7 @@ export function CasePlayer({ system, id, example: number, sounds, voices }: Play
     };
     return <FlowPlayer key={example.id} sounds={sounds} voices={voices}
       view={{ ...parts, scene: example.scene, choose: example.scene === "cost/average", story: example.story, facts: ownerFacts,
-        status: example.status, settings: <Settings example={example} />,
+        status: example.status, docs: example.flow ?? NO_DOCS, settings: <Settings example={example} />,
         costs: (flow, position) => <CostTable costs={sceneCosts(flow, type, mode)} position={position} periodic={mode === "periodic"} />,
         posting: mode, retell: retellAs(mode, type), method: (flow) => ({ switcher, notes: ownerNotes(forVat(flow, type), mode) }), ...vat }} />;
   }
@@ -244,6 +245,7 @@ function retellAs(mode: Mode, type: VatType): (flow: Flow) => Flow {
   return found;
 }
 
+const NO_DOCS: FlowDoc[] = [];
 const sceneCosts = (flow: Flow, type: VatType, mode: Mode) => {
   const card = forVat(flow, type);
   return costsOf(card, forMode(card, mode), flow.steps.map(({ id }) => sceneTyped(flow, id)));
@@ -294,7 +296,7 @@ function Player({ system, source, example, facts, choice: told, mode, switcher, 
   const reveal = useMemo(() => readReveal(flow, position, phase, beat), [flow, position, phase, beat]);
   const costs = useMemo(() => costsOf(mode === "perpetual" ? flow : buildFlow(system, source, example, "perpetual"), flow, example.steps.map(typedOf), example.costs), [system, source, example, mode, flow]);
   const states = example.status?.rows[Math.min(position, example.status.rows.length - 1)] ?? [];
-  const docs = useMemo(() => example.steps.map(({ doc }) => (doc === "ตั้งค่า / ตรวจสอบ" ? "" : doc)), [example]);
+  const dates = useMemo(() => example.steps.map(({ date }) => date), [example]);
   const spots = useRef<ScreenSpots>({});
   const labels = useRef<LabelMap>(new Map());
   const view = useRef<ViewControl>(null);
@@ -331,10 +333,10 @@ function Player({ system, source, example, facts, choice: told, mode, switcher, 
         <p className="still" role="status">เครื่องนี้ตั้งค่าลดภาพเคลื่อนไหวไว้ จึงแสดงเป็นภาพนิ่ง
           <button type="button" onClick={() => changeMotion(true)}>เปิดภาพเคลื่อนไหว</button></p>
       )}
-      <div className="board" ref={board} data-wide={chart && wide} data-look={phase === "moving" ? "scene" : phase === "reveal" ? "results" : "both"}>
+      <div className="board" ref={board} data-chart={chart} data-wide={chart && wide} data-look={phase === "moving" ? "scene" : phase === "reveal" ? "results" : "both"}>
         <section className="stage" aria-label="ภาพขั้นตอนงาน">
           <div className="scene">
-            {chart ? <><DocChart flow={flow} position={position} docs={docs} status={example.status} onPick={(target) => go(target, false)} /><ChartLegend wide={wide} onWide={setWide} /></> : <SceneBoundary>
+            {chart ? <><DocChart docs={example.flow ?? NO_DOCS} position={position} dates={dates} facts={facts} status={example.status} onPick={(target) => go(target, false)} /><ChartLegend wide={wide} onWide={setWide} /></> : <SceneBoundary>
               <Scene flow={flow} position={position} clock={clock} motion={motion} theme={theme}
                 spots={spots} labels={labels} view={view} onReady={nothing} />
               <SceneLabels flow={flow} position={position} labels={labels} onPick={nothing} />

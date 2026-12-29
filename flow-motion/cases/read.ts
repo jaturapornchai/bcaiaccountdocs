@@ -1,6 +1,6 @@
 // อ่านกรณีใช้งานจากหน้าคู่มือ flow/cases-*.html โดยตรง ฉากกับคู่มือจึงใช้ตัวเลขและข้อความชุดเดียวกันเสมอ
 
-import type { DocStatus } from "../lib/chart.ts";
+import type { DocStatus, FlowDoc } from "../lib/chart.ts";
 import type { GivenCosts } from "../lib/costs.ts";
 import type { Bill, VatType } from "./vat.ts";
 
@@ -43,6 +43,8 @@ export interface Example {
   settings: Setting[];
   /** สถานะของเอกสารหลังจบแต่ละขั้น มีเฉพาะตัวอย่างที่มีการดึงหรือยกเลิกเอกสาร */
   status?: DocStatus;
+  /** เอกสารทุกใบและใบต้นทาง ใช้วาด Flow เอกสาร */
+  flow?: FlowDoc[];
   /** ต้นทุนของขั้นที่ช่องยอดและบัญชีไม่ได้บอก */
   costs?: GivenCosts;
   /** ชื่อบนปุ่มสลับ เช่น รวมใน มีเฉพาะกรณีที่ตัวอย่างคือค่าต่างๆ ของตัวเลือกเดียวกัน */
@@ -189,7 +191,7 @@ export function addVat(cases: UseCase[], variants: RawVariants): UseCase[] {
   return made;
 }
 
-/** เติมสถานะเอกสารและต้นทุนจาก builder ก่อนเติมประเภทภาษี สถานะไม่ขึ้นกับภาษี จึงเหมือนกันทุกแบบ */
-export const addStatus = (cases: UseCase[], all: Record<string, DocStatus>, costs: Record<string, GivenCosts>): UseCase[] => cases.map((source) => ({
-  ...source, examples: source.examples.map((example) => ({ ...example, ...(all[example.id] ? { status: all[example.id] } : {}), ...(costs[example.id] ? { costs: costs[example.id] } : {}) })),
+/** เติม Flow สถานะเอกสาร และต้นทุนจาก builder ก่อนเติมประเภทภาษี สถานะไม่ขึ้นกับภาษี จึงเหมือนกันทุกแบบ */
+export const addStatus = (cases: UseCase[], all: Record<string, DocStatus>, costs: Record<string, GivenCosts>, flows: Record<string, FlowDoc[]>): UseCase[] => cases.map((source) => ({
+  ...source, examples: source.examples.map((example) => ({ ...example, flow: flows[example.id], ...(all[example.id] ? { status: all[example.id] } : {}), ...(costs[example.id] ? { costs: costs[example.id] } : {}) })),
 }));

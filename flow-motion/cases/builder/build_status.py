@@ -126,3 +126,100 @@ def load_costs(steps_of):
         need(step not in made.setdefault(ex, {}), f"stock_costs.tsv: {ex} step {step} is listed twice")
         made[ex][step] = {"side": side, "count": count, "unit": unit, "why": why}
     return made
+
+
+NOT_A_DOC = re.compile(r"^$|^MS-")  # a register is not a document
+CHECK = re.compile(r"^(ตรวจสอบ|เทียบ)")  # the last step of the animated scenes
+BASE = re.compile(r"\s*\([^()]*\)$")  # "SI-018 (โหมดเตือน)" is still SI-018
+
+
+def load_links(steps_of, states):
+    """The document flow of every example: which document came from which.
+
+    Pulls and cancellations come from doc_status.tsv, the rest from doc_links.tsv. One box per document,
+    so later steps on the same number stay in its box. Returns example id -> list of documents; `from`
+    holds positions in that list."""
+    said = {}
+    for line in (HERE / "doc_links.tsv").read_text(encoding="utf-8").splitlines():
+        if line.strip() and not line.startswith("#"):
+            ex, _, text = line.partition("\t")
+            need(ex in steps_of and ex not in said, f"doc_links.tsv: unknown or repeated example {ex}")
+            said[ex] = [] if text == "-" else [part.strip() for part in text.split(";")]
+    made = {}
+    for ex, steps in steps_of.items():
+        parents, blocked, drops = {}, set(), []
+        for part in said.get(ex, []):
+            m = re.fullmatch(r"(\d+) (<|x|drop)(?: (.+))?", part)
+            need(m and 0 < int(m[1]) <= len(steps), f"doc_links.tsv: {ex}: {part!r}")
+            step, word, names = int(m[1]), m[2], [n.strip() for n in (m[3] or "").split(" + ") if n.strip()]
+            if word == "drop":
+                drops.append((step, names[0]))
+                continue
+            parents.setdefault(step, []).extend(int(n) if n.isdigit() else n for n in names)
+            if word == "x":
+                blocked.add(step)
+        docs, at_step, by_no = [], {}, {}
+
+        def add(no, name, step):
+            docs.append({"doc": no, "name": name, "steps": [step] if step else [], "from": []})
+            return len(docs) - 1
+
+        # the animated scenes have documents without numbers; other examples without a number have no document at all
+        scene = not any(no for no, _ in steps) and (ex in states or ex in said)
+        for step, (no, name) in enumerate(steps, 1):
+            if CHECK.match(name) if scene else NOT_A_DOC.match(no):
+                continue
+            base = BASE.sub("", no)
+            if step in blocked or not base or base not in by_no:
+                at_step[step] = add(no if step in blocked else base, name, step)
+                if step in blocked:
+                    docs[-1]["blocked"] = True
+                elif base:
+                    by_no[base] = at_step[step]
+            else:
+                at_step[step] = by_no[base]
+                docs[by_no[base]]["steps"].append(step)
+        links = states[ex]["links"] if ex in states else []
+        where, approved = {}, {}  # document as doc_status.tsv names it -> its box, the box of its approval
+
+        def box(no):
+            """The box of a document, or a new one for a document that was there before the story."""
+            if isinstance(no, int):
+                need(no in at_step, f"doc_links.tsv: {ex}: step {no} is not a document")
+                return at_step[no]
+            if no not in where:
+                where[no] = by_no[no] if no in by_no else add("", no, 0)
+            return where[no]
+
+        def join(step, target, undo=False):
+            own = at_step.get(step)
+            if own is None or own == target or any(f["at"] == target for f in docs[own]["from"]):
+                return
+            need(not docs[target]["steps"] or docs[target]["steps"][0] < step, f"{ex}: step {step} refers to a later document")
+            docs[own]["from"].append({"at": target, "step": step, **({"undo": True} if undo else {})})
+
+        for step in range(1, len(steps) + 1):
+            link = links[step] if step < len(links) else {"from": [], "on": [], "made": []}
+            for no in link["made"]:
+                if step in at_step:
+                    where[no] = at_step[step]
+                    if scene:
+                        docs[at_step[step]]["name"] = no  # "ขอซื้อ" issues ใบเสนอซื้อ
+            undo = "ยกเลิก" in steps[step - 1][1]
+            for no in link["from"]:
+                join(step, approved.get(no, box(no)))
+            for no in link["on"]:
+                join(step, box(no), undo)
+                state = next(d for d in states[ex]["rows"][step] if (d["doc"] or d["name"]) == no)
+                if state.get("approval", "").startswith(APPROVAL["ok"]) and not undo and step in at_step:
+                    approved[no] = at_step[step]
+            for parent in parents.get(step, []):
+                join(step, box(parent), undo)
+        for step, name in drops:
+            gone = [f for f in docs[at_step[step]]["from"] if f["at"] == where.get(name)]
+            need(gone, f"doc_links.tsv: {ex}: {name} is not in the document of step {step}")
+            gone[0]["until"] = step
+        lone = [d for d in docs if d["steps"] and d["steps"][0] > min(at_step) and not d["from"]]
+        need(ex in said or not lone, f"doc_links.tsv: {ex}: say where {[d['doc'] or d['name'] for d in lone]} come from, or -")
+        made[ex] = docs
+    return made

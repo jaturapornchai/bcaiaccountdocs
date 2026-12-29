@@ -1778,6 +1778,8 @@ def main(argv):
             (folder / "status.json").write_text(json.dumps(states, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
             costs = build_status.load_costs(DOCS)
             (folder / "costs.json").write_text(json.dumps(costs, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
+            flows = build_status.load_links(DOCS, states)
+            (folder / "flows.json").write_text(json.dumps(flows, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
             print(f"document status: {len(states)} examples")
             variants = vat_variants(examples, cards)
             for name in LINES.values():
