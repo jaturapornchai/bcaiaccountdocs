@@ -2173,5 +2173,485 @@
    "ถ้าต้องการกันการเบิกข้ามคลัง ให้เปิดใช้คลังตามสิทธิ์"
   ],
   "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:ST-13A"
+  ],
+  "title": "จำนวน 2 ตำแหน่ง: จอแสดง 0.88 กล่อง",
+  "story": "สินค้า 1 กล่องมี 8 แผ่น ซื้อมากล่องละ 400 บาท แล้วขายทีละแผ่น แผ่นละ 70 บาท ภาษีแยกนอก บริษัทตั้งทศนิยมจำนวนไว้ 2 ตำแหน่ง พอขายไป 1 แผ่น เหลือ 7 แผ่น จอแสดงเป็นหน่วยกล่องได้ 0.88 กล่อง ส่วนต้นทุนที่ตัดคือ 50 บาท",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อก (แผ่น)",
+    "opening": 0
+   },
+   {
+    "key": "show",
+    "label": "จอแสดงเป็น (กล่อง)",
+    "opening": 0
+   },
+   {
+    "key": "value",
+    "label": "มูลค่าสต็อก (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "1/3/70",
+    "doc_no": "",
+    "doc_name": "ตั้งจุดทศนิยม",
+    "detail": "จำนวน 2 ตำแหน่ง ราคา 4 ตำแหน่ง มูลค่าสินค้า 2 ตำแหน่ง ส่วนบัญชีแยกประเภทมี 2 ตำแหน่งเสมอ",
+    "moves": {}
+   },
+   {
+    "no": 2,
+    "date": "2/3/70",
+    "doc_no": "PU7003-051",
+    "doc_name": "ซื้อสินค้า (ซื้อเชื่อ)",
+    "detail": "รับของ 1 กล่อง เท่ากับ 8 แผ่น 400 บาท + ภาษี 28 บาท",
+    "moves": {
+     "stock": {
+      "in": 8,
+      "out": null,
+      "balance": 8
+     },
+     "show": {
+      "in": 1,
+      "out": null,
+      "balance": 1
+     },
+     "value": {
+      "in": 400,
+      "out": null,
+      "balance": 400
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "5/3/70",
+    "doc_no": "SI7003-511",
+    "doc_name": "ขายสินค้า (แผ่นที่ 1)",
+    "detail": "ขายสด 70 + ภาษี 4.90 บาท ตัดทุน 400 × 1 ÷ 8 = 50 บาท เหลือ 7 แผ่น จอแสดง 7 ÷ 8 = 0.88 กล่อง",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 1,
+      "balance": 7
+     },
+     "show": {
+      "in": null,
+      "out": 0.12,
+      "balance": 0.88
+     },
+     "value": {
+      "in": null,
+      "out": 50,
+      "balance": 350
+     }
+    }
+   },
+   {
+    "no": 4,
+    "date": "6/3/70",
+    "doc_no": "SI7003-512",
+    "doc_name": "ขายสินค้า (แผ่นที่ 2)",
+    "detail": "ขายสด 70 + ภาษี 4.90 บาท ตัดทุน 350 × 1 ÷ 7 = 50 บาท เหลือ 6 แผ่น จอแสดง 6 ÷ 8 = 0.75 กล่อง",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 1,
+      "balance": 6
+     },
+     "show": {
+      "in": null,
+      "out": 0.13,
+      "balance": 0.75
+     },
+     "value": {
+      "in": null,
+      "out": 50,
+      "balance": 300
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "",
+    "note": "เอกสารนี้ไม่ลงบัญชี",
+    "lines": []
+   },
+   {
+    "doc_no": "PU7003-051",
+    "note": "",
+    "lines": [
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": 400,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 400,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 28,
+      "periodic_cr": null,
+      "perpetual_dr": 28,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 428,
+      "perpetual_dr": null,
+      "perpetual_cr": 428
+     }
+    ]
+   },
+   {
+    "doc_no": "SI7003-511",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "เงินสด",
+      "periodic_dr": 74.9,
+      "periodic_cr": null,
+      "perpetual_dr": 74.9,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขาย",
+      "periodic_dr": null,
+      "periodic_cr": 70,
+      "perpetual_dr": null,
+      "perpetual_cr": 70
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 4.9,
+      "perpetual_dr": null,
+      "perpetual_cr": 4.9
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 50,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 50
+     }
+    ]
+   },
+   {
+    "doc_no": "SI7003-512",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "เงินสด",
+      "periodic_dr": 74.9,
+      "periodic_cr": null,
+      "perpetual_dr": 74.9,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขาย",
+      "periodic_dr": null,
+      "periodic_cr": 70,
+      "perpetual_dr": null,
+      "perpetual_cr": 70
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 4.9,
+      "perpetual_dr": null,
+      "perpetual_cr": 4.9
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 50,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 50
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "เหลือ 6 แผ่น หรือ 0.75 กล่อง มูลค่า 300 บาท เท่ากันไม่ว่าจะตั้งทศนิยมจำนวนแบบไหน",
+   "หลังขายแผ่นแรก จอแสดง 0.88 กล่อง ค่าเต็มคือ 0.875 กล่อง"
+  ],
+  "pitfalls": [
+   "อย่านำจำนวนที่เห็นบนจอไปคูณราคาเอง 0.88 กล่อง กล่องละ 400 บาท จะได้ 352 บาท แต่มูลค่าจริงคือ 350 บาท",
+   "จำนวน ราคา และมูลค่าสินค้า ตั้งแยกกันได้ 0 ถึง 6 ตำแหน่ง ส่วนบัญชีแยกประเภทมี 2 ตำแหน่งเสมอ",
+   "ปัดครึ่งขึ้นครั้งเดียวจากตัวเลขเต็ม เช่น 0.875 แสดง 2 ตำแหน่งเป็น 0.88"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:ST-13B"
+  ],
+  "title": "จำนวน 4 ตำแหน่ง: จอแสดง 0.875 กล่อง",
+  "story": "สินค้า 1 กล่องมี 8 แผ่น ซื้อมากล่องละ 400 บาท แล้วขายทีละแผ่น แผ่นละ 70 บาท ภาษีแยกนอก บริษัทตั้งทศนิยมจำนวนไว้ 4 ตำแหน่ง พอขายไป 1 แผ่น เหลือ 7 แผ่น จอแสดงเป็นหน่วยกล่องได้ 0.875 กล่อง ส่วนต้นทุนที่ตัดคือ 50 บาท",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อก (แผ่น)",
+    "opening": 0
+   },
+   {
+    "key": "show",
+    "label": "จอแสดงเป็น (กล่อง)",
+    "opening": 0
+   },
+   {
+    "key": "value",
+    "label": "มูลค่าสต็อก (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "1/3/70",
+    "doc_no": "",
+    "doc_name": "ตั้งจุดทศนิยม",
+    "detail": "จำนวน 4 ตำแหน่ง ราคา 4 ตำแหน่ง มูลค่าสินค้า 2 ตำแหน่ง ส่วนบัญชีแยกประเภทมี 2 ตำแหน่งเสมอ",
+    "moves": {}
+   },
+   {
+    "no": 2,
+    "date": "2/3/70",
+    "doc_no": "PU7003-051",
+    "doc_name": "ซื้อสินค้า (ซื้อเชื่อ)",
+    "detail": "รับของ 1 กล่อง เท่ากับ 8 แผ่น 400 บาท + ภาษี 28 บาท",
+    "moves": {
+     "stock": {
+      "in": 8,
+      "out": null,
+      "balance": 8
+     },
+     "show": {
+      "in": 1,
+      "out": null,
+      "balance": 1
+     },
+     "value": {
+      "in": 400,
+      "out": null,
+      "balance": 400
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "5/3/70",
+    "doc_no": "SI7003-511",
+    "doc_name": "ขายสินค้า (แผ่นที่ 1)",
+    "detail": "ขายสด 70 + ภาษี 4.90 บาท ตัดทุน 400 × 1 ÷ 8 = 50 บาท เหลือ 7 แผ่น จอแสดง 7 ÷ 8 = 0.875 กล่อง",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 1,
+      "balance": 7
+     },
+     "show": {
+      "in": null,
+      "out": 0.125,
+      "balance": 0.875
+     },
+     "value": {
+      "in": null,
+      "out": 50,
+      "balance": 350
+     }
+    }
+   },
+   {
+    "no": 4,
+    "date": "6/3/70",
+    "doc_no": "SI7003-512",
+    "doc_name": "ขายสินค้า (แผ่นที่ 2)",
+    "detail": "ขายสด 70 + ภาษี 4.90 บาท ตัดทุน 350 × 1 ÷ 7 = 50 บาท เหลือ 6 แผ่น จอแสดง 6 ÷ 8 = 0.75 กล่อง",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 1,
+      "balance": 6
+     },
+     "show": {
+      "in": null,
+      "out": 0.125,
+      "balance": 0.75
+     },
+     "value": {
+      "in": null,
+      "out": 50,
+      "balance": 300
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "",
+    "note": "เอกสารนี้ไม่ลงบัญชี",
+    "lines": []
+   },
+   {
+    "doc_no": "PU7003-051",
+    "note": "",
+    "lines": [
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": 400,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 400,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 28,
+      "periodic_cr": null,
+      "perpetual_dr": 28,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 428,
+      "perpetual_dr": null,
+      "perpetual_cr": 428
+     }
+    ]
+   },
+   {
+    "doc_no": "SI7003-511",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "เงินสด",
+      "periodic_dr": 74.9,
+      "periodic_cr": null,
+      "perpetual_dr": 74.9,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขาย",
+      "periodic_dr": null,
+      "periodic_cr": 70,
+      "perpetual_dr": null,
+      "perpetual_cr": 70
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 4.9,
+      "perpetual_dr": null,
+      "perpetual_cr": 4.9
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 50,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 50
+     }
+    ]
+   },
+   {
+    "doc_no": "SI7003-512",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "เงินสด",
+      "periodic_dr": 74.9,
+      "periodic_cr": null,
+      "perpetual_dr": 74.9,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขาย",
+      "periodic_dr": null,
+      "periodic_cr": 70,
+      "perpetual_dr": null,
+      "perpetual_cr": 70
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 4.9,
+      "perpetual_dr": null,
+      "perpetual_cr": 4.9
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 50,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 50
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "เหลือ 6 แผ่น หรือ 0.75 กล่อง มูลค่า 300 บาท เท่ากันไม่ว่าจะตั้งทศนิยมจำนวนแบบไหน",
+   "หลังขายแผ่นแรก จอแสดง 0.875 กล่อง ตรงกับค่าเต็ม"
+  ],
+  "pitfalls": [
+   "อย่านำจำนวนที่เห็นบนจอไปคูณราคาเอง 0.88 กล่อง กล่องละ 400 บาท จะได้ 352 บาท แต่มูลค่าจริงคือ 350 บาท",
+   "จำนวน ราคา และมูลค่าสินค้า ตั้งแยกกันได้ 0 ถึง 6 ตำแหน่ง ส่วนบัญชีแยกประเภทมี 2 ตำแหน่งเสมอ",
+   "ปัดครึ่งขึ้นครั้งเดียวจากตัวเลขเต็ม เช่น 0.875 แสดง 2 ตำแหน่งเป็น 0.88"
+  ],
+  "unknown": []
  }
 ]

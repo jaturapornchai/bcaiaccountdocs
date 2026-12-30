@@ -202,6 +202,7 @@
 .chart-legend span::before { content: ""; display: inline-block; width: 22px; margin-right: 5px; vertical-align: 4px; border-top: 2px solid var(--primary); }
 .chart-legend [data-kind="undo"]::before { border-top: 2px dashed #b4432f; }
 .chart-legend em { color: var(--muted); font-style: normal; }
+.chart-legend span { white-space: nowrap; }
 .chart-zoom { display: flex; gap: 5px; margin-left: auto; }
 .chart-legend button { min-width: 32px; padding: 2px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
 .chart-zoom button[aria-pressed="true"]:not(.chart-wide) { color: var(--card); background: var(--primary); }
@@ -228,6 +229,11 @@
 @media (max-width: 1100px) { .chart-legend :is(em, .chart-wide) { display: none; } }
 @media (max-width: 640px) {
   .case-view .board[data-chart="true"] .scene { height: 62vh; }
+}
+/* ผังแคบ ไม่ว่าจากจอหรือจากการลากแบ่งฝั่ง: ปุ่มซูมลงมาอยู่แถวที่สอง ไม่ให้ถูกตัด */
+.case-view .board[data-chart="true"] .scene { container-type: inline-size; }
+@container (max-width: 680px) { .chart-legend em { display: none; } }
+@container (max-width: 520px) {
   .doc-chart { bottom: 66px; }
   .chart-legend { align-content: center; height: 66px; }
   .chart-zoom { width: 100%; margin: 0; }

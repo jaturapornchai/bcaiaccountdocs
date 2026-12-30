@@ -12,6 +12,7 @@ const MEANING: [pattern: RegExp, hint: string, from: StationId][] = [
   [/^ฐานภาษี(ซื้อ|ขาย)/, "ยอดก่อนภาษีที่เข้ารายงานภาษี", "accounting"],
   [/^ยอดขายก่อนภาษี/, "รายได้ที่ใช้คิดกำไร", "accounting"],
   [/^ทุนของที่ขาย/, "ทุนที่ตัดออกจากสต็อกการ์ด", "warehouse"],
+  [/^จอแสดงเป็น/, "ปัดเพื่อแสดงเท่านั้น", "warehouse"],
   [/^ต้นทุนเฉลี่ยต่อชิ้น/, "มูลค่าสต็อกหารด้วยจำนวนที่เหลือ", "warehouse"],
   [/^มูลค่า(สต็อก|สินค้า|ล็อต|ค้าง|แบบ|คลัง|หน้าร้าน|ชิ้นส่วน|ใน| [กขค])/, "มูลค่าของที่มีในบัญชี", "warehouse"],
   [/^(สต็อก|สินค้า [กขค]|คลังใหญ่|หน้าร้าน|ล็อต|ของจริง|ของฝากขาย|พัดลม|รวมทั้งกิจการ)/, "จำนวนของที่มี", "warehouse"],
@@ -41,7 +42,9 @@ export interface TilePlan { label: string; unit: string; money: boolean; hint: s
 export function describeTile({ label, unit }: CaseTile, whole: boolean): TilePlan {
   const [, hint, from] = MEANING.find(([pattern]) => pattern.test(label)) ?? [null, "ดูว่าเปลี่ยนที่ขั้นไหน", "accounting" as const];
   // บางช่องของคู่มือไม่ได้ใส่หน่วยบาทไว้ แต่ชื่อบอกว่าเป็นยอดเงิน
-  const money = unit === "บาท" || !whole || /^(เงิน|ภาษี|ค่าใช้จ่าย|เจ้าหนี้|ลูกหนี้)/.test(label);
+  // จำนวนที่เป็นเศษของหน่วย เช่น 0.88 กล่อง ไม่ใช่เงิน
+  const counted = /\((?!บาท)[^()]+\)$/.test(label);
+  const money = unit === "บาท" || (!whole && !counted) || /^(เงิน|ภาษี|ค่าใช้จ่าย|เจ้าหนี้|ลูกหนี้)/.test(label);
   const count = money ? null : /^(.*?) ?\(([^()]+)\)$/.exec(label);
   return {
     label: count ? count[1] : label, unit: money ? "บาท" : count?.[2] ?? "", money, hint, from,

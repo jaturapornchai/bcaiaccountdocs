@@ -129,16 +129,11 @@ def tag(flows):
     return flows
 
 
-def wiki(examples):
-    """What the animation shows beside a document: its options, what each value does and an example of it."""
-    shown = {}
-    # a case that compares the two settings explains them best
-    for ex, sets in sorted(USES.items(), key=lambda item: "เทียบ" not in examples[item[0]][0]):
-        for op, value in sets.items():
-            for v in value.split("|") if value != "*" else []:
-                shown.setdefault(op, {}).setdefault(v, ex)
-    return {"steps": STEPS, "options": {op: {"name": o["name"], "normal": o["default"], "care": o["care"], "values": [{"name": v["name"], "does": v["does"], **({"see": shown[op][v["name"]]} if v["name"] in shown.get(op, {}) else {})} for v in o["values"]]}
-                        for op, o in OPTIONS.items()},
+def wiki():
+    """What the animation shows beside a document: its options and what each value does. The examples stay on the option page."""
+    return {"steps": STEPS, "options": {op: {"name": o["name"], "normal": o["default"], "care": o["care"],
+                                             "values": [{"name": v["name"], "does": v["does"]} for v in o["values"]]}
+                                        for op, o in OPTIONS.items()},
             "papers": {d: {"name": p["name"], "count": len(p["ops"])} for d, p in PAPERS.items()}}
 
 

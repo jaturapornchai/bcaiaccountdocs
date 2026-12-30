@@ -37,8 +37,10 @@ function readColumns(example: Example, mode: Mode): Column[] {
     if (values.some((value) => value === null)) return [];
     const texts = values as string[];
     const plan = describeTile(tile, texts.every((text) => /^-?\d+$/.test(text)));
-    if (plan.money && texts.some((text) => /\.\d{3,}$/.test(text))) {
-      return [{ key: `t${index}`, page: tile.label, plan: { ...plan, places: FINE }, values: texts.map((text) => fine(text, FINE)) }];
+    const deep = texts.some((text) => /\.\d{3,}$/.test(text));
+    if (deep || (!plan.money && texts.some((text) => text.includes(".")))) {
+      const places = deep ? FINE : 2;
+      return [{ key: `t${index}`, page: tile.label, plan: { ...plan, places }, values: texts.map((text) => fine(text, places)) }];
     }
     return [{ key: `t${index}`, page: tile.label, plan, values: texts.map((text) => (plan.money ? toBaht(text) : BigInt(text))) }];
   });

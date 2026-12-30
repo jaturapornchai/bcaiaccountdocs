@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import wiki from "../cases/variants/wiki.json";
 
-interface Value { name: string; does: string; see?: string }
+interface Value { name: string; does: string }
 interface Option { name: string; normal: string; care: string[]; values: Value[] }
 const { options: OPTIONS, papers: PAPERS, steps: STEPS } = wiki as unknown as {
   options: Record<string, Option>;
@@ -27,7 +27,7 @@ const sayValue = (value: string) => value.split("|").join(" / ");
 
 interface PopupProps { items: Used[]; example: string; kind?: string; onClose: () => void }
 
-/** รายละเอียดของ option: ตอนนี้ตั้งแบบไหน ถ้าตั้งแบบอื่นเกิดอะไร แล้วไปหน้า option ต่อได้ */
+/** รายละเอียดของ option: ตอนนี้ตั้งแบบไหน ถ้าตั้งแบบอื่นเกิดอะไร ตัวอย่างของทุกค่าอยู่ในหน้า option ที่เดียว */
 function OptionPopup({ items, example, kind, onClose }: PopupProps) {
   const box = useRef<HTMLDialogElement>(null);
   useEffect(() => { box.current?.showModal(); }, []);
@@ -46,12 +46,11 @@ function OptionPopup({ items, example, kind, onClose }: PopupProps) {
                   <li key={item.name} data-on={on.includes(item.name)}>
                     <b>{item.name}{item.name === normal && <small>ค่าปกติ</small>}{on.includes(item.name) && <em>ใช้แบบนี้อยู่</em>}</b>
                     <p>{item.does}</p>
-                    {item.see && item.see !== example && !on.includes(item.name) && <a href={`#${item.see}`} onClick={() => box.current?.close()}>▶ ดูตัวอย่าง {item.see}</a>}
                   </li>
                 ))}
               </ul>
               {care.length > 0 && <p className="care">ระวัง: {care.join(" ")}</p>}
-              <a className="go" href={`../flow/options.html?ex=${example}#${op}`}>ไปหน้า option นี้</a>
+              <a className="go" href={`../flow/options.html?ex=${example}#${op}`}>ดูตัวอย่างในหน้า option นี้</a>
             </section>
           );
         })}

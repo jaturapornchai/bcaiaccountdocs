@@ -462,11 +462,10 @@ test("Flow เอกสาร: ทุกใบมีกล่องเดีย�
 test("option: แต่ละขั้นบอกเฉพาะที่ใช้จริง และทุก option กับทุกเมนูมีหน้าให้กดไป", () => {
   const page = readFileSync(join(import.meta.dirname, "..", "..", "flow", "options.html"), "utf8");
   const { options, papers, steps } = JSON.parse(readFileSync(join(import.meta.dirname, "variants", "wiki.json"), "utf8")) as {
-    options: Record<string, { name: string; values: { name: string; see?: string }[] }>; papers: Record<string, unknown>; steps: Record<string, Record<string, Record<string, string>>>;
+    options: Record<string, { name: string; values: { name: string }[] }>; papers: Record<string, unknown>; steps: Record<string, Record<string, Record<string, string>>>;
   };
   const examples = new Map(Object.values(SYSTEMS).flatMap(({ page: name }) => load(name)).flatMap((source) => source.examples).map((example) => [example.id, example]));
   for (const id of [...Object.keys(papers), ...Object.keys(options)]) assert.ok(page.includes(`id="${id}"`), id);
-  for (const [op, { values }] of Object.entries(options)) for (const { see } of values) assert.ok(!see || examples.has(see), `${op} ${see}`);
   for (const [id, at] of Object.entries(steps)) {
     const example = examples.get(id)!;
     assert.ok(example, id);
