@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { bestLayout, CARD, cornerOf, fitOf, routeOf, sizeOf } from "../lib/chart.ts";
 import type { DocStatus, FlowDoc } from "../lib/chart.ts";
 import { StatusPill } from "./DocStates.tsx";
+import { paperOf } from "./StepOptions.tsx";
 
 interface Props { docs: FlowDoc[]; position: number; dates?: string[]; facts: string[]; status?: DocStatus; onPick: (position: number) => void; wide: boolean; onWide: (wide: boolean) => void }
 
@@ -69,14 +70,17 @@ export function DocChart({ docs, position, dates, facts, status, onPick, wide, o
               const sources = from.filter(({ step, until }) => step <= position && !(until && position >= until)).map((link) => nameOf(docs[link.at]));
               const lines = [["เลขที่", doc], ["วันที่", latest ? dates?.[latest - 1] : ""], ["รายการ", latest ? facts[latest - 1] : "มีอยู่ก่อนเริ่มเรื่อง"], ["ต้นทาง", sources.join(", ")]].filter(([, text]) => text);
               const { x, y } = cornerOf(cells[index]);
+              const paper = paperOf(item);
               return (
-                <button key={index} type="button" className="chart-card" data-state={index === now ? "now" : "done"} data-status={state?.status} data-blocked={blocked}
-                  onClick={() => onPick(latest)} aria-current={index === now ? "step" : undefined}
-                  style={{ left: x, top: y, width: CARD.width, height: CARD.height }}>
+                <div key={index} className="chart-spot" style={{ left: x, top: y, width: CARD.width, height: CARD.height }}>
+                <button type="button" data-linked={paper !== null} className="chart-card" data-state={index === now ? "now" : "done"} data-status={state?.status} data-blocked={blocked}
+                  onClick={() => onPick(latest)} aria-current={index === now ? "step" : undefined}>
                   <b title={name}>{steps.length > 0 && <i>{steps[0]}</i>}<span>{name}</span></b>
                   <dl>{lines.map(([label, text]) => <div key={label} data-long={label === "รายการ"}><dt>{label}</dt><dd title={text}>{text}</dd></div>)}</dl>
                   {blocked ? <em className="doc-status" data-status="ยกเลิก">บันทึกไม่ได้</em> : state && <StatusPill item={state} />}
                 </button>
+                {paper && <a className="chart-gear" href={paper.href} title={`ตัวเลือกที่มีผลกับ${paper.name}`} aria-label={`ตัวเลือกที่มีผลกับ${paper.name} ${paper.ops.length} ตัว`}>⚙ {paper.ops.length}</a>}
+                </div>
               );
             })}
           </div>

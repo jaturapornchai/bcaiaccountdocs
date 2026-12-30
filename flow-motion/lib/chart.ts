@@ -6,8 +6,8 @@ export interface DocStatus { rows: DocState[][]; links: { from: string[]; on: st
 
 /** at = ลำดับของใบต้นทาง step = ขั้นที่อ้าง until = ขั้นที่เอาใบนั้นออก */
 export interface FlowLink { at: number; step: number; undo?: boolean; until?: number }
-/** steps ว่าง = มีอยู่ก่อนเริ่มเรื่อง blocked = ระบบไม่ให้บันทึก */
-export interface FlowDoc { doc: string; name: string; steps: number[]; from: FlowLink[]; blocked?: boolean }
+/** steps ว่าง = มีอยู่ก่อนเริ่มเรื่อง blocked = ระบบไม่ให้บันทึก kind = ชนิดเอกสารในหน้าตัวเลือก */
+export interface FlowDoc { doc: string; name: string; steps: number[]; from: FlowLink[]; blocked?: boolean; kind?: string }
 
 export const CARD = { width: 224, height: 146 };
 export const GAP = { x: 46, y: 26 };

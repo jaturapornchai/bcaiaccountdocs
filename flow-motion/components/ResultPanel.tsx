@@ -227,6 +227,8 @@ interface CaseDocuments {
   choice?: Choice;
   /** ตัวเลือกของระบบที่ต้องตั้ง แสดงตอนเริ่มและตอนตรวจผล */
   settings?: ReactNode;
+  /** ตัวเลือกที่มีผลกับเอกสารของขั้นนี้ */
+  links?: ReactNode;
   /** สถานะเอกสารหลังจบขั้นนี้ */
   states?: ReactNode;
   /** ต้นทุนเข้าออกของเอกสารที่กระทบสต็อก */
@@ -258,6 +260,7 @@ export function ResultPanel({ flow, reveal, onPick, documents }: Omit<TileProps,
         <h2>{tilesHeading(flow, step, reveal)}</h2>
         <Balances flow={flow} reveal={reveal} onPick={onPick} />
       </section>
+      {documents?.links}
       <section className="past">
         <h2>เอกสารและยอดทุกขั้น</h2>
         <div className="history-box"><History flow={flow} reveal={reveal} facts={documents?.facts} /></div>

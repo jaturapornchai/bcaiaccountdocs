@@ -479,3 +479,23 @@ test("Flow เอกสาร: ทุกใบมีกล่องเดีย�
   }
   assert.ok(boxes > 700, `${boxes}`);
 });
+
+test("เอกสารกับตัวเลือกลิงก์หากันครบ: ทุกใบไปหน้าตัวเลือกได้ และทุกตัวเลือกบอกเอกสารที่มีผล", () => {
+  const page = readFileSync(join(import.meta.dirname, "..", "..", "flow", "options.html"), "utf8");
+  const { options, papers } = JSON.parse(readFileSync(join(import.meta.dirname, "variants", "wiki.json"), "utf8")) as { options: Record<string, { values: { see?: string }[] }>; papers: Record<string, { ops: string[] }> };
+  const ids = new Set(Object.values(SYSTEMS).flatMap(({ page: name }) => load(name)).flatMap(({ examples }) => examples.map(({ id }) => id)));
+  for (const [paper, { ops }] of Object.entries(papers)) {
+    assert.ok(page.includes(`id="${paper}"`), paper);
+    for (const op of ops) assert.ok(options[op], `${paper} ${op}`);
+  }
+  for (const [op, { values }] of Object.entries(options)) {
+    assert.ok(page.includes(`id="${op}"`), op);
+    for (const { see } of values) assert.ok(!see || ids.has(see), `${op} ${see}`);
+  }
+  let linked = 0;
+  for (const { page: name } of Object.values(SYSTEMS)) for (const { examples } of load(name)) for (const { id, flow } of examples) for (const { kind, name: title } of flow!) {
+    if (/^(ใบเสนอซื้อ|ใบสั่งซื้อ|อนุมัติ|ซื้อสินค้า|ขายสินค้า|ใบสั่งขาย|ใบเสนอราคา|จ่ายชำระหนี้|รับชำระหนี้|เบิกสินค้า|โอนสินค้า)/.test(title)) assert.ok(kind, `${id} ${title}`);
+    if (kind) linked += 1;
+  }
+  assert.ok(linked > 400, `${linked}`);
+});

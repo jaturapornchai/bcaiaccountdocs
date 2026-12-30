@@ -73,6 +73,15 @@
 }
 @media print { .op-bar, .op-index { display: none; } .op-layout { display: block; } }
 
+/* ดูตามเอกสาร */
+.op-page .op-paper { scroll-margin-top: 118px; }
+.op-page .op-paper dd ul { list-style: none; padding: 0; }
+.op-page .op-paper dd li { margin: 0 0 9px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.op-page .op-paper dd li:last-child { border-bottom: 0; }
+.op-page .op-paper dd li > a { display: inline; }
+.op-paper small { color: var(--text-muted); }
+.op-page .op-index .op-in-paper { line-height: 1.6; }
+
 /* เรื่องที่ค้างไว้คุยต่อ (flow/todo.html) */
 .todo-menu { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
 .todo-menu a { padding: 5px 14px; font-weight: 700; text-decoration: none; background: var(--card); border: 1px solid var(--border); border-radius: 999px; }

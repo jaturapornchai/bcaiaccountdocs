@@ -1277,6 +1277,7 @@ def home_block(counts, names):
             f'      <tbody>{rows}\n      </tbody>\n    </table></div>\n  </section>\n'
             '  <section id="options" aria-labelledby="options-title">\n    <h2 id="options-title">ตัวเลือกของระบบ (Option)</h2>\n'
             f'    <a class="guide-link" href="flow/options.html">ดูว่าแต่ละตัวเลือกทำอะไร และตัวไหนขัดกัน <span>{len(build_options.OPTIONS)} ตัว · {len(build_options.DATA["tabs"])} หมวด</span></a>\n'
+            f'    <a class="guide-link" href="flow/options.html#papers">ดูตามเอกสาร เช่น ใบสั่งซื้อ บิลขาย <span>{len(build_options.PAPERS)} เอกสาร</span></a>\n'
             '    <a class="guide-link" href="flow/options.html#topic-1">เฉพาะเรื่องต้นทุน</a>\n'
             '    <a class="guide-link" href="flow/options.html#topic-2">เฉพาะเรื่องอนุมัติ</a>\n  </section>\n'
             '  <section id="todo" aria-labelledby="todo-title">\n    <h2 id="todo-title">เรื่องที่ค้างไว้คุยต่อ</h2>\n'
@@ -1756,7 +1757,7 @@ def main(argv):
         for prefix, name in LINES.items():
             built[f"cases-{name}.html"] = system_page(prefix, names, lines[prefix], examples, blocks[prefix])
         built["usecases.html"] = menu_page(names, cards)
-        built["options.html"] = build_options.page(option_head(), SHOWN)
+        built["options.html"] = build_options.page(option_head(), SHOWN, build_options.tag(build_status.load_links(DOCS, build_status.load(DOCS))))
         built["todo.html"] = build_todo.page(with_options(head_of("เรื่องที่ค้างไว้คุยต่อ", "เรื่องที่รอตัดสินใจ ยังทำไม่ครบ และรออ่านตรวจ")), SHOWN, cards, {p: (names[p], n) for p, n in LINES.items()}, TEXT)
         folder = out or REPO / "flow"
         for file, text in built.items():
@@ -1778,7 +1779,8 @@ def main(argv):
             (folder / "status.json").write_text(json.dumps(states, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
             costs = build_status.load_costs(DOCS)
             (folder / "costs.json").write_text(json.dumps(costs, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
-            flows = build_status.load_links(DOCS, states)
+            flows = build_options.tag(build_status.load_links(DOCS, states))
+            (folder / "wiki.json").write_text(json.dumps(build_options.wiki(SHOWN), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
             (folder / "flows.json").write_text(json.dumps(flows, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
             print(f"document status: {len(states)} examples")
             variants = vat_variants(examples, cards)

@@ -139,7 +139,7 @@ const TURN = Math.PI / 5;
 const NO_FILES = "ยังไม่มีไฟล์เสียง สร้างได้ด้วยคำสั่ง npm run sounds";
 
 /** เปิดเป็นหน้าของกรณีใช้งานหนึ่งกรณี: ฉากกำหนดไว้แล้ว ใช้หัวข้อ เรื่องย่อ และตัวเลือกของกรณีนั้น */
-interface CaseView extends FixedScene { brand: ReactNode; picker: ReactNode; story: string; after: ReactNode; facts: (flow: Flow) => string[]; retell: (flow: Flow) => Flow; method: (flow: Flow) => Method | undefined; choice?: (flow: Flow) => Choice; status?: DocStatus; docs: FlowDoc[]; settings: ReactNode; costs: (flow: Flow, position: number) => ReactNode }
+interface CaseView extends FixedScene { brand: ReactNode; picker: ReactNode; story: string; after: ReactNode; facts: (flow: Flow) => string[]; retell: (flow: Flow) => Flow; method: (flow: Flow) => Method | undefined; choice?: (flow: Flow) => Choice; status?: DocStatus; docs: FlowDoc[]; links: (position: number) => ReactNode; settings: ReactNode; costs: (flow: Flow, position: number) => ReactNode }
 
 export function FlowPlayer({ sounds, voices, view: caseView }: { sounds: SoundName[]; voices: string[]; view?: CaseView }) {
   const [voiceOn, setVoiceOn] = useSavedSwitch("bc-flow-voice");
@@ -254,7 +254,7 @@ export function FlowPlayer({ sounds, voices, view: caseView }: { sounds: SoundNa
         </section>
         {!chart && <CalcSheet step={flow.steps[position - 1]} reveal={reveal} hidden={phase === "moving"} />}
         <ResultPanel flow={flow} reveal={reveal} onPick={(tile) => say([tileLine(tile)])}
-          documents={caseView && { position, facts: caseView.facts(flow), story: caseView.story, method: caseView.method(chosen), choice, settings: caseView.settings, costs: caseView.costs(chosen, position),
+          documents={caseView && { position, facts: caseView.facts(flow), story: caseView.story, method: caseView.method(chosen), choice, settings: caseView.settings, links: caseView.links(position), costs: caseView.costs(chosen, position),
             states: <DocStates items={caseView.status?.rows[Math.min(position, caseView.status.rows.length - 1)] ?? []} /> }} />
         <ValueFlight flow={flow} reveal={reveal} spots={spots} />
       </div>

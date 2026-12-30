@@ -14,6 +14,7 @@ import { CostTable } from "../components/CostTable.tsx";
 import { useChart, ViewSwitch } from "../components/ViewSwitch.tsx";
 import { costsOf } from "../lib/costs.ts";
 import { DocStates } from "../components/DocStates.tsx";
+import { StepOptions } from "../components/StepOptions.tsx";
 import type { CaseStep, Example, Mode, Setting, UseCase, VatOption } from "./read.ts";
 import { loadCases, SYSTEMS } from "./systems.ts";
 import type { SystemId } from "./systems.ts";
@@ -221,6 +222,7 @@ export function CasePlayer({ system, id, example: number, sounds, voices }: Play
     return <FlowPlayer key={example.id} sounds={sounds} voices={voices}
       view={{ ...parts, scene: example.scene, choose: example.scene === "cost/average", story: example.story, facts: ownerFacts,
         status: example.status, docs: example.flow ?? NO_DOCS, settings: <Settings example={example} />,
+        links: (position) => <StepOptions example={example.id} docs={example.flow ?? NO_DOCS} position={position} settings={example.settings} now={{ "op-301": METHOD_VALUE[mode], ...(names.length ? { "op-201": type } : {}) }} />,
         costs: (flow, position) => <CostTable costs={sceneCosts(flow, type, mode)} position={position} periodic={mode === "periodic"} />,
         posting: mode, retell: retellAs(mode, type), method: (flow) => ({ switcher, notes: ownerNotes(forVat(flow, type), mode) }), ...vat }} />;
   }
@@ -228,7 +230,7 @@ export function CasePlayer({ system, id, example: number, sounds, voices }: Play
   if (vat) {
     const option = vat.options.find(({ name }) => name === (chosen ?? vat.original))!;
     const names = vat.options.map(({ name }) => name);
-    return <Player system={system} source={source} example={option.example} facts={[...option.results, CHECK_FACT]} mode={mode} switcher={switcher} {...parts}
+    return <Player system={system} source={source} example={option.example} facts={[...option.results, CHECK_FACT]} mode={mode} switcher={switcher} vatType={option.name} {...parts}
       choice={vatChoice(vat, option, <VatSwitch names={names} value={option.name} onChange={pickVat} />)} />;
   }
   const facts = caseFacts(example);
@@ -246,6 +248,8 @@ function retellAs(mode: Mode, type: VatType): (flow: Flow) => Flow {
 }
 
 const NO_DOCS: FlowDoc[] = [];
+/** ชื่อค่าของตัวเลือกวิธีลงบัญชีสินค้าในหน้าตัวเลือก */
+const METHOD_VALUE: Record<Mode, string> = { periodic: "สิ้นงวด (Periodic)", perpetual: "ต่อเนื่อง (Perpetual)" };
 const sceneCosts = (flow: Flow, type: VatType, mode: Mode) => {
   const card = forVat(flow, type);
   return costsOf(card, forMode(card, mode), flow.steps.map(({ id }) => sceneTyped(flow, id)));
@@ -281,7 +285,7 @@ function Onward({ cases, source, example }: { cases: UseCase[]; source: UseCase;
   return <button type="button" className="primary" onClick={() => { location.hash = next.id; }}>{nextExample ? (nextExample.option ? `ดูแบบ${nextExample.option} ›` : "ตัวอย่างถัดไป ›") : "กรณีถัดไป ›"}</button>;
 }
 
-function Player({ system, source, example, facts, choice: told, mode, switcher, brand, picker, after }: CaseProps & { facts: string[]; choice?: Choice; mode: Mode; switcher: ReactNode; brand: ReactNode; picker: ReactNode; after: ReactNode }) {
+function Player({ system, source, example, facts, choice: told, mode, switcher, vatType, brand, picker, after }: CaseProps & { facts: string[]; vatType?: VatType; choice?: Choice; mode: Mode; switcher: ReactNode; brand: ReactNode; picker: ReactNode; after: ReactNode }) {
   const flow = useMemo(() => buildFlow(system, source, example, mode), [system, source, example, mode]);
   const method = useMemo(() => (switcher ? { switcher, notes: methodNotes(flow, buildFlow(system, source, example, otherMode(mode)), mode) } : undefined), [system, source, example, mode, flow, switcher]);
   const names = useMemo(() => example.steps.map(({ name }) => name), [example]);
@@ -357,7 +361,8 @@ function Player({ system, source, example, facts, choice: told, mode, switcher, 
             after={after} />
         </section>
         {!chart && <CalcSheet step={flow.steps[position - 1]} reveal={reveal} hidden={phase === "moving"} />}
-        <ResultPanel flow={flow} reveal={reveal} onPick={nothing} documents={{ position, facts, names, story: example.story, method, choice, settings: <Settings example={example} />, states: <DocStates items={states} />, costs: <CostTable costs={costs} position={position} periodic={mode === "periodic"} /> }} />
+        <ResultPanel flow={flow} reveal={reveal} onPick={nothing} documents={{ position, facts, names, story: example.story, method, choice, settings: <Settings example={example} />,
+          links: <StepOptions example={example.id} docs={example.flow ?? NO_DOCS} position={position} settings={example.settings} now={{ "op-301": METHOD_VALUE[mode], ...(vatType ? { "op-201": vatType } : {}) }} />, states: <DocStates items={states} />, costs: <CostTable costs={costs} position={position} periodic={mode === "periodic"} /> }} />
         <ValueFlight flow={flow} reveal={reveal} spots={spots} />
       </div>
     </main>
