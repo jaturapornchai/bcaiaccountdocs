@@ -233,7 +233,17 @@
   .chart-zoom { width: 100%; margin: 0; }
 }
 
-/* ปุ่มสลับตัวอย่างที่บอกชื่อ และปุ่มฝั่งผลลัพธ์ ที่แคบให้ขึ้นบรรทัดใหม่ */
-.example-switch { margin-top: 6px; }
-:is(.example-switch, .results) .choice[data-look="segment"] .choice-options { flex-wrap: wrap; border-radius: 18px; }
-.example-switch button { text-align: left; }
+/* ปุ่มสลับตัวอย่างที่บอกชื่อ อยู่แถวของตัวเองเต็มความกว้าง จึงเรียงบรรทัดเดียวได้ทุกจอตั้งแต่ iPad ขึ้นไป มือถือเรียงลงมาแถวละตัวอย่าง */
+.example-switch { flex: 1 0 100%; min-width: 0; }
+/* ถ้าชื่อยาวกว่าจอจริงๆ ให้ข้อความพับอยู่ในปุ่มของตัวเอง ปุ่มไม่ตกแถวและหน้าไม่ล้นออกข้าง */
+.example-switch button { white-space: normal; }
+@media (max-width: 820px) { .example-switch .choice[data-look="segment"] button { padding-inline: 9px; font-size: .8rem; } }
+.results .choice[data-look="segment"] .choice-options { flex-wrap: wrap; border-radius: 18px; }
+@media (max-width: 700px) {
+  .example-switch .choice { flex-wrap: wrap; }
+  .example-switch .choice[data-look="segment"] .choice-options { display: grid; width: 100%; border-radius: 18px; }
+  .example-switch .choice[data-look="segment"] button { padding: 5px 13px; font-size: .88rem; text-align: left; }
+  /* ประเภทภาษี 4 แบบบนมือถือ จัดเป็น 2 คู่เท่ากัน แทนที่จะเหลือปุ่มเดียวแถวล่าง */
+  .results .choice[data-look="segment"]:has(button:nth-child(4)) { flex-wrap: wrap; }
+  .results .choice[data-look="segment"] .choice-options:has(button:nth-child(4)) { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+}

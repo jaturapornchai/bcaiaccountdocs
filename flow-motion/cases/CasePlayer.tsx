@@ -24,7 +24,7 @@ import { readReveal } from "../lib/reveal.ts";
 import type { Phase } from "../lib/reveal.ts";
 import type { SoundName } from "../lib/sound.ts";
 import { CalcSheet } from "../components/CalcSheet.tsx";
-import { CasePicker, ChoiceSwitch, Segment, VatSwitch, ExampleSwitch, namedExamples } from "./CasePicker.tsx";
+import { CasePicker, ChoiceSwitch, Segment, VatSwitch, namedExamples } from "./CasePicker.tsx";
 import { forMode, METHODS, methodNotes, otherMode, posts } from "./posting.ts";
 import { FlowPlayer, Timeline } from "../components/FlowPlayer.tsx";
 import { ResultPanel } from "../components/ResultPanel.tsx";
@@ -272,8 +272,7 @@ function Brand({ system, source, example }: CaseProps) {
     <div className="brand">
       <p><a className="back" href={back}>‹ รายการกรณี{SYSTEMS[system].name}</a></p>
       <h1>{source.title}</h1>
-      {namedExamples(source) ? <div className="example-switch"><ExampleSwitch source={source} example={example} /></div>
-        : source.examples.length > 1 && !source.choice && example.title && <p className="example">ตัวอย่างที่ {source.examples.indexOf(example) + 1}: {example.title}</p>}
+      {!namedExamples(source) && source.examples.length > 1 && !source.choice && example.title && <p className="example">ตัวอย่างที่ {source.examples.indexOf(example) + 1}: {example.title}</p>}
     </div>
   );
 }

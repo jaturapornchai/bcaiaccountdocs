@@ -49,6 +49,7 @@ export function CasePicker({ system, cases, source, example }: PickerProps) {
         <Segment label="ตัวอย่าง" value={example.id} onChange={pick}
           options={source.examples.map(({ id }, index) => ({ value: id, text: `${index + 1}` }))} />
       )}
+      {namedExamples(source) && <div className="example-switch"><ExampleSwitch source={source} example={example} /></div>}
     </>
   );
 }
@@ -56,7 +57,7 @@ export function CasePicker({ system, cases, source, example }: PickerProps) {
 /** ชื่อตัวอย่างสั้นพอจะอยู่บนปุ่ม จึงเห็นความต่างก่อนกด เช่น ใช้ระบบอนุมัติ กับ ไม่ใช้ระบบอนุมัติ */
 export const namedExamples = (source: UseCase) => source.examples.length > 1 && !source.choice && source.examples.every(({ title }) => title && title.length <= 42);
 
-export function ExampleSwitch({ source, example }: Pick<PickerProps, "source" | "example">) {
+function ExampleSwitch({ source, example }: Pick<PickerProps, "source" | "example">) {
   return (
     <Segment label="ตัวอย่าง" value={example.id} onChange={pick}
       options={source.examples.map(({ id, title }, index) => ({ value: id, text: `${index + 1}. ${title}` }))} />
