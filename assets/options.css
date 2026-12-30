@@ -73,14 +73,27 @@
 }
 @media print { .op-bar, .op-index { display: none; } .op-layout { display: block; } }
 
-/* ดูตามเอกสาร */
-.op-page .op-paper { scroll-margin-top: 118px; }
-.op-page .op-paper dd ul { list-style: none; padding: 0; }
-.op-page .op-paper dd li { margin: 0 0 9px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
-.op-page .op-paper dd li:last-child { border-bottom: 0; }
-.op-page .op-paper dd li > a { display: inline; }
-.op-paper small { color: var(--text-muted); }
-.op-page .op-index .op-in-paper { line-height: 1.6; }
+/* เลือกตามเมนู */
+.op-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin-top: 6px; }
+.op-pick { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+.op-page .op-row #op-status { margin: 0; }
+.op-pick select { max-width: 60vw; font: inherit; font-weight: 500; padding: 3px 10px; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 8px; }
+.op-menus { display: grid; gap: 9px; margin-top: 10px; }
+.op-menu { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.op-menu > b { min-width: 92px; color: var(--text-muted); }
+.op-page .op-menu a { padding: 2px 12px; text-decoration: none; background: var(--card); border: 1px solid var(--border); border-radius: 999px; }
+.op-page .op-menu a:hover { border-color: var(--primary); }
+.op-page .op-menu a[aria-current="true"] { color: var(--card); background: var(--primary); }
+.op-menu span { font-size: .85em; opacity: .7; }
+.op-page .op-paper { margin-top: 14px; border-color: var(--primary); }
+.op-page .op-paper h3 { margin: 0; font-size: 1.2em; }
+.op-page .op-paper h3 a { float: right; font-size: .75em; font-weight: 500; }
+.op-paper small { color: var(--text-muted); font-weight: 500; }
+.op-page .op-paper dd ul { list-style: none; padding: 0; columns: 2; column-gap: 26px; }
+.op-page .op-paper dd li { margin: 0 0 5px; break-inside: avoid; }
+/* เลือกเมนูแล้ว ซ่อนส่วนที่ไม่เกี่ยวกับเมนูนั้น */
+body[data-menu^="doc-"] :is(#pulls, #status, #clashes, #fixed, #asks, .op-menus) { display: none; }
+@media (max-width: 700px) { .op-page .op-paper dd ul { columns: 1; } .op-menu > b { width: 100%; } }
 
 /* เรื่องที่ค้างไว้คุยต่อ (flow/todo.html) */
 .todo-menu { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }

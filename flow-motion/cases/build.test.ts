@@ -324,27 +324,6 @@ test("ราคารวมภาษี: คิดภาษีก่อน ท�
   assert.equal(advance.results[1], "ทุน 9,672.90 + ภาษี 327.10 − ล่วงหน้า 5,000 = 5,000 บาท");
 });
 
-test("ตัวเลือกของระบบ: ทุกตัวอย่างบอกค่าตรงกับแฟ้มตัวเลือก และทุกลิงก์มีปลายทาง", () => {
-  const { tabs, uses } = JSON.parse(readFileSync(join(import.meta.dirname, "builder", "options.json"), "utf8")) as {
-    tabs: { options: { id: string; name: string }[] }[]; uses: Record<string, Record<string, string>>;
-  };
-  const names = new Map(tabs.flatMap(({ options }) => options.map(({ id, name }) => [id, name])));
-  const wiki = readFileSync(join(import.meta.dirname, "..", "..", "flow", "options.html"), "utf8");
-  let linked = 0;
-  for (const { page } of Object.values(SYSTEMS)) for (const source of load(page)) for (const { id, settings } of source.examples) {
-    const want = Object.entries(uses[id] ?? {});
-    assert.equal(settings.length, want.length, id);
-    for (const [op, value] of want) {
-      const item = settings.find((setting) => setting.id === op)!;
-      assert.equal(item.name, names.get(op), `${id} ${op}`);
-      assert.equal(item.value, value === "*" ? "" : value.includes("|") ? `เทียบ ${value.replaceAll("|", " กับ ")}` : value, `${id} ${op}`);
-      assert.ok(wiki.includes(`<article class="op" id="${op}"`) && wiki.includes(`data-ex="${id}"`), `${id} ${op}`);
-      linked += 1;
-    }
-  }
-  assert.equal(linked, Object.values(uses).reduce((sum, item) => sum + Object.keys(item).length, 0));
-});
-
 test("ใบเสนอซื้ออนุมัติได้รอบเดียว: ขอ = อนุมัติ + ยกเลิก และสั่งซื้อ = ทยอยรับครบ", () => {
   const [{ steps, tiles }] = load("purchase").find(({ id }) => id === "pu-02")!.examples;
   const at = (label: string) => steps.map(({ values }) => (values[tiles.findIndex((tile) => tile.label.startsWith(label))] as { balance: string }).balance);
@@ -480,22 +459,37 @@ test("Flow เอกสาร: ทุกใบมีกล่องเดีย�
   assert.ok(boxes > 700, `${boxes}`);
 });
 
-test("เอกสารกับตัวเลือกลิงก์หากันครบ: ทุกใบไปหน้าตัวเลือกได้ และทุกตัวเลือกบอกเอกสารที่มีผล", () => {
+test("option: แต่ละขั้นบอกเฉพาะที่ใช้จริง และทุก option กับทุกเมนูมีหน้าให้กดไป", () => {
   const page = readFileSync(join(import.meta.dirname, "..", "..", "flow", "options.html"), "utf8");
-  const { options, papers } = JSON.parse(readFileSync(join(import.meta.dirname, "variants", "wiki.json"), "utf8")) as { options: Record<string, { values: { see?: string }[] }>; papers: Record<string, { ops: string[] }> };
-  const ids = new Set(Object.values(SYSTEMS).flatMap(({ page: name }) => load(name)).flatMap(({ examples }) => examples.map(({ id }) => id)));
-  for (const [paper, { ops }] of Object.entries(papers)) {
-    assert.ok(page.includes(`id="${paper}"`), paper);
-    for (const op of ops) assert.ok(options[op], `${paper} ${op}`);
+  const { options, papers, steps } = JSON.parse(readFileSync(join(import.meta.dirname, "variants", "wiki.json"), "utf8")) as {
+    options: Record<string, { name: string; values: { name: string; see?: string }[] }>; papers: Record<string, unknown>; steps: Record<string, Record<string, Record<string, string>>>;
+  };
+  const examples = new Map(Object.values(SYSTEMS).flatMap(({ page: name }) => load(name)).flatMap((source) => source.examples).map((example) => [example.id, example]));
+  for (const id of [...Object.keys(papers), ...Object.keys(options)]) assert.ok(page.includes(`id="${id}"`), id);
+  for (const [op, { values }] of Object.entries(options)) for (const { see } of values) assert.ok(!see || examples.has(see), `${op} ${see}`);
+  for (const [id, at] of Object.entries(steps)) {
+    const example = examples.get(id)!;
+    assert.ok(example, id);
+    const used = new Set(Object.values(at).flatMap((sets) => Object.keys(sets)));
+    assert.deepEqual([...used].sort(), example.settings.filter(({ value }) => value).map(({ id: op }) => op).sort(), id);
+    // หน้ารายการบอกชื่อและค่าเดียวกับที่ขั้นใช้
+    for (const { id: op, name, value } of example.settings.filter((item) => item.value)) {
+      const set = new Set(Object.values(at).flatMap((sets) => sets[op]?.split("|") ?? []));
+      const all = options[op].values.map((item) => item.name).filter((item) => set.has(item));
+      assert.equal(name, options[op].name, `${id} ${op}`);
+      assert.equal(value, all.length > 1 ? `เทียบ ${all.join(" กับ ")}` : all[0], `${id} ${op}`);
+      assert.ok(page.includes(`data-ex="${id}"`), `${id} ไม่มีในหน้า option`);
+    }
+    const last = example.scene ? Math.max(...example.flow!.flatMap((doc) => doc.steps)) : example.steps.length;
+    for (const [step, sets] of Object.entries(at)) {
+      assert.ok(Number(step) <= last, `${id} ขั้น ${step}`);
+      for (const [op, value] of Object.entries(sets)) for (const one of value.split("|")) assert.ok(options[op]?.values.some(({ name }) => name === one), `${id} ${op} ${one}`);
+    }
   }
-  for (const [op, { values }] of Object.entries(options)) {
-    assert.ok(page.includes(`id="${op}"`), op);
-    for (const { see } of values) assert.ok(!see || ids.has(see), `${op} ${see}`);
+  // ทุกค่าของทุก option มีตัวอย่างอย่างน้อยหนึ่งเรื่อง
+  const shown = new Set(Object.values(steps).flatMap((at) => Object.values(at)).flatMap((sets) => Object.entries(sets).flatMap(([op, value]) => value.split("|").map((one) => `${op} ${one}`))));
+  for (const [op, { values }] of Object.entries(options)) for (const { name } of values) assert.ok(shown.has(`${op} ${name}`), `${op} ${name} ยังไม่มีตัวอย่าง`);
+  for (const [id, { flow }] of examples) for (const { name, steps: at } of flow!) {
+    if (/^อนุมัติ/.test(name)) assert.ok(steps[id]?.[at[0]], `${id} ${name} ไม่ได้บอกว่าใช้ option อะไร`);
   }
-  let linked = 0;
-  for (const { page: name } of Object.values(SYSTEMS)) for (const { examples } of load(name)) for (const { id, flow } of examples) for (const { kind, name: title } of flow!) {
-    if (/^(ใบเสนอซื้อ|ใบสั่งซื้อ|อนุมัติ|ซื้อสินค้า|ขายสินค้า|ใบสั่งขาย|ใบเสนอราคา|จ่ายชำระหนี้|รับชำระหนี้|เบิกสินค้า|โอนสินค้า)/.test(title)) assert.ok(kind, `${id} ${title}`);
-    if (kind) linked += 1;
-  }
-  assert.ok(linked > 400, `${linked}`);
 });

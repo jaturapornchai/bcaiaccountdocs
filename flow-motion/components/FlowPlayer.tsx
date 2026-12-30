@@ -12,6 +12,7 @@ import { CalcSheet } from "./CalcSheet.tsx";
 import { useFlowChoice } from "./FlowChoice.tsx";
 import type { FixedScene } from "./FlowChoice.tsx";
 import { DocChart } from "./DocChart.tsx";
+import type { Switched } from "./StepOptions.tsx";
 import { DocStates } from "./DocStates.tsx";
 import { useChart, ViewSwitch } from "./ViewSwitch.tsx";
 import type { DocStatus, FlowDoc } from "../lib/chart.ts";
@@ -31,6 +32,7 @@ import { useKeptStep } from "./useKeptStep.ts";
 import { useStepPlayer } from "./useStepPlayer.ts";
 import { useVoice } from "./useVoice.ts";
 import { ValueFlight } from "./ValueFlight.tsx";
+import { SplitBar } from "./SplitBar.tsx";
 
 const Scene = dynamic(() => import("./scene/Scene.tsx"), {
   ssr: false,
@@ -139,7 +141,7 @@ const TURN = Math.PI / 5;
 const NO_FILES = "ยังไม่มีไฟล์เสียง สร้างได้ด้วยคำสั่ง npm run sounds";
 
 /** เปิดเป็นหน้าของกรณีใช้งานหนึ่งกรณี: ฉากกำหนดไว้แล้ว ใช้หัวข้อ เรื่องย่อ และตัวเลือกของกรณีนั้น */
-interface CaseView extends FixedScene { brand: ReactNode; picker: ReactNode; story: string; after: ReactNode; facts: (flow: Flow) => string[]; retell: (flow: Flow) => Flow; method: (flow: Flow) => Method | undefined; choice?: (flow: Flow) => Choice; status?: DocStatus; docs: FlowDoc[]; links: (position: number) => ReactNode; settings: ReactNode; costs: (flow: Flow, position: number) => ReactNode }
+interface CaseView extends FixedScene { brand: ReactNode; picker: ReactNode; story: string; after: ReactNode; facts: (flow: Flow) => string[]; retell: (flow: Flow) => Flow; method: (flow: Flow) => Method | undefined; choice?: (flow: Flow) => Choice; status?: DocStatus; docs: FlowDoc[]; example: string; now: Switched; links: (position: number) => ReactNode; settings: ReactNode; costs: (flow: Flow, position: number) => ReactNode }
 
 export function FlowPlayer({ sounds, voices, view: caseView }: { sounds: SoundName[]; voices: string[]; view?: CaseView }) {
   const [voiceOn, setVoiceOn] = useSavedSwitch("bc-flow-voice");
@@ -231,7 +233,7 @@ export function FlowPlayer({ sounds, voices, view: caseView }: { sounds: SoundNa
       <div className="board" ref={board} data-chart={chart} data-wide={chart && wide} data-look={phase === "moving" ? "scene" : phase === "reveal" ? "results" : "both"}>
         <section className="stage" aria-label="ภาพขั้นตอนงาน">
           <div className="scene">
-            {chart ? <DocChart docs={caseView.docs} position={position} facts={caseView.facts(flow)} status={caseView.status} onPick={(target) => go(target, false)} wide={wide} onWide={setWide} /> : <SceneBoundary>
+            {chart ? <DocChart example={caseView.example} now={caseView.now} docs={caseView.docs} position={position} facts={caseView.facts(flow)} status={caseView.status} onPick={(target) => go(target, false)} wide={wide} onWide={setWide} /> : <SceneBoundary>
               <Scene flow={flow} position={position} clock={player.clock} motion={motion} theme={theme}
                 spots={spots} labels={labels} view={view} onReady={onReady} />
               <SceneLabels flow={flow} position={position} labels={labels} onPick={(station) => say([stationLine(station)])} />
@@ -252,6 +254,7 @@ export function FlowPlayer({ sounds, voices, view: caseView }: { sounds: SoundNa
             onPause={player.setPaused} onAuto={toggleAuto}
             after={caseView?.after} />
         </section>
+        {inCase && <SplitBar />}
         {!chart && <CalcSheet step={flow.steps[position - 1]} reveal={reveal} hidden={phase === "moving"} />}
         <ResultPanel flow={flow} reveal={reveal} onPick={(tile) => say([tileLine(tile)])}
           documents={caseView && { position, facts: caseView.facts(flow), story: caseView.story, method: caseView.method(chosen), choice, settings: caseView.settings, links: caseView.links(position), costs: caseView.costs(chosen, position),

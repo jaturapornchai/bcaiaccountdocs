@@ -227,7 +227,7 @@ interface CaseDocuments {
   choice?: Choice;
   /** ตัวเลือกของระบบที่ต้องตั้ง แสดงตอนเริ่มและตอนตรวจผล */
   settings?: ReactNode;
-  /** ตัวเลือกที่มีผลกับเอกสารของขั้นนี้ */
+  /** option ที่ขั้นนี้ใช้ */
   links?: ReactNode;
   /** สถานะเอกสารหลังจบขั้นนี้ */
   states?: ReactNode;
@@ -255,12 +255,12 @@ export function ResultPanel({ flow, reveal, onPick, documents }: Omit<TileProps,
       {documents && (documents.choice ? <ThisChoice flow={flow} {...documents} choice={documents.choice} /> : <ThisDocument flow={flow} {...documents} />)}
       {documents?.choice?.details?.[documents.position] && <p className="outcome-detail">{documents.choice.details[documents.position]}</p>}
       {(!step || step.checks) && documents?.settings}
+      {documents?.links}
       {documents?.states}
       <section className="summary">
         <h2>{tilesHeading(flow, step, reveal)}</h2>
         <Balances flow={flow} reveal={reveal} onPick={onPick} />
       </section>
-      {documents?.links}
       <section className="past">
         <h2>เอกสารและยอดทุกขั้น</h2>
         <div className="history-box"><History flow={flow} reveal={reveal} facts={documents?.facts} /></div>

@@ -3,7 +3,7 @@
   "src_ids": [
    "SML:GL-01"
   ],
-  "title": "สั่งประมวลผลเอกสารเป็นรอบเพื่อสร้างใบสำคัญรายวัน",
+  "title": "สั่งประมวลผลเป็นรอบ",
   "story": "ร้านตั้งให้สั่งประมวลผลบัญชีเองเป็นรอบ ไม่ได้สร้างใบสำคัญทันทีตอนบันทึก คุณสมชายซื้อเชื่อพัดลม 2 ตัว ตัวละ 500 บาท (ต้นทุนตัวละ 300) ลูกค้าหน้าร้านซื้อสด 1 ตัว และมีบิลขายอีก 1 ใบ (1 ตัว) ที่ยกเลิกในวันเดียวกัน ภาษี 7% สิ้นวันฝ่ายบัญชีสั่งประมวลผล ตรวจ แล้วผ่านรายการ",
   "kind": "normal",
   "measures": [
@@ -1165,7 +1165,7 @@
   "src_ids": [
    "SML:GL-08"
   ],
-  "title": "รับชำระบิลสกุลต่างประเทศงวดสุดท้ายและเศษสตางค์",
+  "title": "ใช้หลายสกุลเงิน",
   "story": "กิจการขายบริการให้ลูกค้าต่างชาติ 100 ดอลลาร์ อัตรา 35.125 (3,512.50 บาท) ลูกค้าทยอยจ่าย 33.33, 33.33 และ 33.34 ดอลลาร์ อัตรา 35.00",
   "kind": "return",
   "measures": [
@@ -2297,6 +2297,509 @@
    "อย่าปรับลูกหนี้หรือเจ้าหนี้ผ่านสมุดรายวันโดยไม่ระบุชื่อรายตัว",
    "ใบลดหนี้เป็นเอกสารภาษี ออกได้เฉพาะเหตุที่กฎหมายกำหนด",
    "ใบสำคัญที่ผ่านรายการแล้วห้ามลบ ให้ลงรายการกลับ"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:GL-01B"
+  ],
+  "title": "สร้างทันทีที่บันทึก",
+  "story": "ร้านตั้งให้สร้างใบสำคัญทันทีที่บันทึก รายการขายเหมือนตัวอย่างที่ 1: ขายเชื่อพัดลม 2 ตัว ตัวละ 500 บาท ขายสด 1 ตัว และบิลขาย 1 ตัวที่ยกเลิกในวันเดียวกัน ภาษี 7% (ต้นทุนตัวละ 300) ฝ่ายบัญชีไม่ต้องสั่งประมวลผล เหลือแค่ตรวจและผ่านรายการ",
+  "kind": "normal",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อกพัดลม (ตัว)",
+    "opening": 10
+   },
+   {
+    "key": "jv",
+    "label": "ใบสำคัญที่สร้างแล้ว (ใบ)",
+    "opening": 0
+   },
+   {
+    "key": "ar",
+    "label": "ลูกหนี้ในบัญชีแยกประเภท",
+    "opening": 0
+   },
+   {
+    "key": "cash",
+    "label": "เงินสดในบัญชีแยกประเภท",
+    "opening": 0
+   },
+   {
+    "key": "rev",
+    "label": "รายได้จากการขายในบัญชี",
+    "opening": 0
+   },
+   {
+    "key": "vat",
+    "label": "ภาษีขายในบัญชี",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "SI7001-080",
+    "doc_name": "ขายเชื่อ",
+    "detail": "ขาย 2 ตัว รวม 1,070 บาท ได้ใบสำคัญทันที",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 2,
+      "balance": 8
+     },
+     "jv": {
+      "in": 1,
+      "out": null,
+      "balance": 1
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "5/1/70",
+    "doc_no": "POS7001-080",
+    "doc_name": "ขายสดหน้าร้าน",
+    "detail": "ขาย 1 ตัว 535 บาท ได้ใบสำคัญทันที",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 1,
+      "balance": 7
+     },
+     "jv": {
+      "in": 1,
+      "out": null,
+      "balance": 2
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "5/1/70",
+    "doc_no": "SI7001-081",
+    "doc_name": "ขายเชื่อ",
+    "detail": "ขาย 1 ตัว 535 บาท ได้ใบสำคัญทันที",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 1,
+      "balance": 6
+     },
+     "jv": {
+      "in": 1,
+      "out": null,
+      "balance": 3
+     }
+    }
+   },
+   {
+    "no": 4,
+    "date": "5/1/70",
+    "doc_no": "SIC7001-081",
+    "doc_name": "ยกเลิกขาย",
+    "detail": "ยกเลิกใบ SI7001-081 วันเดียวกัน ได้ใบกลับรายการทันที",
+    "moves": {
+     "stock": {
+      "in": 1,
+      "out": null,
+      "balance": 7
+     },
+     "jv": {
+      "in": 1,
+      "out": null,
+      "balance": 4
+     }
+    }
+   },
+   {
+    "no": 5,
+    "date": "5/1/70",
+    "doc_no": null,
+    "doc_name": "ตรวจและผ่านรายการ",
+    "detail": "ผู้มีสิทธิ์ตรวจแล้วผ่านรายการทั้ง 4 ใบ ยอดจึงเข้าบัญชีแยกประเภท",
+    "moves": {
+     "ar": {
+      "in": 1070,
+      "out": null,
+      "balance": 1070
+     },
+     "cash": {
+      "in": 535,
+      "out": null,
+      "balance": 535
+     },
+     "rev": {
+      "in": 1500,
+      "out": null,
+      "balance": 1500
+     },
+     "vat": {
+      "in": 105,
+      "out": null,
+      "balance": 105
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "SI7001-080",
+    "note": "ระบบสร้างใบสำคัญรอตรวจทันทีที่บันทึก",
+    "lines": [
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": 1070,
+      "periodic_cr": null,
+      "perpetual_dr": 1070,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขาย",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 70,
+      "perpetual_dr": null,
+      "perpetual_cr": 70
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 600,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 600
+     }
+    ]
+   },
+   {
+    "doc_no": "POS7001-080",
+    "note": "ระบบสร้างใบสำคัญรอตรวจทันทีที่บันทึก",
+    "lines": [
+     {
+      "account": "เงินสด",
+      "periodic_dr": 535,
+      "periodic_cr": null,
+      "perpetual_dr": 535,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขาย",
+      "periodic_dr": null,
+      "periodic_cr": 500,
+      "perpetual_dr": null,
+      "perpetual_cr": 500
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 35,
+      "perpetual_dr": null,
+      "perpetual_cr": 35
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 300,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 300
+     }
+    ]
+   },
+   {
+    "doc_no": "SI7001-081",
+    "note": "ระบบสร้างใบสำคัญรอตรวจทันทีที่บันทึก",
+    "lines": [
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": 535,
+      "periodic_cr": null,
+      "perpetual_dr": 535,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขาย",
+      "periodic_dr": null,
+      "periodic_cr": 500,
+      "perpetual_dr": null,
+      "perpetual_cr": 500
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 35,
+      "perpetual_dr": null,
+      "perpetual_cr": 35
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 300,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 300
+     }
+    ]
+   },
+   {
+    "doc_no": "SIC7001-081",
+    "note": "รายการกลับ อ้างถึงใบ SI7001-081",
+    "lines": [
+     {
+      "account": "รายได้จากการขาย",
+      "periodic_dr": 500,
+      "periodic_cr": null,
+      "perpetual_dr": 500,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": 35,
+      "periodic_cr": null,
+      "perpetual_dr": 35,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 535,
+      "perpetual_dr": null,
+      "perpetual_cr": 535
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 300,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 300
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ยอดหลังผ่านรายการเท่ากับตัวอย่างที่ 1: ลูกหนี้ 1,070 เงินสด 535 รายได้ 1,500 ภาษีขาย 105",
+   "ไม่มีขั้นสั่งประมวลผล 4 ขั้น"
+  ],
+  "pitfalls": [
+   "สร้างทันทีก็ยังเป็นรายการรอตรวจ ต้องผ่านรายการก่อนจึงมียอด"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:GL-07B"
+  ],
+  "title": "ทุกเอกสารเป็นเงินบาท",
+  "story": "กิจการไม่ได้ใช้หลายสกุลเงิน ขายบริการส่งออกให้ลูกค้าต่างชาติโดยตกลงราคาเป็นเงินบาท 3,500 บาท ภาษีอัตราศูนย์ ลูกค้าทยอยจ่าย 3 งวดเป็นเงินบาท จึงไม่มีผลต่างอัตราแลกเปลี่ยน",
+  "kind": "return",
+  "measures": [
+   {
+    "key": "thb",
+    "label": "ลูกหนี้คงค้าง (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "bank",
+    "label": "เงินเข้าธนาคาร (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "1/1/70",
+    "doc_no": "SI7001-082",
+    "doc_name": "ขายบริการเงินเชื่อ",
+    "detail": "3,500 บาท ไม่มีช่องสกุลเงิน",
+    "moves": {
+     "thb": {
+      "in": 3500,
+      "out": null,
+      "balance": 3500
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "10/1/70",
+    "doc_no": "EE7001-082",
+    "doc_name": "รับชำระงวด 1",
+    "detail": "รับเงินบาท 1,166.55",
+    "moves": {
+     "thb": {
+      "in": null,
+      "out": 1166.55,
+      "balance": 2333.45
+     },
+     "bank": {
+      "in": 1166.55,
+      "out": null,
+      "balance": 1166.55
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "20/1/70",
+    "doc_no": "EE7001-083",
+    "doc_name": "รับชำระงวด 2",
+    "detail": "รับเงินบาท 1,166.55",
+    "moves": {
+     "thb": {
+      "in": null,
+      "out": 1166.55,
+      "balance": 1166.9
+     },
+     "bank": {
+      "in": 1166.55,
+      "out": null,
+      "balance": 2333.1
+     }
+    }
+   },
+   {
+    "no": 4,
+    "date": "30/1/70",
+    "doc_no": "EE7001-084",
+    "doc_name": "รับชำระงวดสุดท้าย",
+    "detail": "รับเงินบาท 1,166.90 ปิดหนี้พอดี",
+    "moves": {
+     "thb": {
+      "in": null,
+      "out": 1166.9,
+      "balance": 0
+     },
+     "bank": {
+      "in": 1166.9,
+      "out": null,
+      "balance": 3500
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "SI7001-082",
+    "note": "",
+    "lines": [
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": 3500,
+      "periodic_cr": null,
+      "perpetual_dr": 3500,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้ค่าบริการ",
+      "periodic_dr": null,
+      "periodic_cr": 3500,
+      "perpetual_dr": null,
+      "perpetual_cr": 3500
+     }
+    ]
+   },
+   {
+    "doc_no": "EE7001-082",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 1166.55,
+      "periodic_cr": null,
+      "perpetual_dr": 1166.55,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 1166.55,
+      "perpetual_dr": null,
+      "perpetual_cr": 1166.55
+     }
+    ]
+   },
+   {
+    "doc_no": "EE7001-083",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 1166.55,
+      "periodic_cr": null,
+      "perpetual_dr": 1166.55,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 1166.55,
+      "perpetual_dr": null,
+      "perpetual_cr": 1166.55
+     }
+    ]
+   },
+   {
+    "doc_no": "EE7001-084",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 1166.9,
+      "periodic_cr": null,
+      "perpetual_dr": 1166.9,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 1166.9,
+      "perpetual_dr": null,
+      "perpetual_cr": 1166.9
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ลูกหนี้ปิดเป็น 0 รับเงินครบ 3,500 บาท ไม่มีกำไรขาดทุนจากอัตราแลกเปลี่ยน"
+  ],
+  "pitfalls": [
+   "ถ้าตกลงราคาเป็นเงินต่างประเทศ ต้องเปิดใช้หลายสกุลเงิน"
   ],
   "unknown": []
  }

@@ -14,7 +14,8 @@ import { CostTable } from "../components/CostTable.tsx";
 import { useChart, ViewSwitch } from "../components/ViewSwitch.tsx";
 import { costsOf } from "../lib/costs.ts";
 import { DocStates } from "../components/DocStates.tsx";
-import { StepOptions } from "../components/StepOptions.tsx";
+import { optionValue, UsedOptions, usedAt } from "../components/StepOptions.tsx";
+import type { Switched, Used } from "../components/StepOptions.tsx";
 import type { CaseStep, Example, Mode, Setting, UseCase, VatOption } from "./read.ts";
 import { loadCases, SYSTEMS } from "./systems.ts";
 import type { SystemId } from "./systems.ts";
@@ -23,7 +24,7 @@ import { readReveal } from "../lib/reveal.ts";
 import type { Phase } from "../lib/reveal.ts";
 import type { SoundName } from "../lib/sound.ts";
 import { CalcSheet } from "../components/CalcSheet.tsx";
-import { CasePicker, ChoiceSwitch, Segment, VatSwitch } from "./CasePicker.tsx";
+import { CasePicker, ChoiceSwitch, Segment, VatSwitch, ExampleSwitch, namedExamples } from "./CasePicker.tsx";
 import { forMode, METHODS, methodNotes, otherMode, posts } from "./posting.ts";
 import { FlowPlayer, Timeline } from "../components/FlowPlayer.tsx";
 import { ResultPanel } from "../components/ResultPanel.tsx";
@@ -40,6 +41,7 @@ import { useKeptStep } from "../components/useKeptStep.ts";
 import { useStepPlayer } from "../components/useStepPlayer.ts";
 import { ValueFlight } from "../components/ValueFlight.tsx";
 import "./cases.css";
+import { SplitBar } from "../components/SplitBar.tsx";
 
 const Scene = dynamic(() => import("../components/scene/Scene.tsx"), {
   ssr: false,
@@ -91,20 +93,17 @@ function typedOf({ bill, detail }: CaseStep): string | undefined {
   return found ? (Number(found[1].replaceAll(",", "")) * Number(found[2].replaceAll(",", ""))).toFixed(2) : undefined;
 }
 
-/** ตัวเลือกที่ต้องตั้งให้ได้ผลแบบตัวอย่างนี้ กดแล้วไปหน้าตัวเลือกพร้อมค่าของตัวอย่าง */
+/** option ที่ใช้ทั้งเรื่อง แสดงตอนเริ่มและตอนตรวจผล */
 function Settings({ example }: { example: Example }) {
-  const must = example.settings.filter(({ value }) => value);
-  const near = example.settings.filter(({ value }) => !value);
-  const link = ({ id, name, value }: Setting) => (
-    <li key={id}><a href={`../flow/options.html?ex=${example.id}#${id}`}>{value && <b>{value}</b>} {name}</a></li>
-  );
-  return (
-    <section className="settings">
-      <h2>{must.length ? "ตัวเลือกที่ต้องตั้ง" : "ไม่มีตัวเลือกที่ต้องตั้งเป็นพิเศษ"}</h2>
-      {must.length > 0 && <ul>{must.map(link)}</ul>}
-      {near.length > 0 && <><h3>ตัวเลือกที่เกี่ยวข้อง</h3><ul>{near.map(link)}</ul></>}
-    </section>
-  );
+  const items = example.settings.filter(({ value }) => value).map(({ id }): Used => ({ op: id, value: optionValue(example.id, id) }));
+  if (!items.length) return <p className="used-none">เรื่องนี้ใช้ค่าปกติ ไม่ต้องตั้ง option</p>;
+  return <UsedOptions title="option ที่ใช้ในเรื่องนี้" items={items} example={example.id} />;
+}
+
+/** option ที่ขั้นนี้กำลังแสดงให้เห็น */
+function StepUses({ example, position, now }: { example: Example; position: number; now: Switched }) {
+  const kind = example.flow?.find(({ steps }) => steps.includes(position))?.kind;
+  return <UsedOptions key={position} title="option ที่ใช้ในขั้นนี้" items={usedAt(example.id, position, now)} example={example.id} kind={kind} />;
 }
 
 function Caption({ flow, example, acts, position }: { flow: Flow; example: Example; acts?: string[]; position: number }) {
@@ -222,7 +221,8 @@ export function CasePlayer({ system, id, example: number, sounds, voices }: Play
     return <FlowPlayer key={example.id} sounds={sounds} voices={voices}
       view={{ ...parts, scene: example.scene, choose: example.scene === "cost/average", story: example.story, facts: ownerFacts,
         status: example.status, docs: example.flow ?? NO_DOCS, settings: <Settings example={example} />,
-        links: (position) => <StepOptions example={example.id} docs={example.flow ?? NO_DOCS} position={position} settings={example.settings} now={{ "op-301": METHOD_VALUE[mode], ...(names.length ? { "op-201": type } : {}) }} />,
+        example: example.id, now: { "op-301": METHOD_VALUE[mode], ...(names.length ? { "op-201": type } : {}) },
+        links: (position) => <StepUses example={example} position={position} now={{ "op-301": METHOD_VALUE[mode], ...(names.length ? { "op-201": type } : {}) }} />,
         costs: (flow, position) => <CostTable costs={sceneCosts(flow, type, mode)} position={position} periodic={mode === "periodic"} />,
         posting: mode, retell: retellAs(mode, type), method: (flow) => ({ switcher, notes: ownerNotes(forVat(flow, type), mode) }), ...vat }} />;
   }
@@ -272,7 +272,8 @@ function Brand({ system, source, example }: CaseProps) {
     <div className="brand">
       <p><a className="back" href={back}>‹ รายการกรณี{SYSTEMS[system].name}</a></p>
       <h1>{source.title}</h1>
-      {source.examples.length > 1 && !source.choice && example.title && <p className="example">ตัวอย่างที่ {source.examples.indexOf(example) + 1}: {example.title}</p>}
+      {namedExamples(source) ? <div className="example-switch"><ExampleSwitch source={source} example={example} /></div>
+        : source.examples.length > 1 && !source.choice && example.title && <p className="example">ตัวอย่างที่ {source.examples.indexOf(example) + 1}: {example.title}</p>}
     </div>
   );
 }
@@ -300,6 +301,7 @@ function Player({ system, source, example, facts, choice: told, mode, switcher, 
   const reveal = useMemo(() => readReveal(flow, position, phase, beat), [flow, position, phase, beat]);
   const costs = useMemo(() => costsOf(mode === "perpetual" ? flow : buildFlow(system, source, example, "perpetual"), flow, example.steps.map(typedOf), example.costs), [system, source, example, mode, flow]);
   const states = example.status?.rows[Math.min(position, example.status.rows.length - 1)] ?? [];
+  const now: Switched = { "op-301": METHOD_VALUE[mode], ...(vatType ? { "op-201": vatType } : {}) };
   const dates = useMemo(() => example.steps.map(({ date }) => date), [example]);
   const spots = useRef<ScreenSpots>({});
   const labels = useRef<LabelMap>(new Map());
@@ -340,7 +342,7 @@ function Player({ system, source, example, facts, choice: told, mode, switcher, 
       <div className="board" ref={board} data-chart={chart} data-wide={chart && wide} data-look={phase === "moving" ? "scene" : phase === "reveal" ? "results" : "both"}>
         <section className="stage" aria-label="ภาพขั้นตอนงาน">
           <div className="scene">
-            {chart ? <DocChart docs={example.flow ?? NO_DOCS} position={position} dates={dates} facts={facts} status={example.status} onPick={(target) => go(target, false)} wide={wide} onWide={setWide} /> : <SceneBoundary>
+            {chart ? <DocChart example={example.id} now={now} docs={example.flow ?? NO_DOCS} position={position} dates={dates} facts={facts} status={example.status} onPick={(target) => go(target, false)} wide={wide} onWide={setWide} /> : <SceneBoundary>
               <Scene flow={flow} position={position} clock={clock} motion={motion} theme={theme}
                 spots={spots} labels={labels} view={view} onReady={nothing} />
               <SceneLabels flow={flow} position={position} labels={labels} onPick={nothing} />
@@ -360,9 +362,10 @@ function Player({ system, source, example, facts, choice: told, mode, switcher, 
             onResult={() => show(position, false)} onReplay={() => go(position, true, false)} onPause={setPaused} onAuto={toggleAuto}
             after={after} />
         </section>
+        <SplitBar />
         {!chart && <CalcSheet step={flow.steps[position - 1]} reveal={reveal} hidden={phase === "moving"} />}
         <ResultPanel flow={flow} reveal={reveal} onPick={nothing} documents={{ position, facts, names, story: example.story, method, choice, settings: <Settings example={example} />,
-          links: <StepOptions example={example.id} docs={example.flow ?? NO_DOCS} position={position} settings={example.settings} now={{ "op-301": METHOD_VALUE[mode], ...(vatType ? { "op-201": vatType } : {}) }} />, states: <DocStates items={states} />, costs: <CostTable costs={costs} position={position} periodic={mode === "periodic"} /> }} />
+          links: <StepUses example={example} position={position} now={now} />, states: <DocStates items={states} />, costs: <CostTable costs={costs} position={position} periodic={mode === "periodic"} /> }} />
         <ValueFlight flow={flow} reveal={reveal} spots={spots} />
       </div>
     </main>

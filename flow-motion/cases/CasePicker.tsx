@@ -45,11 +45,21 @@ export function CasePicker({ system, cases, source, example }: PickerProps) {
         <button type="button" disabled={at === 0} onClick={() => pick(cases[at - 1].id)}>‹ กรณีก่อน</button>
         <button type="button" disabled={at === cases.length - 1} onClick={() => pick(cases[at + 1].id)}>กรณีถัดไป ›</button>
       </div>
-      {source.examples.length > 1 && !source.choice && (
+      {source.examples.length > 1 && !source.choice && !namedExamples(source) && (
         <Segment label="ตัวอย่าง" value={example.id} onChange={pick}
           options={source.examples.map(({ id }, index) => ({ value: id, text: `${index + 1}` }))} />
       )}
     </>
+  );
+}
+
+/** ชื่อตัวอย่างสั้นพอจะอยู่บนปุ่ม จึงเห็นความต่างก่อนกด เช่น ใช้ระบบอนุมัติ กับ ไม่ใช้ระบบอนุมัติ */
+export const namedExamples = (source: UseCase) => source.examples.length > 1 && !source.choice && source.examples.every(({ title }) => title && title.length <= 42);
+
+export function ExampleSwitch({ source, example }: Pick<PickerProps, "source" | "example">) {
+  return (
+    <Segment label="ตัวอย่าง" value={example.id} onChange={pick}
+      options={source.examples.map(({ id, title }, index) => ({ value: id, text: `${index + 1}. ${title}` }))} />
   );
 }
 

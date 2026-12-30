@@ -63,10 +63,31 @@
     }
   }
 
+  var pick = document.getElementById("op-pick");
+  /** เลือกเมนู: เหลือเฉพาะ option ที่เมนูนั้นตั้งได้ ค่าว่าง = ทุกเมนู */
+  function byMenu(menu) {
+    var ops = data.menus[menu];
+    filter("");
+    pick.value = ops ? menu : "";
+    document.body.dataset.menu = ops ? menu : "";
+    all(".op-paper").forEach(function (card) { card.hidden = card.id !== menu; });
+    all('.op-menu a').forEach(function (a) { a.setAttribute("aria-current", String(a.hash === "#" + menu)); });
+    if (!ops) return;
+    show(function (article) { return ops.indexOf(article.id) >= 0; });
+  }
+
   function filter(topic) {
+    document.body.dataset.menu = "";
+    pick.value = "";
+    all(".op-paper").forEach(function (card) { card.hidden = true; });
+    all('.op-menu a').forEach(function (a) { a.setAttribute("aria-current", "false"); });
     all(".op-bar [data-topic]").forEach(function (button) { button.setAttribute("aria-pressed", button.dataset.topic === topic); });
+    show(function (article) { return !topic || article.dataset.topics.split(" ").indexOf(topic) >= 0; });
+  }
+
+  function show(wanted) {
     articles.forEach(function (article) {
-      article.hidden = Boolean(topic) && article.dataset.topics.split(" ").indexOf(topic) < 0;
+      article.hidden = !wanted(article);
       document.querySelector('.op-index [data-op="' + article.id + '"]').hidden = article.hidden;
     });
     all(".op-group, .op-tab:has(article), .op-in-group, .op-index details").forEach(function (group) {
@@ -104,20 +125,29 @@
   document.addEventListener("change", function (event) { if (event.target.closest("article.op")) refresh(); });
   document.addEventListener("click", function (event) {
     var button = event.target.closest("button[data-topic]");
-    if (button) filter(button.dataset.topic);
+    if (button) {
+      filter(button.dataset.topic);
+      if (/^#(doc-|papers)/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+    }
+    // กดเมนูที่เลือกอยู่ซ้ำ ที่อยู่ไม่เปลี่ยน จึงต้องกรองเอง
+    var menu = event.target.closest('a[href^="#doc-"], a[href="#papers"]');
+    if (menu && menu.hash === location.hash) follow();
     var link = event.target.closest('a[href^="#op-"]');
-    // ลิงก์ไปตัวเลือกที่ถูกกรองซ่อนอยู่ ต้องเห็นปลายทางเสมอ
-    if (link && document.getElementById(link.hash.slice(1)).hidden) filter("");
+    if (link && link.hash === location.hash) follow();
   });
   // ลิงก์ตัวอย่างในหน้านี้เปิดอนิเมชั่นของตัวอย่างนั้นตรงๆ
   all(".op-ex").forEach(function (a) { a.href = "../flow-motion/?play#" + a.dataset.ex; });
   showExample(new URLSearchParams(location.search).get("ex"));
+  pick.addEventListener("change", function () { location.hash = pick.value || "papers"; });
+  filter("");
   refresh();
   function follow() {
     var target = location.hash && document.getElementById(location.hash.slice(1));
     if (!target) return;
-    if (target.dataset.topic) filter(target.dataset.topic);
-    else target.scrollIntoView();
+    if (target.dataset.topic) { filter(target.dataset.topic); return; }
+    if (data.menus[target.id] || target.id === "papers") byMenu(target.id);
+    else if (!target.offsetParent) byMenu(""); // ถูกกรองซ่อนอยู่ ต้องเห็นปลายทางเสมอ
+    target.scrollIntoView();
   }
   window.addEventListener("hashchange", follow);
   follow();

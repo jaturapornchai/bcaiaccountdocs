@@ -263,7 +263,7 @@
   "src_ids": [
    "SML:CL-02"
   ],
-  "title": "ปิดต้นทุนขายรายเดือนและสิ้นปี (บันทึกแบบสิ้นงวด)",
+  "title": "ปิดต้นทุนตอนสิ้นงวด",
   "story": "กิจการไม่ได้ลงต้นทุนขายรายบิล สินค้าต้นปี 20,000 บาท ซื้อสุทธิในเดือนมกราคม 15,000 บาท สินค้าปลายเดือนตามสต็อกการ์ด 12,000 บาท ปิดรายเดือนแล้วกลับรายการ และปิดเต็มจำนวนตอนสิ้นปี (ตัวอย่างสมมติว่าทั้งปีไม่มีซื้อและขายเพิ่ม)",
   "kind": "option",
   "measures": [
@@ -931,5 +931,172 @@
   "unknown": [
    "เอกสารและการลงบัญชีของค่าธรรมเนียมธนาคารไม่ระบุ"
   ]
+ },
+ {
+  "src_ids": [
+   "USER:CL-02B"
+  ],
+  "title": "ลงต้นทุนทุกบิล",
+  "story": "กิจการลงบัญชีสินค้าแบบต่อเนื่อง สินค้าต้นปี 20,000 บาท ซื้อ 15,000 บาท และขายสินค้าทุน 23,000 บาทในราคา 30,000 บาทเหมือนตัวอย่างที่ 1 ต้นทุนลงทุกบิลอยู่แล้ว สิ้นเดือนและสิ้นปีจึงไม่ต้องทำใบปิดต้นทุนขาย",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "value",
+    "label": "มูลค่าสต็อก (บาท)",
+    "opening": 20000
+   },
+   {
+    "key": "cogs",
+    "label": "ต้นทุนขายในบัญชี (เฉพาะแบบต่อเนื่อง)",
+    "opening": 0
+   },
+   {
+    "key": "ap",
+    "label": "เจ้าหนี้ (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "ar",
+    "label": "ลูกหนี้ (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "10/1/70",
+    "doc_no": "PU7001-085",
+    "doc_name": "ซื้อสินค้า (ซื้อเชื่อ)",
+    "detail": "ซื้อเข้าบัญชีสินค้าคงเหลือทันที 15,000 บาท",
+    "moves": {
+     "value": {
+      "in": 15000,
+      "out": null,
+      "balance": 35000
+     },
+     "ap": {
+      "in": 16050,
+      "out": null,
+      "balance": 16050
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "20/1/70",
+    "doc_no": "SI7001-085",
+    "doc_name": "ขายสินค้า (ขายเชื่อ)",
+    "detail": "ขาย 30,000 บาท ตัดทุน 23,000 บาทในบิลเดียวกัน",
+    "moves": {
+     "value": {
+      "in": null,
+      "out": 23000,
+      "balance": 12000
+     },
+     "cogs": {
+      "in": 23000,
+      "out": null,
+      "balance": 23000
+     },
+     "ar": {
+      "in": 32100,
+      "out": null,
+      "balance": 32100
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "31/1/70",
+    "doc_no": null,
+    "doc_name": "ตรวจสิ้นเดือน",
+    "detail": "บัญชีสินค้า 12,000 บาท เท่ากับสต็อกการ์ดแล้ว ไม่ต้องลงใบปิด",
+    "moves": {}
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "PU7001-085",
+    "note": "",
+    "lines": [
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": 15000,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 15000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 1050,
+      "periodic_cr": null,
+      "perpetual_dr": 1050,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 16050,
+      "perpetual_dr": null,
+      "perpetual_cr": 16050
+     }
+    ]
+   },
+   {
+    "doc_no": "SI7001-085",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": 32100,
+      "periodic_cr": null,
+      "perpetual_dr": 32100,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขาย",
+      "periodic_dr": null,
+      "periodic_cr": 30000,
+      "perpetual_dr": null,
+      "perpetual_cr": 30000
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 2100,
+      "perpetual_dr": null,
+      "perpetual_cr": 2100
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 23000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 23000
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ต้นทุนขาย 23,000 สินค้าคงเหลือ 12,000 เท่ากับตัวอย่างที่ 1 โดยไม่มีใบปิดต้นทุนขาย"
+  ],
+  "pitfalls": [
+   "อย่าลงใบปิดต้นทุนขายซ้ำ ต้นทุนจะเป็นสองเท่า"
+  ],
+  "unknown": []
  }
 ]

@@ -49,14 +49,17 @@ TOP_REASON = {
 # Cases added after the list page was frozen, from the owner's own rule and guides
 ADDED = {"OWNER:IC-18": "ic-18", "USER:PU-30A": "pu-30", "USER:PU-30B": "pu-30", "USER:SA-26A": "sa-26", "USER:SA-26B": "sa-26",
          **{f"USER:PU-31{k}": "pu-31" for k in "ABCD"}, **{f"USER:PU-32{k}": "pu-32" for k in "AB"}, **{f"USER:SA-27{k}": "sa-27" for k in "ABCD"},
-         **{f"USER:IC-19{k}": "ic-19" for k in "ABCD"}, **{f"USER:IC-20{k}": "ic-20" for k in "AB"}, "USER:TX-11": "tx-11", "USER:PU-33": "pu-33", "USER:PU-34": "pu-34"}
-ADDED_KIND = {"ic-18": "return-adjust", **dict.fromkeys(("pu-30", "sa-26", "pu-31", "pu-32", "sa-27", "ic-19", "ic-20"), "option"), "tx-11": "problem", "pu-33": "problem", "pu-34": "partial"}
+         **{f"USER:IC-19{k}": "ic-19" for k in "ABCD"}, **{f"USER:IC-20{k}": "ic-20" for k in "AB"}, "USER:TX-11": "tx-11", "USER:PU-33": "pu-33", "USER:PU-34": "pu-34",
+         # one flow with an option off and on
+         "USER:PU-35A": "pu-35", "USER:PU-35B": "pu-35", "USER:SA-28A": "sa-28", "USER:SA-28B": "sa-28", "USER:SA-29A": "sa-29", "USER:SA-29B": "sa-29", "USER:SA-30A": "sa-30", "USER:SA-30B": "sa-30", "USER:SA-31A": "sa-31", "USER:SA-31B": "sa-31", "USER:AR-11A": "ar-11", "USER:AR-11B": "ar-11", "USER:IC-21A": "ic-21", "USER:IC-21B": "ic-21"}
+ADDED_KIND = {"ic-18": "return-adjust", **dict.fromkeys(("pu-30", "sa-26", "pu-35", "sa-28", "sa-29", "sa-30", "sa-31", "ic-21", "ar-11", "pu-31", "pu-32", "sa-27", "ic-19", "ic-20"), "option"), "tx-11": "problem", "pu-33": "problem", "pu-34": "partial"}
 # Cases whose examples are one setting tried in turn: the animation shows a switch with these words instead of 1, 2, 3
 VAT_TYPES = ("ประเภทภาษี", ("แยกนอก", "รวมใน", "ภาษีศูนย์", "ไม่กระทบภาษี"))
 CHOICES = {"pu-31": VAT_TYPES, "sa-27": VAT_TYPES, "ic-19": VAT_TYPES,
            "pu-32": ("ทศนิยมราคา", ("2 ตำแหน่ง", "4 ตำแหน่ง")), "ic-20": ("ทศนิยมมูลค่าสินค้า", ("2 ตำแหน่ง", "4 ตำแหน่ง"))}
 # Examples added to a case that was already on the list, from the user's answers
-MORE_EXAMPLES = {"USER:PU-09B": "pu-09"}
+MORE_EXAMPLES = {"USER:PU-09B": "pu-09",
+                 "USER:PU-01B": "pu-01", "USER:PU-04B": "pu-04", "USER:PU-03B": "pu-03", "USER:PU-15B": "pu-15", "USER:PU-19B": "pu-19", "USER:PU-26B": "pu-26", "USER:PU-26C": "pu-26", "USER:AP-02B": "ap-02", "USER:TX-05B": "tx-05", "USER:SA-01B": "sa-01", "USER:SA-03B": "sa-03", "USER:SA-13C": "sa-13", "USER:SA-13D": "sa-13", "USER:SA-14B": "sa-14", "USER:SA-16B": "sa-16", "USER:SA-18B": "sa-18", "USER:SA-19B": "sa-19", "USER:SA-22B": "sa-22", "USER:SA-24B": "sa-24", "USER:POS-01B": "pos-01", "USER:POS-03B": "pos-03", "USER:POS-07B": "pos-07", "USER:POS-08B": "pos-08", "USER:AR-10B": "ar-10", "USER:IC-01B": "ic-01", "USER:IC-03B": "ic-03", "USER:IC-07C": "ic-07", "USER:IC-08B": "ic-08", "USER:IC-08C": "ic-08", "USER:IC-13B": "ic-13", "USER:IC-14B": "ic-14", "USER:GL-01B": "gl-01", "USER:GL-07B": "gl-07", "USER:CL-02B": "cl-02", "USER:ST-04C": "st-04"}
 NOW_COVERED = ("pu-27", "ar-09", "gl-08", "gl-10", "cl-05")
 # A tax note pointing at a manual that is not one of the guides
 NOT_HIS = "; รายละเอียดการใช้งานเฉพาะร้านค้าดูได้จากคู่มือระบบ POS"
@@ -1277,7 +1280,7 @@ def home_block(counts, names):
             f'      <tbody>{rows}\n      </tbody>\n    </table></div>\n  </section>\n'
             '  <section id="options" aria-labelledby="options-title">\n    <h2 id="options-title">ตัวเลือกของระบบ (Option)</h2>\n'
             f'    <a class="guide-link" href="flow/options.html">ดูว่าแต่ละตัวเลือกทำอะไร และตัวไหนขัดกัน <span>{len(build_options.OPTIONS)} ตัว · {len(build_options.DATA["tabs"])} หมวด</span></a>\n'
-            f'    <a class="guide-link" href="flow/options.html#papers">ดูตามเอกสาร เช่น ใบสั่งซื้อ บิลขาย <span>{len(build_options.PAPERS)} เอกสาร</span></a>\n'
+            f'    <a class="guide-link" href="flow/options.html#papers">เลือกตามเมนู เช่น ใบสั่งซื้อ บิลขาย แล้วดูว่าตั้ง option อะไรได้บ้าง <span>{len(build_options.PAPERS)} เมนู</span></a>\n'
             '    <a class="guide-link" href="flow/options.html#topic-1">เฉพาะเรื่องต้นทุน</a>\n'
             '    <a class="guide-link" href="flow/options.html#topic-2">เฉพาะเรื่องอนุมัติ</a>\n  </section>\n'
             '  <section id="todo" aria-labelledby="todo-title">\n    <h2 id="todo-title">เรื่องที่ค้างไว้คุยต่อ</h2>\n'
@@ -1758,7 +1761,7 @@ def main(argv):
             built[f"cases-{name}.html"] = system_page(prefix, names, lines[prefix], examples, blocks[prefix])
         built["usecases.html"] = menu_page(names, cards)
         built["options.html"] = build_options.page(option_head(), SHOWN, build_options.tag(build_status.load_links(DOCS, build_status.load(DOCS))))
-        built["todo.html"] = build_todo.page(with_options(head_of("เรื่องที่ค้างไว้คุยต่อ", "เรื่องที่รอตัดสินใจ ยังทำไม่ครบ และรออ่านตรวจ")), SHOWN, cards, {p: (names[p], n) for p, n in LINES.items()}, TEXT)
+        built["todo.html"] = build_todo.page(with_options(head_of("เรื่องที่ค้างไว้คุยต่อ", "เรื่องที่รอตัดสินใจและรออ่านตรวจ")), SHOWN, cards, {p: (names[p], n) for p, n in LINES.items()}, TEXT)
         folder = out or REPO / "flow"
         for file, text in built.items():
             text = "\n".join(t.rstrip() for t in text.split("\n"))

@@ -57,7 +57,7 @@ def page(head, examples, cards, names, texts):
                   '<dt>หน้าอื่น</dt><dd><a href="options.html#asks">ดูค่าปกติทั้งหมดที่รอยืนยัน</a></dd></dl>')
     more = item("td-06", f"ตัวเลือก {len(tries)} ตัวยังไม่มีกรณีที่เปลี่ยนจากค่าปกติ",
                 '<dl><dt>ตอนนี้</dt><dd>อธิบายไว้ในหน้าตัวเลือกแล้ว แต่ยังกดดูเป็นอนิเมชั่นไม่ได้</dd><dt>ตัวเลือก</dt><dd>'
-                + "".join(f'<a href="options.html#{op}"><span class="fc-num">{op}</span> {esc(OPTIONS[op]["name"])} = {esc(" / ".join(v))}</a>' for op, v in tries.items()) + "</dd></dl>")
+                + "".join(f'<a href="options.html#{op}"><span class="fc-num">{op}</span> {esc(OPTIONS[op]["name"])} = {esc(" / ".join(v))}</a>' for op, v in tries.items()) + "</dd></dl>") if tries else ""
     systems = ""
     for name, file in names.values():
         mine = [cid for cid in read if names[cards[cid]["line"]][1] == file]
@@ -71,6 +71,7 @@ def page(head, examples, cards, names, texts):
     parts = [("decide", "รอตัดสินใจ", "".join(written(x) for x in DATA["decide"]) + values, len(DATA["decide"]) + 1),
              ("more", "ยังทำไม่ครบ", more, len(tries)), ("read", "รออ่านตรวจ", reading, len(read)),
              ("later", "คุยตอนรวมงาน", "".join(written(x) for x in DATA["later"]), len(DATA["later"]))]
+    parts = [part for part in parts if part[2]]
     menu = "".join(f'<a href="#{pid}">{title} <span>{n}</span></a>' for pid, title, _, n in parts)
     body = "".join(f'\n<section class="op-tab" id="{pid}"><h2>{title}</h2>{text}</section>' for pid, title, text, _ in parts)
     return f'''{head}

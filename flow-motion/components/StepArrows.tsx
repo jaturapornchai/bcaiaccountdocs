@@ -17,7 +17,7 @@ export function StepArrows({ position, last, onGo }: ArrowProps) {
   useEffect(() => {
     const press = (event: KeyboardEvent) => {
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || typing(event.target)) return;
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || typing(event.target) || document.querySelector("dialog[open]")) return;
       event.preventDefault();
       move(event.key === "ArrowRight" ? 1 : -1);
     };

@@ -30,10 +30,12 @@ SUBSET = {
     **dict.fromkeys(("tx-01", "tx-02", "tx-05", "tx-06", "tx-10", "sa-16", "sa-25", "pos-04", "cl-01-1", "pu-29"), TAXED),
 }
 # Stock cost that comes from a bill of the same example
-FROM_BILL = {"pd-05": D(2000), "ic-08": D(3500), "st-03": D(480)}
+FROM_BILL = {"pd-05": D(2000), "ic-08-1": D(3500), "ic-08-2": D(3500), "ic-08-3": D(3500), "ic-07-3": D(1200), "st-03": D(480)}
+# Goods taken back at the average cost of that day: cost in the story -> (value before the purchase, the purchase, units back, units held)
+AVERAGED = {"ic-03-2": {D(450): (5600, 7000, 5, 140)}, "sa-30-1": {D(140): (600, 800, 2, 20)}}
 # Bills of the story that were made before step 1, by their price before VAT
 EARLIER = {"sa-21": [1000], "ar-03-1": [20000], "ar-09": [10000], "tx-10": [10000], "pu-29": [10000], "pu-07": [10000],
-           "gl-11": [200], "gl-01": [1000, 500], "tx-02": [1000], "sa-13-2": [], "sa-24": [2000]}
+           "gl-11": [200], "gl-01-1": [1000, 500], "tx-02": [1000], "sa-13-2": [], "sa-24-1": [2000]}
 # Older documents: these balances are the same under every type
 OLD_DEBT = {"ar-02": {"ลูกหนี้การค้า": 16050}, "ap-06": {"เจ้าหนี้การค้า": -10700}}
 
@@ -128,6 +130,11 @@ class Shift:
         return b if self.origin == OUT else b + v
 
     def linked(self, x):
+        mixed = AVERAGED.get(self.number, {}).get(abs(D(x)))
+        if mixed:
+            held, bought, back, units = mixed
+            cost = cents((held + split(bought, self.kind)[0]) * back / units)
+            return cost if x > 0 else -cost
         source = FROM_BILL.get(self.number)
         return cents(x * split(source, self.kind)[0] / source) if source else x
 

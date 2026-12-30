@@ -10,10 +10,48 @@ from pathlib import Path
 
 DATA = json.loads((Path(__file__).resolve().parent / "options.json").read_text(encoding="utf-8"))
 OPTIONS = {o["id"]: {**o, "tab": tab["no"]} for tab in DATA["tabs"] for o in tab["options"]}
-USES = DATA["uses"]
+ON, OFF = "เปิด", "ปิด"
+
+
+def load_steps():
+    """option_steps.tsv: example id -> step -> option -> value, only what that step shows."""
+    made = {}
+    for line in (Path(__file__).resolve().parent / "option_steps.tsv").read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        ex, steps, sets = line.split("\t")
+        for step in steps.split(","):
+            here = made.setdefault(ex, {}).setdefault(int(step), {})
+            for item in sets.split(";"):
+                op, _, value = item.strip().partition("=")
+                here["op-" + op] = value
+    return made
+
+
+STEPS = load_steps()
+
+
+def load_uses():
+    """Example id -> option -> value; "a|b" = the example shows both, "*" = only related (`uses` in options.json)."""
+    order = [o for t in DATA["tabs"] for o in (x["id"] for x in t["options"])]
+    made = {ex: {op: "*" for op in ops} for ex, ops in DATA["uses"].items()}
+    for ex, steps in STEPS.items():
+        for step in sorted(steps):
+            for op, value in steps[step].items():
+                have = made.setdefault(ex, {}).get(op, "*")
+                parts = [] if have == "*" else have.split("|")
+                made[ex][op] = "|".join(parts + [v for v in value.split("|") if v not in parts])
+    names = {o["id"]: [v["name"] for v in o["values"]] for t in DATA["tabs"] for o in t["options"]}
+    for sets in made.values():
+        for op, value in sets.items():
+            if "|" in value and op in names:
+                sets[op] = "|".join(sorted(value.split("|"), key=names[op].index))
+    return {ex: dict(sorted(sets.items(), key=lambda item: order.index(item[0]) if item[0] in order else 0)) for ex, sets in made.items()}
+
+
+USES = load_uses()
 COMMON = DATA["documents"]["common"]
 PAPERS = {d["id"]: {**d, "group": g["name"]} for g in DATA["documents"]["groups"] for d in g["items"]}
-ON, OFF = "เปิด", "ปิด"
 KINDS = {"ขัดกัน": "bad", "ช่องโหว่": "bad", "ต้องระวัง": "warn", "ไม่มีผล": "mute"}
 PLAIN = re.compile(r"\bSML|trans_flag|\b[a-z]+_[a-z_]+\b")
 
@@ -46,6 +84,7 @@ def check(examples):
         need(all(v["does"] for v in o["values"]), f"{op}: a value without an explanation")
     for ex, sets in USES.items():
         need(ex in examples, f"unknown example {ex}")
+        need(sets, f"{ex}: no option")
         for op, value in sets.items():
             need(op in OPTIONS and (value == "*" or set(value.split("|")) <= set(names(op))), f"{ex}: bad setting {op}={value}")
     for c in DATA["clashes"]:
@@ -75,15 +114,18 @@ def paper_of(name):
 
 
 def tag(flows):
-    """Give every document of every example its kind, and make sure a ticked option is reachable from a document of its example."""
+    """Give every document of every example its kind. An option shown at a step must be listed by the menu of that step."""
     for ex, docs in flows.items():
         for doc in docs:
             kind = paper_of(doc["name"])
             if kind:
                 doc["kind"] = kind
-        near = {op for doc in docs if "kind" in doc for op in PAPERS[doc["kind"]]["ops"]} | set(COMMON)
-        lost = [op for op, value in USES.get(ex, {}).items() if value != "*" and op not in near]
-        need(not docs or not lost, f"documents: {ex} needs {lost}, but none of its documents lists it")
+        for step, sets in STEPS.get(ex, {}).items():
+            kind = next((doc.get("kind") for doc in docs if step in doc["steps"]), None)
+            lost = [op for op in sets if kind and op not in PAPERS[kind]["ops"] + COMMON]
+            need(not lost, f"documents: {ex} step {step} shows {lost}, but {kind} does not list it")
+        asked = [doc["steps"][0] for doc in docs if doc.get("kind", "").endswith("-ok")]
+        need(all(STEPS.get(ex, {}).get(step) for step in asked), f"option_steps.tsv: {ex} has an approval step without its option")
     return flows
 
 
@@ -95,9 +137,9 @@ def wiki(examples):
         for op, value in sets.items():
             for v in value.split("|") if value != "*" else []:
                 shown.setdefault(op, {}).setdefault(v, ex)
-    return {"options": {op: {"name": o["name"], "normal": o["default"], "values": [{"name": v["name"], "does": v["does"], **({"see": shown[op][v["name"]]} if v["name"] in shown.get(op, {}) else {})} for v in o["values"]]}
+    return {"steps": STEPS, "options": {op: {"name": o["name"], "normal": o["default"], "care": o["care"], "values": [{"name": v["name"], "does": v["does"], **({"see": shown[op][v["name"]]} if v["name"] in shown.get(op, {}) else {})} for v in o["values"]]}
                         for op, o in OPTIONS.items()},
-            "papers": {d: {"name": p["name"], "ops": p["ops"]} for d, p in PAPERS.items()}}
+            "papers": {d: {"name": p["name"], "count": len(p["ops"])} for d, p in PAPERS.items()}}
 
 
 def mark(value):
@@ -118,9 +160,8 @@ def example_line(ex):
         return f'<a class="fc-opt" href="options.html#{op}" data-ex="{ex}" data-value="{esc(value)}">{shown}{text}</a>'
 
     must = "".join(link(op, v) for op, v in sets.items() if v != "*")
-    near = "".join(link(op, v) for op, v in sets.items() if v == "*")
-    out = f'<span class="fc-opt-label">ตัวเลือกที่ต้องตั้ง</span>{must}' if must else '<span class="fc-opt-label">ไม่มีตัวเลือกที่ต้องตั้งเป็นพิเศษ</span>'
-    return f'<div class="fc-options">{out}{f"<span class=fc-opt-label>เกี่ยวข้อง</span>{near}" if near else ""}</div>'
+    out = f'<span class="fc-opt-label">option ที่ใช้</span>{must}' if must else '<span class="fc-opt-label">ใช้ค่าปกติ ไม่ต้องตั้ง option</span>'
+    return f'<div class="fc-options">{out}</div>'
 
 
 def page(head, examples, flows):
@@ -155,11 +196,10 @@ def page(head, examples, flows):
         target = list(dict.fromkeys(r["menu"] for r in rows if any(s["doc"] in mine for s in r["sources"])))
         cases = [ex for ex, docs in flows.items() if any(doc.get("kind") == d for doc in docs)]
         cases.sort(key=lambda ex: -len(set(USES.get(ex, {})) & set(p["ops"])))
-        ops = "".join(f'<li><a href="#{op}"><span class="fc-num">{op}</span> {esc(OPTIONS[op]["name"])}</a> <small>ปกติ {esc(OPTIONS[op]["default"])}</small><br>'
-                      + "<br>".join(f'<b>{esc(v["name"])}</b> {esc(v["does"])}' for v in OPTIONS[op]["values"]) + "</li>" for op in p["ops"])
-        facts = [("ดึงจาก", ", ".join(linked(x, d) for x in source)), ("ดึงไปใช้ที่", ", ".join(linked(x, d) for x in target)),
-                 (f'ตัวเลือก {len(p["ops"])} ตัว', f"<ul>{ops}</ul>"), ("ตัวอย่าง", "".join(play(ex) for ex in cases[:5]) + (f"<small>และอีก {len(cases) - 5} ตัวอย่าง</small>" if len(cases) > 5 else ""))]
-        return f'\n<div class="op op-paper" id="{d}"><h4>{esc(p["name"])}</h4><dl>' + "".join(f"<dt>{name}</dt><dd>{text}</dd>" for name, text in facts if text) + "</dl></div>"
+        ops = "".join(f'<li><a href="#{op}">{esc(OPTIONS[op]["name"])}</a> <small>{" / ".join(esc(v["name"]) for v in OPTIONS[op]["values"])}</small></li>' for op in p["ops"])
+        facts = [("ดึงเอกสารจาก", ", ".join(linked(x, d) for x in source)), ("ถูกดึงไปที่", ", ".join(linked(x, d) for x in target)),
+                 ("เลือก option ได้", f"<ul>{ops}</ul>"), ("ใช้ร่วมทุกเมนู", " · ".join(f'<a href="#{op}">{esc(OPTIONS[op]["name"])}</a>' for op in COMMON)), ("ตัวอย่าง", "".join(play(ex) for ex in cases[:4]) + (f"<small>และอีก {len(cases) - 4} ตัวอย่าง</small>" if len(cases) > 4 else ""))]
+        return f'\n<div class="op op-paper" id="{d}"><h3>เมนู{esc(p["name"])} <small>{len(p["ops"])} option</small> <a href="#papers">‹ ทุกเมนู</a></h3><dl>' + "".join(f"<dt>{name}</dt><dd>{text}</dd>" for name, text in facts if text) + "</dl></div>"
     topics = list(dict.fromkeys(t for want in ("ต้นทุน", "อนุมัติ", "ซื้อ", "ขาย") for t in [want])) + sorted(
         {t for o in OPTIONS.values() for t in o["topics"]} - {"ต้นทุน", "อนุมัติ", "ซื้อ", "ขาย"})
 
@@ -183,8 +223,8 @@ def page(head, examples, flows):
         clash = "".join(f'<li><a href="#clash-{n}">{esc(c["kind"])}</a> เมื่อ {pair(c)}</li>'
                         for n, c in enumerate(DATA["clashes"], 1) if op in c["when"])
         guides = " · ".join(f'<a href="{html.escape(href)}">{esc(text)}</a>' for href, text in o["guide"])
-        papers = "ทุกเอกสาร" if op in COMMON else ", ".join(f'<a href="#{d}">{esc(p["name"])}</a>' for d, p in PAPERS.items() if op in p["ops"])
-        facts = [("มีผลกับเอกสาร", papers), ("ระวัง", "<br>".join(linked(t) for t in o["care"])), ("ตัวอย่างที่เกี่ยวข้อง", near),
+        papers = "ทุกเมนู" if op in COMMON else ", ".join(f'<a href="#{d}">{esc(p["name"])}</a>' for d, p in PAPERS.items() if op in p["ops"])
+        facts = [("ใช้กับเมนู", papers), ("ระวัง", "<br>".join(linked(t) for t in o["care"])), ("ตัวอย่างที่เกี่ยวข้อง", near),
                  ("ตัวเลือกที่เกี่ยวข้อง", "".join(to(x) for x in o["see"])), ("ขัดกับ", f"<ul>{clash}</ul>" if clash else ""),
                  ("คู่มือ", guides)]
         more = "".join(f"<dt>{name}</dt><dd>{text}</dd>" for name, text in facts if text)
@@ -226,9 +266,9 @@ def page(head, examples, flows):
         body += "</section>"
         index += f'<details open><summary>{tab["no"]}. {esc(tab["name"])} <span>{len(tab["options"])}</span></summary><ul>{links}</ul></details>'
     groups = list(dict.fromkeys(p["group"] for p in PAPERS.values()))
-    papers = "".join(f'\n<div class="op-group"><h3>{esc(g)}</h3>{"".join(paper(d) for d, p in PAPERS.items() if p["group"] == g)}</div>' for g in groups)
-    paper_index = '<details open><summary><a href="#papers">ดูตามเอกสาร</a> <span>' + str(len(PAPERS)) + "</span></summary><ul>" + "".join(
-        f'<li class="op-in-paper"><b>{esc(g)}</b> ' + " · ".join(f'<a href="#{d}">{esc(p["name"])}</a>' for d, p in PAPERS.items() if p["group"] == g) + "</li>" for g in groups) + "</ul></details>"
+    papers = "".join(f'<div class="op-menu"><b>{esc(g)}</b>' + "".join(f'<a href="#{d}">{esc(p["name"])} <span>{len(p["ops"])}</span></a>' for d, p in PAPERS.items() if p["group"] == g) + "</div>" for g in groups)
+    papers = f'<div class="op-menus">{papers}</div>' + "".join(paper(d) for d in PAPERS)
+    pick = '<option value="">ทุกเมนู</option>' + "".join(f'<optgroup label="{esc(g)}">' + "".join(f'<option value="{d}">{esc(p["name"])}</option>' for d, p in PAPERS.items() if p["group"] == g) + "</optgroup>" for g in groups)
     clashes = "".join(
         f'<tr id="clash-{n}" data-kind="{KINDS[c["kind"]]}"><th scope="row"><span class="op-kind">{esc(c["kind"])}</span></th><td>{pair(c)}</td>'
         f'<td>{esc(c["what"])}</td><td>{esc(c["fix"])}<br>{"".join(play(x) for x in c["see"])}</td></tr>' for n, c in enumerate(DATA["clashes"], 1))
@@ -239,7 +279,7 @@ def page(head, examples, flows):
     waiting = {op: o for op, o in OPTIONS.items() if not o["sure"]}
     unsure = "".join(f'<tr><td>{to(op)}</td><td><b>{esc(o["default"])}</b></td><td>{esc(next(v["does"] for v in o["values"] if v["name"] == o["default"]))}</td></tr>'
                      for op, o in waiting.items())
-    data = {"uses": USES, "titles": {ex: examples[ex][0] for ex in USES}, "clashes": [{"when": c["when"], "kind": c["kind"], "what": c["what"], "fix": c["fix"]} for c in DATA["clashes"]]}
+    data = {"menus": {d: p["ops"] for d, p in PAPERS.items()}, "uses": USES, "titles": {ex: examples[ex][0] for ex in USES}, "clashes": [{"when": c["when"], "kind": c["kind"], "what": c["what"], "fix": c["fix"]} for c in DATA["clashes"]]}
     chips = "".join(f'<button type="button" id="topic-{n}" data-topic="{esc(t)}" aria-pressed="false">{esc(t)} <span>{sum(t in o["topics"] for o in OPTIONS.values())}</span></button>' for n, t in enumerate(topics, 1))
     return f'''{head}
 <body class="flow-page flow-doc flow-cases op-page" id="top">
@@ -253,15 +293,15 @@ def page(head, examples, flows):
   </header>
   <div class="op-bar">
     <div class="fc-filter" role="group" aria-label="กรองตามเรื่อง"><button type="button" data-topic="" aria-pressed="true">ทั้งหมด</button>{chips}</div>
-    <p id="op-status" role="status"></p>
+    <div class="op-row"><label class="op-pick">เมนู <select id="op-pick">{pick}</select></label><p id="op-status" role="status"></p></div>
   </div>
   <section class="op-need" id="op-need" hidden></section>
   <div class="op-layout">
-    <nav class="op-index" aria-label="ตัวเลือกแยกตามหมวด">{paper_index}{index}
+    <nav class="op-index" aria-label="ตัวเลือกแยกตามหมวด"><p class="op-to-menus"><a href="#papers">เลือกตามเมนู ({len(PAPERS)})</a></p>{index}
       <p><a href="#pulls">เมนูไหนดึงเอกสารอะไรได้</a><a href="#status">สถานะเอกสาร</a><a href="#clashes">ตัวเลือกที่ขัดกัน ({len(DATA["clashes"])})</a><a href="#fixed">กฎตายตัว</a><a href="#asks">ค่าปกติที่รอยืนยัน ({len(waiting)})</a></p>
     </nav>
-    <main>{body}
-<section class="op-tab" id="papers"><h2>ดูตามเอกสาร</h2><p class="hint">เลือกเอกสาร แล้วดูว่าตัวเลือกไหนมีผลกับใบนั้น</p>{papers}</section>
+    <main><section class="op-tab" id="papers"><h2>เลือกตามเมนู</h2><p class="hint">กดเมนู แล้วจะเหลือเฉพาะ option ที่เมนูนั้นเลือกได้</p>{papers}</section>
+{body}
 <section class="op-tab" id="pulls"><h2>เมนูไหนดึงเอกสารอะไรได้</h2>
 <ul>{pull_rules}</ul>
 <div class="bc-ref-table-wrap"><table class="op-clashes op-pulls"><thead><tr><th scope="col">เมนูปลายทาง</th><th scope="col">ดึงเอกสารต้นทางได้จาก</th><th scope="col">ตัวอย่าง</th></tr></thead><tbody>{pulls}</tbody></table></div>

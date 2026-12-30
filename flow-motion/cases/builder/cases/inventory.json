@@ -3,7 +3,7 @@
   "src_ids": [
    "SML:IC-01"
   ],
-  "title": "โอนสินค้าจากคลังใหญ่ไปหน้าร้าน แล้วยกเลิกเมื่อโอนผิด",
+  "title": "คิดทุนแยกคลัง",
   "story": "คุณนิดหน้าร้านขอน้ำดื่ม 50 ขวดจากคลังใหญ่ของคุณเอก ต้นทุนขวดละ 5 บาท คลังใหญ่มี 200 ขวด หน้าร้านมี 20 ขวด กิจการคิดต้นทุนแยกคลัง ต่อมาพบว่าโอนผิดจึงยกเลิกใบโอน",
   "kind": "normal",
   "measures": [
@@ -309,7 +309,7 @@
   "src_ids": [
    "SML:IC-03"
   ],
-  "title": "รับคืนวัสดุที่เหลือจากการเบิก",
+  "title": "ใช้ทุนของใบเบิกเดิม",
   "story": "ช่างสมชายเบิกน็อต 30 กล่อง ต้นทุนกล่องละ 80 บาท จากสต็อก 100 กล่อง ใช้จริง 25 กล่อง จึงนำ 5 กล่องมาคืนโดยอ้างใบเบิกเดิม กิจการเปิดตัวเลือกให้คืนของด้วยทุนของใบเบิกเดิม",
   "kind": "return",
   "measures": [
@@ -1011,7 +1011,7 @@
    "SML:IC-08",
    "WEB:IC-01"
   ],
-  "title": "ขายก่อนคีย์รับเข้า สต็อกติดลบ ต้นทุนเป็นศูนย์ แล้วระบบจัดการส่วนต่างเมื่อรับของ",
+  "title": "คิดตามวันเวลาจริง",
   "story": "วันที่ 10/1/70 พนักงานขายเครื่องพิมพ์ 1 เครื่อง ราคา 5,000 บาท บวกภาษี 7% เวลา 09:00 แต่ใบซื้อเครื่องนี้ ต้นทุน 3,500 บาท ถูกบันทึกเวลา 15:00 ไม่มีของยกมา กิจการคิดต้นทุนเฉลี่ย และตั้งให้คำนวณตามวันเวลาจริง (ไม่ดึงใบซื้อถัดไปมาคิดก่อนใบขาย)",
   "kind": "problem",
   "measures": [
@@ -1787,7 +1787,7 @@
   "src_ids": [
    "SML:IC-13"
   ],
-  "title": "ปรับสต็อกสินค้าคุมล็อตตามผลนับ และล้างมูลค่าล็อตที่พักไว้",
+  "title": "ปรับสต็อกล็อตตามผลนับ",
   "story": "ล็อต L5 ในระบบ 10 กล่อง ต้นทุน 50 บาท นับได้ 8 กล่อง ส่วนล็อต L4 จ่ายหมดแล้ว ต่อมามีรายการปรับเฉพาะมูลค่าเพิ่มเข้าล็อตนี้ 1 บาท จึงมีมูลค่าพักไว้ทั้งที่ไม่มีของ",
   "kind": "problem",
   "measures": [
@@ -1912,7 +1912,7 @@
   "src_ids": [
    "SML:IC-14"
   ],
-  "title": "นับหลายใบในวันเดียว รวมยอดเทียบกับสต็อกสิ้นวัน",
+  "title": "รวมทุกใบของวัน",
   "story": "ร้านมีสินค้า 12 ชิ้น ต้นทุน 100 บาท พนักงานคนแรกนับหน้าร้านได้ 6 ชิ้น คนที่สองนับหลังร้านได้ 4 ชิ้น ช่วงเย็นมีการเบิก 1 ชิ้น กิจการเปิดตัวเลือกตรวจนับแบบรวมจำนวน",
   "kind": "option",
   "measures": [
@@ -2065,7 +2065,7 @@
   "src_ids": [
    "SML:IC-15"
   ],
-  "title": "ขายสินค้าชุดแบบกระจายราคาลงตัวลูก และกันหมายเลขเครื่องซ้ำ",
+  "title": "กระจายราคาชุด และห้ามหมายเลขซ้ำ",
   "story": "สินค้าชุดมีลูกคือ ก ราคา 600 บาท ต้นทุน 300 บาท และ ข ราคา 400 บาท ต้นทุน 200 บาท พนักงานแก้ราคาชุดเป็น 900 บาท บวกภาษี 7% ขายเชื่อ 1 ชุด กิจการเปิดกระจายราคาสินค้าชุด จากนั้นมีคนพยายามรับหมายเลขเครื่องที่ยังอยู่ในคลังเข้ามาอีก",
   "kind": "option",
   "measures": [
@@ -4565,6 +4565,1413 @@
    "ปกติให้ตั้งทศนิยมมูลค่าสินค้าเป็น 2 ตำแหน่งเท่ากับบัญชี ใช้มากกว่านี้เมื่อจำเป็นจริงเท่านั้น",
    "ทศนิยมราคาต่อหน่วยตั้งละเอียดได้ ไม่ทำให้บัญชีมีเศษค้าง เพราะยอดที่ลงบัญชีมาจากมูลค่า ไม่ใช่ราคาต่อหน่วย",
    "เศษจากการปัดไม่ใช่ของหาย อย่าแก้ด้วยใบปรับจำนวนสต็อก"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:IC-01B"
+  ],
+  "title": "ทุกคลังใช้ทุนเดียวกัน",
+  "story": "หน้าร้านขอน้ำดื่ม 50 ขวดจากคลังใหญ่เหมือนตัวอย่างที่ 1 แต่กิจการไม่ได้คิดต้นทุนแยกคลัง ทุกคลังใช้ทุนเฉลี่ยขวดละ 5 บาทร่วมกัน โอนแล้วมูลค่ารวมไม่เปลี่ยน",
+  "kind": "normal",
+  "measures": [
+   {
+    "key": "main",
+    "label": "คลังใหญ่ (ขวด)",
+    "opening": 200
+   },
+   {
+    "key": "shop",
+    "label": "หน้าร้าน (ขวด)",
+    "opening": 20
+   },
+   {
+    "key": "total",
+    "label": "รวมทั้งกิจการ (ขวด)",
+    "opening": 220
+   },
+   {
+    "key": "value",
+    "label": "มูลค่าสต็อกรวม (บาท)",
+    "opening": 1100
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "RT7001-068",
+    "doc_name": "ขอโอนสินค้า",
+    "detail": "หน้าร้านขอ 50 ขวด ของยังไม่ย้าย",
+    "moves": {}
+   },
+   {
+    "no": 2,
+    "date": "5/1/70",
+    "doc_no": "IM7001-068",
+    "doc_name": "โอนสินค้า",
+    "detail": "ตัดคลังใหญ่และเพิ่มหน้าร้าน มูลค่ารวมทั้งกิจการเท่าเดิม",
+    "moves": {
+     "main": {
+      "in": null,
+      "out": 50,
+      "balance": 150
+     },
+     "shop": {
+      "in": 50,
+      "out": null,
+      "balance": 70
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "RT7001-068",
+    "note": "เอกสารนี้ไม่ลงบัญชี",
+    "lines": []
+   },
+   {
+    "doc_no": "IM7001-068",
+    "note": "ตัวอย่างนี้ทุกคลังใช้บัญชีสินค้าบัญชีเดียวกัน จึงไม่ลงบัญชี",
+    "lines": []
+   }
+  ],
+  "expect": [
+   "คลังใหญ่ 150 ขวด หน้าร้าน 70 ขวด รวม 220 ขวดเท่าเดิม",
+   "มูลค่ารวม 1,100 บาท ไม่มีมูลค่าแยกรายคลัง"
+  ],
+  "pitfalls": [],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:IC-03B"
+  ],
+  "title": "ใช้ทุนเฉลี่ยวันที่คืน",
+  "story": "ช่างสมชายเบิกน็อต 30 กล่องตอนทุนกล่องละ 80 บาท ต่อมาร้านซื้อเพิ่ม 70 กล่อง กล่องละ 100 บาท ทุนเฉลี่ยจึงเป็น 90 บาท แล้วสมชายคืน 5 กล่อง กิจการไม่ได้เปิดให้ใช้ทุนของใบเบิกเดิม จึงรับกลับด้วยทุนเฉลี่ยกล่องละ 90 บาท",
+  "kind": "return",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อก (กล่อง)",
+    "opening": 100
+   },
+   {
+    "key": "value",
+    "label": "มูลค่าสต็อก (บาท)",
+    "opening": 8000
+   },
+   {
+    "key": "expense",
+    "label": "ต้นทุนของที่เบิกไป (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "ap",
+    "label": "เจ้าหนี้ (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "3/1/70",
+    "doc_no": "IO7001-069",
+    "doc_name": "เบิกสินค้า",
+    "detail": "เบิก 30 กล่อง ทุน 30 x 80",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 30,
+      "balance": 70
+     },
+     "value": {
+      "in": null,
+      "out": 2400,
+      "balance": 5600
+     },
+     "expense": {
+      "in": 2400,
+      "out": null,
+      "balance": 2400
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "4/1/70",
+    "doc_no": "PU7001-069",
+    "doc_name": "ซื้อสินค้า (ซื้อเชื่อ)",
+    "detail": "ซื้อเพิ่ม 70 กล่อง @ 100 บาท ทุนเฉลี่ยเป็น 12,600 ÷ 140 = 90 บาท",
+    "moves": {
+     "stock": {
+      "in": 70,
+      "out": null,
+      "balance": 140
+     },
+     "value": {
+      "in": 7000,
+      "out": null,
+      "balance": 12600
+     },
+     "ap": {
+      "in": 7490,
+      "out": null,
+      "balance": 7490
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "5/1/70",
+    "doc_no": "IR7001-069",
+    "doc_name": "รับคืนจากการเบิก",
+    "detail": "อ้างใบเบิก คืน 5 กล่อง ทุนรับเข้า 5 x 90",
+    "moves": {
+     "stock": {
+      "in": 5,
+      "out": null,
+      "balance": 145
+     },
+     "value": {
+      "in": 450,
+      "out": null,
+      "balance": 13050
+     },
+     "expense": {
+      "in": null,
+      "out": 450,
+      "balance": 1950
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "IO7001-069",
+    "note": "ตัดต้นทุน 30 x 80 · แบบสิ้นงวด (Periodic) ไม่ลงบัญชีรายวันจากเอกสารนี้",
+    "lines": [
+     {
+      "account": "งานระหว่างทำ (WIP)",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 2400,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 2400
+     }
+    ]
+   },
+   {
+    "doc_no": "PU7001-069",
+    "note": "",
+    "lines": [
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": 7000,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 7000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 490,
+      "periodic_cr": null,
+      "perpetual_dr": 490,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 7490,
+      "perpetual_dr": null,
+      "perpetual_cr": 7490
+     }
+    ]
+   },
+   {
+    "doc_no": "IR7001-069",
+    "note": "คืนต้นทุน 5 x 90 · แบบสิ้นงวด (Periodic) ไม่ลงบัญชีรายวันจากเอกสารนี้",
+    "lines": [
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 450,
+      "perpetual_cr": null
+     },
+     {
+      "account": "งานระหว่างทำ (WIP)",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 450
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "สต็อก 145 กล่อง มูลค่า 13,050 บาท",
+   "ถ้าเปิดให้ใช้ทุนใบเบิกเดิม จะรับกลับ 5 x 80 = 400 บาท ต่างกัน 50 บาท"
+  ],
+  "pitfalls": [
+   "ถ้าทุนเปลี่ยนบ่อย ควรเปิดให้ใช้ทุนของใบเบิกเดิม ของที่เบิกกับที่คืนจะได้ตรงกัน"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:IC-07C"
+  ],
+  "title": "ไม่ใช้วันหมดอายุ",
+  "story": "ซื้อสินค้า 3 รอบ รอบละ 10 ชิ้น ชิ้นละ 100, 120 และ 140 บาท แล้วขาย 10 ชิ้น ชิ้นละ 180 บาทเหมือนตัวอย่างที่ 1 แต่ร้านไม่ได้ใช้ระบบวันหมดอายุ จึงไม่มีการเลือกล็อต ตัดด้วยทุนเฉลี่ย 120 บาท",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อก (ชิ้น)",
+    "opening": 0
+   },
+   {
+    "key": "value",
+    "label": "มูลค่าสต็อก (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "ap",
+    "label": "เจ้าหนี้ (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "ar",
+    "label": "ลูกหนี้ (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "1/1/70",
+    "doc_no": "PU7001-070",
+    "doc_name": "ซื้อสินค้า (ซื้อเชื่อ)",
+    "detail": "รอบที่ 1 10 ชิ้น @ 100 บาท ไม่มีช่องวันหมดอายุ",
+    "moves": {
+     "stock": {
+      "in": 10,
+      "out": null,
+      "balance": 10
+     },
+     "value": {
+      "in": 1000,
+      "out": null,
+      "balance": 1000
+     },
+     "ap": {
+      "in": 1070,
+      "out": null,
+      "balance": 1070
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "5/1/70",
+    "doc_no": "PU7001-071",
+    "doc_name": "ซื้อสินค้า (ซื้อเชื่อ)",
+    "detail": "รอบที่ 2 10 ชิ้น @ 120 บาท",
+    "moves": {
+     "stock": {
+      "in": 10,
+      "out": null,
+      "balance": 20
+     },
+     "value": {
+      "in": 1200,
+      "out": null,
+      "balance": 2200
+     },
+     "ap": {
+      "in": 1284,
+      "out": null,
+      "balance": 2354
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "8/1/70",
+    "doc_no": "PU7001-072",
+    "doc_name": "ซื้อสินค้า (ซื้อเชื่อ)",
+    "detail": "รอบที่ 3 10 ชิ้น @ 140 บาท",
+    "moves": {
+     "stock": {
+      "in": 10,
+      "out": null,
+      "balance": 30
+     },
+     "value": {
+      "in": 1400,
+      "out": null,
+      "balance": 3600
+     },
+     "ap": {
+      "in": 1498,
+      "out": null,
+      "balance": 3852
+     }
+    }
+   },
+   {
+    "no": 4,
+    "date": "10/1/70",
+    "doc_no": "SI7001-070",
+    "doc_name": "ขายสินค้า (ขายเชื่อ)",
+    "detail": "ขาย 10 ชิ้น ตัดทุนเฉลี่ย 3,600 ÷ 30 = 120 บาท",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 10,
+      "balance": 20
+     },
+     "value": {
+      "in": null,
+      "out": 1200,
+      "balance": 2400
+     },
+     "ar": {
+      "in": 1926,
+      "out": null,
+      "balance": 1926
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "PU7001-070",
+    "note": "",
+    "lines": [
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": 1000,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 1000,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 70,
+      "periodic_cr": null,
+      "perpetual_dr": 70,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 1070,
+      "perpetual_dr": null,
+      "perpetual_cr": 1070
+     }
+    ]
+   },
+   {
+    "doc_no": "PU7001-071",
+    "note": "",
+    "lines": [
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": 1200,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 1200,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 84,
+      "periodic_cr": null,
+      "perpetual_dr": 84,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 1284,
+      "perpetual_dr": null,
+      "perpetual_cr": 1284
+     }
+    ]
+   },
+   {
+    "doc_no": "PU7001-072",
+    "note": "",
+    "lines": [
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": 1400,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 1400,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 98,
+      "periodic_cr": null,
+      "perpetual_dr": 98,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 1498,
+      "perpetual_dr": null,
+      "perpetual_cr": 1498
+     }
+    ]
+   },
+   {
+    "doc_no": "SI7001-070",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": 1926,
+      "periodic_cr": null,
+      "perpetual_dr": 1926,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขาย",
+      "periodic_dr": null,
+      "periodic_cr": 1800,
+      "perpetual_dr": null,
+      "perpetual_cr": 1800
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 126,
+      "perpetual_dr": null,
+      "perpetual_cr": 126
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 1200,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 1200
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "สต็อกเหลือ 20 ชิ้น มูลค่า 2,400 บาท",
+   "ระบบไม่รู้ว่าของชิ้นไหนใกล้หมดอายุ"
+  ],
+  "pitfalls": [
+   "ของที่มีวันหมดอายุ เช่น ยาและอาหาร ควรเปิดใช้ระบบวันหมดอายุ"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:IC-08B"
+  ],
+  "title": "ดึงใบซื้อมาคิดก่อน",
+  "story": "ขายเครื่องพิมพ์เวลา 09:00 ราคา 5,000 บาท บวกภาษี 7% แต่ใบซื้อทุน 3,500 บาท บันทึกเวลา 15:00 เหมือนตัวอย่างที่ 1 กิจการใช้ค่าปกติ ระบบจึงดึงใบซื้อถัดไปมาคิดต้นทุนก่อนใบขาย",
+  "kind": "problem",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อก (เครื่อง)",
+    "opening": 0
+   },
+   {
+    "key": "value",
+    "label": "มูลค่าสต็อก (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "cogs",
+    "label": "ต้นทุนขายรวมผลต่าง (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "ar",
+    "label": "ลูกหนี้ (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "ap",
+    "label": "เจ้าหนี้ (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "10/1/70",
+    "doc_no": "PU7001-073",
+    "doc_name": "ซื้อสินค้า (15:00)",
+    "detail": "ใบขายไม่มีของให้ตัด ระบบจึงดึงใบซื้อถัดไปมาคิดก่อน",
+    "moves": {
+     "stock": {
+      "in": 1,
+      "out": null,
+      "balance": 1
+     },
+     "value": {
+      "in": 3500,
+      "out": null,
+      "balance": 3500
+     },
+     "ap": {
+      "in": 3745,
+      "out": null,
+      "balance": 3745
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "10/1/70",
+    "doc_no": "SI7001-073",
+    "doc_name": "ขายสินค้า (09:00)",
+    "detail": "ขาย 1 เครื่อง ได้ทุนจริง 3,500 บาททันที ไม่มีผลต่าง",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 1,
+      "balance": 0
+     },
+     "value": {
+      "in": null,
+      "out": 3500,
+      "balance": 0
+     },
+     "cogs": {
+      "in": 3500,
+      "out": null,
+      "balance": 3500
+     },
+     "ar": {
+      "in": 5350,
+      "out": null,
+      "balance": 5350
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "PU7001-073",
+    "note": "",
+    "lines": [
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": 3500,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 3500,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 245,
+      "periodic_cr": null,
+      "perpetual_dr": 245,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 3745,
+      "perpetual_dr": null,
+      "perpetual_cr": 3745
+     }
+    ]
+   },
+   {
+    "doc_no": "SI7001-073",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": 5350,
+      "periodic_cr": null,
+      "perpetual_dr": 5350,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขาย",
+      "periodic_dr": null,
+      "periodic_cr": 5000,
+      "perpetual_dr": null,
+      "perpetual_cr": 5000
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 350,
+      "perpetual_dr": null,
+      "perpetual_cr": 350
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 3500,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 3500
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "สต็อก 0 เครื่อง มูลค่า 0 บาท ต้นทุนขาย 3,500 บาท",
+   "ยอดรวมเท่ากับตัวอย่างที่ 1 แต่ทุนอยู่ในใบขายตั้งแต่แรก ไม่ต้องลงผลต่าง"
+  ],
+  "pitfalls": [
+   "ลำดับในตารางคือลำดับที่ระบบคิดต้นทุน ไม่ใช่เวลาที่คีย์"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:IC-08C"
+  ],
+  "title": "รับเข้าก่อนจ่ายในวันเดียวกัน",
+  "story": "ขายเครื่องพิมพ์เวลา 09:00 และคีย์ใบซื้อทุน 3,500 บาทเวลา 15:00 เหมือนตัวอย่างที่ 1 แต่กิจการตั้งให้คิดรายการรับเข้าก่อนจ่ายภายในวันเดียวกัน",
+  "kind": "problem",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อก (เครื่อง)",
+    "opening": 0
+   },
+   {
+    "key": "value",
+    "label": "มูลค่าสต็อก (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "cogs",
+    "label": "ต้นทุนขายรวมผลต่าง (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "ar",
+    "label": "ลูกหนี้ (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "ap",
+    "label": "เจ้าหนี้ (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "10/1/70",
+    "doc_no": "PU7001-074",
+    "doc_name": "ซื้อสินค้า (15:00)",
+    "detail": "ภายในวันเดียวกัน ระบบคิดใบรับเข้าทุกใบก่อน",
+    "moves": {
+     "stock": {
+      "in": 1,
+      "out": null,
+      "balance": 1
+     },
+     "value": {
+      "in": 3500,
+      "out": null,
+      "balance": 3500
+     },
+     "ap": {
+      "in": 3745,
+      "out": null,
+      "balance": 3745
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "10/1/70",
+    "doc_no": "SI7001-074",
+    "doc_name": "ขายสินค้า (09:00)",
+    "detail": "ขาย 1 เครื่อง ได้ทุนจริง 3,500 บาททันที ไม่มีผลต่าง",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 1,
+      "balance": 0
+     },
+     "value": {
+      "in": null,
+      "out": 3500,
+      "balance": 0
+     },
+     "cogs": {
+      "in": 3500,
+      "out": null,
+      "balance": 3500
+     },
+     "ar": {
+      "in": 5350,
+      "out": null,
+      "balance": 5350
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "PU7001-074",
+    "note": "",
+    "lines": [
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": 3500,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 3500,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 245,
+      "periodic_cr": null,
+      "perpetual_dr": 245,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 3745,
+      "perpetual_dr": null,
+      "perpetual_cr": 3745
+     }
+    ]
+   },
+   {
+    "doc_no": "SI7001-074",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": 5350,
+      "periodic_cr": null,
+      "perpetual_dr": 5350,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขาย",
+      "periodic_dr": null,
+      "periodic_cr": 5000,
+      "perpetual_dr": null,
+      "perpetual_cr": 5000
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 350,
+      "perpetual_dr": null,
+      "perpetual_cr": 350
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 3500,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 3500
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "สต็อก 0 เครื่อง มูลค่า 0 บาท ต้นทุนขาย 3,500 บาท",
+   "ยอดรวมเท่ากับตัวอย่างที่ 1 แต่ทุนอยู่ในใบขายตั้งแต่แรก ไม่ต้องลงผลต่าง"
+  ],
+  "pitfalls": [
+   "ลำดับในตารางคือลำดับที่ระบบคิดต้นทุน ไม่ใช่เวลาที่คีย์"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:IC-13B"
+  ],
+  "title": "คิดทีละใบ",
+  "story": "ร้านมีสินค้า 12 ชิ้น ต้นทุน 100 บาท คนแรกนับหน้าร้านได้ 6 ชิ้น คนที่สองนับหลังร้านได้ 4 ชิ้นเหมือนตัวอย่างที่ 1 แต่ไม่ได้เปิดตรวจนับแบบรวมจำนวน ระบบจึงถือว่าแต่ละใบคือยอดนับทั้งร้าน",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อกในระบบ (ชิ้น)",
+    "opening": 12
+   },
+   {
+    "key": "value",
+    "label": "มูลค่าสต็อก (บาท)",
+    "opening": 1200
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "31/1/70",
+    "doc_no": "CN7001-075",
+    "doc_name": "ตรวจนับสินค้า ใบที่ 1",
+    "detail": "11:00 นับได้ 6 ชิ้น",
+    "moves": {}
+   },
+   {
+    "no": 2,
+    "date": "31/1/70",
+    "doc_no": "IS7001-075",
+    "doc_name": "ปรับปรุงสต็อกลด (อัตโนมัติ)",
+    "detail": "เทียบใบที่ 1 กับยอดในระบบ 12 ลด 6 ชิ้น",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 6,
+      "balance": 6
+     },
+     "value": {
+      "in": null,
+      "out": 600,
+      "balance": 600
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "31/1/70",
+    "doc_no": "CN7001-076",
+    "doc_name": "ตรวจนับสินค้า ใบที่ 2",
+    "detail": "14:00 นับได้ 4 ชิ้น",
+    "moves": {}
+   },
+   {
+    "no": 4,
+    "date": "31/1/70",
+    "doc_no": "IS7001-076",
+    "doc_name": "ปรับปรุงสต็อกลด (อัตโนมัติ)",
+    "detail": "เทียบใบที่ 2 กับยอดในระบบ 6 ลด 2 ชิ้น",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 2,
+      "balance": 4
+     },
+     "value": {
+      "in": null,
+      "out": 200,
+      "balance": 400
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "CN7001-075",
+    "note": "เอกสารนี้ไม่ลงบัญชี",
+    "lines": []
+   },
+   {
+    "doc_no": "IS7001-075",
+    "note": "6 x 100 · แบบสิ้นงวดไม่ปรับบัญชีระหว่างงวด ใช้ยอดตรวจนับตอนปิดงวด",
+    "lines": [
+     {
+      "account": "ขาดทุนจากสินค้าขาด / ค่าใช้จ่ายปรับปรุง",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 600,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 600
+     }
+    ]
+   },
+   {
+    "doc_no": "CN7001-076",
+    "note": "เอกสารนี้ไม่ลงบัญชี",
+    "lines": []
+   },
+   {
+    "doc_no": "IS7001-076",
+    "note": "2 x 100 · แบบสิ้นงวดไม่ปรับบัญชีระหว่างงวด ใช้ยอดตรวจนับตอนปิดงวด",
+    "lines": [
+     {
+      "account": "ขาดทุนจากสินค้าขาด / ค่าใช้จ่ายปรับปรุง",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 200,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 200
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "สต็อกในระบบเหลือ 4 ชิ้น ทั้งที่ของจริงมี 10 ชิ้น"
+  ],
+  "pitfalls": [
+   "ถ้าปิดตัวเลือกนี้ ให้นับสินค้าหนึ่งตัวจบในใบเดียว อย่าแบ่งนับหลายใบ"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:IC-14B"
+  ],
+  "title": "ใช้ราคาตัวลูก และรับหมายเลขซ้ำได้",
+  "story": "สินค้าชุดมีลูกคือ ก ราคา 600 บาท ต้นทุน 300 บาท และ ข ราคา 400 บาท ต้นทุน 200 บาทเหมือนตัวอย่างที่ 1 แต่กิจการไม่ได้เปิดกระจายราคา ราคาชุดจึงเท่ากับราคาลูกรวมกัน และยอมให้รับหมายเลขเครื่องซ้ำได้",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "a",
+    "label": "สินค้า ก (ชิ้น)",
+    "opening": 5
+   },
+   {
+    "key": "b",
+    "label": "สินค้า ข (ชิ้น)",
+    "opening": 5
+   },
+   {
+    "key": "value",
+    "label": "มูลค่าสต็อก (บาท)",
+    "opening": 2500
+   },
+   {
+    "key": "ar",
+    "label": "ลูกหนี้ (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "ap",
+    "label": "เจ้าหนี้ (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "12/1/70",
+    "doc_no": "SI7001-077",
+    "doc_name": "ขายสินค้าชุด",
+    "detail": "แก้ราคาที่ตัวชุดไม่ได้ ใช้ราคาลูก ก 600 + ข 400 = 1,000 บาท",
+    "moves": {
+     "a": {
+      "in": null,
+      "out": 1,
+      "balance": 4
+     },
+     "b": {
+      "in": null,
+      "out": 1,
+      "balance": 4
+     },
+     "value": {
+      "in": null,
+      "out": 500,
+      "balance": 2000
+     },
+     "ar": {
+      "in": 1070,
+      "out": null,
+      "balance": 1070
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "13/1/70",
+    "doc_no": "PU7001-077",
+    "doc_name": "ซื้อสินค้า (ซื้อเชื่อ)",
+    "detail": "รับสินค้า ก 1 ชิ้น หมายเลขเครื่องซ้ำกับที่มีอยู่ ระบบให้บันทึก",
+    "moves": {
+     "a": {
+      "in": 1,
+      "out": null,
+      "balance": 5
+     },
+     "value": {
+      "in": 300,
+      "out": null,
+      "balance": 2300
+     },
+     "ap": {
+      "in": 321,
+      "out": null,
+      "balance": 321
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "SI7001-077",
+    "note": "ต้นทุนขายรวมจากสินค้าลูก 300 + 200 ตัวแม่ของชุดไม่ตัดสต็อก บรรทัดต้นทุนมีเฉพาะแบบต่อเนื่อง",
+    "lines": [
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": 1070,
+      "periodic_cr": null,
+      "perpetual_dr": 1070,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขาย",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 70,
+      "perpetual_dr": null,
+      "perpetual_cr": 70
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 500,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 500
+     }
+    ]
+   },
+   {
+    "doc_no": "PU7001-077",
+    "note": "",
+    "lines": [
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": 300,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 300,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 21,
+      "periodic_cr": null,
+      "perpetual_dr": 21,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 321,
+      "perpetual_dr": null,
+      "perpetual_cr": 321
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ขายชุดได้ 1,000 บาทตามราคาลูก",
+   "มีสินค้าสองชิ้นใช้หมายเลขเดียวกัน"
+  ],
+  "pitfalls": [
+   "หมายเลขซ้ำทำให้ตามประกันและต้นทุนรายเครื่องไม่ได้"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:IC-21A"
+  ],
+  "title": "เว้นวันหมดอายุได้",
+  "story": "ร้านยาใช้ระบบวันหมดอายุ รับยา 10 กล่อง กล่องละ 50 บาท บวกภาษี 7% พนักงานลืมกรอกวันหมดอายุ ร้านไม่ได้บังคับ จึงบันทึกได้",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อก (กล่อง)",
+    "opening": 0
+   },
+   {
+    "key": "value",
+    "label": "มูลค่าสต็อก (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "ap",
+    "label": "เจ้าหนี้ (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "PU7001-078",
+    "doc_name": "ซื้อสินค้า (ซื้อเชื่อ)",
+    "detail": "รับ 10 กล่อง เว้นช่องวันหมดอายุไว้ บันทึกได้",
+    "moves": {
+     "stock": {
+      "in": 10,
+      "out": null,
+      "balance": 10
+     },
+     "value": {
+      "in": 500,
+      "out": null,
+      "balance": 500
+     },
+     "ap": {
+      "in": 535,
+      "out": null,
+      "balance": 535
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "PU7001-078",
+    "note": "",
+    "lines": [
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": 500,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 500,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 35,
+      "periodic_cr": null,
+      "perpetual_dr": 35,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 535,
+      "perpetual_dr": null,
+      "perpetual_cr": 535
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "รับของได้ แต่ล็อตนี้ไม่มีวันหมดอายุ ระบบจะจ่ายเป็นล็อตสุดท้าย"
+  ],
+  "pitfalls": [
+   "ของที่ไม่มีวันหมดอายุในระบบอาจหมดอายุจริงโดยไม่มีใครรู้"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:IC-21B"
+  ],
+  "title": "บังคับใส่ทุกครั้ง",
+  "story": "ร้านยารับยา 10 กล่อง กล่องละ 50 บาทเหมือนเดิม แต่ร้านบังคับใส่วันหมดอายุทุกครั้ง พนักงานลืมกรอก ระบบจึงไม่ให้บันทึก",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อก (กล่อง)",
+    "opening": 0
+   },
+   {
+    "key": "value",
+    "label": "มูลค่าสต็อก (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "ap",
+    "label": "เจ้าหนี้ (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "PU7001-079 (ครั้งที่ 1)",
+    "doc_name": "ซื้อสินค้า (ไม่ใส่วันหมดอายุ)",
+    "detail": "เว้นช่องวันหมดอายุไว้ ระบบไม่ให้บันทึก",
+    "moves": {}
+   },
+   {
+    "no": 2,
+    "date": "5/1/70",
+    "doc_no": "PU7001-079",
+    "doc_name": "ซื้อสินค้า (ซื้อเชื่อ)",
+    "detail": "กรอกวันหมดอายุ 31/12/71 แล้วบันทึกได้",
+    "moves": {
+     "stock": {
+      "in": 10,
+      "out": null,
+      "balance": 10
+     },
+     "value": {
+      "in": 500,
+      "out": null,
+      "balance": 500
+     },
+     "ap": {
+      "in": 535,
+      "out": null,
+      "balance": 535
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "PU7001-079 (ครั้งที่ 1)",
+    "note": "ยังไม่ได้บันทึกบิล จึงไม่มีบัญชี",
+    "lines": []
+   },
+   {
+    "doc_no": "PU7001-079",
+    "note": "",
+    "lines": [
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": 500,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 500,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 35,
+      "periodic_cr": null,
+      "perpetual_dr": 35,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 535,
+      "perpetual_dr": null,
+      "perpetual_cr": 535
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ทุกล็อตมีวันหมดอายุ ระบบจ่ายของที่หมดอายุก่อนได้ถูกต้อง"
+  ],
+  "pitfalls": [
+   "ระบบตรวจแค่ว่าไม่เว้นว่าง ไม่ได้ตรวจว่าหมดอายุแล้วหรือยัง"
   ],
   "unknown": []
  }

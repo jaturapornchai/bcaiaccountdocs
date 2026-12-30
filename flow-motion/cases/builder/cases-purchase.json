@@ -3,7 +3,7 @@
     "src_ids": [
       "SML:PU-01"
     ],
-    "title": "ซื้อเชื่อครบวงจรตั้งแต่ขอซื้อจนถึงจ่ายชำระหนี้",
+    "title": "ใช้ระบบอนุมัติ",
     "story": "ร้านมีสินค้า A ยกมา 20 ชิ้น ต้นทุนเฉลี่ยชิ้นละ 180 บาท (มูลค่า 3,600 บาท) ฝ่ายคลังขอซื้อเพิ่ม 100 ชิ้น และฝ่ายจัดซื้อสั่งซื้อจากบริษัท เอ บี ซี จำกัด ในราคาชิ้นละ 200 บาท ภาษีมูลค่าเพิ่มแยกนอก 7% เครดิต 30 วัน เมื่อรับของและใบกำกับภาษีจึงตั้งหนี้เจ้าหนี้ รับวางบิล และโอนเงินจ่ายชำระเต็มจำนวน 21,400 บาท",
     "opening": {
       "stock_qty": 20,
@@ -500,7 +500,7 @@
     "src_ids": [
       "SML:PU-03"
     ],
-    "title": "ซื้อเชื่อตรงโดยไม่ออกใบเสนอซื้อและใบสั่งซื้อ",
+    "title": "ต้องมีใบรับวางบิลก่อนจ่าย",
     "story": "ร้านมีสินค้า C ยกมา 10 ชิ้น ต้นทุนเฉลี่ยชิ้นละ 340 บาท (มูลค่า 3,400 บาท) ผู้ขายประจำส่งสินค้ามาพร้อมบิลเงินเชื่อ 50 ชิ้น ชิ้นละ 400 บาท (ภาษีแยกนอก 7%) โดยไม่ได้ออกใบสั่งซื้อล่วงหน้า จากนั้นรับวางบิลและโอนเงินจ่ายชำระหนี้ 21,400 บาท",
     "opening": {
       "stock_qty": 10,
@@ -637,7 +637,7 @@
     "src_ids": [
       "SML:PU-04"
     ],
-    "title": "ซื้อสดโดยจ่ายเงินโอนทันทีจบในใบเดียว",
+    "title": "ใช้ระบบอนุมัติ",
     "story": "พนักงานไปซื้อสินค้า D จำนวน 10 ชิ้น ชิ้นละ 500 บาท (ภาษีแยกนอก 7%) จากร้านเจริญการค้าและโอนเงินจ่ายทันที 5,350 บาท พร้อมรับสินค้าและใบกำกับภาษี จึงบันทึกเป็นบิลซื้อสดใบเดียวจบโดยไม่ตั้งหนี้เจ้าหนี้",
     "opening": {
       "stock_qty": 0,
@@ -2704,7 +2704,7 @@
     "src_ids": [
       "SML:PU-15"
     ],
-    "title": "ปันส่วนค่าขนส่งเป็นต้นทุนแฝง (ต้นทุนชุดที่สอง) ของสินค้าที่ซื้อ",
+    "title": "ใช้ต้นทุนแฝง",
     "story": "บริษัทซื้อสินค้า A มูลค่า 1,000 บาท สินค้า B มูลค่า 3,000 บาท และสินค้า C มูลค่า 6,000 บาท (รวม 10,000 บาท) จากนั้นได้รับบิลค่าขนส่งแยกต่างหาก 1,000 บาท (ก่อนภาษี) จึงประมวลผลเฉลี่ยต้นทุนแฝงตามมูลค่าสินค้า ยอดนี้เก็บเป็นต้นทุนชุดที่สองไว้ดูภายใน ต้นทุนปกติและบัญชีของสินค้าไม่เปลี่ยน",
     "opening": {
       "stock_qty": 0,
@@ -3345,7 +3345,7 @@
     "src_ids": [
       "SML:PU-19"
     ],
-    "title": "ดึงราคาซื้อมาตรฐานหรือราคาซื้อล่าสุดมาใส่อัตโนมัติในใบสั่งซื้อและบิลซื้อ",
+    "title": "ระบบดึงราคาให้",
     "story": "ตัวอย่างนี้แสดงการทำงานของตัวเลือกใช้ระบบดึงราคาซื้อ 3 ชั้น คือ (1) ราคาตามเจ้าหนี้ (2) ราคาซื้อทั่วไป และ (3) ราคาจากบิลซื้อล่าสุดที่หน่วยนับและสกุลเงินตรงกัน โดยเปรียบเทียบสินค้า 3 รายการที่เข้าเงื่อนไขคนละชั้น",
     "opening": {
       "stock_qty": 0,
@@ -4363,7 +4363,7 @@
     "src_ids": [
       "SML:PU-26"
     ],
-    "title": "ตั้งค่าราคาซื้อแยกภาษีสำหรับสินค้าภาษีศูนย์ และเปรียบเทียบซ่อนราคากับล็อกราคาในใบเสนอซื้อ",
+    "title": "ซ่อนราคา",
     "story": "สินค้า R ตั้งราคาซื้อไว้ 2 ช่อง คือ ราคาแยกภาษี 100 บาท และราคารวมภาษี 107 บาท เมื่อออกเอกสารซื้อแบบภาษีอัตราศูนย์ ตัวเลือกฝั่งราคาแยกภาษีจะสลับจาก 107 บาทมาดึง 100 บาท นอกจากนี้ยังเทียบผลของใบเสนอซื้อแบบซ่อนราคา (ใบสั่งซื้อดึงราคาใหม่เอง) กับแบบล็อกราคา (ใบสั่งซื้อดึงราคาเดิมจากใบเสนอซื้อ)",
     "opening": {
       "stock_qty": 0,
@@ -6353,6 +6353,863 @@
       "บิลซื้อดึงได้เฉพาะใบสั่งซื้อ ดึงใบเสนอซื้อโดยตรงไม่ได้",
       "ถ้าบริษัทติ๊กใช้เฉพาะใบเสนอซื้อที่อนุมัติแล้ว ต้องอนุมัติก่อนจึงดึงไปสั่งซื้อได้",
       "ผู้ขายและประเภทภาษีของบิลต้องตรงกับใบสั่งซื้อที่ดึง"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "USER:PU-01B"
+    ],
+    "title": "ไม่ใช้ระบบอนุมัติ",
+    "story": "ฝ่ายงานขอซื้อสินค้า 10 ชิ้น ชิ้นละ 1,000 บาท บวกภาษี 7% เหมือนตัวอย่างที่ 1 แต่บริษัทไม่ได้ใช้ระบบอนุมัติ ฝ่ายจัดซื้อจึงดึงใบเสนอซื้อไปสั่งซื้อ และดึงใบสั่งซื้อไปรับของได้ทันที แล้วจ่ายชำระจากบิลซื้อเลย",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 20000,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-05",
+        "doc_no": "PR-036",
+        "doc_name": "ใบเสนอซื้อ",
+        "detail": "ขอซื้อสินค้า 10 ชิ้น ไม่ต้องส่งอนุมัติ",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 2,
+        "date": "2026-01-05",
+        "doc_no": "PO-036",
+        "doc_name": "ใบสั่งซื้อ",
+        "detail": "ดึงใบเสนอซื้อมาสั่งซื้อได้เลย 10 ชิ้น @ 1,000 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 10
+      },
+      {
+        "no": 3,
+        "date": "2026-01-08",
+        "doc_no": "PU-036",
+        "doc_name": "ซื้อสินค้า/ตั้งหนี้ (ซื้อเชื่อ)",
+        "detail": "ดึงใบสั่งซื้อมารับของได้เลย 10 ชิ้น @ 1,000 บาท (ก่อนภาษี 10,000 + ภาษี 700)",
+        "stock_in": 10,
+        "stock_out": null,
+        "stock_balance": 10,
+        "debt_add": 10700,
+        "debt_less": null,
+        "debt_balance": 10700,
+        "money_in": null,
+        "money_out": null,
+        "vat": 700,
+        "on_order_balance": 0
+      },
+      {
+        "no": 4,
+        "date": "2026-02-07",
+        "doc_no": "DE-036",
+        "doc_name": "จ่ายชำระหนี้ (เจ้าหนี้)",
+        "detail": "เลือกบิลซื้อมาจ่ายได้เลย โอนเงิน 10,700 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 10,
+        "debt_add": null,
+        "debt_less": 10700,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": 10700,
+        "vat": null,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PR-036",
+        "note": "เอกสารนี้ไม่ลงบัญชี",
+        "lines": []
+      },
+      {
+        "doc_no": "PO-036",
+        "note": "เอกสารนี้ไม่ลงบัญชี",
+        "lines": []
+      },
+      {
+        "doc_no": "PU-036",
+        "note": "",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า",
+            "periodic_dr": 10000,
+            "periodic_cr": null,
+            "perpetual_dr": null,
+            "perpetual_cr": null
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": null,
+            "periodic_cr": null,
+            "perpetual_dr": 10000,
+            "perpetual_cr": null
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 700,
+            "periodic_cr": null,
+            "perpetual_dr": 700,
+            "perpetual_cr": null
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": null,
+            "periodic_cr": 10700,
+            "perpetual_dr": null,
+            "perpetual_cr": 10700
+          }
+        ]
+      },
+      {
+        "doc_no": "DE-036",
+        "note": "",
+        "lines": [
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 10700,
+            "periodic_cr": null,
+            "perpetual_dr": 10700,
+            "perpetual_cr": null
+          },
+          {
+            "account": "เงินฝากธนาคาร",
+            "periodic_dr": null,
+            "periodic_cr": 10700,
+            "perpetual_dr": null,
+            "perpetual_cr": 10700
+          }
+        ]
+      }
+    ],
+    "expect": [
+      "ยอดสุดท้ายเท่ากับตัวอย่างที่ใช้ระบบอนุมัติ: สต็อก 10 ชิ้น เจ้าหนี้ 0 บาท",
+      "ต่างกันแค่ไม่มีใบอนุมัติ 2 ใบ"
+    ],
+    "pitfalls": [
+      "ถ้าต้องการให้หัวหน้าตรวจก่อนเสมอ ให้เปิดตัวเลือกอนุมัติของใบเสนอซื้อและใบสั่งซื้อ"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "USER:PU-04B"
+    ],
+    "title": "ไม่ใช้ระบบอนุมัติ",
+    "story": "ซื้อสินค้า 10 ชิ้น ชิ้นละ 1,000 บาท บวกภาษี 7% จ่ายเงินสดเหมือนตัวอย่างที่ 1 แต่บริษัทไม่ได้ใช้ระบบอนุมัติ จึงออกใบสั่งซื้อและรับของได้ทันที",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 20000,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-05",
+        "doc_no": "PR-037",
+        "doc_name": "ใบเสนอซื้อ",
+        "detail": "ขอซื้อสินค้า 10 ชิ้น ไม่ต้องส่งอนุมัติ",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 2,
+        "date": "2026-01-05",
+        "doc_no": "PO-037",
+        "doc_name": "ใบสั่งซื้อ",
+        "detail": "ดึงใบเสนอซื้อมาสั่งซื้อได้เลย 10 ชิ้น @ 1,000 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 10
+      },
+      {
+        "no": 3,
+        "date": "2026-01-08",
+        "doc_no": "PU-037",
+        "doc_name": "ซื้อสินค้า/ตั้งหนี้ (ซื้อสด)",
+        "detail": "ดึงใบสั่งซื้อมารับของได้เลย 10 ชิ้น จ่ายทันที 10,700 บาท (ก่อนภาษี 10,000 + ภาษี 700)",
+        "stock_in": 10,
+        "stock_out": null,
+        "stock_balance": 10,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": 10700,
+        "vat": 700,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PR-037",
+        "note": "เอกสารนี้ไม่ลงบัญชี",
+        "lines": []
+      },
+      {
+        "doc_no": "PO-037",
+        "note": "เอกสารนี้ไม่ลงบัญชี",
+        "lines": []
+      },
+      {
+        "doc_no": "PU-037",
+        "note": "",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า",
+            "periodic_dr": 10000,
+            "periodic_cr": null,
+            "perpetual_dr": null,
+            "perpetual_cr": null
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": null,
+            "periodic_cr": null,
+            "perpetual_dr": 10000,
+            "perpetual_cr": null
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 700,
+            "periodic_cr": null,
+            "perpetual_dr": 700,
+            "perpetual_cr": null
+          },
+          {
+            "account": "เงินฝากธนาคาร",
+            "periodic_dr": null,
+            "periodic_cr": 10700,
+            "perpetual_dr": null,
+            "perpetual_cr": 10700
+          }
+        ]
+      }
+    ],
+    "expect": [
+      "สต็อก 10 ชิ้น จ่ายเงินแล้ว 10,700 บาท ไม่มีเจ้าหนี้ค้าง",
+      "ต่างจากตัวอย่างที่ 1 แค่ไม่มีใบอนุมัติ 2 ใบ"
+    ],
+    "pitfalls": [],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "USER:PU-03B"
+    ],
+    "title": "จ่ายจากบิลซื้อได้เลย",
+    "story": "ซื้อสินค้า C 50 ชิ้น ชิ้นละ 400 บาท บวกภาษี 7% เหมือนตัวอย่างที่ 1 แต่บริษัทไม่ได้บังคับให้มีใบรับวางบิล ฝ่ายบัญชีจึงเลือกบิลซื้อมาจ่ายชำระได้เลย",
+    "opening": {
+      "stock_qty": 10,
+      "stock_value": 3400,
+      "payable": 0,
+      "money": 30000,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-10",
+        "doc_no": "PU-038",
+        "doc_name": "ซื้อสินค้า/ตั้งหนี้ (ซื้อเชื่อ)",
+        "detail": "ซื้อสินค้า C จำนวน 50 ชิ้น @ 400 บาท (ก่อนภาษี 20,000 + ภาษี 1,400)",
+        "stock_in": 50,
+        "stock_out": null,
+        "stock_balance": 60,
+        "debt_add": 21400,
+        "debt_less": null,
+        "debt_balance": 21400,
+        "money_in": null,
+        "money_out": null,
+        "vat": 1400,
+        "on_order_balance": 0
+      },
+      {
+        "no": 2,
+        "date": "2026-02-09",
+        "doc_no": "DE-038",
+        "doc_name": "จ่ายชำระหนี้ (เจ้าหนี้)",
+        "detail": "เลือกบิล PU-038 มาจ่ายได้เลย ไม่ต้องมีใบรับวางบิล",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 60,
+        "debt_add": null,
+        "debt_less": 21400,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": 21400,
+        "vat": null,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PU-038",
+        "note": "",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า",
+            "periodic_dr": 20000,
+            "periodic_cr": null,
+            "perpetual_dr": null,
+            "perpetual_cr": null
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": null,
+            "periodic_cr": null,
+            "perpetual_dr": 20000,
+            "perpetual_cr": null
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 1400,
+            "periodic_cr": null,
+            "perpetual_dr": 1400,
+            "perpetual_cr": null
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": null,
+            "periodic_cr": 21400,
+            "perpetual_dr": null,
+            "perpetual_cr": 21400
+          }
+        ]
+      },
+      {
+        "doc_no": "DE-038",
+        "note": "",
+        "lines": [
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": 21400,
+            "periodic_cr": null,
+            "perpetual_dr": 21400,
+            "perpetual_cr": null
+          },
+          {
+            "account": "เงินฝากธนาคาร",
+            "periodic_dr": null,
+            "periodic_cr": 21400,
+            "perpetual_dr": null,
+            "perpetual_cr": 21400
+          }
+        ]
+      }
+    ],
+    "expect": [
+      "เจ้าหนี้เหลือ 0 บาท เงินฝากธนาคารเหลือ 8,600 บาท เท่ากับตัวอย่างที่ 1",
+      "เอกสารน้อยลงหนึ่งใบ คือใบรับวางบิล"
+    ],
+    "pitfalls": [],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "USER:PU-15B"
+    ],
+    "title": "ไม่ใช้ต้นทุนแฝง",
+    "story": "ซื้อสินค้า 10 ชิ้น มูลค่า 10,000 บาท และมีบิลค่าขนส่ง 1,000 บาทเหมือนตัวอย่างที่ 1 แต่บริษัทไม่ได้ใช้ต้นทุนแฝง ค่าขนส่งจึงเป็นค่าใช้จ่ายอย่างเดียว ไม่ปันเข้าสินค้า",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 0,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-10",
+        "doc_no": "PU-039",
+        "doc_name": "ซื้อสินค้า/ตั้งหนี้ (ซื้อเชื่อ)",
+        "detail": "ซื้อสินค้า 10 ชิ้น มูลค่า 10,000 + ภาษี 700",
+        "stock_in": 10,
+        "stock_out": null,
+        "stock_balance": 10,
+        "debt_add": 10700,
+        "debt_less": null,
+        "debt_balance": 10700,
+        "money_in": null,
+        "money_out": null,
+        "vat": 700,
+        "on_order_balance": 0
+      },
+      {
+        "no": 2,
+        "date": "2026-01-11",
+        "doc_no": "EXP-039",
+        "doc_name": "บิลค่าขนส่ง/ค่าใช้จ่าย",
+        "detail": "บันทึกบิลค่าขนส่ง 1,000 + ภาษี 70 = 1,070 บาท ไม่มีขั้นปันต้นทุนต่อ",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 10,
+        "debt_add": 1070,
+        "debt_less": null,
+        "debt_balance": 11770,
+        "money_in": null,
+        "money_out": null,
+        "vat": 70,
+        "on_order_balance": 0
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PU-039",
+        "note": "",
+        "lines": [
+          {
+            "account": "ซื้อสินค้า",
+            "periodic_dr": 10000,
+            "periodic_cr": null,
+            "perpetual_dr": null,
+            "perpetual_cr": null
+          },
+          {
+            "account": "สินค้าคงเหลือ",
+            "periodic_dr": null,
+            "periodic_cr": null,
+            "perpetual_dr": 10000,
+            "perpetual_cr": null
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 700,
+            "periodic_cr": null,
+            "perpetual_dr": 700,
+            "perpetual_cr": null
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": null,
+            "periodic_cr": 10700,
+            "perpetual_dr": null,
+            "perpetual_cr": 10700
+          }
+        ]
+      },
+      {
+        "doc_no": "EXP-039",
+        "note": "",
+        "lines": [
+          {
+            "account": "ค่าขนส่งเข้า",
+            "periodic_dr": 1000,
+            "periodic_cr": null,
+            "perpetual_dr": 1000,
+            "perpetual_cr": null
+          },
+          {
+            "account": "ภาษีซื้อ",
+            "periodic_dr": 70,
+            "periodic_cr": null,
+            "perpetual_dr": 70,
+            "perpetual_cr": null
+          },
+          {
+            "account": "เจ้าหนี้การค้า",
+            "periodic_dr": null,
+            "periodic_cr": 1070,
+            "perpetual_dr": null,
+            "perpetual_cr": 1070
+          }
+        ]
+      }
+    ],
+    "expect": [
+      "ต้นทุนสินค้ามีชุดเดียว 10,000 บาท",
+      "เจ้าหนี้รวม 11,770 บาท เท่ากับตัวอย่างที่ 1 เพราะต้นทุนแฝงไม่ลงบัญชี"
+    ],
+    "pitfalls": [],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "USER:PU-19B"
+    ],
+    "title": "พนักงานกรอกราคาเอง",
+    "story": "สั่งซื้อสินค้า M1 จำนวน 10 ชิ้น บริษัทไม่ได้เปิดการดึงราคาซื้อ ช่องราคาจึงว่าง พนักงานต้องดูราคาที่ตกลงกับผู้ขายแล้วกรอกเอง",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 0,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-10",
+        "doc_no": "PO-040",
+        "doc_name": "ใบสั่งซื้อ",
+        "detail": "ช่องราคาว่าง พนักงานกรอก 95 บาทเอง สั่ง 10 ชิ้น รวม 950 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 10
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PO-040",
+        "note": "ไม่ลงบัญชี (เป็นขั้นใบสั่งซื้อ)",
+        "lines": []
+      }
+    ],
+    "expect": [
+      "ราคาในใบสั่งซื้อคือราคาที่พนักงานพิมพ์ ระบบไม่เติมให้"
+    ],
+    "pitfalls": [
+      "กรอกราคาเองมีโอกาสผิด ควรตรวจกับใบเสนอราคาของผู้ขาย"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "USER:PU-26B"
+    ],
+    "title": "แสดงราคา",
+    "story": "ฝ่ายงานขอซื้อสินค้า R 5 ชิ้น บริษัทให้กรอกราคาในใบเสนอซื้อได้ ใบสั่งซื้อดึงราคานั้นไปใช้ และยังแก้ราคาได้",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 0,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-10",
+        "doc_no": "PR-041",
+        "doc_name": "ใบเสนอซื้อ",
+        "detail": "กรอกราคา 100 บาทในใบเสนอซื้อ 5 ชิ้น",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 2,
+        "date": "2026-01-11",
+        "doc_no": "PO-041",
+        "doc_name": "ใบสั่งซื้อ",
+        "detail": "ดึงราคา 100 บาทจากใบเสนอซื้อ แก้เป็นราคาที่ต่อรองได้ 98 บาท รวม 490 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 5
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PR-041",
+        "note": "ไม่ลงบัญชี",
+        "lines": []
+      },
+      {
+        "doc_no": "PO-041",
+        "note": "ไม่ลงบัญชี",
+        "lines": []
+      }
+    ],
+    "expect": [
+      "คนขอซื้อเห็นและกรอกราคาได้ ฝ่ายจัดซื้อยังแก้ราคาในใบสั่งซื้อได้"
+    ],
+    "pitfalls": [],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "USER:PU-26C"
+    ],
+    "title": "ล็อกราคา",
+    "story": "ฝ่ายงานขอซื้อสินค้า R 5 ชิ้น บริษัทล็อกราคาไว้ ใบสั่งซื้อจึงใช้ราคาเดิมจากใบเสนอซื้อ แก้ไม่ได้",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 0,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-10",
+        "doc_no": "PR-042",
+        "doc_name": "ใบเสนอซื้อ",
+        "detail": "ราคา 100 บาทในใบเสนอซื้อ 5 ชิ้น ล็อกไว้",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 0
+      },
+      {
+        "no": 2,
+        "date": "2026-01-11",
+        "doc_no": "PO-042",
+        "doc_name": "ใบสั่งซื้อ",
+        "detail": "ใช้ราคา 100 บาทตามใบเสนอซื้อ แก้ไม่ได้ รวม 500 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 5
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PR-042",
+        "note": "ไม่ลงบัญชี",
+        "lines": []
+      },
+      {
+        "doc_no": "PO-042",
+        "note": "ไม่ลงบัญชี",
+        "lines": []
+      }
+    ],
+    "expect": [
+      "ราคาในใบสั่งซื้อเท่ากับใบเสนอซื้อเสมอ"
+    ],
+    "pitfalls": [
+      "ถ้าผู้ขายเปลี่ยนราคา ต้องแก้ที่ใบเสนอซื้อก่อน"
+    ],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "USER:PU-35A"
+    ],
+    "title": "พิมพ์ได้ทันที",
+    "story": "ออกใบสั่งซื้อสินค้า 10 ชิ้น ชิ้นละ 100 บาท บริษัทไม่ได้บังคับอนุมัติก่อนพิมพ์ จึงพิมพ์ส่งผู้ขายได้เลย",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 0,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-05",
+        "doc_no": "PO-043",
+        "doc_name": "ใบสั่งซื้อ",
+        "detail": "สั่งซื้อ 10 ชิ้น @ 100 บาท",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 10
+      },
+      {
+        "no": 2,
+        "date": "2026-01-05",
+        "doc_no": "PO-043",
+        "doc_name": "พิมพ์ใบสั่งซื้อ",
+        "detail": "พิมพ์ส่งให้ผู้ขายได้ทันที",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 10
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PO-043",
+        "note": "ไม่ลงบัญชี (เพิ่มเฉพาะยอดค้างรับสินค้า)",
+        "lines": []
+      }
+    ],
+    "expect": [
+      "พิมพ์ใบสั่งซื้อได้ตั้งแต่บันทึกเสร็จ"
+    ],
+    "pitfalls": [],
+    "unknown": []
+  },
+  {
+    "src_ids": [
+      "USER:PU-35B"
+    ],
+    "title": "ต้องอนุมัติก่อนพิมพ์",
+    "story": "ออกใบสั่งซื้อสินค้า 10 ชิ้น ชิ้นละ 100 บาทเหมือนเดิม แต่บริษัทตั้งให้อนุมัติก่อนพิมพ์ จึงพิมพ์ไม่ได้จนกว่าหัวหน้าจะอนุมัติ",
+    "opening": {
+      "stock_qty": 0,
+      "stock_value": 0,
+      "payable": 0,
+      "money": 0,
+      "on_order": 0
+    },
+    "steps": [
+      {
+        "no": 1,
+        "date": "2026-01-05",
+        "doc_no": "PO-044",
+        "doc_name": "ใบสั่งซื้อ",
+        "detail": "สั่งซื้อ 10 ชิ้น @ 100 บาท รออนุมัติ",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 10
+      },
+      {
+        "no": 2,
+        "date": "2026-01-05",
+        "doc_no": "PO-044",
+        "doc_name": "พิมพ์ใบสั่งซื้อ (ไม่ผ่าน)",
+        "detail": "ระบบไม่ให้พิมพ์ เพราะยังไม่อนุมัติ",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 10
+      },
+      {
+        "no": 3,
+        "date": "2026-01-06",
+        "doc_no": "APO-044",
+        "doc_name": "อนุมัติใบสั่งซื้อ",
+        "detail": "หัวหน้าตรวจแล้วอนุมัติ 10 ชิ้น",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 10
+      },
+      {
+        "no": 4,
+        "date": "2026-01-06",
+        "doc_no": "PO-044",
+        "doc_name": "พิมพ์ใบสั่งซื้อ",
+        "detail": "อนุมัติแล้วจึงพิมพ์ส่งผู้ขายได้",
+        "stock_in": null,
+        "stock_out": null,
+        "stock_balance": 0,
+        "debt_add": null,
+        "debt_less": null,
+        "debt_balance": 0,
+        "money_in": null,
+        "money_out": null,
+        "vat": null,
+        "on_order_balance": 10
+      }
+    ],
+    "entries": [
+      {
+        "doc_no": "PO-044",
+        "note": "ไม่ลงบัญชี (เพิ่มเฉพาะยอดค้างรับสินค้า)",
+        "lines": []
+      },
+      {
+        "doc_no": "APO-044",
+        "note": "การอนุมัติไม่ลงบัญชี",
+        "lines": []
+      }
+    ],
+    "expect": [
+      "ก่อนอนุมัติพิมพ์ไม่ได้ หลังอนุมัติพิมพ์ได้",
+      "การอนุมัติและการพิมพ์ไม่เปลี่ยนยอดค้างรับ"
+    ],
+    "pitfalls": [
+      "ตัวเลือกนี้คุมแค่การพิมพ์ ถ้าต้องการคุมการรับของด้วย ให้เปิดใช้เฉพาะใบสั่งซื้อที่อนุมัติแล้ว"
     ],
     "unknown": []
   }

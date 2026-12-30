@@ -4,7 +4,7 @@
    "SML:SA-01",
    "WEB:SA-05"
   ],
-  "title": "ขายเชื่อครบวงจร ตั้งแต่เสนอราคา ออกใบกำกับภาษี วางบิล จนรับชำระ",
+  "title": "ใช้ระบบอนุมัติ",
   "story": "บริษัท ก. ขอราคาสินค้า A จำนวน 10 ชิ้น ชิ้นละ 100 บาท บวกภาษี 7% รวม 1,070 บาท เครดิต 30 วัน ร้านมีสินค้า 20 ชิ้น ต้นทุนชิ้นละ 60 บาท",
   "kind": "normal",
   "measures": [
@@ -361,7 +361,7 @@
   "src_ids": [
    "SML:SA-03"
   ],
-  "title": "รับชำระหนี้ด้วยเช็คล่วงหน้า ทั้งกรณีเช็คผ่านและเช็คคืน",
+  "title": "วงเงินคืนเมื่อเช็คผ่าน",
   "story": "ลูกค้าซื้อเชื่อสินค้า A สองบิล บิลละ 10 ชิ้น ชิ้นละ 100 บาท บวกภาษี รวมบิลละ 1,070 บาท จ่ายด้วยเช็คล่วงหน้า ใบแรกผ่าน ใบที่สองธนาคารคืน",
   "kind": "normal",
   "measures": [
@@ -2724,7 +2724,7 @@
   "src_ids": [
    "SML:SA-13"
   ],
-  "title": "ลูกค้ามีบิลเกินกำหนด ระบบห้ามขายเชื่อจนกว่าจะชำระ",
+  "title": "บิลเกินกำหนด: ห้ามขาย",
   "story": "ร้านวัสดุมีวงเงินเครดิต 10,000 บาท มีบิลเก่า 1,070 บาทเกินกำหนดแล้ว ร้านตั้งให้ตรวจและห้ามขายเมื่อเกินกำหนด วันนี้ลูกค้าสั่งสินค้า A 5 ชิ้น รวม 535 บาท",
   "kind": "problem",
   "measures": [
@@ -2895,7 +2895,7 @@
   "src_ids": [
    "SML:SA-14"
   ],
-  "title": "คุมห้ามขายต่ำกว่าทุน เปรียบเทียบการเปิดตัวเลือก",
+  "title": "ห้ามขาย และเตือน",
   "story": "สินค้า A ต้นทุนเฉลี่ยชิ้นละ 60 บาท พนักงานจะขาย 10 ชิ้นในราคาชิ้นละ 50 บาท บวกภาษี รวม 535 บาท",
   "kind": "option",
   "measures": [
@@ -3148,7 +3148,7 @@
   "src_ids": [
    "SML:SA-16"
   ],
-  "title": "ส่งใบกำกับภาษีอิเล็กทรอนิกส์ให้ผู้ให้บริการ INET e-Tax",
+  "title": "ส่ง e-Tax",
   "story": "ขายเชื่อสินค้า A 10 ชิ้น รวม 1,070 บาท แล้วส่งเอกสารเป็นไฟล์อิเล็กทรอนิกส์",
   "kind": "normal",
   "measures": [
@@ -3350,7 +3350,7 @@
   "src_ids": [
    "SML:SA-18"
   ],
-  "title": "อนุมัติ ไม่อนุมัติ และยกเลิกใบเสนอราคา",
+  "title": "ใช้ระบบอนุมัติ",
   "story": "เสนอราคาสินค้า A สองใบ ใบแรก 10 ชิ้น ใบที่สอง 5 ชิ้น ลูกค้าขอลดใบแรกเหลือ 6 ชิ้น จึงยกเลิกทั้งใบแล้วออกใบใหม่ ส่วนใบที่สองผู้จัดการไม่อนุมัติ แล้วยกเลิกทั้งใบ",
   "kind": "cancel",
   "measures": [
@@ -3502,7 +3502,7 @@
   "src_ids": [
    "SML:SA-19"
   ],
-  "title": "อนุมัติใบสั่งจอง และยกเลิกการจองบางส่วนหรือทั้งใบ",
+  "title": "ใช้ระบบอนุมัติ",
   "story": "สินค้า B มีในคลัง 100 ชิ้น ลูกค้าจอง 50 ชิ้น แล้วขอยกเลิก 20 ชิ้น และยกเลิกที่เหลือ อีกใบจอง 10 ชิ้นได้รับอนุมัติ",
   "kind": "cancel",
   "measures": [
@@ -4283,7 +4283,7 @@
   "src_ids": [
    "SML:SA-22"
   ],
-  "title": "ขายเชื่อเกินวงเงินเครดิต กับการอนุมัติ 3 รูปแบบ",
+  "title": "เกินวงเงิน: อนุมัติ 3 แบบ",
   "story": "ลูกค้ามีวงเงิน 10,000 บาท ค้างอยู่แล้ว 8,000 บาท ต้องการซื้อสินค้า A 30 ชิ้น รวม 3,210 บาท เกินวงเงิน 1,210 บาท",
   "kind": "problem",
   "measures": [
@@ -4424,7 +4424,7 @@
   "src_ids": [
    "SML:SA-23"
   ],
-  "title": "ที่มาของราคาขาย การแปลงราคาข้ามภาษี และการรวมส่วนลดเข้าราคา",
+  "title": "เตือน และใช้ศูนย์ราคากลาง",
   "story": "สินค้า A ตั้งราคาไว้ชิ้นละ 100 บาทแบบยังไม่รวมภาษี และมีสูตรส่วนลด 10% สำหรับลูกค้าบางกลุ่ม เปรียบเทียบราคาที่ขึ้นบนเอกสาร 1 ชิ้น",
   "kind": "option",
   "measures": [
@@ -4679,7 +4679,7 @@
   "src_ids": [
    "SML:SA-25"
   ],
-  "title": "รวมวงเงินเครดิตข้ามฐานข้อมูลของบริษัทในเครือ",
+  "title": "รวมวงเงินทุกบริษัท",
   "story": "ลูกค้ารายเดียวมีวงเงิน 10,000 บาท ค้างบริษัท ก 6,000 บาท และค้างบริษัท ข 3,000 บาท ร้านตั้งให้ห้ามขายเกินวงเงิน",
   "kind": "option",
   "measures": [
@@ -5958,6 +5958,2145 @@
    "ประเภทภาษีตอนขายเปลี่ยนเฉพาะยอดขายและภาษี ไม่เปลี่ยนต้นทุนขาย เทียบกำไรให้ใช้ยอดขายก่อนภาษีเสมอ",
    "ภาษีศูนย์ใช้เฉพาะการขายที่เข้าเงื่อนไข เช่น ส่งออก และยังต้องแสดงในรายงานภาษีขาย ต่างจากไม่กระทบภาษี"
   ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:SA-01B"
+  ],
+  "title": "ไม่ใช้ระบบอนุมัติ",
+  "story": "ลูกค้าขอราคาสินค้า 2 ชิ้น ชิ้นละ 150 บาท บวกภาษี 7% เหมือนตัวอย่างที่ 1 แต่ร้านไม่ได้ใช้ระบบอนุมัติ พนักงานจึงดึงใบเสนอราคาไปออกใบสั่งขาย และดึงใบสั่งขายไปเปิดบิลได้ทันที",
+  "kind": "normal",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อกสินค้า (ชิ้น)",
+    "opening": 7
+   },
+   {
+    "key": "val",
+    "label": "มูลค่าสต็อกตามต้นทุน (บาท)",
+    "opening": 560
+   },
+   {
+    "key": "back",
+    "label": "ยอดค้างส่ง (ชิ้น)",
+    "opening": 0
+   },
+   {
+    "key": "ar",
+    "label": "ลูกหนี้ค้างชำระ (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "vat",
+    "label": "ภาษีขายสะสม (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "bank",
+    "label": "เงินฝากธนาคาร (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "SO7001-040",
+    "doc_name": "ใบเสนอราคา",
+    "detail": "เสนอราคา 2 ชิ้น รวม 321 บาท ไม่ต้องส่งอนุมัติ",
+    "moves": {}
+   },
+   {
+    "no": 2,
+    "date": "6/1/70",
+    "doc_no": "SS7001-040",
+    "doc_name": "ใบสั่งขาย",
+    "detail": "ดึงใบเสนอราคามาได้เลย เกิดยอดค้างส่ง 2 ชิ้น",
+    "moves": {
+     "back": {
+      "in": 2,
+      "out": null,
+      "balance": 2
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "7/1/70",
+    "doc_no": "SI7001-040",
+    "doc_name": "ขายสินค้า (ขายเชื่อ)",
+    "detail": "ดึงใบสั่งขายมาเปิดบิลได้เลย ส่งของ 2 ชิ้น ตั้งหนี้ 321 บาท",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 2,
+      "balance": 5
+     },
+     "val": {
+      "in": null,
+      "out": 160,
+      "balance": 400
+     },
+     "back": {
+      "in": null,
+      "out": 2,
+      "balance": 0
+     },
+     "ar": {
+      "in": 321,
+      "out": null,
+      "balance": 321
+     },
+     "vat": {
+      "in": 21,
+      "out": null,
+      "balance": 21
+     }
+    }
+   },
+   {
+    "no": 4,
+    "date": "25/1/70",
+    "doc_no": "ED7001-040",
+    "doc_name": "ใบวางบิล",
+    "detail": "รวบบิลเพื่อเก็บเงิน ยอดหนี้ไม่เปลี่ยน",
+    "moves": {}
+   },
+   {
+    "no": 5,
+    "date": "6/2/70",
+    "doc_no": "EE7002-040",
+    "doc_name": "รับชำระหนี้/ใบเสร็จรับเงิน",
+    "detail": "ลูกค้าโอนเข้าบัญชี 321 บาท",
+    "moves": {
+     "ar": {
+      "in": null,
+      "out": 321,
+      "balance": 0
+     },
+     "bank": {
+      "in": 321,
+      "out": null,
+      "balance": 321
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "SO7001-040",
+    "note": "เอกสารนี้ไม่ลงบัญชี",
+    "lines": []
+   },
+   {
+    "doc_no": "SS7001-040",
+    "note": "เอกสารนี้ไม่ลงบัญชี",
+    "lines": []
+   },
+   {
+    "doc_no": "SI7001-040",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": 321,
+      "periodic_cr": null,
+      "perpetual_dr": 321,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขาย",
+      "periodic_dr": null,
+      "periodic_cr": 300,
+      "perpetual_dr": null,
+      "perpetual_cr": 300
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 21,
+      "perpetual_dr": null,
+      "perpetual_cr": 21
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 160,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 160
+     }
+    ]
+   },
+   {
+    "doc_no": "ED7001-040",
+    "note": "เอกสารนี้ไม่ลงบัญชี",
+    "lines": []
+   },
+   {
+    "doc_no": "EE7002-040",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 321,
+      "periodic_cr": null,
+      "perpetual_dr": 321,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 321,
+      "perpetual_dr": null,
+      "perpetual_cr": 321
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ยอดสุดท้ายเท่ากับตัวอย่างที่ใช้ระบบอนุมัติ: สต็อก 5 ชิ้น ลูกหนี้ 0 บาท",
+   "ต่างกันแค่ไม่มีใบอนุมัติ 2 ใบ"
+  ],
+  "pitfalls": [
+   "ถ้าต้องการให้หัวหน้าตรวจราคาก่อนเสมอ ให้เปิดตัวเลือกอนุมัติของใบเสนอราคาและใบสั่งขาย"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:SA-03B"
+  ],
+  "title": "รับเช็คแล้วคืนวงเงินทันที",
+  "story": "ลูกค้าซื้อเชื่อสินค้า A 10 ชิ้น ชิ้นละ 100 บาท บวกภาษี 7% แล้วจ่ายด้วยเช็คล่วงหน้า ร้านตั้งไม่ให้นับเช็คที่ยังไม่ผ่าน วงเงินเครดิตจึงกลับมาทันทีที่รับเช็ค ลูกค้าซื้อเชื่อต่อได้ก่อนเงินเข้าจริง",
+  "kind": "normal",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อกสินค้า (ชิ้น)",
+    "opening": 30
+   },
+   {
+    "key": "val",
+    "label": "มูลค่าสต็อกตามต้นทุน (บาท)",
+    "opening": 1800
+   },
+   {
+    "key": "ar",
+    "label": "ลูกหนี้ค้างชำระ (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "chq",
+    "label": "เช็ครับในมือ (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "chqd",
+    "label": "เช็คนำฝากรอเรียกเก็บ (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "bank",
+    "label": "เงินฝากธนาคาร (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "vat",
+    "label": "ภาษีขายสะสม (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "cred",
+    "label": "วงเงินเครดิตที่ถูกใช้ (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "SI7001-041",
+    "doc_name": "ขายสินค้า (ขายเชื่อ)",
+    "detail": "ส่งของ 10 ชิ้น ตั้งหนี้ 1,070 บาท",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 10,
+      "balance": 20
+     },
+     "val": {
+      "in": null,
+      "out": 600,
+      "balance": 1200
+     },
+     "ar": {
+      "in": 1070,
+      "out": null,
+      "balance": 1070
+     },
+     "vat": {
+      "in": 70,
+      "out": null,
+      "balance": 70
+     },
+     "cred": {
+      "in": 1070,
+      "out": null,
+      "balance": 1070
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "15/1/70",
+    "doc_no": "EE7001-041",
+    "doc_name": "รับชำระหนี้ (เช็ค)",
+    "detail": "รับเช็ค หนี้ลดและวงเงินกลับมาทันที แม้เงินฝากยังไม่เพิ่ม",
+    "moves": {
+     "ar": {
+      "in": null,
+      "out": 1070,
+      "balance": 0
+     },
+     "chq": {
+      "in": 1070,
+      "out": null,
+      "balance": 1070
+     },
+     "cred": {
+      "in": null,
+      "out": 1070,
+      "balance": 0
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "30/1/70",
+    "doc_no": "CHD7001-041",
+    "doc_name": "นำฝากเช็ครับ",
+    "detail": "นำเช็คเข้าธนาคาร",
+    "moves": {
+     "chq": {
+      "in": null,
+      "out": 1070,
+      "balance": 0
+     },
+     "chqd": {
+      "in": 1070,
+      "out": null,
+      "balance": 1070
+     }
+    }
+   },
+   {
+    "no": 4,
+    "date": "2/2/70",
+    "doc_no": "CHP7002-041",
+    "doc_name": "เช็ครับผ่าน",
+    "detail": "เช็คผ่าน เงินเข้าบัญชี วงเงินไม่เปลี่ยน เพราะคืนไปตั้งแต่รับเช็คแล้ว",
+    "moves": {
+     "chqd": {
+      "in": null,
+      "out": 1070,
+      "balance": 0
+     },
+     "bank": {
+      "in": 1070,
+      "out": null,
+      "balance": 1070
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "SI7001-041",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": 1070,
+      "periodic_cr": null,
+      "perpetual_dr": 1070,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขาย",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 70,
+      "perpetual_dr": null,
+      "perpetual_cr": 70
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 600,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 600
+     }
+    ]
+   },
+   {
+    "doc_no": "EE7001-041",
+    "note": "",
+    "lines": [
+     {
+      "account": "เช็ครับในมือ",
+      "periodic_dr": 1070,
+      "periodic_cr": null,
+      "perpetual_dr": 1070,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 1070,
+      "perpetual_dr": null,
+      "perpetual_cr": 1070
+     }
+    ]
+   },
+   {
+    "doc_no": "CHD7001-041",
+    "note": "",
+    "lines": [
+     {
+      "account": "เช็คนำฝาก",
+      "periodic_dr": 1070,
+      "periodic_cr": null,
+      "perpetual_dr": 1070,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เช็ครับในมือ",
+      "periodic_dr": null,
+      "periodic_cr": 1070,
+      "perpetual_dr": null,
+      "perpetual_cr": 1070
+     }
+    ]
+   },
+   {
+    "doc_no": "CHP7002-041",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 1070,
+      "periodic_cr": null,
+      "perpetual_dr": 1070,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เช็คนำฝาก",
+      "periodic_dr": null,
+      "periodic_cr": 1070,
+      "perpetual_dr": null,
+      "perpetual_cr": 1070
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "วงเงินเครดิตกลับเป็น 0 ตั้งแต่วันรับเช็ค เร็วกว่าตัวอย่างที่ 1 ซึ่งรอเช็คผ่าน",
+   "เงินฝากเพิ่ม 1,070 บาทเมื่อเช็คผ่าน"
+  ],
+  "pitfalls": [
+   "ถ้าเช็คเด้งหลังให้ซื้อเชื่อเพิ่ม หนี้จริงอาจเกินวงเงิน"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:SA-13C"
+  ],
+  "title": "ไม่ตรวจทั้งสองอย่าง",
+  "story": "ลูกค้ามีวงเงิน 10,000 บาท ค้างอยู่ 8,000 บาท และมีบิลเกินกำหนด ร้านไม่ได้ตั้งให้ตรวจ พนักงานขายเชื่อสินค้า A อีก 30 ชิ้น รวม 3,210 บาทได้ทันที ไม่มีข้อความเตือน",
+  "kind": "problem",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อกสินค้า (ชิ้น)",
+    "opening": 50
+   },
+   {
+    "key": "val",
+    "label": "มูลค่าสต็อกตามต้นทุน (บาท)",
+    "opening": 3000
+   },
+   {
+    "key": "ar",
+    "label": "ลูกหนี้ค้างชำระ (บาท)",
+    "opening": 8000
+   },
+   {
+    "key": "vat",
+    "label": "ภาษีขายสะสม (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "SI7001-047",
+    "doc_name": "ขายสินค้า (ขายเชื่อ)",
+    "detail": "บันทึกได้เลย ระบบไม่เทียบวงเงินและไม่ดูบิลเกินกำหนด",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 30,
+      "balance": 20
+     },
+     "val": {
+      "in": null,
+      "out": 1800,
+      "balance": 1200
+     },
+     "ar": {
+      "in": 3210,
+      "out": null,
+      "balance": 11210
+     },
+     "vat": {
+      "in": 210,
+      "out": null,
+      "balance": 210
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "SI7001-047",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": 3210,
+      "periodic_cr": null,
+      "perpetual_dr": 3210,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขาย",
+      "periodic_dr": null,
+      "periodic_cr": 3000,
+      "perpetual_dr": null,
+      "perpetual_cr": 3000
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 210,
+      "perpetual_dr": null,
+      "perpetual_cr": 210
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 1800,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 1800
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ลูกหนี้ 11,210 บาท เกินวงเงิน 10,000 บาท แต่บันทึกได้"
+  ],
+  "pitfalls": [],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:SA-13D"
+  ],
+  "title": "บิลเกินกำหนด: เตือน",
+  "story": "ลูกค้ามีบิลเก่า 1,070 บาทเกินกำหนดแล้ว ร้านตั้งให้เตือนอย่างเดียว วันนี้สั่งสินค้า A 5 ชิ้น รวม 535 บาท ระบบขึ้นข้อความเตือน พนักงานรับทราบแล้วบันทึกต่อได้",
+  "kind": "problem",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อกสินค้า (ชิ้น)",
+    "opening": 20
+   },
+   {
+    "key": "val",
+    "label": "มูลค่าสต็อกตามต้นทุน (บาท)",
+    "opening": 1200
+   },
+   {
+    "key": "ar",
+    "label": "ลูกหนี้ค้างชำระ (บาท)",
+    "opening": 1070
+   },
+   {
+    "key": "vat",
+    "label": "ภาษีขายสะสม (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/2/70",
+    "doc_no": "SI7002-048",
+    "doc_name": "ขายสินค้า (ขายเชื่อ)",
+    "detail": "ระบบเตือนว่ามีบิลเกินกำหนด กดรับทราบแล้วบันทึกได้",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 5,
+      "balance": 15
+     },
+     "val": {
+      "in": null,
+      "out": 300,
+      "balance": 900
+     },
+     "ar": {
+      "in": 535,
+      "out": null,
+      "balance": 1605
+     },
+     "vat": {
+      "in": 35,
+      "out": null,
+      "balance": 35
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "SI7002-048",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": 535,
+      "periodic_cr": null,
+      "perpetual_dr": 535,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขาย",
+      "periodic_dr": null,
+      "periodic_cr": 500,
+      "perpetual_dr": null,
+      "perpetual_cr": 500
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 35,
+      "perpetual_dr": null,
+      "perpetual_cr": 35
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 300,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 300
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ขายได้โดยยังไม่ต้องเก็บบิลเก่า ลูกหนี้รวม 1,605 บาท"
+  ],
+  "pitfalls": [],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:SA-14B"
+  ],
+  "title": "ไม่ตรวจ",
+  "story": "สินค้า A ต้นทุนเฉลี่ยชิ้นละ 60 บาท พนักงานขาย 10 ชิ้นในราคาชิ้นละ 50 บาท บวกภาษี รวม 535 บาทเหมือนตัวอย่างที่ 1 แต่ร้านไม่ได้ตั้งให้ตรวจ จึงขายได้โดยไม่มีข้อความ",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อกสินค้า (ชิ้น)",
+    "opening": 30
+   },
+   {
+    "key": "val",
+    "label": "มูลค่าสต็อกตามต้นทุน (บาท)",
+    "opening": 1800
+   },
+   {
+    "key": "cash",
+    "label": "เงินสด (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "vat",
+    "label": "ภาษีขายสะสม (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "SI7001-049",
+    "doc_name": "ขายสินค้า (ขายสด)",
+    "detail": "บันทึกได้ทันที ระบบไม่เทียบราคากับต้นทุน",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 10,
+      "balance": 20
+     },
+     "val": {
+      "in": null,
+      "out": 600,
+      "balance": 1200
+     },
+     "cash": {
+      "in": 535,
+      "out": null,
+      "balance": 535
+     },
+     "vat": {
+      "in": 35,
+      "out": null,
+      "balance": 35
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "SI7001-049",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "เงินสด",
+      "periodic_dr": 535,
+      "periodic_cr": null,
+      "perpetual_dr": 535,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขาย",
+      "periodic_dr": null,
+      "periodic_cr": 500,
+      "perpetual_dr": null,
+      "perpetual_cr": 500
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 35,
+      "perpetual_dr": null,
+      "perpetual_cr": 35
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 600,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 600
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ขายขาดทุน 100 บาทโดยไม่มีใครรู้ตอนขาย (ขาย 500 ทุน 600)"
+  ],
+  "pitfalls": [
+   "ถ้าไม่ตรวจ ให้ดูรายงานกำไรขั้นต้นเป็นประจำ"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:SA-16B"
+  ],
+  "title": "ออกใบกำกับแบบกระดาษ",
+  "story": "ขายเชื่อสินค้า A 10 ชิ้น รวม 1,070 บาทเหมือนตัวอย่างที่ 1 แต่ร้านไม่ได้ใช้ใบกำกับภาษีอิเล็กทรอนิกส์ จึงพิมพ์ใบกำกับส่งให้ลูกค้า",
+  "kind": "normal",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อกสินค้า (ชิ้น)",
+    "opening": 20
+   },
+   {
+    "key": "val",
+    "label": "มูลค่าสต็อกตามต้นทุน (บาท)",
+    "opening": 1200
+   },
+   {
+    "key": "ar",
+    "label": "ลูกหนี้ค้างชำระ (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "vat",
+    "label": "ภาษีขายสะสม (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "SI7001-050",
+    "doc_name": "ขายสินค้า (ขายเชื่อ)",
+    "detail": "เกิดสต็อก หนี้ ภาษีจากบิลนี้",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 10,
+      "balance": 10
+     },
+     "val": {
+      "in": null,
+      "out": 600,
+      "balance": 600
+     },
+     "ar": {
+      "in": 1070,
+      "out": null,
+      "balance": 1070
+     },
+     "vat": {
+      "in": 70,
+      "out": null,
+      "balance": 70
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "5/1/70",
+    "doc_no": "SI7001-050",
+    "doc_name": "พิมพ์ใบกำกับภาษี",
+    "detail": "พิมพ์กระดาษให้ลูกค้า ไม่มีการส่งไฟล์",
+    "moves": {}
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "SI7001-050",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": 1070,
+      "periodic_cr": null,
+      "perpetual_dr": 1070,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขาย",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 70,
+      "perpetual_dr": null,
+      "perpetual_cr": 70
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 600,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 600
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ยอดทุกอย่างเท่ากับตัวอย่างที่ 1 ต่างกันแค่วิธีส่งใบกำกับ"
+  ],
+  "pitfalls": [],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:SA-18B"
+  ],
+  "title": "ไม่ใช้ระบบอนุมัติ",
+  "story": "เสนอราคาสินค้า A 10 ชิ้น ร้านไม่ได้ใช้ระบบอนุมัติ พอลูกค้าตกลงจึงดึงใบเสนอราคาไปออกใบสั่งขายได้ทันที",
+  "kind": "cancel",
+  "measures": [
+   {
+    "key": "open",
+    "label": "จำนวนบนใบเสนอราคาที่ยังไม่ถูกใช้ (ชิ้น)",
+    "opening": 0
+   },
+   {
+    "key": "back",
+    "label": "ยอดค้างส่ง (ชิ้น)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "SO7001-051",
+    "doc_name": "ใบเสนอราคา",
+    "detail": "10 ชิ้น ไม่ต้องส่งอนุมัติ",
+    "moves": {
+     "open": {
+      "in": 10,
+      "out": null,
+      "balance": 10
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "6/1/70",
+    "doc_no": "SS7001-051",
+    "doc_name": "ใบสั่งขาย",
+    "detail": "ดึงใบเสนอราคาที่ยังไม่มีใครอนุมัติมาได้ครบ 10 ชิ้น",
+    "moves": {
+     "open": {
+      "in": null,
+      "out": 10,
+      "balance": 0
+     },
+     "back": {
+      "in": 10,
+      "out": null,
+      "balance": 10
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "SO7001-051",
+    "note": "เอกสารนี้ไม่ลงบัญชี",
+    "lines": []
+   },
+   {
+    "doc_no": "SS7001-051",
+    "note": "เอกสารนี้ไม่ลงบัญชี",
+    "lines": []
+   }
+  ],
+  "expect": [
+   "ออกใบสั่งขายได้โดยไม่มีใบอนุมัติ"
+  ],
+  "pitfalls": [],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:SA-19B"
+  ],
+  "title": "ไม่ใช้ระบบอนุมัติ",
+  "story": "สินค้า B มีในคลัง 100 ชิ้น ลูกค้าจอง 10 ชิ้น ร้านไม่ได้ใช้ระบบอนุมัติ พอถึงวันสั่งซื้อจริงจึงดึงใบสั่งจองไปออกใบสั่งขายได้ทันที",
+  "kind": "cancel",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อกสินค้า (ชิ้น)",
+    "opening": 100
+   },
+   {
+    "key": "res",
+    "label": "ยอดจอง (ชิ้น)",
+    "opening": 0
+   },
+   {
+    "key": "back",
+    "label": "ยอดค้างส่ง (ชิ้น)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "SR7001-052",
+    "doc_name": "ใบสั่งจอง",
+    "detail": "จอง 10 ชิ้น ของในคลังไม่ลด",
+    "moves": {
+     "res": {
+      "in": 10,
+      "out": null,
+      "balance": 10
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "7/1/70",
+    "doc_no": "SS7001-052",
+    "doc_name": "ใบสั่งขาย",
+    "detail": "ดึงใบสั่งจองที่ยังไม่อนุมัติมาได้ ยอดจองกลายเป็นยอดค้างส่ง",
+    "moves": {
+     "res": {
+      "in": null,
+      "out": 10,
+      "balance": 0
+     },
+     "back": {
+      "in": 10,
+      "out": null,
+      "balance": 10
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "SR7001-052",
+    "note": "เอกสารนี้ไม่ลงบัญชี",
+    "lines": []
+   },
+   {
+    "doc_no": "SS7001-052",
+    "note": "เอกสารนี้ไม่ลงบัญชี",
+    "lines": []
+   }
+  ],
+  "expect": [
+   "ยอดจองเหลือ 0 ชิ้น ค้างส่ง 10 ชิ้น สต็อกยังเป็น 100 ชิ้น"
+  ],
+  "pitfalls": [],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:SA-22B"
+  ],
+  "title": "ใช้ราคาในบริษัท ไม่เตือน",
+  "story": "สินค้า A ตั้งราคาไว้ชิ้นละ 100 บาทแบบยังไม่รวมภาษี ร้านไม่ได้เปิดการเตือนราคากับประเภทภาษี และไม่ได้ใช้ศูนย์ราคากลาง พนักงานออกใบเสนอราคาแบบภาษีรวมใน 1 ชิ้น",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "price",
+    "label": "ราคาต่อหน่วยที่ขึ้น (บาท)",
+    "opening": null
+   },
+   {
+    "key": "disc",
+    "label": "ส่วนลดในช่องส่วนลด (บาท)",
+    "opening": null
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "SO7001-053",
+    "doc_name": "ใบเสนอราคา ภาษีรวมใน",
+    "detail": "ใช้ราคา 100 จากตารางของบริษัทตรงๆ ไม่ถามว่าจะแปลงเป็นราคารวมภาษีหรือไม่",
+    "moves": {
+     "price": {
+      "in": null,
+      "out": null,
+      "balance": 100
+     },
+     "disc": {
+      "in": null,
+      "out": null,
+      "balance": 0
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "SO7001-053",
+    "note": "เอกสารนี้ไม่ลงบัญชี",
+    "lines": []
+   }
+  ],
+  "expect": [
+   "ราคารวมภาษีกลายเป็น 100 บาท ต่ำกว่าที่ควรเป็น 107 บาท"
+  ],
+  "pitfalls": [
+   "ถ้าออกบิลหลายประเภทภาษี ควรเปิดการเตือน"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:SA-24B"
+  ],
+  "title": "ดูเฉพาะบริษัทตัวเอง",
+  "story": "ลูกค้ารายเดียวมีวงเงิน 10,000 บาท ค้างบริษัท ก 6,000 บาท และค้างบริษัท ข 3,000 บาทเหมือนตัวอย่างที่ 1 แต่บริษัท ก ไม่ได้รวมวงเงินกับบริษัทในเครือ จึงเห็นแค่หนี้ของตัวเอง",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อกสินค้า (ชิ้น)",
+    "opening": 50
+   },
+   {
+    "key": "val",
+    "label": "มูลค่าสต็อกตามต้นทุน (บาท)",
+    "opening": 3000
+   },
+   {
+    "key": "ar",
+    "label": "ลูกหนี้ในบริษัท ก (บาท)",
+    "opening": 6000
+   },
+   {
+    "key": "cred",
+    "label": "หนี้รวมจริงทุกบริษัท (บาท)",
+    "opening": 9000
+   },
+   {
+    "key": "vat",
+    "label": "ภาษีขายสะสม (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "SI7001-054",
+    "doc_name": "ขายสินค้า (ขายเชื่อ)",
+    "detail": "6,000 + 2,140 = 8,140 ไม่เกินวงเงินของบริษัท ก บันทึกได้",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 20,
+      "balance": 30
+     },
+     "val": {
+      "in": null,
+      "out": 1200,
+      "balance": 1800
+     },
+     "ar": {
+      "in": 2140,
+      "out": null,
+      "balance": 8140
+     },
+     "cred": {
+      "in": 2140,
+      "out": null,
+      "balance": 11140
+     },
+     "vat": {
+      "in": 140,
+      "out": null,
+      "balance": 140
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "SI7001-054",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": 2140,
+      "periodic_cr": null,
+      "perpetual_dr": 2140,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขาย",
+      "periodic_dr": null,
+      "periodic_cr": 2000,
+      "perpetual_dr": null,
+      "perpetual_cr": 2000
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 140,
+      "perpetual_dr": null,
+      "perpetual_cr": 140
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 1200,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 1200
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "บันทึกได้ ทั้งที่หนี้รวมจริงเป็น 11,140 บาท เกินวงเงิน 10,000 บาท"
+  ],
+  "pitfalls": [
+   "บริษัทในเครือที่ขายลูกค้ารายเดียวกัน ควรรวมวงเงิน"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:SA-28A"
+  ],
+  "title": "กรอกเองได้",
+  "story": "ลูกค้าโทรมาสั่งสินค้า A 10 ชิ้นโดยไม่เคยขอใบเสนอราคา ร้านไม่ได้บังคับ พนักงานจึงกรอกใบสั่งขายเองได้",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "back",
+    "label": "ยอดค้างส่ง (ชิ้น)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "SS7001-055",
+    "doc_name": "ใบสั่งขาย",
+    "detail": "กรอกรายการเอง ไม่ได้ดึงจากใบเสนอราคา",
+    "moves": {
+     "back": {
+      "in": 10,
+      "out": null,
+      "balance": 10
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "SS7001-055",
+    "note": "เอกสารนี้ไม่ลงบัญชี",
+    "lines": []
+   }
+  ],
+  "expect": [
+   "ได้ใบสั่งขาย 10 ชิ้นโดยไม่มีใบเสนอราคา"
+  ],
+  "pitfalls": [
+   "ถ้าต้องการให้ทุกคำสั่งซื้อมีราคาที่ตกลงกันเป็นหลักฐาน ให้เปิดตัวเลือกนี้"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:SA-28B"
+  ],
+  "title": "ต้องมีใบเสนอราคาก่อน",
+  "story": "ลูกค้าโทรมาสั่งสินค้า A 10 ชิ้นเหมือนเดิม แต่ร้านตั้งให้ใบสั่งขายดึงจากใบเสนอราคาเท่านั้น พนักงานจึงต้องออกใบเสนอราคาก่อน",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "back",
+    "label": "ยอดค้างส่ง (ชิ้น)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "SS7001-056 (ครั้งที่ 1)",
+    "doc_name": "ใบสั่งขาย (กรอกเองไม่ได้)",
+    "detail": "กรอกรายการเอง ระบบไม่ให้บันทึก",
+    "moves": {}
+   },
+   {
+    "no": 2,
+    "date": "5/1/70",
+    "doc_no": "SO7001-056",
+    "doc_name": "ใบเสนอราคา",
+    "detail": "เสนอราคา 10 ชิ้น",
+    "moves": {}
+   },
+   {
+    "no": 3,
+    "date": "5/1/70",
+    "doc_no": "SS7001-056",
+    "doc_name": "ใบสั่งขาย",
+    "detail": "ดึงใบเสนอราคามา 10 ชิ้น",
+    "moves": {
+     "back": {
+      "in": 10,
+      "out": null,
+      "balance": 10
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "SS7001-056 (ครั้งที่ 1)",
+    "note": "เอกสารนี้ไม่ลงบัญชี",
+    "lines": []
+   },
+   {
+    "doc_no": "SO7001-056",
+    "note": "เอกสารนี้ไม่ลงบัญชี",
+    "lines": []
+   },
+   {
+    "doc_no": "SS7001-056",
+    "note": "เอกสารนี้ไม่ลงบัญชี",
+    "lines": []
+   }
+  ],
+  "expect": [
+   "ใบสั่งขายทุกใบมีใบเสนอราคาให้ตรวจย้อนได้"
+  ],
+  "pitfalls": [],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:SA-29A"
+  ],
+  "title": "ไม่ต้องอ้างบิล",
+  "story": "ลูกค้าคืนสินค้า A 2 ชิ้น ราคาชิ้นละ 100 บาท บวกภาษี 7% แต่หาบิลเดิมไม่เจอ ร้านไม่ได้บังคับ จึงรับคืนโดยไม่อ้างบิลได้",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อกสินค้า (ชิ้น)",
+    "opening": 10
+   },
+   {
+    "key": "val",
+    "label": "มูลค่าสต็อกตามต้นทุน (บาท)",
+    "opening": 600
+   },
+   {
+    "key": "ar",
+    "label": "ลูกหนี้ค้างชำระ (บาท)",
+    "opening": 1070
+   },
+   {
+    "key": "vat",
+    "label": "ภาษีขายสะสม (บาท)",
+    "opening": 70
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "8/1/70",
+    "doc_no": "ST7001-057",
+    "doc_name": "รับคืนสินค้า (ไม่อ้างบิล)",
+    "detail": "รับคืน 2 ชิ้น ลดหนี้ 214 บาท ทุนรับเข้าใช้ยอดก่อนภาษีของใบรับคืน 200 บาท",
+    "moves": {
+     "stock": {
+      "in": 2,
+      "out": null,
+      "balance": 12
+     },
+     "val": {
+      "in": 200,
+      "out": null,
+      "balance": 800
+     },
+     "ar": {
+      "in": null,
+      "out": 214,
+      "balance": 856
+     },
+     "vat": {
+      "in": null,
+      "out": 14,
+      "balance": 56
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "ST7001-057",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "รับคืนและลดหนี้ขาย",
+      "periodic_dr": 200,
+      "periodic_cr": null,
+      "perpetual_dr": 200,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": 14,
+      "periodic_cr": null,
+      "perpetual_dr": 14,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 214,
+      "perpetual_dr": null,
+      "perpetual_cr": 214
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 200,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 200
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "สต็อก 12 ชิ้น มูลค่า 800 บาท ทุนเฉลี่ยขยับจาก 60 เป็น 66.67 บาท",
+   "ลูกหนี้เหลือ 856 บาท"
+  ],
+  "pitfalls": [
+   "ไม่อ้างบิล ทุนที่รับกลับเท่ากับราคาขาย จึงสูงกว่าทุนจริง"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:SA-29B"
+  ],
+  "title": "ต้องอ้างบิลเดิม",
+  "story": "ลูกค้าคืนสินค้า A 2 ชิ้น ราคาชิ้นละ 100 บาทเหมือนเดิม แต่ร้านตั้งให้ลดหนี้ขายต้องอ้างบิลเดิมทุกครั้ง พนักงานจึงต้องค้นบิลขายก่อน",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อกสินค้า (ชิ้น)",
+    "opening": 10
+   },
+   {
+    "key": "val",
+    "label": "มูลค่าสต็อกตามต้นทุน (บาท)",
+    "opening": 600
+   },
+   {
+    "key": "ar",
+    "label": "ลูกหนี้ค้างชำระ (บาท)",
+    "opening": 1070
+   },
+   {
+    "key": "vat",
+    "label": "ภาษีขายสะสม (บาท)",
+    "opening": 70
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "8/1/70",
+    "doc_no": "ST7001-058 (ครั้งที่ 1)",
+    "doc_name": "รับคืนสินค้า (ไม่อ้างบิล)",
+    "detail": "ไม่ได้เลือกบิลเดิม ระบบไม่ให้บันทึก",
+    "moves": {}
+   },
+   {
+    "no": 2,
+    "date": "8/1/70",
+    "doc_no": "ST7001-058",
+    "doc_name": "รับคืนสินค้า (อ้างบิลเดิม)",
+    "detail": "เลือกบิลขายเดิม รับคืน 2 ชิ้น ลดหนี้ 214 บาท ทุนรับเข้า 2 x 60",
+    "moves": {
+     "stock": {
+      "in": 2,
+      "out": null,
+      "balance": 12
+     },
+     "val": {
+      "in": 120,
+      "out": null,
+      "balance": 720
+     },
+     "ar": {
+      "in": null,
+      "out": 214,
+      "balance": 856
+     },
+     "vat": {
+      "in": null,
+      "out": 14,
+      "balance": 56
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "ST7001-058 (ครั้งที่ 1)",
+    "note": "ยังไม่ได้บันทึก จึงไม่มีบัญชี",
+    "lines": []
+   },
+   {
+    "doc_no": "ST7001-058",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "รับคืนและลดหนี้ขาย",
+      "periodic_dr": 200,
+      "periodic_cr": null,
+      "perpetual_dr": 200,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": 14,
+      "periodic_cr": null,
+      "perpetual_dr": 14,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 214,
+      "perpetual_dr": null,
+      "perpetual_cr": 214
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 120,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 120
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "สต็อก 12 ชิ้น มูลค่า 720 บาท ทุนเฉลี่ยยังเป็น 60 บาท",
+   "ลูกหนี้เหลือ 856 บาทเท่ากับตัวอย่างที่ 1"
+  ],
+  "pitfalls": [],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:SA-30A"
+  ],
+  "title": "ใช้ทุนเฉลี่ยวันที่คืน",
+  "story": "ร้านขายสินค้า A 10 ชิ้น ชิ้นละ 100 บาทตอนทุนชิ้นละ 60 บาท ต่อมาซื้อเพิ่ม 10 ชิ้น ชิ้นละ 80 บาท ทุนเฉลี่ยจึงเป็น 70 บาท แล้วลูกค้าคืนของ 2 ชิ้นจากบิลแรก ร้านไม่ได้ตั้งให้ใช้ทุนบิลเดิม จึงรับกลับด้วยทุนเฉลี่ยชิ้นละ 70 บาท",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อกสินค้า (ชิ้น)",
+    "opening": 20
+   },
+   {
+    "key": "val",
+    "label": "มูลค่าสต็อกตามต้นทุน (บาท)",
+    "opening": 1200
+   },
+   {
+    "key": "ar",
+    "label": "ลูกหนี้ค้างชำระ (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "ap",
+    "label": "เจ้าหนี้ (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "SI7001-061",
+    "doc_name": "ขายสินค้า (ขายเชื่อ)",
+    "detail": "ขาย 10 ชิ้น ตัดทุน 10 x 60",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 10,
+      "balance": 10
+     },
+     "val": {
+      "in": null,
+      "out": 600,
+      "balance": 600
+     },
+     "ar": {
+      "in": 1070,
+      "out": null,
+      "balance": 1070
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "7/1/70",
+    "doc_no": "PU7001-061",
+    "doc_name": "ซื้อสินค้า (ซื้อเชื่อ)",
+    "detail": "ซื้อเพิ่ม 10 ชิ้น @ 80 บาท ทุนเฉลี่ยเป็น 1,400 ÷ 20 = 70 บาท",
+    "moves": {
+     "stock": {
+      "in": 10,
+      "out": null,
+      "balance": 20
+     },
+     "val": {
+      "in": 800,
+      "out": null,
+      "balance": 1400
+     },
+     "ap": {
+      "in": 856,
+      "out": null,
+      "balance": 856
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "8/1/70",
+    "doc_no": "ST7001-061",
+    "doc_name": "รับคืนสินค้า (ขายเชื่อ)",
+    "detail": "อ้างบิลเดิม รับคืน 2 ชิ้น ทุนรับเข้า 2 x 70 = 140 บาท ลดหนี้ 214 บาท",
+    "moves": {
+     "stock": {
+      "in": 2,
+      "out": null,
+      "balance": 22
+     },
+     "val": {
+      "in": 140,
+      "out": null,
+      "balance": 1540
+     },
+     "ar": {
+      "in": null,
+      "out": 214,
+      "balance": 856
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "SI7001-061",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": 1070,
+      "periodic_cr": null,
+      "perpetual_dr": 1070,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขาย",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 70,
+      "perpetual_dr": null,
+      "perpetual_cr": 70
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 600,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 600
+     }
+    ]
+   },
+   {
+    "doc_no": "PU7001-061",
+    "note": "",
+    "lines": [
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": 800,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 800,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 56,
+      "periodic_cr": null,
+      "perpetual_dr": 56,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 856,
+      "perpetual_dr": null,
+      "perpetual_cr": 856
+     }
+    ]
+   },
+   {
+    "doc_no": "ST7001-061",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "รับคืนและลดหนี้ขาย",
+      "periodic_dr": 200,
+      "periodic_cr": null,
+      "perpetual_dr": 200,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": 14,
+      "periodic_cr": null,
+      "perpetual_dr": 14,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 214,
+      "perpetual_dr": null,
+      "perpetual_cr": 214
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 140,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 140
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "สต็อก 22 ชิ้น มูลค่า 1,540 บาท",
+   "ลูกหนี้เหลือ 856 บาท เท่ากันทั้งสองแบบ เพราะยอดลดหนี้คิดจากราคาขาย"
+  ],
+  "pitfalls": [
+   "สองแบบต่างกันเฉพาะเมื่อทุนเปลี่ยนไปหลังขาย ถ้าทุนเท่าเดิมจะได้ตัวเลขเดียวกัน"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:SA-30B"
+  ],
+  "title": "ใช้ทุนของบิลเดิม",
+  "story": "ร้านขายสินค้า A 10 ชิ้น ชิ้นละ 100 บาทตอนทุนชิ้นละ 60 บาท ต่อมาซื้อเพิ่ม 10 ชิ้น ชิ้นละ 80 บาท ทุนเฉลี่ยจึงเป็น 70 บาท แล้วลูกค้าคืนของ 2 ชิ้นจากบิลแรก ร้านตั้งให้ใช้ทุนของบิลขายเดิม จึงรับกลับชิ้นละ 60 บาท",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อกสินค้า (ชิ้น)",
+    "opening": 20
+   },
+   {
+    "key": "val",
+    "label": "มูลค่าสต็อกตามต้นทุน (บาท)",
+    "opening": 1200
+   },
+   {
+    "key": "ar",
+    "label": "ลูกหนี้ค้างชำระ (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "ap",
+    "label": "เจ้าหนี้ (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "SI7001-062",
+    "doc_name": "ขายสินค้า (ขายเชื่อ)",
+    "detail": "ขาย 10 ชิ้น ตัดทุน 10 x 60",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 10,
+      "balance": 10
+     },
+     "val": {
+      "in": null,
+      "out": 600,
+      "balance": 600
+     },
+     "ar": {
+      "in": 1070,
+      "out": null,
+      "balance": 1070
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "7/1/70",
+    "doc_no": "PU7001-062",
+    "doc_name": "ซื้อสินค้า (ซื้อเชื่อ)",
+    "detail": "ซื้อเพิ่ม 10 ชิ้น @ 80 บาท ทุนเฉลี่ยเป็น 1,400 ÷ 20 = 70 บาท",
+    "moves": {
+     "stock": {
+      "in": 10,
+      "out": null,
+      "balance": 20
+     },
+     "val": {
+      "in": 800,
+      "out": null,
+      "balance": 1400
+     },
+     "ap": {
+      "in": 856,
+      "out": null,
+      "balance": 856
+     }
+    }
+   },
+   {
+    "no": 3,
+    "date": "8/1/70",
+    "doc_no": "ST7001-062",
+    "doc_name": "รับคืนสินค้า (ขายเชื่อ)",
+    "detail": "อ้างบิลเดิม รับคืน 2 ชิ้น ทุนรับเข้า 2 x 60 = 120 บาท ลดหนี้ 214 บาท",
+    "moves": {
+     "stock": {
+      "in": 2,
+      "out": null,
+      "balance": 22
+     },
+     "val": {
+      "in": 120,
+      "out": null,
+      "balance": 1520
+     },
+     "ar": {
+      "in": null,
+      "out": 214,
+      "balance": 856
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "SI7001-062",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": 1070,
+      "periodic_cr": null,
+      "perpetual_dr": 1070,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขาย",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 70,
+      "perpetual_dr": null,
+      "perpetual_cr": 70
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 600,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 600
+     }
+    ]
+   },
+   {
+    "doc_no": "PU7001-062",
+    "note": "",
+    "lines": [
+     {
+      "account": "ซื้อสินค้า",
+      "periodic_dr": 800,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 800,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีซื้อ",
+      "periodic_dr": 56,
+      "periodic_cr": null,
+      "perpetual_dr": 56,
+      "perpetual_cr": null
+     },
+     {
+      "account": "เจ้าหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 856,
+      "perpetual_dr": null,
+      "perpetual_cr": 856
+     }
+    ]
+   },
+   {
+    "doc_no": "ST7001-062",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "รับคืนและลดหนี้ขาย",
+      "periodic_dr": 200,
+      "periodic_cr": null,
+      "perpetual_dr": 200,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": 14,
+      "periodic_cr": null,
+      "perpetual_dr": 14,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 214,
+      "perpetual_dr": null,
+      "perpetual_cr": 214
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 120,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 120
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "สต็อก 22 ชิ้น มูลค่า 1,520 บาท",
+   "ลูกหนี้เหลือ 856 บาท เท่ากันทั้งสองแบบ เพราะยอดลดหนี้คิดจากราคาขาย"
+  ],
+  "pitfalls": [
+   "สองแบบต่างกันเฉพาะเมื่อทุนเปลี่ยนไปหลังขาย ถ้าทุนเท่าเดิมจะได้ตัวเลขเดียวกัน"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:SA-31A"
+  ],
+  "title": "แก้ชื่อได้",
+  "story": "ลูกค้าขอให้ใบเสนอราคาระบุว่าสินค้า A เป็นสีแดง 10 ชิ้น ชิ้นละ 100 บาท บวกภาษี 7% ร้านไม่ได้ห้ามแก้ชื่อสินค้า พนักงานจึงแก้ชื่อในบรรทัดได้เลย",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "net",
+    "label": "ยอดสุทธิบนใบเสนอราคา (บาท)",
+    "opening": null
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "SO7001-059",
+    "doc_name": "ใบเสนอราคา",
+    "detail": "เลือกรหัสสินค้า A แล้วแก้ชื่อในบรรทัดเป็น สินค้า A สีแดง",
+    "moves": {
+     "net": {
+      "in": null,
+      "out": null,
+      "balance": 1070
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "SO7001-059",
+    "note": "เอกสารนี้ไม่ลงบัญชี",
+    "lines": []
+   }
+  ],
+  "expect": [
+   "ใบนี้แสดงชื่อใหม่ แต่ยังเป็นรหัสสินค้าเดิม",
+   "ชื่อในทะเบียนสินค้าไม่เปลี่ยน"
+  ],
+  "pitfalls": [
+   "ชื่อในเอกสารกับในทะเบียนอาจไม่ตรงกัน ให้ดูรหัสสินค้าเป็นหลัก"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:SA-31B"
+  ],
+  "title": "ห้ามแก้ชื่อ",
+  "story": "ลูกค้าขอให้ใบเสนอราคาระบุว่าสินค้า A เป็นสีแดงเหมือนเดิม แต่ร้านห้ามแก้ชื่อสินค้าในเอกสาร พนักงานจึงเพิ่มบรรทัดคำอธิบายแทน",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "net",
+    "label": "ยอดสุทธิบนใบเสนอราคา (บาท)",
+    "opening": null
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "SO7001-060",
+    "doc_name": "ใบเสนอราคา",
+    "detail": "ช่องชื่อของสินค้า A แก้ไม่ได้ จึงเพิ่มบรรทัดคำอธิบายที่ไม่มีรหัสสินค้า พิมพ์ว่า สีแดง",
+    "moves": {
+     "net": {
+      "in": null,
+      "out": null,
+      "balance": 1070
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "SO7001-060",
+    "note": "เอกสารนี้ไม่ลงบัญชี",
+    "lines": []
+   }
+  ],
+  "expect": [
+   "ชื่อสินค้าในทุกเอกสารตรงกับทะเบียน"
+  ],
+  "pitfalls": [],
   "unknown": []
  }
 ]

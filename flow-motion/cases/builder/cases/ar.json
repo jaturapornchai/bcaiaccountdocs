@@ -1822,7 +1822,7 @@
   "src_ids": [
    "WEB:AR-03"
   ],
-  "title": "ลูกค้าโอนเงินเกินยอดบิล",
+  "title": "แยกเงินเกินไว้ต่างหาก",
   "story": "บิลแรก 10,700 บาท ลูกค้าโอน 10,701 บาท ส่วนเกิน 1 บาทไม่คืน บิลที่สอง 5,350 บาท ลูกค้าโอน 5,850 บาท ส่วนเกิน 500 บาทรอโอนคืน",
   "kind": "problem",
   "measures": [
@@ -2093,6 +2093,391 @@
   "pitfalls": [
    "ถ้าตัดหนี้แค่ 9,975 จะเหลือ 25 บาทค้างเป็นลูกหนี้ตลอดไป"
   ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:AR-10B"
+  ],
+  "title": "กรอกเกินยอดบิลได้",
+  "story": "บิล 5,350 บาท ลูกค้าโอน 5,850 บาท ร้านตั้งให้รับชำระเกินยอดบิลได้ พนักงานจึงกรอกเต็มจำนวนที่โอนเข้าบิลเดียว",
+  "kind": "problem",
+  "measures": [
+   {
+    "key": "receivable",
+    "label": "ลูกหนี้ค้างรับ",
+    "opening": 5350
+   },
+   {
+    "key": "bank",
+    "label": "เงินฝากธนาคาร",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "16/1/70",
+    "doc_no": "EE7001-065",
+    "doc_name": "รับชำระหนี้ (เกินยอดบิล)",
+    "detail": "กรอก 5,850 บาทเข้าบิล 5,350 บาท บันทึกได้",
+    "moves": {
+     "receivable": {
+      "in": null,
+      "out": 5850,
+      "balance": -500
+     },
+     "bank": {
+      "in": 5850,
+      "out": null,
+      "balance": 5850
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "EE7001-065",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 5850,
+      "periodic_cr": null,
+      "perpetual_dr": 5850,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 5850,
+      "perpetual_dr": null,
+      "perpetual_cr": 5850
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ลูกหนี้ติดลบ 500 บาท แปลว่าร้านค้างลูกค้า 500 บาท",
+   "ไม่มีรายการแยกให้เห็นว่าเป็นเงินเกิน"
+  ],
+  "pitfalls": [
+   "ลูกหนี้ติดลบทำให้รายงานอายุหนี้อ่านยาก ถ้าไม่จำเป็นให้แยกเงินเกินเป็นคนละรายการแบบตัวอย่างที่ 1"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:AR-11A"
+  ],
+  "title": "รับเงินจากบิลได้เลย",
+  "story": "ขายเชื่อสินค้า A 10 ชิ้น ชิ้นละ 100 บาท บวกภาษี 7% รวม 1,070 บาท ร้านไม่ได้บังคับให้มีใบวางบิล พอลูกค้าโอนเงินจึงเลือกบิลขายมารับชำระได้เลย",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อกสินค้า (ชิ้น)",
+    "opening": 20
+   },
+   {
+    "key": "val",
+    "label": "มูลค่าสต็อกตามต้นทุน (บาท)",
+    "opening": 1200
+   },
+   {
+    "key": "ar",
+    "label": "ลูกหนี้ค้างชำระ (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "bank",
+    "label": "เงินฝากธนาคาร (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "SI7001-066",
+    "doc_name": "ขายสินค้า (ขายเชื่อ)",
+    "detail": "ส่งของ 10 ชิ้น ตั้งหนี้ 1,070 บาท",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 10,
+      "balance": 10
+     },
+     "val": {
+      "in": null,
+      "out": 600,
+      "balance": 600
+     },
+     "ar": {
+      "in": 1070,
+      "out": null,
+      "balance": 1070
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "4/2/70",
+    "doc_no": "EE7002-066",
+    "doc_name": "รับชำระหนี้/ใบเสร็จรับเงิน",
+    "detail": "เลือกบิลขายมารับเงินได้เลย",
+    "moves": {
+     "ar": {
+      "in": null,
+      "out": 1070,
+      "balance": 0
+     },
+     "bank": {
+      "in": 1070,
+      "out": null,
+      "balance": 1070
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "SI7001-066",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": 1070,
+      "periodic_cr": null,
+      "perpetual_dr": 1070,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขาย",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 70,
+      "perpetual_dr": null,
+      "perpetual_cr": 70
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 600,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 600
+     }
+    ]
+   },
+   {
+    "doc_no": "EE7002-066",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 1070,
+      "periodic_cr": null,
+      "perpetual_dr": 1070,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 1070,
+      "perpetual_dr": null,
+      "perpetual_cr": 1070
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ลูกหนี้เป็น 0 เงินฝากเพิ่ม 1,070 บาท โดยไม่มีใบวางบิล"
+  ],
+  "pitfalls": [
+   "ถ้าเลือกบิลมารับเงินไม่ได้ ให้ดูก่อนว่าร้านตั้งให้อ้างใบวางบิลหรือไม่"
+  ],
+  "unknown": []
+ },
+ {
+  "src_ids": [
+   "USER:AR-11B"
+  ],
+  "title": "ต้องมีใบวางบิลก่อน",
+  "story": "ขายเชื่อสินค้า A 10 ชิ้น รวม 1,070 บาทเหมือนเดิม แต่ร้านตั้งให้รับชำระต้องอ้างใบวางบิล พนักงานจึงเลือกบิลมารับเงินไม่ได้จนกว่าจะออกใบวางบิล",
+  "kind": "option",
+  "measures": [
+   {
+    "key": "stock",
+    "label": "สต็อกสินค้า (ชิ้น)",
+    "opening": 20
+   },
+   {
+    "key": "val",
+    "label": "มูลค่าสต็อกตามต้นทุน (บาท)",
+    "opening": 1200
+   },
+   {
+    "key": "ar",
+    "label": "ลูกหนี้ค้างชำระ (บาท)",
+    "opening": 0
+   },
+   {
+    "key": "bank",
+    "label": "เงินฝากธนาคาร (บาท)",
+    "opening": 0
+   }
+  ],
+  "steps": [
+   {
+    "no": 1,
+    "date": "5/1/70",
+    "doc_no": "SI7001-067",
+    "doc_name": "ขายสินค้า (ขายเชื่อ)",
+    "detail": "ส่งของ 10 ชิ้น ตั้งหนี้ 1,070 บาท",
+    "moves": {
+     "stock": {
+      "in": null,
+      "out": 10,
+      "balance": 10
+     },
+     "val": {
+      "in": null,
+      "out": 600,
+      "balance": 600
+     },
+     "ar": {
+      "in": 1070,
+      "out": null,
+      "balance": 1070
+     }
+    }
+   },
+   {
+    "no": 2,
+    "date": "4/2/70",
+    "doc_no": "EE7002-067 (ครั้งที่ 1)",
+    "doc_name": "รับชำระหนี้ (เลือกบิลไม่ได้)",
+    "detail": "ค้นหาบิลขายไม่พบ เพราะยังไม่มีใบวางบิล",
+    "moves": {}
+   },
+   {
+    "no": 3,
+    "date": "4/2/70",
+    "doc_no": "ED7002-067",
+    "doc_name": "ใบวางบิล",
+    "detail": "รวมบิลขายเข้าใบวางบิล ยอดหนี้ไม่เปลี่ยน",
+    "moves": {}
+   },
+   {
+    "no": 4,
+    "date": "4/2/70",
+    "doc_no": "EE7002-067",
+    "doc_name": "รับชำระหนี้/ใบเสร็จรับเงิน",
+    "detail": "เลือกใบวางบิลมารับเงินได้",
+    "moves": {
+     "ar": {
+      "in": null,
+      "out": 1070,
+      "balance": 0
+     },
+     "bank": {
+      "in": 1070,
+      "out": null,
+      "balance": 1070
+     }
+    }
+   }
+  ],
+  "entries": [
+   {
+    "doc_no": "SI7001-067",
+    "note": "แบบสิ้นงวดไม่ลงต้นทุนขายรายบิล จะคิดรวมตอนปิดงวด",
+    "lines": [
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": 1070,
+      "periodic_cr": null,
+      "perpetual_dr": 1070,
+      "perpetual_cr": null
+     },
+     {
+      "account": "รายได้จากการขาย",
+      "periodic_dr": null,
+      "periodic_cr": 1000,
+      "perpetual_dr": null,
+      "perpetual_cr": 1000
+     },
+     {
+      "account": "ภาษีขาย",
+      "periodic_dr": null,
+      "periodic_cr": 70,
+      "perpetual_dr": null,
+      "perpetual_cr": 70
+     },
+     {
+      "account": "ต้นทุนขาย",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": 600,
+      "perpetual_cr": null
+     },
+     {
+      "account": "สินค้าคงเหลือ",
+      "periodic_dr": null,
+      "periodic_cr": null,
+      "perpetual_dr": null,
+      "perpetual_cr": 600
+     }
+    ]
+   },
+   {
+    "doc_no": "EE7002-067 (ครั้งที่ 1)",
+    "note": "ยังไม่ได้บันทึก จึงไม่มีบัญชี",
+    "lines": []
+   },
+   {
+    "doc_no": "ED7002-067",
+    "note": "เอกสารนี้ไม่ลงบัญชี",
+    "lines": []
+   },
+   {
+    "doc_no": "EE7002-067",
+    "note": "",
+    "lines": [
+     {
+      "account": "เงินฝากธนาคาร",
+      "periodic_dr": 1070,
+      "periodic_cr": null,
+      "perpetual_dr": 1070,
+      "perpetual_cr": null
+     },
+     {
+      "account": "ลูกหนี้การค้า",
+      "periodic_dr": null,
+      "periodic_cr": 1070,
+      "perpetual_dr": null,
+      "perpetual_cr": 1070
+     }
+    ]
+   }
+  ],
+  "expect": [
+   "ยอดสุดท้ายเท่ากับตัวอย่างที่ 1 แต่ต้องมีใบวางบิลเพิ่มหนึ่งใบ"
+  ],
+  "pitfalls": [],
   "unknown": []
  }
 ]

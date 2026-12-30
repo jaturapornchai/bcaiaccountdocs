@@ -2,12 +2,12 @@
 # ตัวอย่าง<TAB>ขั้น (0 = มีอยู่ก่อนเริ่ม)<TAB>คำสั่งคั่นด้วย ;
 # new ใบ [จำนวน] ออกเอกสาร | use ใบ [จำนวน หรือ some] ถูกดึงไปใช้ | cut ใบ จำนวน ยกเลิกบางส่วน | cancel ใบ ยกเลิกทั้งใบ
 # back ใบ [จำนวน] ใบที่ดึงไปถูกยกเลิก จึงคืนกลับ | wait / ok [จำนวน] / no ใบ รออนุมัติ อนุมัติ ไม่อนุมัติ | _ ในชื่อใบ = เว้นวรรค
-pu-01	1	new ใบเสนอซื้อ 10
-pu-01	2	ok ใบเสนอซื้อ
-pu-01	3	use ใบเสนอซื้อ; new ใบสั่งซื้อ 10
-pu-01	4	ok ใบสั่งซื้อ
-pu-01	5	use ใบสั่งซื้อ; new บิลซื้อ
-pu-01	6	use บิลซื้อ
+pu-01-1	1	new ใบเสนอซื้อ 10
+pu-01-1	2	ok ใบเสนอซื้อ
+pu-01-1	3	use ใบเสนอซื้อ; new ใบสั่งซื้อ 10
+pu-01-1	4	ok ใบสั่งซื้อ
+pu-01-1	5	use ใบสั่งซื้อ; new บิลซื้อ
+pu-01-1	6	use บิลซื้อ
 pu-02	1	new PR-002 10; wait PR-002
 pu-02	2	ok PR-002 6
 pu-02	3	cut PR-002 4
@@ -15,14 +15,14 @@ pu-02	4	use PR-002 6; new PO-002 6; wait PO-002
 pu-02	5	ok PO-002
 pu-02	6	use PO-002 4
 pu-02	7	use PO-002 2
-pu-03	1	new PU-003
-pu-03	2	use PU-003; new DD-003
-pu-03	3	use DD-003
-pu-04	1	new ใบเสนอซื้อ 10
-pu-04	2	ok ใบเสนอซื้อ
-pu-04	3	use ใบเสนอซื้อ; new ใบสั่งซื้อ 10
-pu-04	4	ok ใบสั่งซื้อ
-pu-04	5	use ใบสั่งซื้อ
+pu-03-1	1	new PU-003
+pu-03-1	2	use PU-003; new DD-003
+pu-03-1	3	use DD-003
+pu-04-1	1	new ใบเสนอซื้อ 10
+pu-04-1	2	ok ใบเสนอซื้อ
+pu-04-1	3	use ใบเสนอซื้อ; new ใบสั่งซื้อ 10
+pu-04-1	4	ok ใบสั่งซื้อ
+pu-04-1	5	use ใบสั่งซื้อ
 pu-05-1	1	new ใบเสนอซื้อ 10
 pu-05-1	2	ok ใบเสนอซื้อ
 pu-05-1	3	use ใบเสนอซื้อ; new ใบสั่งซื้อ 10
@@ -111,13 +111,13 @@ pu-34	1	new PR-034 10
 pu-34	2	use PR-034 6; new PO-034A 6
 pu-34	3	use PR-034 4; new PO-034B 4
 pu-34	5	use PO-034A; use PO-034B
-sa-01	1	new ใบเสนอราคา 2
-sa-01	2	ok ใบเสนอราคา
-sa-01	3	use ใบเสนอราคา; new ใบสั่งขาย 2
-sa-01	4	ok ใบสั่งขาย
-sa-01	5	use ใบสั่งขาย; new บิลขาย
-sa-01	6	use บิลขาย; new ใบวางบิล
-sa-01	7	use ใบวางบิล
+sa-01-1	1	new ใบเสนอราคา 2
+sa-01-1	2	ok ใบเสนอราคา
+sa-01-1	3	use ใบเสนอราคา; new ใบสั่งขาย 2
+sa-01-1	4	ok ใบสั่งขาย
+sa-01-1	5	use ใบสั่งขาย; new บิลขาย
+sa-01-1	6	use บิลขาย; new ใบวางบิล
+sa-01-1	7	use ใบวางบิล
 sa-02-1	1	new ใบเสนอราคา 1
 sa-02-1	2	ok ใบเสนอราคา
 sa-02-1	3	use ใบเสนอราคา; new ใบสั่งขาย 1
@@ -140,18 +140,18 @@ sa-11	3	use ED7001-002
 sa-11	4	cancel EE7001-005; back ED7001-002
 sa-11	5	cancel ED7001-002; back SI7001-012
 sa-11	6	cancel SI7001-012
-sa-18	1	new SO7001-005 10; wait SO7001-005
-sa-18	2	ok SO7001-005
-sa-18	3	cancel SO7001-005
-sa-18	4	new SO7001-014 6; wait SO7001-014
-sa-18	5	new SO7001-006 5; wait SO7001-006
-sa-18	6	no SO7001-006
-sa-18	7	cancel SO7001-006
-sa-19	1	new SR7001-001 50
-sa-19	2	cut SR7001-001 20
-sa-19	3	cut SR7001-001 30
-sa-19	4	new SR7001-002 10; wait SR7001-002
-sa-19	5	ok SR7001-002
+sa-18-1	1	new SO7001-005 10; wait SO7001-005
+sa-18-1	2	ok SO7001-005
+sa-18-1	3	cancel SO7001-005
+sa-18-1	4	new SO7001-014 6; wait SO7001-014
+sa-18-1	5	new SO7001-006 5; wait SO7001-006
+sa-18-1	6	no SO7001-006
+sa-18-1	7	cancel SO7001-006
+sa-19-1	1	new SR7001-001 50
+sa-19-1	2	cut SR7001-001 20
+sa-19-1	3	cut SR7001-001 30
+sa-19-1	4	new SR7001-002 10; wait SR7001-002
+sa-19-1	5	ok SR7001-002
 sa-20	1	new AD7001-003
 sa-20	2	cancel AD7001-003
 sa-20	3	new DP7001-003
@@ -178,14 +178,14 @@ sa-27-3	1	new SI7001-034
 sa-27-3	2	use SI7001-034
 sa-27-4	1	new SI7001-035
 sa-27-4	2	use SI7001-035
-ic-01	1	new RT7001-001 50
-ic-01	2	use RT7001-001
-ic-01	3	cancel IM7001-001; back RT7001-001
+ic-01-1	1	new RT7001-001 50
+ic-01-1	2	use RT7001-001
+ic-01-1	3	cancel IM7001-001; back RT7001-001
 ic-02	1	new RIO7001-001 30
 ic-02	2	use RIO7001-001
 ic-02	3	cancel IO7001-001; back RIO7001-001
-ic-03	1	new IO7001-001 30
-ic-03	2	use IO7001-001 5
+ic-03-1	1	new IO7001-001 30
+ic-03-1	2	use IO7001-001 5
 ic-05	1	new IS7001-002
 ic-05	3	cancel IS7001-002
 ic-12	1	new RIO7001-002 10
@@ -202,9 +202,9 @@ ap-01	2	new COB7001-002
 ap-01	3	new CCO7001-001
 ap-01	4	use COB7001-001; use COB7001-002; use CCO7001-001; new DD7001-001
 ap-01	5	use DD7001-001
-ap-02	0	new บิลซื้อ_ใบที่_1; new บิลซื้อ_ใบที่_2; new ใบลดหนี้
-ap-02	1	use บิลซื้อ_ใบที่_1; use บิลซื้อ_ใบที่_2; use ใบลดหนี้; new DD7001-001
-ap-02	3	use DD7001-001
+ap-02-1	0	new บิลซื้อ_ใบที่_1; new บิลซื้อ_ใบที่_2; new ใบลดหนี้
+ap-02-1	1	use บิลซื้อ_ใบที่_1; use บิลซื้อ_ใบที่_2; use ใบลดหนี้; new DD7001-001
+ap-02-1	3	use DD7001-001
 ap-03	1	new COB7001-001
 ap-03	2	use COB7001-001; new DD7001-001
 ap-03	3	use DD7001-001
@@ -290,3 +290,41 @@ tx-02-1	3	use ใบเสนอซื้อ; new ใบสั่งซื้อ
 tx-02-1	4	ok ใบสั่งซื้อ
 tx-02-1	5	use ใบสั่งซื้อ; new บิลซื้อ
 tx-02-1	7	use บิลซื้อ
+pu-01-2	1	new PR-036 10
+pu-01-2	2	use PR-036; new PO-036 10
+pu-01-2	3	use PO-036; new PU-036
+pu-01-2	4	use PU-036
+pu-04-2	1	new PR-037 10
+pu-04-2	2	use PR-037; new PO-037 10
+pu-04-2	3	use PO-037
+pu-03-2	1	new PU-038
+pu-03-2	2	use PU-038
+pu-26-2	1	new PR-041 5
+pu-26-2	2	use PR-041; new PO-041 5
+pu-26-3	1	new PR-042 5
+pu-26-3	2	use PR-042; new PO-042 5
+pu-35-1	1	new PO-043 10
+pu-35-2	1	new PO-044 10; wait PO-044
+pu-35-2	3	ok PO-044
+sa-01-2	1	new SO7001-040 2
+sa-01-2	2	use SO7001-040; new SS7001-040 2
+sa-01-2	3	use SS7001-040; new SI7001-040
+sa-01-2	4	use SI7001-040; new ED7001-040
+sa-01-2	5	use ED7001-040
+sa-18-2	1	new SO7001-051 10
+sa-18-2	2	use SO7001-051; new SS7001-051 10
+sa-19-2	1	new SR7001-052 10
+sa-19-2	2	use SR7001-052; new SS7001-052 10
+sa-28-2	2	new SO7001-056 10
+sa-28-2	3	use SO7001-056; new SS7001-056 10
+ar-11-1	1	new SI7001-066
+ar-11-1	2	use SI7001-066
+ar-11-2	1	new SI7001-067
+ar-11-2	3	use SI7001-067; new ED7002-067
+ar-11-2	4	use ED7002-067
+ic-01-2	1	new RT7001-068 50
+ic-01-2	2	use RT7001-068
+ic-03-2	1	new IO7001-069 30
+ic-03-2	3	use IO7001-069 5
+gl-01-2	3	new SI7001-081
+gl-01-2	4	cancel SI7001-081
